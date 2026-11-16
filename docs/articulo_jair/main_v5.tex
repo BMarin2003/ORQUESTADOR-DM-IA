@@ -1,0 +1,207 @@
+% JAIR manuscript, v5 (15/11/2026). Standalone draft that mirrors the JAIR template sections.
+% To submit: paste into the official JAIR template (Overleaf link in README_JAIR_v5.md).
+% \RES{...}  = slot filled from analisis_confirmatorio_v5.py / multiverso_v5.py output (do not fill by hand).
+% \PEND{...} = validation step not yet completed (G-Eval translation, lote B, invariance of I1/I2).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,multirow,xcolor,array,enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\RES}[1]{\textcolor{blue!70!black}{\textsf{\small[RES:~#1]}}}
+\newcommand{\PEND}[1]{\textcolor{orange!80!black}{\textsf{\small[PENDING:~#1]}}}
+
+\title{Validate Before You Compare: A Preregistered Matched-Pairs Comparison of Multi-Agent and Monolithic LLM Game Masters in Long \textit{Dungeons \& Dragons} Campaigns}
+\author{Bryan Marin Yupanqui\thanks{ORCID: \url{https://orcid.org/0009-0001-0637-5095}} \and Luis David Mostacero Cieza\thanks{ORCID: \url{https://orcid.org/0009-0007-8318-5782}}\\[2pt]
+\small Universidad Privada Antenor Orrego, Trujillo, Peru}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Large language models (LLMs) acting as game masters lose track of established facts and characters as interactive narratives grow long. Multi-agent architectures are often credited with mitigating these failures, but the claim has rarely been tested with the model, the memory and the scenario held constant, and the automatic instruments used to measure narrative coherence are seldom validated for the language and genre in which they are applied.
+\textbf{Objectives.} We test whether distributing each turn among specialized agents improves reactive coherence, longitudinal coherence and emergent narrative quality relative to a single-call (monolithic) game master that uses the same model and the same structured world-state memory, and we establish, before testing, which published instruments measure these constructs validly in Spanish second-person role-play narration and with equal error in both architectures.
+\textbf{Methods.} We generated 27 matched pairs of Spanish-language \textit{Dungeons \& Dragons} campaigns of 1{,}400 turns each (75{,}600 turns) with one open-weights model, a shared world-state database, a shared state extractor, seeded dice and an autonomous LLM player agent. A preregistered, hash-frozen measurement plan adapted seven published instruments (G-Eval, NLI-based contradiction detection, MTLD, MATTR, distinct-2) and one in-house detector, and admitted an instrument to confirmatory use only if it met thresholds fixed in advance on controlled error injection, perturbation sensitivity, blind judgments by five human game masters, external NLI accuracy in Spanish, and between-arm equality of measurement error. Hypotheses were tested with Page's trend test and exact Wilcoxon signed-rank tests with Holm correction within families, under an intersection--union rule.
+\textbf{Results.} Of eight candidate instruments, \RES{n} met all thresholds. Instrument validity on controlled injections did not transfer to real narration: the character-profile NLI detector reached 0.90 precision on injected contradictions but 0/40 human-confirmed contradictions among the items it flagged in real campaigns, and the in-house agency-usurpation detector recovered only 0.26 of usurpations written by a second author. The world-state NLI detector was confirmatory (human precision 0.77 [0.61, 0.88], no between-arm difference in precision: $+0.10$ [$-0.18$, $+0.36$]) but humans judged 10 of 17 sampled unflagged sentences (0.59) to contradict a correct recorded fact, so its rate is a lower bound. \RES{confirmatory results: H1a--H1f, Hg}.
+\textbf{Conclusions.} \RES{substantive conclusion}. Methodologically, synthetic-injection tests are necessary but not sufficient evidence of validity for narrative-coherence instruments; human criterion checks on real output and between-arm invariance tests should precede any architectural comparison.
+\end{abstract}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+LLM-driven game masters (GMs) must preserve, across hundreds of turns, the identity of characters, the consequences of player decisions and a continually changing world state, while the effective use of long contexts by LLMs is uneven \citep{liu2024lost,gallotta2024llms}. \textit{Dungeons \& Dragons} (D\&D) has become a reference domain for this problem \citep{callisonburch2022dnd,zhu2023fireball,zhou2023detect}.
+
+A common architectural response is to split the GM into specialized agents---for instance, a rules arbiter, a non-player character (NPC) actor, a world agent and a narrator---on the premise that narrower roles reduce errors \citep{xia2025storywriter,park2023generative,ware2023multiagent}. Multi-agent LLM systems, however, introduce coordination failures of their own \citep{cemri2025why}, and published comparisons rarely hold the model, the memory and the scenario constant. A structured world-state memory is a strong confound: if only the multi-agent arm has one, any coherence gain may come from the memory rather than from the specialization.
+
+A second, less discussed problem is measurement. Automatic story metrics correlate weakly and inconsistently with human judgments \citep{chhun2022human}, most were developed for English summarization or dialogue, and an instrument that is valid for one system's prose may err differently on another's. If a contradiction detector misfires more often on the multi-agent arm's style, a between-arm difference can be an artifact. Comparisons of generation architectures typically apply one metric to both arms and treat \emph{equal procedure} as \emph{equal error}.
+
+This paper addresses both problems. Our contributions are:
+\begin{enumerate}[leftmargin=*]
+\item A \textbf{controlled matched-pairs protocol} in which both architectures share the same open-weights model, world-state database, state extractor, seeded dice and scenario, so that within-pair differences are attributable to how turn decisions are organized (Section~\ref{sec:design}).
+\item A \textbf{preregistered validation protocol} that adapts published instruments to Spanish second-person role-play narration and admits each one to confirmatory use only if it passes thresholds fixed in advance on injected errors, perturbations, blind human judgments, external NLI accuracy and \emph{between-arm invariance of measurement error} \citep{messick1995validity,meredith1993invariance} (Section~\ref{sec:validation}).
+\item \textbf{Evidence that injection-based validity does not transfer to real narration} for two of the instruments: both passed or approached their synthetic thresholds and failed on real campaigns or independently authored text (Section~\ref{sec:valresults}).
+\item \textbf{Dimension-level confirmatory evidence} on whether agent specialization improves coherence when memory is shared (Section~\ref{sec:results}). \RES{one-sentence summary}
+\end{enumerate}
+All plans, code, corpora, human labels (anonymized) and analyses are released, together with a hash manifest of 1{,}193 files timestamped with OpenTimestamps and a single-command verifier (see Data and Code Availability).
+
+% ---------------------------------------------------------------------------
+\section{Related Work}
+\paragraph{LLMs in interactive narrative.} Interactive narrative has long been framed as a balance between authorial coherence and player agency \citep{riedl2013interactive}, and narrative planning as a balance between plot coherence and character believability \citep{riedl2010narrative}. Text-adventure environments \citep{hausknecht2020jericho} and generated interactive-fiction worlds \citep{ammanabrolu2020bringing} provided early testbeds; recent benchmarks evaluate LLMs as role-playing game engines \citep{yu2025rpgbench} and the quality of co-created game narratives \citep{valdivia2025evaluating}. Hybrid approaches keep an explicit symbolic domain and use the LLM as a search guide \citep{farrell2025llm}.
+
+\paragraph{Multi-agent narrative generation.} Multi-agent decompositions have been proposed for long-story generation \citep{xia2025storywriter}, believable simulated agents \citep{park2023generative} and narrative experience management \citep{ware2023multiagent}. Taxonomies of multi-agent failures \citep{cemri2025why} caution that specialization is not free.
+
+\paragraph{Measuring coherence.} Automatic evaluation of generated text has long shown weak agreement with human judgment \citep{gatt2018survey}. LLM-as-judge protocols such as G-Eval \citep{liu2023geval} and multi-dimensional evaluators such as UniEval \citep{zhong2022unieval} score coherence and groundedness; attribution benchmarks define groundedness against a knowledge source \citep{dziri2022begin}. Consistency has been cast as natural language inference (NLI) between persona facts and utterances \citep{welleck2019dnli} or between source and generated sentences \citep{laban2022summac}; multilingual NLI models make this applicable to Spanish \citep{conneau2018xnli,conneau2020xlmr,he2023debertav3,laurer2024less}, and translation-free Spanish test data exist \citep{artetxe2020translation}. Entity-based measures address consistent use of characters \citep{papalampidi2022entities}; lexical-diversity measures include distinct-$n$ \citep{li2016diversity}, MTLD \citep{mccarthy2010mtld} and MATTR \citep{covington2010mattr}. Because optimizing a proxy can decouple it from its construct \citep{manheim2019goodhart}, we treat validity as an empirical question to be settled per instrument, language and arm.
+
+\paragraph{Validity and invariance.} We follow the unified validity framework of \citet{messick1995validity}, the guidelines of the \citet{itc2018guidelines} for translating evaluation material, and the measurement-invariance tradition \citep{meredith1993invariance,vandenberg2000review}, which we reduce to a testable requirement: equal precision (or equal human correlation) in both arms.
+
+% ---------------------------------------------------------------------------
+\section{Experimental Design}\label{sec:design}
+\paragraph{Architectures.} The \textbf{monolithic} system (G2) resolves each turn with a single model call that interprets the player action, applies the rules, voices NPCs, decides world changes and writes the narration. The \textbf{multi-agent} system (G1) distributes the turn among five roles---router, arbiter, NPC actor, world agent and narrator---one of which is deterministic. Both arms share the same world-state database, the same state-change extractor and the same seeded dice mechanism; shared code was audited line by line so that every fix was applied symmetrically.
+
+\paragraph{Model and language.} Both arms use \texttt{google/gemma-4-31B-it}, pinned to one version and served by one inference provider, without fine-tuning. All campaigns follow the D\&D 5e System Reference Document and are narrated in Spanish, in the second person.
+
+\paragraph{Player agent and corpus.} Human players were replaced by an autonomous LLM player agent, identical in both arms, to present equivalent stimuli to both arms. In pairs 1--3 the player used \texttt{Hermes-3-Llama-3.1-70B}; from pair 4 on, for cost reasons, it uses the same model as the GM, with its own prompt and character sheet. Each player character has an archetype, an agenda, a propensity to deviate from plot hooks and character-specific behavior examples \citep{yasunaga2024analogical}; dice are resolved by the system, so the agent cannot choose outcomes. The corpus has 27 pairs (54 campaigns) of 1{,}400 turns, analyzed as seven blocks of 200 turns. Each pair uses a distinct setting, tone, conflict structure and player character; within a pair, both arms start from identical conditions. Actions diverge over the campaign because the agent responds to different narrations; we regard this as part of the effect, since GM coherence is only observable in interaction.
+
+\paragraph{Hypotheses.} For each dimension $d\in\{$reactive, longitudinal, emergent quality$\}$ we test (i) degradation of G2 across blocks (H1a--H1c) and (ii) superiority of G1 over G2 (H1d--H1f). Each research hypothesis is decomposed into one statistical hypothesis per confirmatory instrument of its dimension (e.g., H1d.1 for instrument I1). The general hypothesis holds only if H1d, H1e and H1f all hold (intersection--union; \citealp{berger1996bioequivalence}); no composite index is computed. Validity of the instruments is a descriptive objective with no inferential hypothesis; the comparisons depend on its outcome, never the reverse.
+
+% ---------------------------------------------------------------------------
+\section{Measurement Plan and Validation Protocol}\label{sec:validation}
+\paragraph{Preregistration and freezing.} The measurement plan (v5) was frozen on 4~November~2026 and identified by its SHA-256 digest before any of its confirmatory contrasts were run \citep{nosek2018preregistration}. For each instrument it fixes the published source, what is kept from the original, what is adapted and why, inputs, outputs, direction of improvement, thresholds and the consequence of failing them. All later changes are recorded, before the measurement they affect, in an append-only deviations log (D1--D19 at the time of writing). Seeds are public functions of a fixed string (the first eight hex digits of SHA-256 of \texttt{tesis-v5|use|date}). All tuning used a seeded development split; final validation used a disjoint test split with no second attempt. The confirmatory analysis script reads an instrument-status file and refuses to run while any instrument is pending.
+
+\paragraph{Disclosure.} The v5 plan was frozen after an earlier battery of in-house instruments had been computed on the same corpus; MTLD, MATTR, a bigram variant and the agency-usurpation detector had already been computed, so their contrasts are not blind to the data. G-Eval and the NLI instruments had not been computed before the freeze. Earlier-battery results are not used in this paper except where marked as exploratory.
+
+\paragraph{Instruments.} Table~\ref{tab:instr} lists the candidates.
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llp{5.3cm}l@{}}\toprule
+Id & Indicator & Instrument (source) & Output (direction)\\\midrule
+I1 & Reactive: fluency/sense & G-Eval coherence/naturalness \citep{liu2023geval,zhong2022unieval}, judge Qwen3-30B-A3B-Instruct-2507 & 1--5 ($\uparrow$)\\
+I2 & Reactive: grounding & G-Eval groundedness vs.\ player action and current world state \citep{liu2023geval,zhong2022unieval,dziri2022begin} & 1--5 ($\uparrow$)\\
+I3 & Longitudinal: characters & NLI contradiction with NPC profile \citep{welleck2019dnli}, XLM-R-large/mDeBERTa & \% turns ($\downarrow$)\\
+I4 & Longitudinal: world state & NLI contradiction with time-valid NPC status \citep{welleck2019dnli,laban2022summac}, mDeBERTa-v3 \citep{laurer2024less} & \% turns ($\downarrow$)\\
+I5 & Emergent: diversity & MTLD \citep{mccarthy2010mtld} & ($\uparrow$)\\
+I6 & Emergent: diversity & MATTR, $W=500$ \citep{covington2010mattr} & ($\uparrow$)\\
+I7 & Emergent: diversity & distinct-2 \citep{li2016diversity} & ($\uparrow$)\\
+I8 & Emergent: player agency & In-house usurpation detector (no published instrument) & \% turns ($\downarrow$)\\\bottomrule
+\end{tabular}
+\caption{Candidate instruments of the preregistered plan. NLI premises are built from the database with fixed templates; hypotheses are narration sentences naming the entity.}\label{tab:instr}
+\end{table}
+
+\paragraph{Adaptation.} G-Eval criteria were translated into Spanish by forward and back translation by the two first authors independently, reconciled under \citet{itc2018guidelines}; the judge receives the previous GM turn, the player action with its roll, and the evaluated response, plus a note that second-person narration is the genre convention. The judge is Qwen3-30B-A3B-Instruct-2507 (GGUF Q5\_K\_M, pinned commit, run locally with llama.cpp), from a model family different from the GM's. Scores are probability-weighted over the tokens ``1''--``5''; evaluation steps are generated once and hashed with the prompt. A second judge (gpt-oss-20b) is used only in the multiverse. I1 and I2 are applied to a seeded stratified sample of 20 turns per block and campaign (7{,}560 turns); I3--I8 to all turns. For I4, premises are restricted, by recorded deviations, to statuses that are logically contradictable and reconstructible per turn (an NPC dead or missing at the start of turn $t$); location, quest and inventory premises were excluded after audits showed spurious name matches.
+
+\paragraph{Evidence required for confirmatory status.} Thresholds were fixed in the plan:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Injection} (I3, I4, I8): on the test split, $n\geq100$ injected errors plus as many compatible paraphrases; precision and recall $\geq0.70$ with Wilson lower bound $\geq0.60$ \citep{wilson1927probable}.
+\item \emph{Perturbation} (I1, I2, I5--I7): expected-change perturbations must move the score with $|\delta|\geq0.33$ (Cliff's $\delta$; \citealp{cliff1993dominance}, \citealp{romano2006appropriate}); invariance-control perturbations (e.g., turn permutation) must keep $|\delta|<0.147$.
+\item \emph{Human criterion}: blind judgments by five experienced D\&D game masters on real campaign items, majority of retained raters as reference. Precision $\geq0.60$ (Wilson lower bound $\geq0.45$) for detectors (lot C); Spearman $\rho\geq0.40$ (lower bound $\geq0.20$) for G-Eval (lot B). Raters failing embedded controls beyond a fixed rate are excluded.
+\item \emph{External}: NLI accuracy on Spanish XNLI test data \citep{conneau2018xnli,artetxe2020translation}.
+\item \emph{Between-arm invariance} (D19): precision per arm compared with Newcombe's method~10 \citep{newcombe1998interval}; human correlation per arm compared with \citet{zou2007toward}; equivalence by TOST \citep{lakens2017equivalence} with margins $\pm0.15$ (proportions) and $\pm0.20$ (correlations). A demonstrated difference makes the comparison conditional, with a precision-corrected sensitivity analysis; neither difference nor equivalence is reported as a sample-size limitation.
+\end{itemize}
+
+\paragraph{Statistics.} Degradation: one-sided Page test over the seven blocks \citep{page1963ordered}, complemented by Wilcoxon block~1 vs.\ block~7. Arm differences: exact one-sided Wilcoxon signed-rank tests over the 27 pairs \citep{wilcoxon1945individual}, Hodges--Lehmann estimates with 95\% intervals \citep{hodges1963estimates,lehmann2006nonparametrics} and rank-biserial $r$ \citep{kerby2014simple}. Holm correction \citep{holm1979simple} within each family. A research hypothesis holds if at least one statistical hypothesis of its family is rejected after Holm and none is significant in the opposite direction. Shapiro--Wilk \citep{shapiro1965analysis} and D'Agostino's skewness test \citep{dagostino1970transformation} on paired differences are diagnostic only. A multiverse analysis \citep{steegen2016multiverse} varies NLI threshold, NLI model, G-Eval judge and annex instruments; a conclusion is called robust if it keeps direction and significance in at least 80\% of specifications. Effect sizes and intervals are reported with every $p$-value \citep{wasserstein2016asa}.
+
+% ---------------------------------------------------------------------------
+\section{Validation Results}\label{sec:valresults}
+Table~\ref{tab:status} summarizes the evidence and resulting status.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lp{8.6cm}l@{}}\toprule
+Id & Evidence & Status\\\midrule
+I1, I2 & Perturbations defined before translation; \PEND{ITC translation, sensitivity, lot B $\rho$, invariance (Zou)} & \PEND{status}\\
+I3 & Injection: mDeBERTa P 0.78, R 0.64 (fails); XLM-R P 0.90, R 0.79 (passes). XNLI-es 0.794. Lot C2 (5/5 raters retained): 0/40 flagged items judged contradictory by majority, Wilson [0.00, 0.09]; Fleiss $\kappa=-0.06$ & Annex\\
+I4 & Injection: P 0.99 [0.94, 1.00], R 0.93 [0.86, 0.97]. XNLI-es 0.778. Lot C1: precision 27/35 = 0.77 [0.61, 0.88]; extractor fact correct in 40/45. Invariance: G1 14/17 vs.\ G2 13/18, difference $+0.10$ [$-0.18$, $+0.36$] (no difference shown; equivalence not shown). Lot C3: among 17 sampled unflagged sentences with a correct fact, 10 judged contradictory by majority = 0.59 [0.36, 0.78] & Confirmatory\\
+I5 & Duplicated paragraph $\delta=-0.81$; turn permutation $\delta=0.13$ & Confirmatory\\
+I7 & Duplicated paragraph $\delta=-0.97$ (permutation not applicable: per-turn measure); near ceiling ($\approx0.985$) & Confirmatory\\
+I6 & Duplicated paragraph $\delta=-1.00$, but turn permutation $\delta=0.32$ (fails control) & Annex\\
+I8 & Recall on injected usurpations: v4.2 0.48 [0.38, 0.58]; v4.3 0.26 [0.18, 0.35] on templates written by the second author; controls 0/100 & Annex\\\bottomrule
+\end{tabular}
+\caption{Validation evidence (test split) and status under the preregistered rule.}\label{tab:status}
+\end{table}
+
+\paragraph{Injection validity did not transfer to real narration (I3).} With XLM-R, I3 met its injection thresholds; on real campaigns, none of the 40 items it flagged was judged contradictory by the majority of five raters, and two raters answered ``no'' on all 40. Inspection showed the same pattern found in an earlier audit: appearance and role facts are descriptions rather than atomic propositions, and narration sentences that name an NPC usually concern something else, so NLI assigns contradiction to topically unrelated pairs. Injected contradictions, by construction, are on-topic. CL-1 (character consistency) is therefore left without a confirmatory instrument and the longitudinal family has $k=1$.
+
+\paragraph{Rule-based agency detection did not generalize across authors (I8).} The usurpation detector, developed and tuned by the first author, recovered 0.26 of usurpations written by the second author; misses were periphrases (``you find yourself inclined to\dots'') and verbs outside its lexicon. A further adaptation would amount to training on the test set, so the plan's rule retired it. QN-2 (reactivity to player agency) has no confirmatory instrument.
+
+\paragraph{A valid but incomplete detector (I4).} I4 is precise on real output and shows no evidence of differential precision between arms, but it does miss contradictions: of 17 sampled sentences it did not flag, humans judged 10 (0.59) to contradict a correct recorded fact. This is the share of contradictions among unflagged sentences, not recall, which the design cannot estimate; I4's rate is therefore a lower bound on world-state contradictions, and only 10 of 27 pairs contain eligible turns in both arms, which limits power.
+
+\paragraph{Normality diagnostics.} Paired differences were non-normal for I5 (Shapiro--Wilk $p=0.043$; skewness 1.16, $p=0.014$) and I7 ($p=0.022$), normal for I4 ($p=0.953$, $n=10$). The nonparametric tests were fixed in advance; because I5's differences are skewed, its Hodges--Lehmann estimate is read as a pseudo-median.
+
+\paragraph{Human agreement.} Each lot item asked first whether the recorded fact was correct (q1) and then whether the highlighted sentence contradicted it (q2). Fleiss' $\kappa$ / Krippendorff's $\alpha$ for q2 were 0.29 / 0.30 in C1 (prevalence of ``yes'' 0.70), $-0.06$ / $-0.05$ in C2 (prevalence 0.05) and 0.69 / 0.69 in C3 (prevalence 0.35, four retained raters). For q1 they were 0.14 / 0.14 in C1 and $-0.00$ / 0.01 in C3, with ``yes'' prevalences of 0.81 and 0.73; in C2 every rater judged every fact correct, so agreement is undefined. Low $\kappa$ at extreme prevalence is expected even with high raw agreement \citep{byrt1993bias}; decisions use the majority label, not $\kappa$. \RES{lot B: Fleiss $\kappa$/ICC}.
+
+% ---------------------------------------------------------------------------
+\section{Comparison Results}\label{sec:results}
+\noindent\PEND{This section is filled only after I1 and I2 receive a status and the analysis lock is released. Values below come verbatim from \texttt{analisis\_confirmatorio\_v5.py} and \texttt{multiverso\_v5.py}.}
+
+\paragraph{Degradation of the monolithic system (H1a--H1c).}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lllrrl@{}}\toprule
+Hyp. & Instr. & Family ($k$) & Page $L$ & Holm $p$ & Decision\\\midrule
+H1a.1 / H1a.2 & I1 / I2 & reactive (\RES{k}) & \RES{} & \RES{} & \RES{}\\
+H1b.4 & I4 & longitudinal (1) & \RES{} & \RES{} & \RES{}\\
+H1c.5 / H1c.7 & I5 / I7 & emergent (2) & \RES{} & \RES{} & \RES{}\\\bottomrule
+\end{tabular}
+\caption{One-sided Page tests over seven blocks of G2.}\label{tab:deg}
+\end{table}
+
+\paragraph{Arm comparison (H1d--H1f, Hg).}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llrrrrl@{}}\toprule
+Hyp. & Instr. & $n$ & HL [95\% CI] & Holm $p$ & $r$ & Decision\\\midrule
+H1d.1 / H1d.2 & I1 / I2 & 27 & \RES{} & \RES{} & \RES{} & \RES{}\\
+H1e.4 & I4 & 10 & \RES{} & \RES{} & \RES{} & \RES{}\\
+H1f.5 & I5 & 27 & \RES{pseudo-median} & \RES{} & \RES{} & \RES{}\\
+H1f.7 & I7 & 27 & \RES{} & \RES{} & \RES{} & \RES{}\\\midrule
+Hg & \multicolumn{6}{l}{intersection--union of H1d, H1e, H1f: \RES{}}\\\bottomrule
+\end{tabular}
+\caption{G1$-$G2 paired differences, exact one-sided Wilcoxon tests.}\label{tab:main}
+\end{table}
+
+\paragraph{Robustness.} \RES{multiverse: share of specifications keeping direction and significance per hypothesis; I4 precision-corrected sensitivity if invariance requires it}.
+
+\paragraph{Exploratory and annex instruments.} \RES{I3, I6, I8 and Papalampidi entity coherence, labeled non-confirmatory}.
+
+% ---------------------------------------------------------------------------
+\section{Discussion}
+\RES{Interpretation of the comparison, written after results; must not exceed what the confirmatory families decide. Note that emergent quality is measured only through lexical diversity (QN-1), and that a reactive dimension without a confirmatory instrument makes Hg unsustainable by construction.}
+
+\paragraph{What validation changed.} Had we used the instruments as published or as tuned on synthetic errors, two of the eight candidates would have entered the confirmatory analysis while measuring something other than their construct on real narration: a character-consistency detector whose flags humans rejected in 40 of 40 cases, and an agency detector that missed three in four usurpations by a different author. Injection tests are attractive because they provide ground truth cheaply, but injected errors share the generator's distribution of topics and phrasing with the detector's design, not with the system under test. We recommend that evaluations of narrative AI architectures report, for each automatic instrument, (i) a human criterion check on items flagged in real output of each arm, (ii) a between-arm comparison of that check, and (iii) a recall estimate where the construct allows it.
+
+\paragraph{Equal procedure is not equal error.} Applying one instrument to two systems is routine; showing that it errs equally on both is not. For I4 we could exclude a large precision difference but not demonstrate equivalence with 17--18 flagged items per arm. Larger human lots per arm are the main cost of making architecture comparisons interpretable.
+
+% ---------------------------------------------------------------------------
+\section{Limitations}\label{sec:limits}
+Results come from one model, one language, one rule system and one five-role decomposition. The player is an LLM agent, which favors internal over ecological validity; from pair 4 on it shares the GM's model, so stylistic affinity between player and GM cannot be excluded, although it applies equally to both arms. Dice sequences differ between arms of a pair because the seed includes the campaign identifier, and generation incidents (a player-model change in early pairs; deterministic narrative clocks from pair 18) add between-pair variance. The v5 plan was frozen after an earlier battery had been computed on the same corpus (Section~\ref{sec:validation}). Two indicators (character consistency and reactivity to player agency) have no confirmatory instrument; the longitudinal dimension rests on 10 pairs and a detector that leaves contradictions unflagged (10 of 17 sampled unflagged sentences were judged contradictory; recall not estimable); equivalence of I4's error across arms is not demonstrated. Agreement among human raters was low on lot C1, and the raters are game masters following a codebook, not a probability sample. Nine files of an earlier freeze changed only line endings and six evolved after freezing; their frozen versions are intact in version control and the verifier demonstrates this; the v5 plan is unaffected. \PEND{G-Eval limitations once lot B is in.}
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+\RES{Substantive conclusion}. Independently of the comparison, our validation shows that narrative-coherence instruments which pass controlled injection tests can fail entirely on real role-play narration and on text by other authors, and that between-arm equality of error must be tested rather than assumed.
+
+% ---------------------------------------------------------------------------
+\section*{Data and Code Availability}\label{sec:repro}
+Code, prompts, scenario specifications, seeds, the 54 generated campaigns, instrument implementations, injection and perturbation sets, the frozen v5 plan, the deviations log, human-validation forms, anonymized responses and analysis scripts are available at \url{https://github.com/BMarin2003/ORQUESTADOR-DM-IA} \PEND{tag and Zenodo DOI}. \texttt{MANIFIESTO\_v5.sha256} lists SHA-256 digests of 1{,}193 files and is timestamped with OpenTimestamps \PEND{Bitcoin block height}; \texttt{verificar\_v5.py} checks every digest and frozen file and re-runs the human-lot consolidations and diagnostics to confirm that they reproduce the reported outputs. Rater identities and signed consents are withheld.
+
+\section*{Use of AI Tools}
+AI assistants were used for code review, drafting and editing under the authors' direction. All research decisions, thresholds, analyses and interpretations are the authors', who take full responsibility for the content. AI tools are not authors. \PEND{authors to confirm wording}
+
+\section*{Acknowledgments}
+We thank Walter Cueva Ch\'avez (Universidad Privada Antenor Orrego) for advising this work, and the five game masters who served as blind raters. This research received no external funding; all computing costs were borne equally by the two authors.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Reproducibility Checklist (draft answers)}\label{app:checklist}
+\noindent\PEND{Transcribe these answers into the official JAIR checklist form \citep{gundersen2024reproducibility}; item wording must follow the form.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Claims and scope.} Contributions in Section~1 map to Sections~\ref{sec:validation}--\ref{sec:results}; limitations in Section~\ref{sec:limits}.
+\item \textbf{Preregistration.} Plan v5 frozen with SHA-256 digest before confirmatory contrasts; deviations log append-only; analysis lock.
+\item \textbf{Data.} Corpus of 54 campaigns generated by the authors; human labels anonymized; external data: Spanish XNLI test data \citep{conneau2018xnli,artetxe2020translation} under its own license (not redistributed).
+\item \textbf{Code.} All scripts released; NLI checkpoints pinned by commit; G-Eval judge pinned by GGUF SHA-256 and llama.cpp build; generation parameters (provider defaults for top-$p$; reasoning mode disabled): G2 narrator $T=0.8$, 500 tokens; G1 arbiter $T=0.3$, 300--400 tokens; NPC actor $T=0.85$, 250; world agent $T=0.7$, 400; narrator $T=0.8$, 500; shared extractor $T=0$, 800 (JSON); player $T=0.8$, 300.
+\item \textbf{Randomness.} Public seed rule; dice seeded by (campaign, turn, skill); stratified samples, splits, lot item selection, bootstrap and per-rater orders all seeded.
+\item \textbf{Statistics.} Exact tests, Holm within families, effect sizes with intervals, all instruments reported regardless of significance, multiverse.
+\item \textbf{Human subjects.} Five adult game masters, informed consent signed; consents and identity mapping withheld.
+\item \textbf{Compute.} Generation via one hosted provider; validation and judging on one local AMD Radeon RX 9070 XT (16\,GB). Tokens were not logged; per-call latencies were. Median per turn on the GM side (pairs 7--27): G1 2.86 calls and 28.5\,s of model time, G2 1.00 call and 10.8\,s. Provider-billed usage for September 2026, the month in which the whole corpus was generated (including pilot runs on the same models): 713.4\,M input and 30.5\,M output tokens, USD~118.47 (gemma-4-31B-it USD~100.75; Hermes-3-70B, player in pairs 1--3, USD~17.72). Billing does not separate the arms.
+\end{itemize}
+
+\end{document}

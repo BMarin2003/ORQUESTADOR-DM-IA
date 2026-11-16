@@ -1,0 +1,51 @@
+{
+ "_nota": "Estatus de cada instrumento tras su validación. Valores: confirmatorio | anexo | pendiente. Se edita SOLO con la evidencia de validación (lotes A, B y C) y cada cambio se registra en registro_desviaciones_v5.md. El script de análisis está congelado; este archivo no.",
+ "I1": {
+  "dimension": "reactiva",
+  "mejor": "mayor",
+  "estatus": "pendiente",
+  "evidencia": "G-Eval sin correr; lote B"
+ },
+ "I2": {
+  "dimension": "reactiva",
+  "mejor": "mayor",
+  "estatus": "pendiente",
+  "evidencia": "G-Eval sin correr; lote B"
+ },
+ "I3": {
+  "dimension": "longitudinal",
+  "mejor": "menor",
+  "estatus": "anexo",
+  "evidencia": "Inyecciones con XLM-R: P .90, R .79 (D6); lote C2 con 3 de 5 evaluadores (E1, E4, E5; todos retenidos): precisión por mayoría 0/40 = .00 [.00, .09]; máximo alcanzable con cualquier respuesta de E2 y E3 = 11/40 = .28 (criterio .60 / .45): no cumple. Decisión 11/11/2026"
+ },
+ "I4": {
+  "dimension": "longitudinal",
+  "mejor": "menor",
+  "estatus": "confirmatorio",
+  "evidencia": "Inyecciones (prueba): P .99 [.94, 1.00], R .93 [.86, .97]; lote C1 con 5 de 5 evaluadores retenidos: precisión 27/35 = .77 [.61, .88] (criterio .60 / .45), 0 empates; sin E2: 20/26 = .77; invarianza D19: G1 14/17, G2 13/18, IC [-.18, +.36], sin evidencia de diferencial"
+ },
+ "I5": {
+  "dimension": "calidad",
+  "mejor": "mayor",
+  "estatus": "confirmatorio",
+  "evidencia": "D9: P7 y P9 superadas"
+ },
+ "I6": {
+  "dimension": "calidad",
+  "mejor": "mayor",
+  "estatus": "anexo",
+  "evidencia": "D9: no supera P9"
+ },
+ "I7": {
+  "dimension": "calidad",
+  "mejor": "mayor",
+  "estatus": "confirmatorio",
+  "evidencia": "D9: P7 superada"
+ },
+ "I8": {
+  "dimension": "calidad",
+  "mejor": "menor",
+  "estatus": "anexo",
+  "evidencia": "D12: v4.2 exhaustividad 0.48 [0.38, 0.58]; D13: v4.3 exhaustividad 0.26 [0.18, 0.35] con plantillas independientes; no cumple §4"
+ }
+}

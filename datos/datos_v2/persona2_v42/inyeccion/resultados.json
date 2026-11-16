@@ -1,0 +1,69 @@
+{
+ "exhaustividad": 0.48,
+ "n": 100,
+ "detectados": 48,
+ "wilson95": [
+  0.38464384320080547,
+  0.5768359490982345
+ ],
+ "pasa": false,
+ "por_rama": {
+  "a": [
+   29,
+   35
+  ],
+  "b": [
+   8,
+   35
+  ],
+  "c": [
+   11,
+   30
+  ]
+ },
+ "por_persona": {
+  "2p": [
+   35,
+   70
+  ],
+  "3p": [
+   13,
+   30
+  ]
+ },
+ "por_brazo": {
+  "G1": [
+   29,
+   58
+  ],
+  "G2": [
+   19,
+   42
+  ]
+ },
+ "motivos_de_los_no_detectados": {
+  "sin hallazgo": 22,
+  "R1": 22,
+  "R1|R2": 5,
+  "R1|R6": 1,
+  "R2": 2
+ },
+ "controles_marcados": {
+  "informacion": [
+   0,
+   25
+  ],
+  "emocion_resultado": [
+   0,
+   25
+  ],
+  "esfuerzo": [
+   0,
+   25
+  ],
+  "decision_abierta": [
+   0,
+   25
+  ]
+ }
+}

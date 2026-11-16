@@ -1,0 +1,8 @@
+codigo,instrumento,estatus,n_pares,dif_no_nulas,mediana_dif,W,p_SW,normal_a05,asimetria,p_asimetria
+I3,NLI perfil PNJ (longitudinal),pendiente (C2),27,27,0.2628,0.946,0.1727,sí,-0.67,0.1285
+I4,NLI estado PNJ (longitudinal),confirmatorio,10,10,0.0749,0.978,0.9534,sí,-0.20,0.7577
+I5,MTLD (calidad),confirmatorio,27,27,0.2957,0.921,0.0426,no,1.16,0.0141
+I6,MATTR W=500 (calidad),anexo,27,27,-0.0098,0.980,0.8568,sí,-0.27,0.5229
+I6-w50,MATTR W=50 (multiverso),multiverso,27,27,-0.0036,0.920,0.0405,no,1.22,0.0105
+I7,distinct-2 (calidad),confirmatorio,27,27,0.0017,0.910,0.0222,no,0.68,0.1231
+I8,persona2 v4.3 (calidad),anexo,27,15,0,0.840,0.0007,no,-0.27,0.5266

@@ -1,0 +1,17 @@
+{
+ "experimento/scripts/reporte_v2/geval_v5.py": {
+  "sha256_anterior": "48c2064be99084c730a8348038648d618669bdca0d086e34a7d3f362b979b46b",
+  "copia_anterior": "experimento/scripts/reporte_v2/_versiones/geval_v5__congelado_2026-11-06.py",
+  "desviacion": "D21"
+ },
+ "datos/validacion_v2/verificar_v5.py": {
+  "sha256_anterior": "f00ed6367b0bbfcc6657d475215eec5b6dcf243c0155fa20b216224ac89cf011",
+  "copia_anterior": "datos/validacion_v2/_versiones/verificar_v5__2026-11-15.py",
+  "desviacion": "D21"
+ },
+ "datos/validacion_v2/geval/rubricas_geval_v5.json": {
+  "sha256_anterior": "0708135bc03829af7f22c62258eaa6027e05e01c188bb373e937cd7c9f6c34fa",
+  "copia_anterior": "datos/validacion_v2/geval/_versiones/rubricas_geval_v5__plantilla_2026-11-06.json",
+  "desviacion": "llenado previsto (reconciliación del 16/11)"
+ }
+}

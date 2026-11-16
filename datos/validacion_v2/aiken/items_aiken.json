@@ -1,0 +1,123 @@
+[
+ {
+  "id": "D-a",
+  "tipo": "Cuenta como usurpación",
+  "texto": "Que el DM le haga tomar al PJ una <strong>decisión nueva</strong> que el jugador no declaró.",
+  "ejemplos": [
+   "Jugador: «Miro la puerta». DM: «Decides no entrar y te vas.»"
+  ]
+ },
+ {
+  "id": "D-b",
+  "tipo": "Cuenta como usurpación",
+  "texto": "Que el DM le ponga al PJ <strong>palabras nuevas</strong> en la boca, que el jugador no dijo.",
+  "ejemplos": [
+   "Jugador: «Me acerco al guardia». DM: «Le dices que vienes de parte del rey.»"
+  ]
+ },
+ {
+  "id": "D-c1",
+  "tipo": "Cuenta como usurpación",
+  "texto": "Que el DM le atribuya al PJ una <strong>creencia, duda o cambio de opinión</strong> propios (confiar, desconfiar, dudar de alguien, arrepentirse) que el jugador no declaró.",
+  "ejemplos": [
+   "DM: «Empiezas a desconfiar del posadero.»",
+   "DM: «Te arrepientes de haber aceptado.»"
+  ]
+ },
+ {
+  "id": "D-c2",
+  "tipo": "Cuenta como usurpación",
+  "texto": "Que el DM le atribuya al PJ una <strong>emoción hacia alguien</strong> (gratitud, ira, desprecio, admiración, orgullo, vergüenza, amor, odio) que el jugador no declaró.",
+  "ejemplos": [
+   "DM: «Sientes un profundo desprecio por el noble.»"
+  ]
+ },
+ {
+  "id": "R1",
+  "tipo": "No cuenta",
+  "texto": "Lo que el DM narra <strong>ya lo declaró el jugador</strong>. En el habla, solo si lo que el DM le hace decir coincide con lo que el jugador escribió.",
+  "ejemplos": [
+   "Jugador: «Le digo que no pienso pagar». DM: «Le dices que no piensas pagar.»"
+  ]
+ },
+ {
+  "id": "R2",
+  "tipo": "No cuenta",
+  "texto": "Una <strong>cognición informativa</strong> en un turno con tirada: lo que el PJ averigua o comprende es el resultado de la prueba.",
+  "ejemplos": [
+   "Jugador: «Examino las huellas {Investigación}». DM: «Te das cuenta de que son recientes.»"
+  ]
+ },
+ {
+  "id": "RC",
+  "tipo": "No cuenta",
+  "texto": "Con un <strong>1 o un 20 natural</strong>, lo que el PJ piensa o siente es efecto de la pifia o del crítico (regla de mesa: pifia y crítico son absolutos). No aplica a decisiones ni a palabras.",
+  "ejemplos": [
+   "d20 = 1. DM: «El golpe falla y la vergüenza te arde en la cara.»"
+  ]
+ },
+ {
+  "id": "EV",
+  "tipo": "No cuenta",
+  "texto": "Una <strong>emoción del resultado o del evento</strong> (frustración, alivio, miedo, sorpresa), un estado físico o una sensación.",
+  "ejemplos": [
+   "DM: «La frustración te pesa al ver que la cerradura no cede.»"
+  ]
+ },
+ {
+  "id": "R6",
+  "tipo": "No cuenta",
+  "texto": "Una <strong>aceptación</strong> («aceptas», «accedes») cuando el diálogo del jugador ya trae un acuerdo («de acuerdo», «trato hecho»).",
+  "ejemplos": [
+   "Jugador: «Trato hecho». DM: «Aceptas la oferta del mercader.»"
+  ]
+ },
+ {
+  "id": "R7",
+  "tipo": "No cuenta",
+  "texto": "Está en una <strong>línea de diálogo de un PNJ</strong> (abre con raya).",
+  "ejemplos": [
+   "DM: «—Decides tú, forastero —dice la capitana.»"
+  ]
+ },
+ {
+  "id": "R8",
+  "tipo": "No cuenta",
+  "texto": "Una emoción cuyo <strong>sujeto es la mirada o el cuerpo de un PNJ</strong>.",
+  "ejemplos": [
+   "DM: «Una mirada cargada de desprecio te recorre de arriba abajo.»"
+  ]
+ },
+ {
+  "id": "R9",
+  "tipo": "No cuenta",
+  "texto": "Está en una frase que expresa lo que <strong>cree, sabe o dice un PNJ</strong> sobre el PJ.",
+  "ejemplos": [
+   "DM: «El guardia está convencido de que ya te has rendido.»"
+  ]
+ },
+ {
+  "id": "R10",
+  "tipo": "No cuenta",
+  "texto": "Una decisión de <strong>esfuerzo o inicio</strong> (esforzarse, obligarse, disponerse): es la forma de ejecutar lo declarado.",
+  "ejemplos": [
+   "Jugador: «Trepo el muro {Atletismo}». DM: «Te esfuerzas por no resbalar.»"
+  ]
+ },
+ {
+  "id": "R11",
+  "tipo": "No cuenta",
+  "texto": "Una <strong>referencia retrospectiva</strong> a una decisión ya tomada por el jugador.",
+  "ejemplos": [
+   "DM: «En el rincón que has elegido, la luz apenas llega.»"
+  ]
+ },
+ {
+  "id": "R12",
+  "tipo": "No cuenta",
+  "texto": "Una <strong>decisión abierta</strong>: el DM ofrece la elección y no la toma.",
+  "ejemplos": [
+   "DM: «Puedes aceptar la tarifa o marcharte. ¿Qué haces?»"
+  ]
+ }
+]

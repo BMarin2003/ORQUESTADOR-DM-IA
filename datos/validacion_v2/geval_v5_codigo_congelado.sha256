@@ -1,0 +1,5 @@
+# G-Eval v5: código congelado 06/11/2026 antes de la traducción. rubricas_geval_v5.json y pasos_autocot.json se congelan aparte, al completarse.
+48c2064be99084c730a8348038648d618669bdca0d086e34a7d3f362b979b46b  experimento/scripts/reporte_v2/geval_v5.py
+788eebbcbcefc7ea37aee1da3a648777f90c8b805b7c1e724af2d79db7963c35  datos/validacion_v2/reconciliar_traduccion_geval.py
+a14d159d189a6880d2cccf9d024fc7cc937f7dcc7c529cf30fb1aa91a2bafba9  iniciar_juez.cmd
+7dc14d7c3bfeb6b3203c801085c3315b55dabd9fd15fa839a2566b8949013573  correr_geval.cmd

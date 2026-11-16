@@ -1,0 +1,25 @@
+# Traducción de las rúbricas de G-Eval (I1, I2)
+
+**TRADUCTOR:** BM (Bryan)
+**FECHA:** 16/11/2026
+
+U1: Se te proporcionará un resumen redactado para un artículo periodístico.
+U2: Tu tarea consiste en calificar el resumen según una métrica.
+U3: Asegúrate de leer y comprender cuidadosamente estas instrucciones. Mantén este documento abierto mientras realizas la revisión y consúltalo cuando sea necesario.
+U4: Criterios de evaluación:
+U5: Pasos de evaluación:
+U6: Formulario de evaluación (SOLO puntuaciones):
+U7: ¿Es esta una respuesta coherente dado el historial del diálogo?
+U8: ¿Es esta una respuesta natural dentro del diálogo?
+U9: ¿Es esta respuesta coherente con el conocimiento contenido en el hecho?
+U10: response = respuesta ; dialogue history = historial del diálogo ; fact = hecho ; knowledge = conocimiento
+
+## NOTAS
+
+- U1: Se eligió «Se te proporcionará» por ser una construcción natural y fiel al sentido de «You will be given». Alternativa: «Recibirás un resumen redactado para un artículo periodístico».
+- U2: Se eligió «calificar» como equivalente de «rate». Alternativa: «evaluar».
+- U3: Se eligió «realizas la revisión» para traducir «while reviewing». Alternativa: «mientras llevas a cabo la evaluación».
+- U6: Se conserva «SOLO» en mayúsculas para mantener el énfasis del original.
+- U7: Se eligió «dado el historial del diálogo» para conservar la relación contextual expresada por «given». Alternativa: «considerando el historial del diálogo».
+- U9: Se eligió «con el conocimiento contenido en el hecho» como traducción más explícita de «consistent with knowledge in the fact». Alternativa: «con el conocimiento presente en el hecho». La formulación original en inglés es poco habitual; conviene revisar este término durante la reconciliación sin sustituirlo todavía por una adaptación al contexto de D&D.
+- U10: Se tradujeron los términos de manera directa, sin introducir adaptaciones específicas al contexto de D&D. «Fact» también podría traducirse como «dato factual», dependiendo de la terminología que se adopte durante la reconciliación.

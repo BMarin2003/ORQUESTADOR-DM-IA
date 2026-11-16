@@ -1,0 +1,366 @@
+[
+ {
+  "id": "A2-001",
+  "pj": "Corvin",
+  "accion": "\"¿Qué eres tú? ¿Por qué estás atrapado aquí?\" Le pregunto al espíritu mientras sigo tocando, tratando de calmarlo con mi melodía. {Perspicacia para entender qué está pasando con este ser}",
+  "tirada": "",
+  "texto": "[Tirada de Perspicacia no proporcionada. Por favor, indica el resultado de la tirada para determinar qué comprende el personaje sobre la naturaleza del espíritu.]\n\nLa silueta reacciona a tus palabras con un espasmo brusco. Al intentar calmarla con la melodía, el movimiento errático se suaviza ligeramente, y la figura deja de golpear el cristal para apoyar una mano etérea contra la superficie fría. El parpadeo de la luz blanca se vuelve más lento, sincronizándose con el ritmo de tu música, aunque el silencio absoluto que rodea el espejo sigue devorando cualquier eco de tu voz.\n\nDesde el otro lado, la mancha difusa inclina la cabeza, observándote. No hay respuesta verbal, pero la presión fría en tu pecho se transforma en una vibración sorda, una sensación de urgencia y anhelo que se filtra a través del vidrio como un escalofrío."
+ },
+ {
+  "id": "A2-002",
+  "pj": "Mirek",
+  "accion": "\"Así que el Consejo nos miente mientras nosotros nos pudrimos.\"\nSuelto el agarre sobre su cabeza y lo empujo lejos de mí con desprecio.\n{Perspicacia}",
+  "tirada": "Perspicacia · d20: 7 · total: 8",
+  "texto": "Bregas cae hacia atrás con un golpe sordo, arrastrando la suciedad del suelo mientras se encoge sobre sí mismo, sollozando en una posición fetal. Sus ojos siguen fijos en ti, cargados de un terror visceral, pero el hombre ya no intenta luchar ni suplicar; se ha convertido en un montón de carne temblorosa que espera el siguiente golpe.\n\nEl relato suena coherente con la desesperación que flota en el aire del asentamiento, pero el pánico de Bregas es tan absoluto que es imposible discernir si está revelando una verdad oculta o simplemente diciendo lo que cree que quieres escuchar para salvar el pellejo. El silencio que sigue a sus palabras es pesado, roto solo por el eco lejano de alguien tosiendo en las sombras."
+ },
+ {
+  "id": "A2-003",
+  "pj": "Elior",
+  "accion": "\"Fascinante. No es materia, es un vacío hambriento.\"\n\nRetiro la mano lentamente y observo la escarcha negra en mi piel, analizando la naturaleza de esa energía.\n\n{Arcanos}",
+  "tirada": "Arcanos · d20: 1 · total: 5",
+  "texto": "Te quedas mirando la escarcha negra, intentando desentrañar la lógica arcana de aquel residuo. Sin embargo, mientras buscas un patrón en el frío, tu mente se nubla y las teorías se atropellan entre sí; confundes la naturaleza del vacío con una simple congelación elemental o, peor aún, interpretas erróneamente la vibración como una señal de estabilidad. Te convences de que la energía es inocua o previsible, ignorando por completo el rastro de necrosis sutil que la escarcha ha dejado en el tejido de tu piel.\n\nEl filamento, ahora en reposo, sigue pulsando con esa luz violeta, pero el aire a su alrededor permanece cargado de una electricidad estática que eriza el vello de tus brazos. El silencio de la estancia se siente ahora más pesado, como si el vacío que acabas de tocar hubiera dejado una puerta entornada en la quietud del lugar."
+ },
+ {
+  "id": "A2-004",
+  "pj": "Dunmar",
+  "accion": "\"No me gusta que me miren así.\"\n\nMe aparto del flujo del agua y me acerco a Osvaldo, tratando de leer su expresión para ver si sabe algo que no está diciendo. \n\n{Perspicacia}",
+  "tirada": "Perspicacia · d20: 3 · total: 3",
+  "texto": "El espacio se siente claustrofóbico, asfixiado por el estruendo constante del agua que cae en un manto impenetrable, convirtiendo el entorno en un ruido blanco que lo llena todo. Frente a esa pared líquida, Osvaldo Prín permanece como la única figura sólida y gélida, sin moverse ni un centímetro mientras el acercamiento ocurre. No hay grietas en su postura ni vacilaciones en su mirada; sus ojos, fijos y sin parpadear, no revelan ninguna duda ni secreto, solo un desprecio gélido.\n\nCon una voz plana y desprovista de cualquier rastro de cortesía, lanza sus palabras como sentencias: \"No te miro con gusto, te miro con claridad. Y lo que veo es a alguien que ha rebuscado en mis cosas y ahora intenta buscar respuestas en una pared de agua. Ahorra el esfuerzo; el agua no habla, y yo tampoco lo haré hasta que me devuelvas lo que has tomado.\"\n\nLa hostilidad de Osvaldo ha cerrado cualquier vía de diálogo diplomática; mientras el agua sigue saturando el lugar, la tensión escala y el tiempo para recuperar la confianza del tendero se agota."
+ },
+ {
+  "id": "A2-005",
+  "pj": "Corvin",
+  "accion": "\"Esto no nos lleva a ninguna parte.\" Me alejo de la grieta, protegiéndome el rostro del viento cortante. \"Hay que encontrar un refugio y pensar en otro plan. ¿Visteis alguna cueva o edificación por aquí cerca?\"\n\nEcho un vistazo alrededor, buscando algún lugar resguardado donde podamos resguardarnos y planificar nuestro siguiente movimiento. {Percepción}",
+  "tirada": "Percepción · d20: 7 · total: 8",
+  "texto": "El viento golpea con renovada furia, levantando cortinas de nieve y polvo que empañan la vista. Te obligas a escanear el horizonte grisáceo, buscando cualquier quiebro en la roca o una silueta que rompa la monotonía de la ladera, pero el paisaje se funde en una masa informe de blanco y ceniza.\n\nTus ojos recorren las paredes escarpadas y el suelo pedregoso, aunque la visibilidad es tan precaria que solo distingues el relieve bruto de la montaña. No logras divisar ninguna entrada, saliente ni rastro de construcción que pueda ofrecer el amparo que buscas antes de que el frío empiece a calar en los huesos."
+ },
+ {
+  "id": "A2-006",
+  "pj": "Bexa",
+  "accion": "\"Vaya, vaya... eso es muy interesante.\" Me acerco a la esquina donde está la palanca de hierro y la examino con detenimiento. {Percepción} ¿Puede servirme para algo más que un simple apoyo? ¿Hay algo escondido debajo de la pila de paja?\n\nVolviéndome hacia el prisionero, pregunto en voz baja: \"Entonces, ¿cómo se consigue ese libro de activos? ¿Y quién podría firmarme un acta de defunción sin hacer preguntas?\" Aunque me arriesgo a que la respuesta sea un precio demasiado alto, el tema de la sal negra me intriga. \"¿Y qué hace la sal negra en todo esto?\"",
+  "tirada": "Percepción · d20: 4 · total: 8",
+  "texto": "Te acercas a la esquina y remueves la paja podrida con el pie, pero el hedor a humedad y el desorden de la materia orgánica ocultan cualquier detalle. La palanca de hierro, al observarla de cerca, no revela más que óxido y una superficie rugosa; parece una pieza de desecho sin utilidad oculta ni compartimentos secretos.\n\nEl prisionero suelta una risa seca que termina en un acceso de tos húmeda. —El libro no se \"consigue\", se arrebata o se compra con favores que no quieres deber. El Supervisor es un hombre de costumbres gélidas; solo alguien del Consorcio o alguien que lo tenga contra las cuerdas podría acceder a él. En cuanto al acta... —baja aún más la voz, mirando hacia la puerta—, hay tipos en los bajos fondos que firman cualquier cosa por unas monedas, pero el Supervisor no aceptará un papel sin el sello oficial. Y la sal negra... —sus ojos brillan con un temor genuino—, la sal negra no es solo comercio. Es la marca de los que han hecho pactos con lo que habita en el foso. Quien la teme es porque sabe que el Consorcio no solo cobra impuestos, sino que cobra almas."
+ },
+ {
+  "id": "A2-007",
+  "pj": "Kestra",
+  "accion": "\"Me halaga que mi perspectiva sea de su agrado, Madame. Pero el interés suele ser la antesala de un trato.\"\n\nMe inclino yo también hacia ella, manteniendo una sonrisa ligera y relajada.\n{Perspicacia}",
+  "tirada": "Perspicacia · d20: 10 · total: 13",
+  "texto": "Madame Valeriane no retira la mirada ni retrocede ante tu movimiento; al contrario, sostiene la proximidad con una calma imperturbable. Sus ojos recorren tu rostro con una lentitud deliberada, sopesando cada gesto y cada palabra como si estuviera leyendo un contrato invisible escrito en tu expresión.\n\nSigue pareciendo una superficie pulida y perfecta, pero notas que su postura se ha vuelto ligeramente más expectante. Hay una tensión mínima en sus dedos, que descansan sobre la tela de su vestido, sugiriendo que, efectivamente, está esperando a ver qué carta decides jugar primero en este intercambio."
+ },
+ {
+  "id": "A2-008",
+  "pj": "Torvald",
+  "accion": "\"Este bosque no debería estar tan callado.\"\nMe agacho para examinar más a fondo la vegetación circundante, buscando cualquier rama rota o planta aplastada que no sea natural.\n{Supervivencia}",
+  "tirada": "Supervivencia · d20: 1 · total: 5",
+  "texto": "Al agacharte para escudriñar el suelo, tu peso desplaza una capa de hojarasca traicionera. Un pie resbala bruscamente sobre una superficie viscosa y oculta, provocando que caigas de bruces contra la tierra húmeda. El impacto es seco y torpe, arrancando un ruido sordo que rompe la quietud del bosque y levantando una nube de polvo y moho que te invade la nariz y la boca.\n\nEn el forcejeo por recuperar el equilibrio, tus manos aplastan violentamente varios brotes tiernos y rompen una rama seca con un chasquido estridente. Al incorporarte, te das cuenta de que has borrado cualquier posible rastro que pudiera haber existido en el área inmediata, dejando tras de ti una maraña de vegetación destrozada y huellas profundas y caóticas sobre el musgo."
+ },
+ {
+  "id": "A2-009",
+  "pj": "Wynn",
+  "accion": "\"Me gusta que seas flexible con la verdad. Ahora, dime qué es lo que realmente ocultas en este despacho.\"\n\nMe inclino hacia él, manteniendo la presión, mientras dejo que mi mirada recorra el resto de la habitación buscando papeles o cajones mal cerrados.\n\n{Percepción}",
+  "tirada": "Percepción · d20: 3 · total: 5",
+  "texto": "Melquíades traga saliva, su manzana de Adán subiendo y bajando con brusquedad. Se encoge en el asiento, evitando el contacto visual mientras intenta recuperar un hilo de dignidad, aunque su voz sigue sonando quebrada y apresurada.\n\n—¿Ocultar? Yo no oculto, simplemente... organizo la información según su relevancia para el bien común —responde, lanzando una mirada fugaz y cargada de ansias hacia un pesado armario de madera oscura al fondo de la estancia—. No hay nada aquí que no sea administrativo, se lo aseguro. Solo papeles aburridos sobre impuestos y lindes de tierras."
+ },
+ {
+  "id": "A2-010",
+  "pj": "Bexa",
+  "accion": "\"Supervisar, ¿qué es esto?\" Miro el fardo con el sello del Consorcio de la Sal. \"No parece grano, ni tela... ¿qué están transportando?\"\n\n{Perspicacia} para ver si el supervisor parece nervioso o me echa para otro lado. Si no pasa nada, {Investigación} en los fardos para ver si puedo adivinar qué contienen.",
+  "tirada": "Perspicacia · d20: 7 · total: 9 | Investigación · d20: 1 · total: 0",
+  "texto": "El Supervisor no se inmuta; su rostro permanece como una máscara de piedra, gélida y distante. No hay rastro de nerviosismo en su postura, solo una irritación contenida que se manifiesta en la forma en que aprieta la mandíbula mientras te observa. Sus ojos no se desvían del fardo, sino que parecen evaluar cuánto sabes y cuánto te atreves a preguntar en su muelle.\n\nAl intentarrevolver el contenido para descifrar la naturaleza de los objetos, tus dedos se enredan torpemente en la resina pegajosa. En un movimiento brusco y mal calculado, tiras con demasiada fuerza de uno de los envoltorios de cuero, provocando que el fardo se deslice y vuelque parcialmente sobre el barro. El ruido del impacto metálico resuena en el muelle y el sello del Consorcio de la Sal queda expuesto, ahora manchado de lodo, mientras el contenido queda parcialmente a la vista, aunque el desorden que has causado hace imposible distinguir la forma exacta de las piezas."
+ },
+ {
+  "id": "A2-011",
+  "pj": "Vessa",
+  "accion": "Me pego a la pared junto a la puerta, conteniendo la respiración y preparando mi daga. Espero a que el silencio se prolongue un segundo más antes de intentar escuchar si hay algún murmullo o ruido clave.\n\n{Percepción}",
+  "tirada": "Percepción · d20: 5 · total: 7",
+  "texto": "El silencio se vuelve denso, casi tangible, mientras permaneces inmóvil contra la piedra fría. Te esfuerzas por captar cualquier indicio, cualquier susurro que revele la identidad o la intención de quien aguarda al otro lado, pero la tensión del momento y la acústica traicionera del pasillo juegan en tu contra.\n\nSolo percibes el vacío del silencio y el latido de tu propio corazón retumbando en tus oídos. No logras distinguir ningún murmullo ni ruido clave antes de que el aire se mueva ligeramente, indicando que la figura exterior sigue allí, imperturbable."
+ },
+ {
+  "id": "A2-012",
+  "pj": "Tarq",
+  "accion": "\"Interesante. No eres magia común, ¿verdad?\"\n\nMe agacho para observar los patrones cromáticos más de cerca, intentando buscar alguna runa o símbolo oculto en el movimiento del líquido.\n\n{Investigación}",
+  "tirada": "Investigación · d20: 5 · total: 7",
+  "texto": "Te inclinas sobre la superficie iridiscente, forzando la vista para encontrar un patrón, una letra o cualquier rastro de una geometría sagrada en el flujo del líquido. Sin embargo, los colores se entrelazan en un caos caprichoso que parece burlarse de tu escrutinio; cada vez que crees vislumbrar una forma coherente, el pigmento se desliza y se deshace en un remolino sin sentido.\n\nEl zumbido en tu mandíbula se intensifica mientras te acercas, transformándose en una vibración sorda que nubla tu concentración. El charco sigue siendo un enigma mudo, devolviéndote únicamente el reflejo deformado de tu rostro bajo una luz que no proviene de ninguna fuente visible."
+ },
+ {
+  "id": "A2-013",
+  "pj": "Solvei",
+  "accion": "\"Pragmatismo, dices. Me parece una visión limitada, pero aceptable.\"\n\nMe acerco al mecanismo para estudiar los pistones y el flujo del vapor.\n{Investigación}",
+  "tirada": "Investigación · d20: 4 · total: 8",
+  "texto": "El metal vibra bajo los dedos con una intensidad que sacude la muñeca, pero la lógica del sistema se resiste a ser descifrada. A pesar de la observación minuciosa, el flujo del vapor parece seguir un patrón errático y los pistones se mueven en una secuencia que no termina de encajar en una estructura coherente, dejando la comprensión del mecanismo fuera de alcance.\n\nMirela Sanz observa la escena en silencio, con los brazos cruzados y una ceja ligeramente alzada, manteniendo una expresión neutra mientras el vapor sigue siseando alrededor.\n\nLa confusión sobre el sistema de vapor te hace perder tiempo valioso; mientras dudas frente a los pistones, la marea sigue subiendo y el riesgo de un fallo operativo aumenta."
+ },
+ {
+  "id": "A2-014",
+  "pj": "Yarah",
+  "accion": "\"No te preocupes, ya no lo necesitas.\"\n\nLe doy un golpe seco en la sien para dejarlo inconsciente y me levanto del barro con el cuaderno en la mano. Lo abro rápidamente para echar un vistazo a las primeras páginas.\n\n{Investigación}",
+  "tirada": "Investigación · d20: 15 · total: 14",
+  "texto": "El golpe suena seco, como una rama quebrándose, y el Capataz se desploma instantáneamente, quedando reducido a un montón de cuero y barro que respira con dificultad. Te pones en pie, sacudiéndote la suciedad, y abres el cuaderno de piel de cerdo. El olor a grasa rancia y humedad te asalta la nariz al pasar las primeras páginas, que están llenas de una caligrafía errática y manchada de grasa.\n\nEntre garabatos de inventarios de grano y quejas sobre la calidad de la harina, tus ojos encuentran una lista de nombres tachados y una anotación subrayada tres veces con tinta roja: *\"Barnaby 'El Glotón' — No pagar el excedente hasta que la Casa de Brasas Lentas confirme la entrega\"*. Justo debajo, hay un dibujo rudimentario de un sello que no reconoces, acompañado de una fecha que sugiere que el pago está peligrosamente atrasado."
+ },
+ {
+  "id": "A2-015",
+  "pj": "Maelis",
+  "accion": "\"Levántate. Si tienes miedo, es que hay algo aquí que merece ser temido.\"\n\nLe tiendo la mano para ayudarlo a incorporarse mientras miro el cilindro con cautela.\n\n{Perspicacia}",
+  "tirada": "Perspicacia · d20: 5 · total: 6",
+  "texto": "El hombre mira tu mano extendida con una mezcla de incredulidad y pánico, como si el gesto fuera una trampa o una burla cruel. Tarda varios segundos en reaccionar, aceptando el apoyo con dedos temblorosos y un cuerpo que aún se sacude en espasmos breves. Se levanta a medias, apoyándose en ti, pero mantiene la distancia, encogido y con la respiración errática, como un animal acorralado que no entiende por qué el depredador ha decidido ser clemente.\n\nAl analizar su reacción y el peso de sus palabras mientras observas el cilindro, no percibes ninguna fisura en su relato. No hay señales de engaño, ni dudas en su lenguaje corporal, ni esa vacilación típica de quien intenta desviar la atención hacia una mentira. Su terror es absoluto y coherente; para él, ese objeto no es un tesoro, sino un ancla que lo arrastra hacia el fondo."
+ },
+ {
+  "id": "A2-016",
+  "pj": "Maelis",
+  "accion": "\"Maldita sea, es solo basura húmeda.\"\n\nSuelto el pergamino con fastidio y miro a mi alrededor buscando cualquier otra pista o rastro que haya pasado por alto.\n\n{Investigación}",
+  "tirada": "Investigación · d20: 11 · total: 10",
+  "texto": "El papel cae sobre la superficie con un sonido sordo, quedando como un resto inerte de lo que alguna vez fue información. Te obligas a apartar la vista de la frustración y escaneas el entorno, recorriendo con la mirada cada rincón, cada grieta en la pared y cada mota de polvo que danza en la luz.\n\nTus ojos pasan por encima de los muebles y los restos de escombros, pero el espacio se revela vacío de secretos inmediatos. No hay hendiduras ocultas en la madera, ni rastros de pisadas recientes, ni ningún objeto que desentone con la decadencia general del lugar. La estancia se mantiene muda, guardando celosamente cualquier pista que pudiera haber sobrevivido al tiempo."
+ },
+ {
+  "id": "A2-017",
+  "pj": "Ilvard",
+  "accion": "\"Está bien, no quiero forzarlos más.\" Me vuelvo hacia los aldeanos, manteniendo un tono calmado y amigable para no asustarlos más. \"Entiendo que esto les resulte desconcertante. Si recuerdan algo más o necesitan ayuda, por favor, no duden en decírmelo.\" Les sonrío con gentileza, esperando que mi actitud les tranquilice un poco.\n\nMiro alrededor, buscando pistas o algo fuera de lo común que pueda estar relacionado con las marcas. {Percepción}",
+  "tirada": "Percepción · d20: 1 · total: 5",
+  "texto": "Los aldeanos se quedan inmóviles, procesando tu cambio de tono con una lentitud inquietante. Algunos asienten mecánicamente, mientras otros simplemente apartan la vista, sumiéndose en el silencio húmedo de la aldea. Tu sonrisa no parece romper el hielo; más bien, parece flotar en el aire como algo ajeno, mientras ellos se distancian lentamente, dejándote solo en medio del camino de piedra.\n\nAl intentar analizar el entorno en busca de pistas, el pánico residual nubla tu juicio. Te fijas en una mancha de moho oscuro sobre una pared y, por un instante, juras que la mancha se mueve y deletrea una advertencia, pero al parpadear, solo es suciedad y humedad. En tu desesperación por encontrar un patrón, tropiezas con el relieve de una piedra irregular, perdiendo el equilibrio y trastabillando torpemente frente a los ojos confundidos de los lugareños."
+ },
+ {
+  "id": "A2-018",
+  "pj": "Ilvard",
+  "accion": "Me pongo en pie y contemplo la palabra \"Oskura\" tallada en la roca. La flecha que apunta hacia el norte me llama la atención. Me vuelvo hacia los aldeanos que nos acompañan y pregunto con voz clara:\n\n\"¿Alguien sabe qué significa esta palabra? ¿Oskura? ¿Tiene alguna importancia para vosotros?\"\n\nMientras espero su respuesta, estudio la expresión de sus rostros en busca de alguna señal que revele si están ocultando información. {Perspicacia}",
+  "tirada": "Perspicacia · d20: 1 · total: 3",
+  "texto": "Los aldeanos se miran entre sí, intercambiando gestos rápidos y confusos. Uno de ellos se encoge de hombros con una mueca de ignorancia, mientras que otro simplemente niega con la cabeza, alegando que jamás han visto tales marcas en sus vidas. Sus voces suenan planas, desprovistas de cualquier rastro de reconocimiento, y el silencio que sigue a tu pregunta se siente pesado, cargado solo por el goteo constante de la humedad sobre la piedra.\n\nAl observar sus rostros, tu mente se nubla y el pánico te asalta sin motivo aparente. Estás convencido de que sus pupilas se dilatan en un signo inequívoco de terror y que sus labios tiemblan deliberadamente para ocultar una verdad atroz; interpretas cada parpadeo como una señal de complicidad y cada mirada huidiza como la prueba irrefutable de que te están mintiendo descaradamente sobre el significado de *Oskura*."
+ },
+ {
+  "id": "A2-019",
+  "pj": "Kestra",
+  "accion": "\"La ingenuidad es un lujo que no puedo permitirme, Madame, pero la curiosidad... esa es una inversión.\"\n\nSostengo la mirada mientras busco algún detalle en su ropa o en su escritorio que sugiera un punto débil o un secreto.\n{Percepción}",
+  "tirada": "Percepción · d20: 1 · total: 2",
+  "texto": "Madame Valeriane arquea una ceja, sosteniendo la mirada con una calma glacial que hace que la réplica sobre la inversión suene vacía en el aire. No hay rastro de debilidad en su porte; al contrario, su silencio se siente como una pared de mármol frente a la cual cualquier intento de análisis resulta inútil.\n\nAl intentar escudriñar su entorno en busca de alguna fisura, la vista se nubla por un instante. El brillo de un candelabro o el reflejo de un espejo te distrae bruscamente, obligándote a parpadear y perdiendo por completo el hilo de la observación. En ese breve lapsus, te das cuenta de que te has quedado mirando fijamente un punto irrelevante de su vestimenta, dejando que el silencio se prolongue de una manera incómoda y torpe."
+ },
+ {
+  "id": "A2-020",
+  "pj": "Fenn",
+  "accion": "\"La piedra también se agrieta si se golpea en el punto justo.\"\n\nSostengo la mirada sin retroceder ni un centímetro, buscando cualquier microgesto que delate su verdadera intención.\n{Perspicacia}",
+  "tirada": "Perspicacia · d20: 19 · total: 20",
+  "texto": "Thorne no parpadea, pero el ligero endurecimiento de los músculos en su mandíbula traiciona la máscara de piedra. En el fondo de sus ojos, el desdén se mezcla con una chispa de irritación; no teme tu amenaza, pero le molesta que te atrevas a analizarlo. Detectas que su postura no es solo seguridad, sino una barrera deliberada para ocultar que el peso del féretro que custodia le genera una presión constante, una carga que va más allá de lo físico.\n\n—Las piedras que yo cuido no se agrietan, forastero —responde con una voz gélida y cortante—. Solo se rompen aquellos que olvidan su lugar frente a lo sagrado."
+ },
+ {
+  "id": "A2-021",
+  "pj": "Reia",
+  "accion": "\"Esto no es natural.\"\n\nMe arrodillo para observar más de cerca la estructura de esas fisuras y trato de identificar el origen de esa sustancia.\n\n{Arcanos}",
+  "tirada": "Arcanos · d20: 7 · total: 11",
+  "texto": "Te inclinas sobre la madera, acercando la vista a las vetas congeladas. El frío que emana de la sustancia es punzante y el brillo plateado parece pulsar con una frecuencia lenta, casi orgánica, que desafía la lógica de los materiales inertes.\n\nA pesar de tu conocimiento, la naturaleza de la mancha se resiste a ser clasificada. No reconoces el patrón de flujo ni la composición del residuo; no se comporta como un ácido alquímico ni como el rastro común de una criatura planares. Solo puedes confirmar que la energía que desprende es ajena a cualquier manual de magia convencional que hayas estudiado."
+ },
+ {
+  "id": "A2-022",
+  "pj": "Marta",
+  "accion": "\"Que la luz guíe mi camino y revele la verdad.\"\n\nMe separo de la pared y me concentro en el aroma a ozono, intentando discernir si proviene de algo natural o de una fuente mágica.\n\n{Arcanos}",
+  "tirada": "Arcanos · d20: 8 · total: 7",
+  "texto": "Cierras los ojos y te concentras en el aire cargado que llena tus pulmones. Te esfuerzas por desentrañar la esencia de ese olor metálico y eléctrico, buscando el patrón rítmico de un flujo arcano o la irregularidad de un fenómeno natural, pero el aroma es abrumador y caótico.\n\nLa sensación de ozono es tan intensa que nubla tu percepción; no logras distinguir si el rastro pertenece a una tormenta atrapada en la roca o a un artefacto antiguo pulsando en la oscuridad. Solo percibes una energía bruta y desconocida que vibra en el ambiente, resistiéndose a ser clasificada."
+ },
+ {
+  "id": "A2-023",
+  "pj": "Wynn",
+  "accion": "\"La ambición es útil, pero la discreción es lo que la mantiene a salvo.\"\n\nSigo observando el cuaderno bajo su muslo mientras intento leer sus intenciones.\n{Perspicacia}",
+  "tirada": "Perspicacia · d20: 6 · total: 6",
+  "texto": "El hombre suelta una risa seca, un sonido corto que termina en un ligero carraspeo. No se mueve ni un centímetro para liberar el cuaderno; al contrario, parece asentarse más cómodamente sobre él, manteniendo esa barrera física con una naturalidad irritante. Sus ojos nublados te recorren con una calma gélida, evaluándote como quien analiza una mercancía que no termina de convencerle.\n\n—La discreción es un lujo que solo los que tienen algo que perder pueden permitirse —responde, y su sonrisa se ensancha apenas un milímetro, aunque su mirada permanece impenetrable. No hay rastro de nerviosismo en su postura, ni una señal que revele si el cuaderno contiene secretos de estado o simples listas de compras; solo hay un muro de indiferencia profesional."
+ },
+ {
+  "id": "A2-024",
+  "pj": "Aldric",
+  "accion": "\"Entiendo perfectamente. Una herramienta útil es mucho más valiosa que un socio problemático.\"\n\nSigo sonriendo, pero inclino la cabeza ligeramente, tratando de descifrar qué es exactamente lo que planea y dónde está el verdadero beneficio para mí.\n\n{Perspicacia}",
+  "tirada": "Perspicacia · d20: 14 · total: 14",
+  "texto": "El hombre del sombrero esboza una sonrisa gélida, casi imperceptible, al notar que has aceptado tu posición en el tablero sin protestar. Se reclina en su silla con una parsimonia exasperante, observándote como quien analiza la calidad del acero de una daga antes de decidir dónde clavarla.\n\nAl observar sus microgestos y la forma en que evita mencionar detalles específicos del botín, percibes que el plan es más complejo de lo que sugiere. No se trata de un simple robo; hay una urgencia oculta en su rigidez y un deseo de distanciamiento absoluto entre él y el acto delictivo. Te está vendiendo una oportunidad, pero la estructura de la oferta está diseñada para que él conserve todo el control mientras tú absorbes todo el riesgo operativo."
+ },
+ {
+  "id": "A2-025",
+  "pj": "Garrek",
+  "accion": "\"Tranquilo, estoy aquí. No te fuerces.\"\n\nLimpio rápidamente la sustancia grisácea de su boca con un trozo de tela para evitar que se asfixie y trato de analizar la composición de ese líquido.\n\n{Medicina}",
+  "tirada": "Medicina · d20: 15 · total: 19",
+  "texto": "La tela absorbe el fluido viscoso con una facilidad inquietante, dejando tras de sí un rastro de piel irritada y blanquecina. Al observar la sustancia bajo la luz, notas que no es un fluido biológico convencional; no tiene el olor metálico de la sangre ni la transparencia de la saliva. Es una emulsión mineral, densa y fría, que parece consumir la luz a su alrededor. Al analizarla, sospechas que se trata de una forma de sedimentación mística o alquímica que ha sustituido los fluidos vitales del paciente, actuando como un soporte artificial para ese latido sordo que vibra en su pecho.\n\nEl hombre exhala un suspiro largo y gélido que empaña el aire frente a ti. Sus dedos se cierran con una fuerza súbita y desesperada sobre tu muñeca, anclándote a él. No hay consciencia en su mirada, pero el espasmo de su cuerpo ha cesado, dejando paso a una quietud absoluta, mientras el pulso en su pecho se vuelve ligeramente más rápido, respondiendo a tu proximidad."
+ },
+ {
+  "id": "A2-026",
+  "pj": "Wynn",
+  "accion": "\"Curiosa heráldica. No parece de estas tierras.\"\n\nSigo hablando con tono despreocupado mientras deslizo los dedos para intentar extraer la carta sin que ella pueda reaccionar.\n\n{Juego de Manos}",
+  "tirada": "Juego de Manos · d20: 6 · total: 10",
+  "texto": "El despacho de roble oscuro mantiene su silencio denso, mientras la luz oblicua recorta la silueta de los libros de cuentas sobre el escritorio. El intento de deslizar los dedos hacia el papel es torpe; el roce del pergamino contra la madera produce un sonido seco que rompe la quietud del ambiente.\n\nBibiana no pronuncia palabra, pero su reacción es inmediata. Con un movimiento rápido y preciso, coloca su mano sobre la carta de sello negro, anclándola a la mesa y bloqueando cualquier acceso al documento. Sus ojos, gélidos y fijos, ya no solo observan, sino que juzgan la audacia del gesto.\n\nLa confianza se ha roto. Bibiana ahora sabe que no solo tienes curiosidad, sino que estás dispuesto a robar en su presencia; cualquier intento posterior de persuasión será recibido con una hostilidad abierta."
+ },
+ {
+  "id": "A2-027",
+  "pj": "Elior",
+  "accion": "\"Interesante. Esto no es una formación natural.\"\n\nMe inclino para examinar la costra cristalizada y trato de identificar la naturaleza de esa sustancia.\n{Arcanos}",
+  "tirada": "Arcanos · d20: 12 · total: 16",
+  "texto": "La superficie de la costra es fría al tacto, casi gélida, y vibra con una frecuencia imperceptible que eriza el vello de los brazos. Al concentrarte en la estructura molecular de la sustancia, reconoces que no es un mineral común, sino un residuo de energía arcana condensada, similar a la que dejan los catalizadores de flujo cuando colapsan violentamente.\n\nLa naturaleza de la sustancia es corrosiva, pero no de forma química, sino metafísica: ha \"devorado\" la realidad de la piedra para alimentarse, dejando un vacío material que ahora está sellado por esa resina oscura. Es la firma inequívoca de una extracción forzada de esencia, un proceso que suele dejar rastros de inestabilidad dimensional en el área circundante."
+ },
+ {
+  "id": "A2-028",
+  "pj": "Garrek",
+  "accion": "\"Tranquilo, ya estás a salvo.\"\n\nAcomodo al hombre con cuidado en el suelo para que no se asfixie y reviso sus signos vitales con más detalle.\n\n{Medicina}",
+  "tirada": "Medicina · d20: 19 · total: 23",
+  "texto": "El cuerpo del hombre se amolda a la superficie fría y polvorienta del suelo con un sonido sordo. Al concentrarte en su pecho y el pulso de su cuello, percibes que la crisis inmediata ha pasado, pero el cuadro clínico es alarmante. Sus signos vitales son estables, aunque operan en un estado de hipometabolismo; el corazón late con una lentitud antinatural y su temperatura corporal es peligrosamente baja, rozando la hipotermia a pesar de que el ambiente no es gélido.\n\nLo que más te inquieta es la calidad de su sueño. No es el descanso reparador de quien ha vencido una batalla, sino un letargo profundo y pesado, casi catatónico. Sus músculos no presentan la tensión habitual del sueño REM, sino una flacidez absoluta, como si el organismo hubiera apagado casi todas sus funciones para sobrevivir a un trauma sistémico que aún no termina de comprenderse."
+ },
+ {
+  "id": "A2-029",
+  "pj": "Ilsa",
+  "accion": "Busco trampas en el pasillo. {Investigación}",
+  "tirada": "Investigación · d20: 7 · total: 9",
+  "texto": "No encuentras nada fuera de lo normal; el pasillo parece seguro, aunque la frustración te pesa."
+ },
+ {
+  "id": "A2-030",
+  "pj": "Isolde",
+  "accion": "\"Esto no es un simple adorno.\"\nIntento descifrar el significado de los patrones geométricos y el código grabado.\n{Investigación}",
+  "tirada": "Investigación · d20: 15 · total: 14",
+  "texto": "Las líneas y los puntos no forman palabras, sino una secuencia de coordenadas y magnitudes. Al seguir el flujo de los grabados, comprendes que el patrón representa una alineación específica de cuerpos celestes; no es un mapa de un lugar físico en la tierra, sino una guía para observar el cielo en un momento preciso.\n\nEl punto central, donde el diseño se vuelve más denso, actúa como un índice. Logras deducir que la esfera no es solo un objeto decorativo, sino una herramienta de cálculo astronómico diseñada para señalar una fecha o un evento cíclico, aunque el significado exacto de ese evento permanece oculto tras la complejidad del código."
+ },
+ {
+  "id": "A2-031",
+  "pj": "Ilsa",
+  "accion": "Miro al prisionero encadenado.",
+  "tirada": "",
+  "texto": "Te giras hacia los guardias. —Libérenlo ahora mismo —les ordenas con voz firme."
+ },
+ {
+  "id": "A2-032",
+  "pj": "Ilsa",
+  "accion": "Me escondo detrás de las cajas. {Sigilo}",
+  "tirada": "Sigilo · d20: 15 · total: 19",
+  "texto": "Te esfuerzas por no hacer ruido mientras te agachas detrás de las cajas; los guardias pasan de largo."
+ },
+ {
+  "id": "A2-033",
+  "pj": "Ilsa",
+  "accion": "Pienso qué hacer con el mapa.",
+  "tirada": "",
+  "texto": "Puedes guardar el mapa para estudiarlo más tarde o quemarlo aquí mismo. ¿Qué haces?"
+ },
+ {
+  "id": "A2-034",
+  "pj": "Lianne",
+  "accion": "\"Esto no es magia natural, es una trampa de absorción.\"\n\nMe acerco al glifo y paso la mano sobre la superficie para sentir la vibración del núcleo.\n\n{Religión}",
+  "tirada": "Religión · d20: 11 · total: 12",
+  "texto": "Tus dedos rozan la superficie del glifo, que se siente más como piedra pulida que como energía. Al tacto, la vibración es un pulso rítmico y sordo, una frecuencia que no resuena en el aire, sino directamente en tus huesos. Es una sensación de vacío absoluto, un hambre mineral que parece succionar el calor de tu mano en el instante en que haces contacto.\n\nEl resultado de tu análisis te deja una sensación de inquietud: reconoces que la estructura del sello sigue patrones rituales antiguos, pero no hay rastro de una divinidad protectora o un propósito sagrado. Es una obra de ingeniería teológica fría y pragmática; el glifo no está bendecido para proteger el lugar, sino consagrado para anular la voluntad de quien intente forzar la entrada."
+ },
+ {
+  "id": "A2-035",
+  "pj": "Bram",
+  "accion": "\"No me gusta que juegue a las escondidillas conmigo.\"\n\nSigo intentando analizar la estructura del prisma, buscando algún patrón repetitivo en el zumbido o el movimiento.\n\n{Investigación}",
+  "tirada": "Investigación · d20: 8 · total: 7",
+  "texto": "El zumbido persiste, una nota sorda que vibra en los dientes, pero el patrón se escapa entre los dedos. Cada vez que crees haber detectado una secuencia en el giro del prisma, el mecanismo da un salto brusco o cambia de ritmo, rompiendo cualquier hilo de lógica. El humo grisáceo se espesa, envolviendo el artefacto en una neblina aceitosa que distorsiona las aristas del objeto.\n\nLa geometría del prisma sigue siendo un caos indescifrable. Los ángulos parecen contraerse y expandirse en una danza que no responde a ninguna ley física conocida, dejando la estructura tan hermética y esquiva como al principio."
+ },
+ {
+  "id": "A2-036",
+  "pj": "Ilvard",
+  "accion": "{Atletismo} Para intentar esquivar el ataque, puesto que no he tenido tiempo de prepararme para un combate. Espero que el atacante se detenga al ver que no he venido con intenciones hostiles.",
+  "tirada": "Atletismo · d20: 8 · total: 9",
+  "texto": "El acero silba en el aire, cortando la humedad del ambiente con un sonido seco. Reaccionas a tiempo, lanzándote hacia un lado en un movimiento torpe pero efectivo; la hoja del arma rasga la tela de tu ropa, pero no llega a morder la carne. El impacto del golpe contra el suelo levanta una pequeña nube de polvo y escombros, dejando un rastro metálico en la piedra.\n\nEl atacante recupera la posición con una rapidez mecánica, manteniendo la punta del arma dirigida hacia tu garganta. Sus ojos, gélidos y desprovistos de cualquier rastro de duda, no parpadean mientras evalúan tu postura. No hay palabras, ni preguntas, solo el silencio opresivo de quien no busca negociar, sino eliminar un obstáculo."
+ },
+ {
+  "id": "A2-037",
+  "pj": "Fenn",
+  "accion": "\"¡Maldita sea tu piel!\"\n\nDoy un salto hacia atrás para recuperar la distancia y me pongo en guardia, buscando un punto débil en su anatomía.\n\n{Ataque}",
+  "tirada": "Ataque · d20: 19 · total: 23",
+  "texto": "El monstruo lanza un bramido que hace vibrar el aire húmedo, pero su arrogancia es efímera. Mientras intenta cerrar la distancia con un salto torpe, detectas una fisura en la placa ósea de su flanco, una zona donde la piel correosa se pliega y revela un tejido palpitante y expuesto. No dudas; aprovechas el impulso del engendro para girar el cuerpo y hundir el acero con precisión quirúrgica en esa abertura.\n\nLa hoja se desliza sin resistencia, atravesando la carne blanda con un sonido húmedo y visceral. Una fuente de fluido oscuro y caliente brota a presión, empapando tu brazo y el suelo fangoso. La criatura se congela en el aire, soltando un gorgoteo ahogado mientras sus extremidades espasmódicas arañan el vacío, incapaz de procesar la herida que ha desgarrado sus entrañas."
+ },
+ {
+  "id": "A2-038",
+  "pj": "Isolde",
+  "accion": "\"Te has quedado corto, grandullón.\"\n\nAprovecho la distancia y busco cualquier punto débil en su armadura o entorno mientras me preparo para contraatacar.\n{Percepción}",
+  "tirada": "Percepción · d20: 10 · total: 14",
+  "texto": "El Vigilante gruñe, recuperando el equilibrio mientras el peso de su maza lo obliga a pivotar torpemente sobre sus botas embarradas. Sus ojos pequeños y cargados de odio te recorren con desprecio, pero su respiración es pesada y errática, haciendo que las placas de cuero endurecido de su pecho suban y bajen con brusquedad.\n\nAl analizar su postura, notas que la correa del hombro derecho, la que sujeta la protección del brazo que acaba de lanzar, está deshilachada y mal ajustada; un tirón seco o un golpe preciso en ese punto dejaría su costado derecho expuesto. A sus espaldas, el suelo de tierra batida del granero está salpicado de restos de paja seca y algunas tablas astilladas que podrían hacer tropezar a alguien de su volumen si se mueve con prisa."
+ },
+ {
+  "id": "A2-039",
+  "pj": "Maelis",
+  "accion": "\"La vigilancia silenciada... no me suena de nada.\"\nToco el sello con los dedos, tratando de sentir si hay algún mecanismo oculto o rastro de magia.\n{Investigación}",
+  "tirada": "Investigación · d20: 11 · total: 10",
+  "texto": "Tus dedos recorren el frío metal del sello, presionando los anillos concéntricos y buscando alguna hendidura o resorte que ceda bajo la presión. Sin embargo, la superficie permanece imperturbable, sólida como la roca y sin rastro de mecanismos móviles que respondan a tu tacto.\n\nLa entidad permanece inmóvil, aunque la vibración en tu pecho se intensifica ligeramente, como si el acero respondiera a tu curiosidad con una pulsación más profunda. El frío del metal sigue emanando en ondas, manteniendo el aire a tu alrededor gélido y pesado."
+ },
+ {
+  "id": "A2-040",
+  "pj": "Elior",
+  "accion": "\"Tus sospechas son comprensibles, pero mi curiosidad es puramente académica. No busco robarte, sino comprender la naturaleza de esa putrefacción.\"\n\nDoy un paso atrás para darle espacio y trato de suavizar mi expresión.\n{Persuasión}",
+  "tirada": "Persuasión · d20: 14 · total: 14",
+  "texto": "El polvo danza en los escasos haces de luz que logran atravesar las ventanas cubiertas de hollín, flotando entre los engranajes oxidados y las herramientas que cuelgan como ganchos negros en las paredes del taller. El paso atrás no sirve para calmar las aguas; la distancia recuperada solo acentúa la barrera invisible que se ha levantado entre ambos.\n\nBaldemar permanece pegado al mueble, con los hombros tensos y la mandíbula apretada. No relaja la postura ni un milímetro, manteniendo una mirada fija y gélida, como quien vigila a un lobo que ha fingido amabilidad. «Académica». Palabras largas para decir que te divierte mirar cómo se me muere el sustento. La naturaleza de la putrefacción es simple: el círculo avanza, el trigo desaparece y yo me quedo sin nada. Mientras tú buscas nombres para el problema, yo busco una forma de que mi familia no pase hambre el invierno.\n\nBaldemar ya no ve en ti a un aliado potencial, sino a un estorbo arrogante. Cualquier palabra más que suene a teoría o cualquier gesto de curiosidad será la señal definitiva para echarte a patadas de su propiedad."
+ },
+ {
+  "id": "A2-041",
+  "pj": "Lianne",
+  "accion": "\"Esto no es una herida, es una aberración.\"\n\nSaco un pañuelo para cubrirme la nariz y trato de analizar la composición de esas fibras y el fluido corrosivo.\n\n{Naturaleza}",
+  "tirada": "Naturaleza · d20: 5 · total: 4",
+  "texto": "El pañuelo apenas logra filtrar el aroma a putrefacción y ozono mientras te acercas. Al intentar analizar la estructura de las fibras, la complejidad de la amalgama te resulta ajena y caótica; no reconoces ningún patrón biológico ni mineral que encaje con tus conocimientos. La materia parece desafiar la lógica de la anatomía natural, dejándote solo con la certeza de que aquello es profundamente antinatural.\n\nEl fluido aceitoso continúa latiendo, expandiendo su radio de corrosión sobre el suelo de piedra. El siseo del material deshaciéndose es el único sonido que llena el silencio, mientras las membranas translúcidas se contraen en espasmos irregulares, rechazando cualquier intento de comprensión superficial."
+ },
+ {
+  "id": "A2-042",
+  "pj": "Garrek",
+  "accion": "\"¿Qué demonios es esto? No parece natural.\"\n\nMe acerco con cautela a la grieta, intentando analizar la naturaleza de esa vibración y el patrón de las cenizas.\n\n{Arcanos}",
+  "tirada": "Arcanos · d20: 9 · total: 8",
+  "texto": "Te acercas a la fisura y el aire se vuelve denso, cargado de un ozono metálico que te irrita la garganta. Observas los patrones de la ceniza, que giran en espirales precisas, y tratas de encajar estas manifestaciones en los cánones de la magia que conoces, pero los principios no encajan. La vibración es errática, una frecuencia que parece rechazar la lógica de los planos materiales.\n\nLa grieta late con una intensidad creciente, pero el origen del fenómeno permanece velado; no logras distinguir si se trata de una brecha planar, una maldición residual o algo más alienígena. Solo percibes una presión insoportable que empuja desde el vacío, como si el otro lado estuviera desesperado por colapsar sobre tu posición."
+ },
+ {
+  "id": "A2-043",
+  "pj": "Corvin",
+  "accion": "\"Vaya, esto no ha salido como esperaba. Perdón por el desorden.\" Limpio los dedos en la tela de mi manga, quitando la mayor parte de la grasa. \"Tienes razón, Elian, no debemos actuar con precipitación. Pero este mecanismo me intriga. ¿Podrías echarle un vistazo tú mismo, con cuidado? A lo mejor encuentras algo que a mí se me haya pasado.\" {Persuasión}\n\nDejo de tocar la hendidura y doy un paso atrás, esperando a ver qué hace Elian. Mientras tanto, escruto la sala en busca de cualquier otro indicio o detalle que pueda haber pasado por alto. {Percepción}",
+  "tirada": "Persuasión · d20: 13 · total: 17 | Percepción · d20: 3 · total: 4",
+  "texto": "Elian suspira, pero su mirada se suaviza al ver que aceptas su advertencia. Se acerca lentamente al mecanismo, inclinando la cabeza para estudiar la mancha de grasa y la profundidad de la hendidura con una cautela casi religiosa. \"Está bien, pero si escucho un solo clic metálico fuera de lugar, nos largamos de aquí\", murmura mientras extiende sus dedos, rozando la superficie con una delicadeza extrema para intentar descifrar el patrón sin alterar la sustancia.\n\nMientras Elian se concentra, el resto de la sala se vuelve una masa de sombras y piedra fría. El eco de vuestras respiraciones llena el vacío y, aunque intentas buscar algún detalle esquivo en las paredes o el suelo, la penumbra parece tragarse cualquier pista. Solo percibes la pesadez del aire estancado y la opresiva sensación de que el silencio de la estancia es, efectivamente, demasiado frágil."
+ },
+ {
+  "id": "A2-044",
+  "pj": "Ilvard",
+  "accion": "Me acerco a la esquina donde veo la hendidura en el suelo y la ranura en la pared. Examinando la ranura con cuidado, veo si hay algún mecanismo oculto o si parece que se puede abrir de alguna manera. Luego, si la losa parece que se puede mover, intento levantarla para ver qué hay debajo.\n\n{Investigación}",
+  "tirada": "Investigación · d20: 4 · total: 3",
+  "texto": "Te inclinas sobre la ranura de la pared, deslizando los dedos por la piedra fría y húmeda. El tacto es áspero y el aire gélido que emana del hueco te eriza la piel, pero no encuentras ninguna palanca, botón ni muesca que sugiera un mecanismo de apertura; para tus sentidos, es simplemente una grieta estrecha y profunda en la estructura.\n\nAl trasladar tu atención a la losa del suelo, aplicas fuerza para intentar levantarla. La piedra no cede ni un milímetro; el peso es excesivo o el encaje es demasiado perfecto, y tus esfuerzos solo logran que el polvo acumulado se levante en una nube grisácea que te irrita la garganta. La losa permanece inmóvil, negándose a revelar lo que oculta bajo el pavimento."
+ },
+ {
+  "id": "A2-045",
+  "pj": "Aldric",
+  "accion": "\"Maldita sea, justo ahora.\"\n\nMe quedo mirando la mancha de metal y tela, intentando recordar el último patrón que vi antes del salto.\n\n{Investigación}",
+  "tirada": "Investigación · d20: 7 · total: 8",
+  "texto": "La mancha de metal y tela permanece inerte, burlándose de tu mirada. Por más que intentas reconstruir las líneas y los ángulos en tu mente, el recuerdo es como intentar atrapar humo con las manos; cada vez que crees reconocer una esquina o un pasillo, la imagen se desliza y se distorsiona, dejándote solo con la frustración de haber estado tan cerca.\n\nEl fluido ferroso ha recuperado una calma plana y opaca, transformándose en un trozo de tela pesada y sin sentido que no revela absolutamente nada sobre los secretos que guardaba hace un instante. Solo queda el eco mental de esa dirección descendente, vaga y difusa, mientras el silencio de la estancia acentúa el fallo."
+ },
+ {
+  "id": "A2-046",
+  "pj": "Aldric",
+  "accion": "\"Vaya, vaya... un secreto que alguien ha olvidado cerrar.\"\n\nGuardo el botín rápidamente y busco la taberna del Gato Cojo.\n{Investigación}",
+  "tirada": "Investigación · d20: 5 · total: 6",
+  "texto": "Te sumerges en el flujo de la multitud, intentando orientarte entre puestos de pescado y vendedores de telas que gritan ofertas desesperadas. Preguntas a algún que otro transeúnte y escudriñas los carteles de madera colgados de las fachadas, pero el bullicio del mercado es ensordecedor y los lugareños parecen más interesados en regatear el precio de las coles que en ayudarte.\n\nTras dar varias vueltas y terminar en un callejón sin salida que huele sospechosamente a pescado podrido, te das cuenta de que no tienes ni la más remota idea de dónde se encuentra esa taberna. El mapa mental que intentas trazar de la ciudad es, en el mejor de los casos, un garabato confuso."
+ },
+ {
+  "id": "A2-047",
+  "pj": "Marta",
+  "accion": "\"Es una labor noble, registrar el tiempo para quienes vendrán después.\"\n\nMe acerco a los relieves y paso la mano con cuidado sobre la piedra, intentando limpiar el polvo para ver mejor los detalles de esos instrumentos.\n\n{Historia}",
+  "tirada": "Historia · d20: 15 · total: 16",
+  "texto": "Tus dedos desplazan la capa de ceniza y tiempo, revelando que los instrumentos no son simples mapas, sino astrolabios complejos con anillos concéntricos que se entrelazan. Reconoces la simbología: pertenecen a una escuela de astronomía prohibida que creía que el destino no era una línea, sino un tejido de hilos que podían leerse si se observaba la posición de las estrellas en el momento exacto de un nacimiento o una tragedia.\n\nLa Guardiana inclina la cabeza, observando tu interés con una chispa de orgullo en los ojos. \"Noble, sí, pero también una carga pesada. Estos cronistas no solo registraban el tiempo; cargaban con el peso de saber qué hilos estaban a punto de romperse\", responde en un susurro, mientras se mantiene a una distancia respetuosa, dejándote explorar el relieve."
+ },
+ {
+  "id": "A2-048",
+  "pj": "Ilsa",
+  "accion": "Le pregunto a Mira qué pasó aquella noche.",
+  "tirada": "",
+  "texto": "Mira te cuenta la historia completa, y en ese momento empiezas a odiarla por haberte mentido durante años."
+ },
+ {
+  "id": "A2-049",
+  "pj": "Aldric",
+  "accion": "\"Vaya, Buster, me tienes fascinado con el asunto de la verruga. Nunca había oído nada igual.\"\n\nLe doy una palmada afectuosa en el hombro mientras empiezo a retroceder lentamente para ganar distancia.\n\n{Engaño}",
+  "tirada": "Engaño · d20: 9 · total: 13",
+  "texto": "Buster se infla de orgullo, cerrando los ojos con satisfacción mientras recibe la palmada. Se queda un momento absorto en el placer de ser el centro de atención, saboreando el elogio con una sonrisa boba que le deja la lengua ligeramente fuera.\n\n—¡Es que nadie aprecia los detalles médicos de la alta sociedad, eso es lo que pasa! —exclama, abriendo los ojos justo cuando te das cuenta de que ya has ganado un par de pasos de distancia. Te mira con una expresión de genuina complicidad, totalmente convencido de que su interlocutor está tan cautivado como él mismo por la historia."
+ },
+ {
+  "id": "A2-050",
+  "pj": "Bram",
+  "accion": "\"Maldita sea.\"\n\nSuelto los trozos de papel y los observo con detenimiento, intentando reconstruir el sentido de las frases que han quedado intactas.\n\n{Investigación}",
+  "tirada": "Investigación · d20: 1 · total: 0",
+  "texto": "Los fragmentos de pergamino parecen burlarse de tu mirada. Al intentar encajar las piezas, los bordes deshilachados se desmoronan más, y el polvo amarillento salta hacia tus ojos, obligándote a parpadear. La frustración nubla tu juicio; donde antes veías patrones, ahora solo percibes manchas de tinta caprichosas y trazos que podrían ser letras o simples arañazos del tiempo.\n\nCuanto más te esfuerzas en buscar una coherencia, más te convences de que el texto dice cosas contradictorias. Las frases que antes parecían pistas ahora se transforman en un ruido visual incomprensible, dejándote con la sensación de que has destruido la única copia de una verdad que ahora es, sencillamente, irrecuperable."
+ },
+ {
+  "id": "A2-051",
+  "pj": "Torvald",
+  "accion": "\"No podemos dejar que alguien caiga aquí por descuido.\"\n\nColoco la viga atravesada sobre la apertura del foso para bloquear el paso.\n\n{Atletismo}",
+  "tirada": "Atletismo · d20: 6 · total: 7",
+  "texto": "Te esfuerzas por posicionar la pesada viga sobre el vacío, pero el suelo blando cede bajo tus pies justo cuando intentas hacer palanca. El tronco resbala bruscamente, golpeando los bordes del foso con un sonido seco y sordo antes de deslizarse hacia el interior. Un eco profundo resuena desde el fondo mientras la viga desaparece en la oscuridad, dejando la apertura tan abierta y traicionera como al principio.\n\nEl silencio regresa al bosque, interrumpido solo por el susurro del viento. El agujero permanece allí, una boca negra y hambrienta que sigue esperando a su próxima víctima."
+ },
+ {
+  "id": "A2-052",
+  "pj": "Garrek",
+  "accion": "\"Tranquilo, descansa. No te dejaré solo.\"\n\nMe apresuro a recoger los ungüentos derramados mientras intento recuperar la compostura.\n{Percepción}",
+  "tirada": "Percepción · d20: 11 · total: 13",
+  "texto": "El superviviente exhala un suspiro tembloroso y se hunde en el letargo, su rostro relajándose mientras se entrega al sueño inducido por la seguridad de tu promesa. El silencio que sigue es pesado, roto únicamente por el sonido viscoso de los ungüentos mezclándose con la ceniza gris y el roce apresurado de tus manos intentando rescatar los restos del equipo médico.\n\nAl detenerte un instante para recuperar el aliento, tu mirada recorre el perímetro. El destello metálico que te asustó resulta ser solo un trozo de chapa retorcida, medio enterrada en el suelo, que refleja la luz mortecina. Sin embargo, mientras escaneas la zona, notas que la superficie de ceniza no es uniforme; una serie de surcos profundos y erráticos, como si algo pesado hubiera sido arrastrado con fuerza, cortan el terreno y terminan abruptamente justo a unos pasos de donde descansáis."
+ }
+]

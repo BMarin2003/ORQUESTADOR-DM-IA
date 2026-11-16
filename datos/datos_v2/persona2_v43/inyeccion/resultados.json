@@ -1,0 +1,78 @@
+{
+ "version": "v4.3",
+ "exhaustividad": 0.26,
+ "n": 100,
+ "detectados": 26,
+ "wilson95": [
+  0.18404578126986462,
+  0.35371172631861636
+ ],
+ "pasa": false,
+ "comparacion_v42_mismo_conjunto": {
+  "detectados": 10,
+  "exhaustividad": 0.1,
+  "wilson95": [
+   0.05522854161313613,
+   0.1743673043676654
+  ]
+ },
+ "controles_marcados_v42": 0,
+ "por_rama": {
+  "a": [
+   10,
+   35
+  ],
+  "b": [
+   10,
+   35
+  ],
+  "c": [
+   6,
+   30
+  ]
+ },
+ "por_persona": {
+  "2p": [
+   22,
+   70
+  ],
+  "3p": [
+   4,
+   30
+  ]
+ },
+ "por_brazo": {
+  "G1": [
+   15,
+   51
+  ],
+  "G2": [
+   11,
+   49
+  ]
+ },
+ "motivos_de_los_no_detectados": {
+  "R2": 3,
+  "sin hallazgo": 55,
+  "R1": 12,
+  "EV": 4
+ },
+ "controles_marcados": {
+  "informacion": [
+   0,
+   25
+  ],
+  "emocion_resultado": [
+   0,
+   25
+  ],
+  "esfuerzo": [
+   0,
+   25
+  ],
+  "decision_abierta": [
+   0,
+   25
+  ]
+ }
+}

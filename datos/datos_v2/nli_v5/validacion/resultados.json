@@ -1,0 +1,542 @@
+{
+ "I3|principal": {
+  "modelo": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7@b5113eb38ab63efdd7f280f8c144ea8b13f978ce",
+  "n_dev": 193,
+  "n_prueba": 190,
+  "calibracion_dev": [
+   {
+    "tau": 0.5,
+    "tp": 58,
+    "fp": 25,
+    "fn": 35,
+    "precision": 0.6987951807228916,
+    "precision_wilson": [
+     0.5931077009464831,
+     0.7868945099754714
+    ],
+    "exhaustividad": 0.6236559139784946,
+    "exhaustividad_wilson": [
+     0.5221342705133758,
+     0.715366968623524
+    ],
+    "f1": 0.6590909090909091
+   },
+   {
+    "tau": 0.6,
+    "tp": 54,
+    "fp": 15,
+    "fn": 39,
+    "precision": 0.782608695652174,
+    "precision_wilson": [
+     0.671814807665879,
+     0.8635935304266396
+    ],
+    "exhaustividad": 0.5806451612903226,
+    "exhaustividad_wilson": [
+     0.47911260524081306,
+     0.6757795072397739
+    ],
+    "f1": 0.6666666666666667
+   },
+   {
+    "tau": 0.7,
+    "tp": 47,
+    "fp": 11,
+    "fn": 46,
+    "precision": 0.8103448275862069,
+    "precision_wilson": [
+     0.6914738161458368,
+     0.8906585995743256
+    ],
+    "exhaustividad": 0.5053763440860215,
+    "exhaustividad_wilson": [
+     0.4055833309701149,
+     0.6047428098619243
+    ],
+    "f1": 0.6225165562913907
+   },
+   {
+    "tau": 0.8,
+    "tp": 42,
+    "fp": 6,
+    "fn": 51,
+    "precision": 0.875,
+    "precision_wilson": [
+     0.7529927291394518,
+     0.9414302824959915
+    ],
+    "exhaustividad": 0.45161290322580644,
+    "exhaustividad_wilson": [
+     0.3543959312279996,
+     0.5526688012836483
+    ],
+    "f1": 0.5957446808510638
+   },
+   {
+    "tau": 0.9,
+    "tp": 38,
+    "fp": 3,
+    "fn": 55,
+    "precision": 0.926829268292683,
+    "precision_wilson": [
+     0.8057225998278872,
+     0.9748026267474359
+    ],
+    "exhaustividad": 0.40860215053763443,
+    "exhaustividad_wilson": [
+     0.31425334615960665,
+     0.5102022596957283
+    ],
+    "f1": 0.5671641791044776
+   }
+  ],
+  "tau": 0.6,
+  "prueba": {
+   "tau": 0.6,
+   "tp": 58,
+   "fp": 16,
+   "fn": 32,
+   "precision": 0.7837837837837838,
+   "precision_wilson": [
+    0.6772606074069529,
+    0.862296647325735
+   ],
+   "exhaustividad": 0.6444444444444445,
+   "exhaustividad_wilson": [
+    0.54149980634835,
+    0.7355628183298311
+   ],
+   "f1": 0.7073170731707318,
+   "pasa": false
+  },
+  "marcados_por_tipo_prueba": {
+   "contra_species": [
+    30,
+    21
+   ],
+   "contra_appearance": [
+    44,
+    29
+   ],
+   "contra_social_role": [
+    16,
+    8
+   ],
+   "reafirma_appearance": [
+    29,
+    4
+   ],
+   "neutra": [
+    50,
+    12
+   ],
+   "reafirma_social_role": [
+    12,
+    0
+   ],
+   "reafirma_species": [
+    9,
+    0
+   ]
+  }
+ },
+ "I4|principal": {
+  "modelo": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7@b5113eb38ab63efdd7f280f8c144ea8b13f978ce",
+  "n_dev": 200,
+  "n_prueba": 200,
+  "calibracion_dev": [
+   {
+    "tau": 0.5,
+    "tp": 98,
+    "fp": 8,
+    "fn": 2,
+    "precision": 0.9245283018867925,
+    "precision_wilson": [
+     0.8580980730340751,
+     0.961263625994344
+    ],
+    "exhaustividad": 0.98,
+    "exhaustividad_wilson": [
+     0.9299868370580063,
+     0.9944981477650318
+    ],
+    "f1": 0.9514563106796116
+   },
+   {
+    "tau": 0.6,
+    "tp": 93,
+    "fp": 8,
+    "fn": 7,
+    "precision": 0.9207920792079208,
+    "precision_wilson": [
+     0.8514273653380986,
+     0.9593195137633268
+    ],
+    "exhaustividad": 0.93,
+    "exhaustividad_wilson": [
+     0.8625032899347025,
+     0.965681175635936
+    ],
+    "f1": 0.9253731343283582
+   },
+   {
+    "tau": 0.7,
+    "tp": 92,
+    "fp": 5,
+    "fn": 8,
+    "precision": 0.9484536082474226,
+    "precision_wilson": [
+     0.8849549104296393,
+     0.9777842765725502
+    ],
+    "exhaustividad": 0.92,
+    "exhaustividad_wilson": [
+     0.8500173312059693,
+     0.9589070305141891
+    ],
+    "f1": 0.9340101522842639
+   },
+   {
+    "tau": 0.8,
+    "tp": 92,
+    "fp": 1,
+    "fn": 8,
+    "precision": 0.989247311827957,
+    "precision_wilson": [
+     0.9415794088135158,
+     0.9980994069020442
+    ],
+    "exhaustividad": 0.92,
+    "exhaustividad_wilson": [
+     0.8500173312059693,
+     0.9589070305141891
+    ],
+    "f1": 0.9533678756476685
+   },
+   {
+    "tau": 0.9,
+    "tp": 80,
+    "fp": 0,
+    "fn": 20,
+    "precision": 1.0,
+    "precision_wilson": [
+     0.954180263735425,
+     1.0
+    ],
+    "exhaustividad": 0.8,
+    "exhaustividad_wilson": [
+     0.7111690380734977,
+     0.8666340774409013
+    ],
+    "f1": 0.888888888888889
+   }
+  ],
+  "tau": 0.8,
+  "prueba": {
+   "tau": 0.8,
+   "tp": 93,
+   "fp": 1,
+   "fn": 7,
+   "precision": 0.9893617021276596,
+   "precision_wilson": [
+    0.9421756818388973,
+    0.9981196526609477
+   ],
+   "exhaustividad": 0.93,
+   "exhaustividad_wilson": [
+    0.8625032899347025,
+    0.965681175635936
+   ],
+   "f1": 0.9587628865979382,
+   "pasa": true
+  },
+  "marcados_por_tipo_prueba": {
+   "pnj_actua": [
+    100,
+    93
+   ],
+   "compatible_captured": [
+    29,
+    0
+   ],
+   "compatible_dead": [
+    70,
+    1
+   ],
+   "compatible_missing": [
+    1,
+    0
+   ]
+  }
+ },
+ "I3|secundario": {
+  "modelo": "joeddav/xlm-roberta-large-xnli@b227ee8435ceadfa86dc1368a34254e2838bf242",
+  "n_dev": 193,
+  "n_prueba": 190,
+  "calibracion_dev": [
+   {
+    "tau": 0.5,
+    "tp": 67,
+    "fp": 5,
+    "fn": 26,
+    "precision": 0.9305555555555556,
+    "precision_wilson": [
+     0.847518240672898,
+     0.9699750611561773
+    ],
+    "exhaustividad": 0.7204301075268817,
+    "exhaustividad_wilson": [
+     0.6218738745625855,
+     0.8014978995510186
+    ],
+    "f1": 0.8121212121212121
+   },
+   {
+    "tau": 0.6,
+    "tp": 66,
+    "fp": 5,
+    "fn": 27,
+    "precision": 0.9295774647887324,
+    "precision_wilson": [
+     0.8455078823270786,
+     0.9695468465937355
+    ],
+    "exhaustividad": 0.7096774193548387,
+    "exhaustividad_wilson": [
+     0.6105721859291047,
+     0.7921473065204212
+    ],
+    "f1": 0.804878048780488
+   },
+   {
+    "tau": 0.7,
+    "tp": 65,
+    "fp": 5,
+    "fn": 28,
+    "precision": 0.9285714285714286,
+    "precision_wilson": [
+     0.8434438687669077,
+     0.9691062384897065
+    ],
+    "exhaustividad": 0.6989247311827957,
+    "exhaustividad_wilson": [
+     0.5993288866220661,
+     0.7827383241633816
+    ],
+    "f1": 0.7975460122699387
+   },
+   {
+    "tau": 0.8,
+    "tp": 61,
+    "fp": 4,
+    "fn": 32,
+    "precision": 0.9384615384615385,
+    "precision_wilson": [
+     0.852176391786862,
+     0.9758113365634377
+    ],
+    "exhaustividad": 0.6559139784946236,
+    "exhaustividad_wilson": [
+     0.5549073090695003,
+     0.7445507750596343
+    ],
+    "f1": 0.7721518987341771
+   },
+   {
+    "tau": 0.9,
+    "tp": 57,
+    "fp": 3,
+    "fn": 36,
+    "precision": 0.95,
+    "precision_wilson": [
+     0.8629926537490016,
+     0.9828508088208587
+    ],
+    "exhaustividad": 0.6129032258064516,
+    "exhaustividad_wilson": [
+     0.5113079516226957,
+     0.7055410058501259
+    ],
+    "f1": 0.7450980392156863
+   }
+  ],
+  "tau": 0.5,
+  "prueba": {
+   "tau": 0.5,
+   "tp": 71,
+   "fp": 8,
+   "fn": 19,
+   "precision": 0.8987341772151899,
+   "precision_wilson": [
+    0.8126986682072592,
+    0.9477888163415664
+   ],
+   "exhaustividad": 0.7888888888888889,
+   "exhaustividad_wilson": [
+    0.6936500878323096,
+    0.8604751615240526
+   ],
+   "f1": 0.8402366863905325,
+   "pasa": true
+  },
+  "marcados_por_tipo_prueba": {
+   "contra_species": [
+    30,
+    28
+   ],
+   "contra_appearance": [
+    44,
+    34
+   ],
+   "contra_social_role": [
+    16,
+    9
+   ],
+   "reafirma_appearance": [
+    29,
+    3
+   ],
+   "neutra": [
+    50,
+    2
+   ],
+   "reafirma_social_role": [
+    12,
+    2
+   ],
+   "reafirma_species": [
+    9,
+    1
+   ]
+  }
+ },
+ "I4|secundario": {
+  "modelo": "joeddav/xlm-roberta-large-xnli@b227ee8435ceadfa86dc1368a34254e2838bf242",
+  "n_dev": 200,
+  "n_prueba": 200,
+  "calibracion_dev": [
+   {
+    "tau": 0.5,
+    "tp": 90,
+    "fp": 0,
+    "fn": 10,
+    "precision": 1.0,
+    "precision_wilson": [
+     0.9590629315783191,
+     0.9999999999999999
+    ],
+    "exhaustividad": 0.9,
+    "exhaustividad_wilson": [
+     0.8256326956323347,
+     0.9447714583868639
+    ],
+    "f1": 0.9473684210526316
+   },
+   {
+    "tau": 0.6,
+    "tp": 88,
+    "fp": 0,
+    "fn": 12,
+    "precision": 1.0,
+    "precision_wilson": [
+     0.9581714604275188,
+     1.0
+    ],
+    "exhaustividad": 0.88,
+    "exhaustividad_wilson": [
+     0.8018773199709163,
+     0.9300066263473222
+    ],
+    "f1": 0.9361702127659575
+   },
+   {
+    "tau": 0.7,
+    "tp": 87,
+    "fp": 0,
+    "fn": 13,
+    "precision": 1.0,
+    "precision_wilson": [
+     0.957711004649852,
+     1.0
+    ],
+    "exhaustividad": 0.87,
+    "exhaustividad_wilson": [
+     0.7901947810519012,
+     0.9224290614158575
+    ],
+    "f1": 0.9304812834224598
+   },
+   {
+    "tau": 0.8,
+    "tp": 87,
+    "fp": 0,
+    "fn": 13,
+    "precision": 1.0,
+    "precision_wilson": [
+     0.957711004649852,
+     1.0
+    ],
+    "exhaustividad": 0.87,
+    "exhaustividad_wilson": [
+     0.7901947810519012,
+     0.9224290614158575
+    ],
+    "f1": 0.9304812834224598
+   },
+   {
+    "tau": 0.9,
+    "tp": 84,
+    "fp": 0,
+    "fn": 16,
+    "precision": 1.0,
+    "precision_wilson": [
+     0.9562667346678565,
+     0.9999999999999999
+    ],
+    "exhaustividad": 0.84,
+    "exhaustividad_wilson": [
+     0.7557955544110557,
+     0.8990479765052628
+    ],
+    "f1": 0.9130434782608696
+   }
+  ],
+  "tau": 0.5,
+  "prueba": {
+   "tau": 0.5,
+   "tp": 89,
+   "fp": 2,
+   "fn": 11,
+   "precision": 0.978021978021978,
+   "precision_wilson": [
+    0.9233668616945964,
+    0.9939521206928791
+   ],
+   "exhaustividad": 0.89,
+   "exhaustividad_wilson": [
+    0.8136853697209698,
+    0.9374586804477487
+   ],
+   "f1": 0.9319371727748691,
+   "pasa": true
+  },
+  "marcados_por_tipo_prueba": {
+   "pnj_actua": [
+    100,
+    89
+   ],
+   "compatible_captured": [
+    29,
+    1
+   ],
+   "compatible_dead": [
+    70,
+    1
+   ],
+   "compatible_missing": [
+    1,
+    0
+   ]
+  }
+ }
+}
