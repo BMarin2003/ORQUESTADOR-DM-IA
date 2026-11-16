@@ -222,3 +222,5 @@ Cada desviación se registra **antes** de ejecutar la medición que afecta, con 
 
 
 **Confirmación de horas (16/11/2026, 12:39 Lima): L. Mostacero.** Las horas de mis cinco entradas del 16/11/2026 (revisión del coautor, aprobación de D5, D20, conformidad con 5.7.4 y aclaración a D20) están en UTC, no en hora de Lima, por un error del asistente al obtener la hora. En hora de Lima son 11:24, 11:30, 11:35 y 11:39 (las dos últimas entradas). Confirmado con la fecha de modificación de los respaldos guardados antes de cada entrada. El texto de las entradas no se modifica. Confirmo también que participé en la reconciliación de G-Eval y firmé el acta del 16/11/2026, 10:11 (`geval/acta_reconciliacion_geval.md`).
+
+**Commit de respaldo (16/11/2026, 13:51 Lima): L. Mostacero.** Commit 5b14e1fcfc1927548f96708a16849d1488ee75d2, tag v5-pre-geval, subidos a origin/cierre-brechas-2026-10.
