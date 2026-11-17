@@ -224,3 +224,17 @@ Cada desviación se registra **antes** de ejecutar la medición que afecta, con 
 **Confirmación de horas (16/11/2026, 12:39 Lima): L. Mostacero.** Las horas de mis cinco entradas del 16/11/2026 (revisión del coautor, aprobación de D5, D20, conformidad con 5.7.4 y aclaración a D20) están en UTC, no en hora de Lima, por un error del asistente al obtener la hora. En hora de Lima son 11:24, 11:30, 11:35 y 11:39 (las dos últimas entradas). Confirmado con la fecha de modificación de los respaldos guardados antes de cada entrada. El texto de las entradas no se modifica. Confirmo también que participé en la reconciliación de G-Eval y firmé el acta del 16/11/2026, 10:11 (`geval/acta_reconciliacion_geval.md`).
 
 **Commit de respaldo (16/11/2026, 13:51 Lima): L. Mostacero.** Commit 5b14e1fcfc1927548f96708a16849d1488ee75d2, tag v5-pre-geval, subidos a origin/cierre-brechas-2026-10.
+
+**Purga del historial por privacidad (17/11/2026, 16:15 Lima): L. Mostacero.**
+- **Motivo:** dos archivos del repositorio relacionaban los códigos de los evaluadores con sus datos personales. No se reproduce aquí ningún nombre.
+- **Rutas purgadas (de todo el historial):** `datos/validacion_v2/entregables_documento/resumen_para_luis_2026-11-01.md`, `datos/validacion_v2/entregables_documento/correcciones_pendientes_final.md`, sus equivalentes en la ruta anterior `validacion_v2/entregables_documento/` y los archivos de bloqueo de Word (`~$*`). Se purgó con `git filter-repo --invert-paths` sobre un clon espejo y se subió con `git push --force --mirror` a `origin`. GitHub rechazó solo las referencias `refs/pull/*` (esperado).
+- **Copia privada:** los dos archivos se conservan fuera de Git en `datos/validacion_v2/privado_no_publicar/` (ruta ignorada).
+- **Comprobaciones del paso 5:** (1) `git log --all -- '*resumen_para_luis*' '*correcciones_pendientes_final*'`: vacío; (2) `git log --all -- '*~$*'`: vacío; ambas en el clon limpio y en la copia local alineada. (3) `git grep` con los nombres de los evaluadores: pendiente, a cargo de L. Mostacero en su terminal.
+- **Estado del repositorio al 17/11 16:10 Lima:** privado, 0 forks.
+- **Los hashes de commit cambiaron** (se reescribió el historial desde el primer commit afectado). Correspondencia de los citados en este registro y en los manifiestos:
+  - `5b14e1fcfc1927548f96708a16849d1488ee75d2` (commit de respaldo del 16/11 y del anclaje del 15/11) → `8931e6ed8e56ed05e2279b935f865d2f8dcbdc45`. El tag `v5-pre-geval` apunta ahora a este commit (objeto del tag: `a4f4a36107ac5518bd51befae41e463c404a96a5`).
+  - Punta de `cierre-brechas-2026-10`: `4f535e2c0f4c6aee59b29ab21d0e9e3215461aba` → `75224f32c53c22979022574dedde95df15ece205`.
+  - Punta de `main`: `b486fabbdc0256710e4b117cc654f128c0465943` → `a40c87405165ce28b8536529447995a42f4d8961`.
+  - El mapa completo (63 commits) está en el clon `orq-limpio.git/filter-repo/commit-map` (fuera del repositorio).
+- **Contenido de los archivos que siguen versionados:** no cambió. Solo se eliminaron las rutas purgadas; los hashes SHA-256 de los manifiestos y sellos OTS siguen siendo válidos para esos archivos.
+- **Pendiente:** rotar el manifiesto y correr `verificar_v5.py` (B. Marin), porque este registro cambió con esta nota; revisar los DOCX de la tesis (paso 9); solicitud a GitHub Support para borrar vistas en caché y referencias de PR (paso 8).
