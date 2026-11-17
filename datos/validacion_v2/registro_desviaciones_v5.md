@@ -238,3 +238,8 @@ Cada desviación se registra **antes** de ejecutar la medición que afecta, con 
   - El mapa completo (63 commits) está en el clon `orq-limpio.git/filter-repo/commit-map` (fuera del repositorio).
 - **Contenido de los archivos que siguen versionados:** no cambió. Solo se eliminaron las rutas purgadas; los hashes SHA-256 de los manifiestos y sellos OTS siguen siendo válidos para esos archivos.
 - **Pendiente:** rotar el manifiesto y correr `verificar_v5.py` (B. Marin), porque este registro cambió con esta nota; revisar los DOCX de la tesis (paso 9); solicitud a GitHub Support para borrar vistas en caché y referencias de PR (paso 8).
+
+**Complemento a la purga (17/11/2026, 16:40 Lima): L. Mostacero.**
+- **Comprobación 3 del paso 5 (parcial):** se buscaron en todo el historial (`git grep` sobre todas las revisiones) los nombres de pila que constan en los archivos privados, que son tres de los cinco evaluadores. No hay coincidencias en `datos/validacion_v2/` ni en `validacion_v2/`. Aparecen solo en las transcripciones y bitácoras de los pares 24 y 25 y en `docs/reportes/brechas/oe1_nombres.csv`, donde son nombres de PNJ. Faltan los nombres de los otros dos evaluadores, que no constan en esos archivos.
+- **Paso 9 (DOCX):** se buscaron esos mismos nombres dentro del contenido XML de los 10 archivos de Office distintos del historial y de los 14 que hay en disco (incluidos los ignorados). Sin coincidencias.
+- **`verificar_v5.py`:** las partes 1 y 2 (manifiesto y congelamientos) se ejecutaron sin fallos. La parte 3 (reproducción) no se pudo correr en este equipo porque falta `scipy`. El registro es de solo agregar y su prefijo sellado se conserva, así que esta nota y la anterior no invalidan el manifiesto del 16/11.
