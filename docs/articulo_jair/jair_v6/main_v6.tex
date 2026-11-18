@@ -69,8 +69,7 @@
 {\bf Conclusions:} With memory held constant, splitting the game master into specialized agents roughly triples cost without a demonstrable gain in longitudinal coherence or lexical quality, and the differences that appear track narration length. Reactive coherence in Spanish role-play currently lacks a deterministic instrument that survives perturbation validation; comparisons of narrative architectures should validate instruments for their language and genre before testing.
 \end{abstract}
 
-\received{\PEND{fecha}}
-\received[accepted]{\PEND{fecha}}
+% \received{} y \received[accepted]{} los completa la revista
 
 \maketitle
 
@@ -240,7 +239,7 @@ I11 responsiveness $\uparrow$ & 0.713 & 0.873 & $-0.154$ [$-0.175$, $-0.130$] & 
 \caption{Exploratory reactive measures ($n=27$ pairs). $r$ positive favors G1; $p$ one-sided exact Wilcoxon in favor of G1, or against G1 where marked $^{\dagger}$. I9's residual branch is in favor of G1; I10's is in favor of G1 and not significant. No length control was preregistered for I11.}\label{tab:expl}
 \end{table}
 
-The three measures disagree. By I9, G1 contradicted the source of the turn less often, and the difference survived the length residuals. By I10, G2's responses fit their context marginally better, but the difference vanished with length residuals. By I11, the real action was better distinguished from distractors in G2's responses in every pair, which would mean G2 answers the specific action more directly. Given that none of the instruments passed validation, we do not resolve this disagreement; we report it because it shows that the reactive conclusion would depend on which unvalidated instrument one chose.
+The three measures disagree. By I9, G1 contradicted the source of the turn less often; the difference survived the length residuals and the replacement of mDeBERTa by XLM-R-large, which flags more turns overall but keeps the direction (medians 0.221 vs.\ 0.436; HL $-0.211$ [$-0.261$, $-0.168$], $r=+0.90$). By I10, G2's responses fit their context marginally better, but the difference vanished with length residuals. By I11, the real action was better distinguished from distractors in G2's responses in every pair, which would mean G2 answers the specific action more directly. Given that none of the instruments passed validation, we do not resolve this disagreement; we report it because it shows that the reactive conclusion would depend on which unvalidated instrument one chose.
 
 % ===========================================================================
 \section{Discussion}\label{sec:discussion}
@@ -262,19 +261,19 @@ In 27 matched pairs of 1\,400-turn Spanish D\&D campaigns with model and memory 
 
 % ===========================================================================
 \section*{Data and Code Availability}\label{sec:repro}
-Code, prompts, scenario specifications, seeds, the 54 generated campaigns with their per-turn world state, instrument implementations, perturbation sets, the frozen plan and addendum, the deviations log, per-turn scores and analysis scripts are deposited at Zenodo (\url{https://doi.org/10.5281/zenodo.24324083}) and mirrored at \PEND{URL del repositorio público, tras la limpieza de privacidad}. A hash manifest lists the SHA-256 digest of every released file and is timestamped with OpenTimestamps \PEND{altura de bloque de Bitcoin}; a verifier script checks every digest and frozen file. Code is released under the MIT license and data under CC~BY~4.0 \PEND{confirmar licencias}.
+Code, prompts, scenario specifications, seeds, the 54 generated campaigns with their per-turn world state, instrument implementations, perturbation sets, the frozen plan and addendum, the deviations log, per-turn scores and analysis scripts are deposited at Zenodo (\url{https://doi.org/10.5281/zenodo.24324083}). A hash manifest lists the SHA-256 digest of every released file and is timestamped with OpenTimestamps, whose Bitcoin attestations are included in the deposit; a verifier script checks every digest and frozen file. Code is released under the MIT license and data under CC~BY~4.0.
 
 
 \begin{acks}
 This research received no external funding; all computing costs were borne equally by the first two authors.
 We thank the five game masters who reviewed samples of the corpus for the supporting checks reported in Appendix~\ref{app:validation}.
 
-\textbf{Author contributions (CRediT).} \PEND{PROPUESTA a confirmar por los autores:}
+\textbf{Author contributions (CRediT).}
 B.~Marin Yupanqui: Conceptualization, Methodology, Software, Investigation, Data curation, Formal analysis, Visualization, Writing -- original draft.
 L.~D.~Mostacero Cieza: Conceptualization, Methodology, Validation, Investigation, Formal analysis, Writing -- review \& editing.
 W.~Cueva Ch\'avez: Methodology, Supervision.
 
-\textbf{Use of AI tools.} AI assistants were used for code review, drafting and editing under the authors' direction. All research decisions, thresholds, analyses and interpretations are the authors', who take full responsibility for the content. AI tools are not authors. \PEND{confirmar redacción}
+\textbf{Declaration of generative AI use.} During the preparation of this work the authors used Claude (Anthropic) to assist with code review, data-processing scripts, drafting and language editing. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication. All research decisions, thresholds, analyses and interpretations are the authors'. The tool is not an author and is not cited as a source.
 \end{acks}
 
 \printbibliography
@@ -312,10 +311,10 @@ Does this paper make theoretical contributions? \textbf{[no]}
 Does this paper include computational experiments? \textbf{[yes]}
 \begin{enumerate}
     \item All source code required for conducting experiments is included in an online appendix or will be made publicly available upon publication of the paper. \textbf{[yes]} (Zenodo, doi:10.5281/zenodo.24324083)
-    \item The source code comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]} \PEND{licencia propuesta: MIT}
+    \item The source code comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]} (MIT)
     \item The source code comes with a license that allows free usage for research purposes in general. \textbf{[yes]}
-    \item Raw, unaggregated data from all experiments is included in an online appendix or will be made publicly available upon publication of the paper. \textbf{[partially]} \PEND{corpus, estado por turno, puntajes por turno: sí; respuestas humanas solo anonimizadas; consentimientos y correspondencia evaluador--código nunca}
-    \item The unaggregated data comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]} \PEND{licencia propuesta: CC BY 4.0}
+    \item Raw, unaggregated data from all experiments is included in an online appendix or will be made publicly available upon publication of the paper. \textbf{[partially]} (corpus, per-turn world state and per-turn scores: yes; human-rater responses only in anonymized form; signed consents and the rater--code mapping: never)
+    \item The unaggregated data comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]} (CC BY 4.0)
     \item The unaggregated data comes with a license that allows free usage for research purposes in general. \textbf{[yes]}
     \item If an algorithm depends on randomness, then the method used for generating random numbers and for setting seeds is described in a way sufficient to allow replication of results. \textbf{[yes]} (public seed rule: first 8 hex digits of SHA-256 of a labelled string; dice seeded by campaign, turn and skill)
     \item The execution environment for experiments, the computing infrastructure (hardware and software) used for running them, is described, including GPU/CPU makes and models; amount of memory (cache and RAM); make and version of operating system; names and versions of relevant software libraries and frameworks. \textbf{[yes]} (AMD Ryzen 7 7800X3D, 31 GB RAM, AMD Radeon RX 9070 XT 16 GB; Windows 11 Pro 10.0.26200; Python 3.14.6, PyTorch 2.15.0 (CPU), Transformers 5.22.1, NumPy 2.5.4, SciPy 1.18.1, ONNX Runtime DirectML 1.24.4, llama.cpp b12110, PostgreSQL 16.15; generation via DeepInfra, September 2026)

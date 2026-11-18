@@ -22,3 +22,6 @@ scripts/instrumentos/_cache/
 datos/externos/
 __MACOSX/
 .DS_Store
+# grabaciones de reuniones de tesis (privadas; purgadas del historial el 18/11/2026)
+audio/
+tesis/audio/

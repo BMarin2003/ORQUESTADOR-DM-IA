@@ -547,3 +547,22 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `d49ffeeee926ea140816cd3cb0344db046d30d74cd932dced0ca26ba4ed75005`) y su sello se archivan como `MANIFIESTO_v5_2026-11-17_1925.sha256` (+ `.ots`). Motivo: resultado de D29 (I9 con XLM-R), anclajes y artículo v6 con Figura 1. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+**Segunda purga del historial: grabaciones de reuniones (18/11/2026, 17:40 Lima): B. Marin.**
+- **Motivo:** las grabaciones y transcripciones de reuniones de tesis con el asesor no son material del estudio ni deben ser públicas. Decisión de B. Marin, 18/11/2026 17:26 Lima.
+- **Rutas purgadas de todo el historial** (`git filter-repo --invert-paths`, sobre la copia local de B. Marin): `audio/` y `tesis/audio/` (dos `.ogg` y sus `.txt`). Se agregaron a `.gitignore`. La copia privada está en `validacion_v2/privado_no_publicar/audio_reuniones_tesis/` (ignorada).
+- **Comprobación:** 0 commits con esas rutas. Ningún manifiesto ni congelamiento incluía esos archivos.
+- **Hashes nuevos:**
+  - tag `v5-pre-geval`: `8931e6e` → `6bc9842`;
+  - `main`: `a40c874` → `b71dc89`;
+  - `75224f3` → `0e3ba0e`;
+  - `3415669` → `e8f357c`;
+  - commit del 17/11 `bee3cfe` → `3ef299d`.
+  - El mapa completo está en `.git/filter-repo/commit-map`, en la copia de B. Marin.
+- **Licencias, decididas por los autores el 18/11/2026:** código MIT (`LICENSE`); datos y documentos CC BY 4.0 (`LICENSE-DATA.md`); el material de terceros conserva la suya.
+- **Artículo v6:** quedan cerrados los roles CRediT (W. Cueva: Methodology y Supervision), la declaración de uso de IA generativa (formato estándar de las revistas de alto impacto, con nombre de la herramienta) y las licencias. No queda ningún marcador pendiente.
+- **Pendiente:** *force push* de las dos ramas y del tag (B. Marin), solicitud de borrado de vistas en caché a GitHub Support que incluya estas rutas, y que L. Mostacero alinee su copia.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `efc631ffb5106b1fd5a02a97b5cbbd1a37811b734503ae15cd1c29a688a765ba`) y su sello se archivan como `MANIFIESTO_v5_2026-11-18_1740.sha256` (+ `.ots`). Motivo: purga de grabaciones, licencias y artículo v6 sin pendientes. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
