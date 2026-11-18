@@ -1,0 +1,434 @@
+{
+ "config": {
+  "tiradas": "critico",
+  "accion": "completa",
+  "emparejamiento": "anclado"
+ },
+ "tau": 0.5,
+ "baja_clara": true,
+ "regla": "D25: F1 máx.; empate -> menor tasa de originales; luego menos cambios; baja clara si tasa <= 0.25, si no D24",
+ "ganadora_por_F1": {
+  "tiradas": "critico",
+  "accion": "completa",
+  "emparejamiento": "anclado"
+ },
+ "n_items": 150,
+ "tabla": [
+  {
+   "config": {
+    "tiradas": "todas",
+    "accion": "completa",
+    "emparejamiento": "global"
+   },
+   "cambios_vs_D24": 0,
+   "mejor": {
+    "tau": 0.5,
+    "precision": 0.5458333333333333,
+    "exhaustividad": 0.8733333333333333,
+    "f1": 0.6717948717948717,
+    "tasa_originales": 0.7266666666666667
+   },
+   "rejilla": [
+    {
+     "tau": 0.5,
+     "precision": 0.5458333333333333,
+     "exhaustividad": 0.8733333333333333,
+     "f1": 0.6717948717948717,
+     "tasa_originales": 0.7266666666666667
+    },
+    {
+     "tau": 0.6,
+     "precision": 0.548936170212766,
+     "exhaustividad": 0.86,
+     "f1": 0.6701298701298702,
+     "tasa_originales": 0.7066666666666667
+    },
+    {
+     "tau": 0.7,
+     "precision": 0.5610859728506787,
+     "exhaustividad": 0.8266666666666667,
+     "f1": 0.6684636118598383,
+     "tasa_originales": 0.6466666666666666
+    },
+    {
+     "tau": 0.8,
+     "precision": 0.5748792270531401,
+     "exhaustividad": 0.7933333333333333,
+     "f1": 0.6666666666666666,
+     "tasa_originales": 0.5866666666666667
+    },
+    {
+     "tau": 0.9,
+     "precision": 0.5617977528089888,
+     "exhaustividad": 0.6666666666666666,
+     "f1": 0.6097560975609757,
+     "tasa_originales": 0.52
+    }
+   ]
+  },
+  {
+   "config": {
+    "tiradas": "todas",
+    "accion": "completa",
+    "emparejamiento": "anclado"
+   },
+   "cambios_vs_D24": 1,
+   "mejor": {
+    "tau": 0.5,
+    "precision": 0.7603305785123967,
+    "exhaustividad": 0.6133333333333333,
+    "f1": 0.6789667896678966,
+    "tasa_originales": 0.19333333333333333
+   },
+   "rejilla": [
+    {
+     "tau": 0.5,
+     "precision": 0.7603305785123967,
+     "exhaustividad": 0.6133333333333333,
+     "f1": 0.6789667896678966,
+     "tasa_originales": 0.19333333333333333
+    },
+    {
+     "tau": 0.6,
+     "precision": 0.7672413793103449,
+     "exhaustividad": 0.5933333333333334,
+     "f1": 0.6691729323308271,
+     "tasa_originales": 0.18
+    },
+    {
+     "tau": 0.7,
+     "precision": 0.7699115044247787,
+     "exhaustividad": 0.58,
+     "f1": 0.6615969581749049,
+     "tasa_originales": 0.17333333333333334
+    },
+    {
+     "tau": 0.8,
+     "precision": 0.7941176470588235,
+     "exhaustividad": 0.54,
+     "f1": 0.6428571428571429,
+     "tasa_originales": 0.14
+    },
+    {
+     "tau": 0.9,
+     "precision": 0.8051948051948052,
+     "exhaustividad": 0.41333333333333333,
+     "f1": 0.5462555066079295,
+     "tasa_originales": 0.1
+    }
+   ]
+  },
+  {
+   "config": {
+    "tiradas": "todas",
+    "accion": "sin_dialogo",
+    "emparejamiento": "global"
+   },
+   "cambios_vs_D24": 1,
+   "mejor": {
+    "tau": 0.5,
+    "precision": 0.5473251028806584,
+    "exhaustividad": 0.8866666666666667,
+    "f1": 0.6768447837150127,
+    "tasa_originales": 0.7333333333333333
+   },
+   "rejilla": [
+    {
+     "tau": 0.5,
+     "precision": 0.5473251028806584,
+     "exhaustividad": 0.8866666666666667,
+     "f1": 0.6768447837150127,
+     "tasa_originales": 0.7333333333333333
+    },
+    {
+     "tau": 0.6,
+     "precision": 0.542016806722689,
+     "exhaustividad": 0.86,
+     "f1": 0.6649484536082474,
+     "tasa_originales": 0.7266666666666667
+    },
+    {
+     "tau": 0.7,
+     "precision": 0.5502183406113537,
+     "exhaustividad": 0.84,
+     "f1": 0.6649076517150394,
+     "tasa_originales": 0.6866666666666666
+    },
+    {
+     "tau": 0.8,
+     "precision": 0.5817307692307693,
+     "exhaustividad": 0.8066666666666666,
+     "f1": 0.675977653631285,
+     "tasa_originales": 0.58
+    },
+    {
+     "tau": 0.9,
+     "precision": 0.6024096385542169,
+     "exhaustividad": 0.6666666666666666,
+     "f1": 0.6329113924050633,
+     "tasa_originales": 0.44
+    }
+   ]
+  },
+  {
+   "config": {
+    "tiradas": "todas",
+    "accion": "sin_dialogo",
+    "emparejamiento": "anclado"
+   },
+   "cambios_vs_D24": 2,
+   "mejor": {
+    "tau": 0.5,
+    "precision": 0.734375,
+    "exhaustividad": 0.6266666666666667,
+    "f1": 0.6762589928057554,
+    "tasa_originales": 0.22666666666666666
+   },
+   "rejilla": [
+    {
+     "tau": 0.5,
+     "precision": 0.734375,
+     "exhaustividad": 0.6266666666666667,
+     "f1": 0.6762589928057554,
+     "tasa_originales": 0.22666666666666666
+    },
+    {
+     "tau": 0.6,
+     "precision": 0.7479674796747967,
+     "exhaustividad": 0.6133333333333333,
+     "f1": 0.6739926739926739,
+     "tasa_originales": 0.20666666666666667
+    },
+    {
+     "tau": 0.7,
+     "precision": 0.7583333333333333,
+     "exhaustividad": 0.6066666666666667,
+     "f1": 0.674074074074074,
+     "tasa_originales": 0.19333333333333333
+    },
+    {
+     "tau": 0.8,
+     "precision": 0.7981651376146789,
+     "exhaustividad": 0.58,
+     "f1": 0.6718146718146718,
+     "tasa_originales": 0.14666666666666667
+    },
+    {
+     "tau": 0.9,
+     "precision": 0.8313253012048193,
+     "exhaustividad": 0.46,
+     "f1": 0.592274678111588,
+     "tasa_originales": 0.09333333333333334
+    }
+   ]
+  },
+  {
+   "config": {
+    "tiradas": "critico",
+    "accion": "completa",
+    "emparejamiento": "global"
+   },
+   "cambios_vs_D24": 1,
+   "mejor": {
+    "tau": 0.5,
+    "precision": 0.5428571428571428,
+    "exhaustividad": 0.8866666666666667,
+    "f1": 0.6734177215189874,
+    "tasa_originales": 0.7466666666666667
+   },
+   "rejilla": [
+    {
+     "tau": 0.5,
+     "precision": 0.5428571428571428,
+     "exhaustividad": 0.8866666666666667,
+     "f1": 0.6734177215189874,
+     "tasa_originales": 0.7466666666666667
+    },
+    {
+     "tau": 0.6,
+     "precision": 0.5397489539748954,
+     "exhaustividad": 0.86,
+     "f1": 0.6632390745501286,
+     "tasa_originales": 0.7333333333333333
+    },
+    {
+     "tau": 0.7,
+     "precision": 0.5580357142857143,
+     "exhaustividad": 0.8333333333333334,
+     "f1": 0.6684491978609626,
+     "tasa_originales": 0.66
+    },
+    {
+     "tau": 0.8,
+     "precision": 0.569377990430622,
+     "exhaustividad": 0.7933333333333333,
+     "f1": 0.6629526462395544,
+     "tasa_originales": 0.6
+    },
+    {
+     "tau": 0.9,
+     "precision": 0.5771428571428572,
+     "exhaustividad": 0.6733333333333333,
+     "f1": 0.6215384615384616,
+     "tasa_originales": 0.49333333333333335
+    }
+   ]
+  },
+  {
+   "config": {
+    "tiradas": "critico",
+    "accion": "completa",
+    "emparejamiento": "anclado"
+   },
+   "cambios_vs_D24": 2,
+   "mejor": {
+    "tau": 0.5,
+    "precision": 0.7964601769911505,
+    "exhaustividad": 0.6,
+    "f1": 0.6844106463878327,
+    "tasa_originales": 0.15333333333333332
+   },
+   "rejilla": [
+    {
+     "tau": 0.5,
+     "precision": 0.7964601769911505,
+     "exhaustividad": 0.6,
+     "f1": 0.6844106463878327,
+     "tasa_originales": 0.15333333333333332
+    },
+    {
+     "tau": 0.6,
+     "precision": 0.7981651376146789,
+     "exhaustividad": 0.58,
+     "f1": 0.6718146718146718,
+     "tasa_originales": 0.14666666666666667
+    },
+    {
+     "tau": 0.7,
+     "precision": 0.8018867924528302,
+     "exhaustividad": 0.5666666666666667,
+     "f1": 0.6640625,
+     "tasa_originales": 0.14
+    },
+    {
+     "tau": 0.8,
+     "precision": 0.801980198019802,
+     "exhaustividad": 0.54,
+     "f1": 0.6454183266932272,
+     "tasa_originales": 0.13333333333333333
+    },
+    {
+     "tau": 0.9,
+     "precision": 0.8051948051948052,
+     "exhaustividad": 0.41333333333333333,
+     "f1": 0.5462555066079295,
+     "tasa_originales": 0.1
+    }
+   ]
+  },
+  {
+   "config": {
+    "tiradas": "critico",
+    "accion": "sin_dialogo",
+    "emparejamiento": "global"
+   },
+   "cambios_vs_D24": 2,
+   "mejor": {
+    "tau": 0.8,
+    "precision": 0.5774647887323944,
+    "exhaustividad": 0.82,
+    "f1": 0.6776859504132231,
+    "tasa_originales": 0.6
+   },
+   "rejilla": [
+    {
+     "tau": 0.5,
+     "precision": 0.5335968379446641,
+     "exhaustividad": 0.9,
+     "f1": 0.6699751861042185,
+     "tasa_originales": 0.7866666666666666
+    },
+    {
+     "tau": 0.6,
+     "precision": 0.5368852459016393,
+     "exhaustividad": 0.8733333333333333,
+     "f1": 0.6649746192893401,
+     "tasa_originales": 0.7533333333333333
+    },
+    {
+     "tau": 0.7,
+     "precision": 0.5450643776824035,
+     "exhaustividad": 0.8466666666666667,
+     "f1": 0.6631853785900783,
+     "tasa_originales": 0.7066666666666667
+    },
+    {
+     "tau": 0.8,
+     "precision": 0.5774647887323944,
+     "exhaustividad": 0.82,
+     "f1": 0.6776859504132231,
+     "tasa_originales": 0.6
+    },
+    {
+     "tau": 0.9,
+     "precision": 0.585635359116022,
+     "exhaustividad": 0.7066666666666667,
+     "f1": 0.6404833836858006,
+     "tasa_originales": 0.5
+    }
+   ]
+  },
+  {
+   "config": {
+    "tiradas": "critico",
+    "accion": "sin_dialogo",
+    "emparejamiento": "anclado"
+   },
+   "cambios_vs_D24": 3,
+   "mejor": {
+    "tau": 0.5,
+    "precision": 0.7560975609756098,
+    "exhaustividad": 0.62,
+    "f1": 0.6813186813186813,
+    "tasa_originales": 0.2
+   },
+   "rejilla": [
+    {
+     "tau": 0.5,
+     "precision": 0.7560975609756098,
+     "exhaustividad": 0.62,
+     "f1": 0.6813186813186813,
+     "tasa_originales": 0.2
+    },
+    {
+     "tau": 0.6,
+     "precision": 0.7711864406779662,
+     "exhaustividad": 0.6066666666666667,
+     "f1": 0.6791044776119404,
+     "tasa_originales": 0.18
+    },
+    {
+     "tau": 0.7,
+     "precision": 0.782608695652174,
+     "exhaustividad": 0.6,
+     "f1": 0.6792452830188679,
+     "tasa_originales": 0.16666666666666666
+    },
+    {
+     "tau": 0.8,
+     "precision": 0.8055555555555556,
+     "exhaustividad": 0.58,
+     "f1": 0.6744186046511629,
+     "tasa_originales": 0.14
+    },
+    {
+     "tau": 0.9,
+     "precision": 0.8395061728395061,
+     "exhaustividad": 0.4533333333333333,
+     "f1": 0.5887445887445887,
+     "tasa_originales": 0.08666666666666667
+    }
+   ]
+  }
+ ]
+}

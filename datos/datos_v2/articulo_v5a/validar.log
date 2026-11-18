@@ -1,0 +1,6 @@
+I9 T1 {'n': 100, 'esperado': 'sube', 'media_original': 0.2761217835074058, 'media_perturbada': 0.3157918571966002, 'delta_cliff': 0.0352, 'p': 0.003958982779295184, 'auroc': 0.5176}
+I9 E2 {'n': 100, 'esperado': 'sube', 'media_original': 0.17263566874782554, 'media_perturbada': 0.9226217080652713, 'delta_cliff': 0.892, 'p': 1.262177448353619e-29, 'auroc': 0.946}
+I9 C1 {'n': 100, 'esperado': 'sube', 'media_original': 0.21670422971714287, 'media_perturbada': 0.6434825525432825, 'delta_cliff': 0.5505, 'p': 8.673617379884035e-19, 'auroc': 0.77525}
+I9 N1 {'n': 100, 'esperado': 'igual', 'media_original': 0.20899542895087506, 'media_perturbada': 0.21594304342230317, 'delta_cliff': 0.0056, 'pasa': True}
+I9 N2 {'n': 100, 'esperado': 'igual', 'media_original': 0.19750619756290688, 'media_perturbada': 0.19817125844070688, 'delta_cliff': 0.0003, 'pasa': True}
+I10 X1 {'n': 100, 'esperado': 'baja', 'media_original': 1.0946905195713044, 'media_perturbada': 1.0157919734343885, 'delta_cliff': -0.6616, 'p': 1.8312145087996284e-14, 'auroc': 0.8308}

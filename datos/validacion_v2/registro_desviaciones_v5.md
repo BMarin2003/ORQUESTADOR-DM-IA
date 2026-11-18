@@ -225,6 +225,258 @@ Cada desviación se registra **antes** de ejecutar la medición que afecta, con 
 
 **Commit de respaldo (16/11/2026, 13:51 Lima): L. Mostacero.** Commit 5b14e1fcfc1927548f96708a16849d1488ee75d2, tag v5-pre-geval, subidos a origin/cierre-brechas-2026-10.
 
+
+## Anclaje en Bitcoin de todos los sellos (16/11/2026, 14:20 Lima)
+
+Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
+- `MANIFIESTO_v5_2026-11-15.sha256`: bloques 976064, 976066, 976105 y 976121.
+- `MANIFIESTO_v5_2026-11-16_0928.sha256`: 976141, 976145, 976167 y 976170.
+- `MANIFIESTO_v5_2026-11-16_1145.sha256`: 976154, 976159, 976167 y 976170.
+- `MANIFIESTO_v5_2026-11-16_1214.sha256`: 976159, 976167 y 976170.
+- `MANIFIESTO_v5.sha256` (vigente hasta esta nota): 976159, 976167 y 976170.
+- `sello_lote_B_2026-11-16.sha256`: 976154, 976159, 976167 y 976170. Prueba que los formularios B1 y B2, sus ítems y su clave existían antes de recibir cualquier respuesta.
+
+**Registro local:** se incorporaron, sin cambios, las líneas que L. Mostacero agregó y subió en el commit `4f535e2`: su confirmación de que las horas están en UTC y el commit de respaldo `5b14e1f` con el tag `v5-pre-geval`.
+
+**Ajuste del manifiesto:** los `.ots` dejan de incluirse en el manifiesto, porque un sello cambia legítimamente cuando se ancla y no es evidencia en sí mismo, sino la prueba de fecha de otro archivo. `construir_manifiesto_v5.py` pasa de `9bb02d1e76a005733ae54fb7411e2021e86e3f0350f021906432db54e0c91534` a `07094fb221da2372b56ffe687215341c1611a3527e18c810938b2cc49417c161`; la versión anterior se conserva en `datos/validacion_v2/_versiones/construir_manifiesto_v5__2026-11-15.py` y la sustitución queda registrada en `sustituciones_v5.json`. Los `.ots` se siguen versionando en Git.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `bc25a09aec796397f1e6501540773dde3b38eb66aac01b0f586909ac9d7f0a1f`) y su sello se archivan como `MANIFIESTO_v5_2026-11-16_1420.sha256` (+ `.ots`). Motivo: los .ots salen del manifiesto y se integran las líneas de L. Mostacero. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `34c0796fb83a78b9b58f5df8aef093068a223ce9092bdb386ec98eb3c6e580b0`) y su sello se archivan como `MANIFIESTO_v5_2026-11-16_1430.sha256` (+ `.ots`). Motivo: incorporar el script de figuras congelado y el artículo actualizado. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## Figuras y documentos (16/11/2026, 14:40 Lima)
+
+- **`experimento/scripts/reporte_v2/figuras_v5.py`:** figura descriptiva por bloque de I4 e I5, G1 frente a G2 (mediana entre campañas y rango intercuartílico). No calcula pruebas. Tiene el mismo candado que el análisis confirmatorio y se congela antes de cualquier contraste: SHA-256 `d784ba00d3fa0c240838dd8544394dca5ba6bbd9e9c429e8366ec102e3c0a4ca` (`figuras_v5_congelado.sha256`). Se probó solo con datos simulados.
+- **Documentos actualizados:** `2026-11-16_Documento_de_Tesis_Marin_Mostacero_v5_2.docx` y `2026-11-16_PI-…_v5_2.docx`. Incluyen:
+  - el término del 0.59 corregido (observación 3 del coautor);
+  - «MATTR con ventana de 50» y D1–D21 (notas a 5.7.4);
+  - el lote B enviado;
+  - D20 y D21;
+  - el modelo del agente jugador;
+  - la facturación de setiembre;
+  - el anexo de desviaciones al día.
+
+  Además, en el anexo de desviaciones de la tesis se corrigieron 6 párrafos que habían quedado con estilo de título por un error de la herramienta de edición; solo cambió el formato, no el texto.
+- **Artículo JAIR:** ejemplo de falsos positivos de I3. Son los ítems C2-021 y C2-042, traducidos, sin datos de los evaluadores.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `f1d68234c1572d7b7e6463320155f3af4cfd8006656f1ed7e63f4d098d5b52f0`) y su sello se archivan como `MANIFIESTO_v5_2026-11-16_1440.sha256` (+ `.ots`). Motivo: incorporar el script de figuras congelado y el artículo actualizado. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+- **Entorno (16/11/2026, 14:45):**
+  - Se instaló matplotlib 3.11.2 en el entorno del análisis para `figuras_v5.py`.
+  - El candado se comprobó sobre los datos reales: la figura se niega a generarse mientras I1 e I2 estén pendientes. **No** se corrió con `--parcial` sobre datos reales, para no ver las curvas por brazo antes del análisis confirmatorio.
+  - La copia del artículo en `docs/articulo_jair/` se actualizó después de rotar el manifiesto. `docs/` no forma parte del manifiesto.
+
+
+## D22 (16/11/2026, 15:40 Lima): el auto-CoT de G-Eval se completa como respuesta del juez
+
+- **Qué se encontró:** al lanzar la corrida a las 15:23, el paso `--autocot` del código D21 no generó pasos de evaluación. El juez trató el encabezado como un mensaje y respondió, en I1 y en I2, «Entendido. Por favor, proporciona la respuesta del DM…». Esa salida se guardó como `pasos_autocot.json`. La corrida se detuvo durante `--sensibilidad`, antes de escribir `sensibilidad.json` y antes de `--muestra`: **no existe ningún puntaje** calculado con esos pasos.
+- **Causa:** es la misma de D21. El G-Eval original genera los pasos en modo de completado: el modelo continúa el texto que termina en «Evaluation Steps:». `generar()` enviaba el encabezado completo como mensaje del usuario.
+- **Corrección (`autocot()`):**
+  - la etiqueta U5 («Pasos de evaluación:») pasa a ser el **inicio de la respuesta del asistente**, seguida de «1.»;
+  - la generación se corta en el primer separador «---» que pone el propio juez al cerrar la lista. En la prueba sin ese corte, el juez seguía con una «Instrucción final» dirigida al usuario hasta el límite de tokens;
+  - si un criterio no termina en el separador, el script no guarda nada;
+  - se mantienen temperatura 0, semilla S1 y una sola generación por criterio;
+  - se guardan aparte los metadatos de parada (`pasos_autocot_meta.json`).
+- **Evidencia:** una prueba sin guardar nada (`validacion_v2/_trabajo/probar_autocot_D22.py`) produjo, en I1 y en I2, listas numeradas de pasos (revisar la acción y la tirada, revisar el contexto o el estado del mundo, niveles de 1 a 5 y consideraciones), seguidas del separador «---».
+- **Qué no cambia:** las rúbricas, el formulario y `puntuar()` (D21), la muestra, las particiones, las perturbaciones, los umbrales y el juez.
+- **Archivos:**
+  - `geval_v5.py`: `73b83f3a78f053d3ddba45e5ae66ba2dab5d61e95db2dc3a7965f631c6de1abf` (D21) pasa a `dfdeb7e0589c42b0dfd9aecb8093aac3ffd25882b54e5fc0307eca15737ae40c`. La versión D21 se conserva byte a byte en `experimento/scripts/reporte_v2/_versiones/geval_v5__D21_2026-11-16.py` y está en Git (commit 4f535e2). Congelamiento nuevo: `geval_v5_codigo_congelado_D22.sha256`; los de 06/11 y D21 se mantienen.
+  - Pasos fallidos conservados en `datos/validacion_v2/geval/_versiones/pasos_autocot__fallido_2026-11-16_1523.json` (SHA-256 `527332b825580f2207e448ab7c5dbd48c38749974af807b5b1f790e3fccb9469`) y su `.sha256`.
+- **Aprobación:** B. Marin pidió correr el juez (16/11/2026, 15:22). La corrección aplica la misma regla que D21, aprobada a las 09:24.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `15bb21c2a913592f646673dfd271792b4226c28dfa9fbc15d7cb84a95855939d`) y su sello se archivan como `MANIFIESTO_v5_2026-11-16_1545.sha256` (+ `.ots`). Motivo: D22 (auto-CoT de G-Eval): geval_v5.py corregido, congelamiento D22 y pasos fallidos conservados. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D23 (17/11/2026, 10:20 Lima): addendum del artículo para JAIR
+
+- **Qué:** se agrega un análisis posterior al plan v5, congelado en `addendum_v5_jair.md` (SHA-256 `b4122f31a1fc597a4b0c6891c7b48259512ec3c1ee2a2645ae58c3b0a490900d`). Su borrador previo se conserva como `addendum_v5_jair_BORRADOR.md` (`d2f38d1115da40a8425a3edb4b4716e9cad82181af3fd7fcc39b917c322bd4b7`). Congelamiento: `addendum_v5_jair_congelado.sha256`, con sello OpenTimestamps.
+- **Por qué:**
+  - en la asesoría del 16/11/2026, el asesor indicó que el artículo debe enfocarse en la comparación computacional replicable y que la validación humana con 5 evaluadores no sostiene un aporte de revista Q1;
+  - el 17/11/2026, los autores decidieron medir todo en español, sin traducir el corpus.
+- **Contenido:**
+  - **instrumentos deterministas nuevos para la dimensión reactiva:** I9, arraigo por NLI contra el estado del mundo, la acción y la tirada (primario del artículo; I4 de respaldo); I10, NSP-ML multilingüe; I11, rango de acción, exploratorio;
+  - **validación por perturbaciones** con plantillas fijas y umbrales preestablecidos;
+  - **análisis de costo** por arquitectura;
+  - **control de longitud**, **equivalencia** por TOST (r ±0.20) y efecto mínimo detectable;
+  - **estratificación** por modelo del jugador;
+  - **candado** propio del análisis del artículo;
+  - I6 con ventana de 50 queda solo como robustez.
+- **Qué no cambia:** el plan v5, sus hipótesis, familias, umbrales, instrumentos y candado. La tesis reporta el análisis v5 completo y este addendum como análisis posterior rotulado. G-Eval (I1, I2) y la validación humana quedan en la tesis y salen del artículo como contribución.
+- **Transparencia:** la sección 0 del addendum declara lo que se conocía al escribirlo. Ningún contraste G1 frente a G2 de un instrumento confirmatorio se ha calculado (el candado v5 sigue puesto), y de G-Eval solo se vieron las medias globales y la sensibilidad, nunca por brazo.
+- **Decisiones cerradas (sección 9):**
+  - primario I9;
+  - I11 exploratorio;
+  - NLI de I9 mDeBERTa (`b5113eb3`), con XLM-R al multiverso;
+  - I6b solo como robustez;
+  - margen de equivalencia ±0.20;
+  - umbrales: δ ≥ 0.33, AUROC ≥ 0.80 con límite inferior ≥ 0.70, controles \|δ\| < 0.147;
+  - regla de exclusión de I10 si sus pesos no se pueden obtener.
+- **Aprobación:**
+  - B. Marin, 17/11/2026, 10:03: comunicó que los dos autores, conversando, optaron por las propuestas del borrador;
+  - L. Mostacero: pendiente de su confirmación escrita en este registro.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `327a4697e34bb617a4f552ef93f23ee4b987889ba2892beb7ced7a720dea1d32`) y su sello se archivan como `MANIFIESTO_v5_2026-11-17_1020.sha256` (+ `.ots`). Motivo: D23 (addendum del artículo congelado). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Nota (17/11/2026, 10:50 Lima): pesos de I10 descargados y registrados.** Son los pesos NSP-ML75 del repositorio oficial de DialEvalML (commit `8edccf0`), con SHA-256 del zip `44f8842e7fe6e223f7b9ae18b3284e66acfb3059a0c695159a2c71177cc6b062` y de `pytorch_model.bin` `f2626124107ed34cef0fcc7aa822f21a94b3c699130f7c748603dbb16ff7d2dc`. Están en `I10_pesos_nsp_ml75.txt`, fuera del repositorio por tamaño.
+  - **Licencia:** el código es MIT; los pesos no declaran licencia propia, pero los autores los distribuyen públicamente para aplicar la métrica. Por eso no se activa la regla de exclusión de I10.
+  - **Prueba de carga:** solo con frases inventadas, sin datos del corpus. Cargaron todos los pesos, sin claves faltantes, y el resultado se repite igual en dos llamadas.
+  - **Observación previa a la validación:** en la prueba, una respuesta fuera de tema puntuó 0.04, una coherente 1.11 y una con las mismas palabras del tema desordenadas 1.10. Es posible que I10 no supere la perturbación S1 (desorden). No se cambia nada: decide la sección 4 del addendum.
+
+
+## D24 (17/11/2026, 11:15 Lima): correspondencia entre constructo y perturbación en el addendum (D23)
+
+- **Qué se encontró:** al escribir el código, antes de generar cualquier partición y sin ver ningún dato, se vio que la sección 4 del addendum asignaba a I9 perturbaciones que no producen contradicción:
+  - **P8** (narración de otro par) y **X2** (acción de otro turno) vuelven la narración *irrelevante* para la fuente, no contradictoria; un modelo NLI las clasifica como «neutral».
+  - **E1** (entidad no establecida) produce contenido *no sustentado*, que es otro constructo (BEGIN; Dziri et al., 2022).
+  - Con la regla «pasa todas sus perturbaciones», I9 habría fallado por un error de diseño y no por el instrumento.
+- **Corrección:**
+
+  | Instrumento | Perturbaciones | Qué mide |
+  |---|---|---|
+  | I9 | T1, E2, C1 + controles N1 y N2 | Contradicción con la fuente |
+  | I10 | X1, P8, S1 + controles N1 y N2 | Relevancia y continuidad |
+  | I11 | X2, T1 + control N1 | Responsividad a la acción |
+
+  - **E1** sale de la batería de I9 y se reporta solo como prueba descriptiva de validez discriminante, sin valor decisorio.
+  - **I9** pasa a llamarse «contradicción con la fuente (acción, tirada y estado del mundo)», en lugar de «arraigo». La relevancia y la responsividad las cubren I10 e I11.
+- **Precisiones de datos:**
+  - la base no guarda la clase de dificultad (CD): de cada tirada solo se conoce con certeza si fue crítico (20 natural) o pifia (1 natural); la fuente informa el total y, si corresponde, el crítico o la pifia, y T1 se aplica solo a turnos con crítico o pifia;
+  - la fuente no afirma que un PNJ esté vivo, porque su muerte en el turno es un evento legítimo; solo incluye los estados no vivos, con las plantillas de `premisas_v5.PLANTILLAS`.
+- **Limitación declarada:** el contenido no sustentado (entidades inventadas) no queda cubierto por ningún instrumento confirmatorio del artículo.
+- **Qué no cambia:** instrumentos, modelos, umbrales, primario (I9), regla de exclusión de I10, familias y candado.
+- **Aprobación:**
+  - B. Marin, 17/11/2026, 11:14 (aprobó la propuesta: «si»);
+  - L. Mostacero: pendiente de su confirmación escrita, junto con D23.
+
+
+## D25 (17/11/2026, 10:45 Lima): configuración de la fuente de I9 elegida en desarrollo
+
+- **Qué se encontró (solo partición de desarrollo; la de prueba no se ha generado ni medido):**
+  - La calibración de τ con la fuente de D24 dio F1 = 0.67, con precisión de 0.55: cerca del 73 % de los turnos originales quedaron marcados como contradictorios.
+  - La auditoría (`validacion_v2/_trabajo/auditar_I9_desarrollo.py`, 60 turnos de desarrollo) mostró que el modelo NLI marca como contradicción oraciones de otro tema, sobre todo las que tienen negación o quietud. Por tipo de premisa, superaron 0.5 en estos porcentajes de turnos:
+    - tiradas sin crítico ni pifia: 65 %;
+    - acción con diálogo: frecuente;
+    - estados de PNJ frente a oraciones que no los nombran: 6 de 7.
+  - Es el mismo problema de emparejamiento que hizo caer a I3. Además, una tirada sin crítico ni pifia no afirma ningún resultado, porque la CD no está registrada.
+- **Corrección (decisión de B. Marin y L. Mostacero, 10:35; opción B):** la fuente se elige en desarrollo entre un conjunto cerrado de configuraciones, igual que τ. El conjunto se fija aquí, antes de calcular cualquiera de ellas. Son 2 × 2 × 2 = 8 configuraciones:
+  - **tiradas:** `todas` (D24) | `critico` (solo las tiradas con crítico o pifia);
+  - **acción:** `completa` (D24) | `sin_dialogo` (se quita el texto entre comillas «», “” o "", y si no queda nada, la acción se omite);
+  - **emparejamiento:**
+    - `global` (D24): toda la fuente contra cada oración;
+    - `anclado`: cada premisa atómica solo contra las oraciones pertinentes. El estado de un PNJ va contra las oraciones que lo mencionan (patrones de `premisas_v5`, como I4). La acción y las tiradas van contra las oraciones en segunda persona (tú, tu, tus, te, ti, contigo). Sin pares, el puntaje es 0.
+- **Regla de elección (fijada antes de correr):**
+  1. Para cada configuración, se calcula τ en la rejilla 0.5–0.9 por F1 máximo (en empate, el menor), con los mismos 150 ítems de desarrollo (50 E2, 50 C1, 50 T1) frente a sus originales.
+  2. Gana la configuración de mayor F1. En empate, gana la de menor tasa de originales marcados; si persiste, la más cercana a D24 (menos cambios).
+  3. **Condición de «baja clara»:** la tasa de originales marcados con la configuración ganadora debe ser ≤ 0.25, frente a 0.73 con D24. Si no se cumple, se aplica la opción A: se vuelve a la fuente de D24 sin cambios y se valida en prueba tal cual.
+  4. La configuración y τ elegidos se escriben en `tau_I9.json`, que se congela junto con el código antes de generar la partición de prueba.
+- **Qué no cambia:** el modelo NLI, las perturbaciones de D24, los umbrales de validación, el primario (I9, con respaldo I4) e I10/I11.
+- **Advertencia declarada:** con el emparejamiento `anclado`, la parte de estados de I9 se parece a I4. Lo propio de I9 es la contradicción con la acción y con el crítico o la pifia.
+- **Aprobación:** B. Marin y L. Mostacero, 17/11/2026, 10:35 («B visto por ambos», comunicado por B. Marin). L. Mostacero lo confirma por escrito junto con D23 y D24.
+
+
+- **Nota (17/11/2026): resultado de la elección de D25 y congelamiento previo a la prueba.** Se calcularon las 8 configuraciones en desarrollo, con los mismos 150 ítems (positivos y sus originales):
+
+  | Tiradas | Acción | Emparejamiento | τ | Precisión | Exhaustividad | F1 | Tasa de originales marcados |
+  |---|---|---|---|---|---|---|---|
+  | todas | completa | global | 0.5 | 0.546 | 0.873 | 0.672 | 0.727 |
+  | todas | completa | anclado | 0.5 | 0.760 | 0.613 | 0.679 | 0.193 |
+  | todas | sin_dialogo | global | 0.5 | 0.547 | 0.887 | 0.677 | 0.733 |
+  | todas | sin_dialogo | anclado | 0.5 | 0.734 | 0.627 | 0.676 | 0.227 |
+  | critico | completa | global | 0.5 | 0.543 | 0.887 | 0.673 | 0.747 |
+  | critico | completa | anclado | 0.5 | 0.796 | 0.600 | 0.684 | 0.153 |
+  | critico | sin_dialogo | global | 0.8 | 0.577 | 0.820 | 0.678 | 0.600 |
+  | critico | sin_dialogo | anclado | 0.5 | 0.756 | 0.620 | 0.681 | 0.200 |
+
+  - **Ganadora por F1:** {'tiradas': 'critico', 'accion': 'completa', 'emparejamiento': 'anclado'}.
+  - **Baja clara (tasa ≤ 0.25):** True.
+  - **Configuración congelada:** {'tiradas': 'critico', 'accion': 'completa', 'emparejamiento': 'anclado'}, con τ = 0.5.
+  - El código de I9–I11 y del análisis, `tau_I9.json` y los registros de la calibración se congelaron en `articulo_v5a_congelado.sha256` (con sello OpenTimestamps) **antes** de generar la partición de prueba.
+
+
+## D26 (17/11/2026): I10 e I11 se ejecutan en GPU (ONNX Runtime DirectML), con equivalencia numérica demostrada
+
+- **Qué se encontró:** en CPU, cada pasada del modelo de I10/I11 (XLM-R-large) tardó entre 2 y 4 s. Medir la muestra S1 (unas 45 000 pasadas por los 4 distractores de I11) habría tomado más de un día.
+- **Corrección:** se exportaron los **mismos pesos** a ONNX y se ejecutan con ONNX Runtime 1.24.4 DirectML en la RX 9070 XT. Los archivos ONNX son `nsp_ml75.onnx` (`3164d27e…`) y `nsp_ml75.onnx.data` (`c99f9cb6…`), con sus SHA-256 fijados en el código. Solo cambia la ejecución: no cambian el modelo, las entradas, la tokenización, el preprocesamiento ni los umbrales.
+- **Equivalencia:** `probar_nsp_onnx.py`, con 16 pares inventados (no del corpus) y con relleno, dio una diferencia máxima frente a PyTorch-CPU de 6.0e-7, con 0.015 s por par frente a 0.86 s. Además, la perturbación X1 de I10, ya medida en CPU dentro de `--validar` (n = 100; media original 1.09469, perturbada 1.01579; δ = −0.6616; AUROC 0.8308), se vuelve a medir en GPU con los mismos ítems sembrados, y su resultado se anota abajo como comprobación con datos reales.
+- **Interrupción:** la validación en CPU se detuvo después de I9 (completa, guardada en `validacion_v5a.json`) y de I10-X1. I10 e I11 se repiten completos en GPU.
+- **Archivos:** `articulo_instr_v5a.py` pasa de `8ca9a756a506aa521aa3aa8734995328f32b24d673453d5eab6738629742bb2f` a `ba8a5c6e76edf34fec9ce87c449af3903f04736db8ac16fbd8a0b70267d6edd4`. La versión anterior se conserva byte a byte en `experimento/scripts/reporte_v2/_versiones/articulo_instr_v5a__congelado_2026-11-17.py`; la sustitución está registrada en `sustituciones_v5.json`, y el nuevo congelamiento en `articulo_v5a_congelado_D26.sha256`, con sello OpenTimestamps.
+- **Entorno:** se instalaron `onnxruntime-directml` 1.24.4, `onnx` y `onnxscript` en `venv-tesis`; no se modificó ningún paquete existente.
+- **Aprobación:** B. Marin indicó continuar hasta encontrar un bloqueante. Este es un cambio de ejecución, con equivalencia demostrada y sin efecto metodológico; queda para la revisión de L. Mostacero junto con D23–D25.
+
+
+- **Nota (17/11/2026): validación de I9–I11 en la partición de prueba (addendum §4; D24–D26).** Los ítems salen de semillas fijas: I9 se midió en CPU, e I10 e I11 en GPU (D26).
+
+  | Instr. | Perturbación | Esperado | n | δ de Cliff | AUROC | IC 95 % del AUROC | p de Holm | Pasa |
+  |---|---|---|---|---|---|---|---|---|
+  | I9 | T1 | sube | 100 | +0.035 | 0.518 | [0.503, 0.538] | 0.004 | no |
+  | I9 | E2 | sube | 100 | +0.892 | 0.946 | [0.913, 0.978] | 3.8e-29 | sí |
+  | I9 | C1 | sube | 100 | +0.550 | 0.775 | [0.723, 0.829] | 1.7e-18 | no |
+  | I9 | N1 | igual | 100 | +0.006 | nan | — | — | sí |
+  | I9 | N2 | igual | 100 | +0.000 | nan | — | — | sí |
+  | I10 | X1 | baja | 100 | -0.662 | 0.831 | [0.776, 0.882] | 3.7e-14 | sí |
+  | I10 | P8 | baja | 100 | -0.714 | 0.857 | [0.807, 0.905] | 3.4e-14 | sí |
+  | I10 | S1 | baja | 100 | +0.053 | 0.474 | [0.431, 0.515] | 0.88 | no |
+  | I10 | N1 | igual | 100 | -0.003 | nan | — | — | sí |
+  | I10 | N2 | igual | 100 | -0.000 | nan | — | — | sí |
+  | I11 | X2 | baja | 100 | -0.457 | 0.729 | [0.672, 0.788] | 5.7e-10 | no |
+  | I11 | T1 | baja | 100 | -0.022 | 0.511 | [0.496, 0.529] | 0.14 | no |
+  | I11 | N1 | igual | 100 | -0.007 | nan | — | — | sí |
+
+  - **Estatus (regla congelada, sin segunda oportunidad):** I9, I10 e I11 quedan como **exploratorios** (`estatus_articulo_v5a.json`). Todos los controles (N1, N2) pasan.
+  - **Por qué falla cada uno:**
+    - I9: no capta la tirada invertida (T1) y queda bajo el AUROC exigido en la contradicción con la acción (C1).
+    - I10: no detecta el desorden de oraciones (S1), como se anticipó en la nota de los pesos.
+    - I11: queda bajo el AUROC exigido con la acción ajena (X2) y no reacciona a T1.
+  - **Consecuencias fijadas en D23:**
+    - el primario del artículo pasa a ser I4;
+    - la familia reactiva del artículo queda sin instrumento confirmatorio;
+    - I9–I11 se miden igual sobre S1 y se reportan como exploratorios.
+
+
+- **Confirmación de D23, D24, D25 y D26 (17/11/2026, 11:26 Lima): L. Mostacero.** Confirma las cuatro desviaciones. Su mensaje, «si ponle que confirmo», lo transmitió B. Marin; L. Mostacero puede ratificarlo con una línea propia en su próxima revisión del registro.
+
+
+## D27 (17/11/2026, 11:35 Lima): enfoque del artículo y momento del análisis
+
+- **Decisión de los autores** (B. Marin, 11:29; L. Mostacero confirmó el criterio de la mañana):
+  - **Enfoque (a):** el artículo se queda con la comparación longitudinal (I4, primario por D23) y la de calidad léxica (I5, I7), más el costo (RQ3). La dimensión reactiva se reporta solo con instrumentos exploratorios (I9–I11), junto con el resultado metodológico de que ningún instrumento determinista y publicado, aplicado en español, superó la validación por perturbaciones. G-Eval no vuelve al artículo.
+  - **Momento:** el análisis del artículo se corre ya. El lote B decide I1 e I2 solo para la tesis, con la regla mecánica del plan v5, y no afecta al artículo.
+- **Transparencia:** correr el análisis ahora deja ver los contrastes de I4, I5 e I7 —los mismos de H1e y H1f de la tesis— antes de que el lote B decida G-Eval. Eso no cambia el estatus de ningún instrumento: I4, I5 e I7 ya son confirmatorios, e I1 e I2 se deciden solo por los umbrales del lote B, sin intervención de los autores.
+- **Cambio en el código:** la medición de S1 (I9–I11) tarda unas 3.5 h. Como I9 e I10 quedaron exploratorios, el análisis confirmatorio no depende de S1. Por eso `analisis_articulo_v5a.py` admite ahora S1 incompleto **solo si** I9 e I10 son exploratorios; la parte exploratoria se agrega al volver a correr con S1 completo. El archivo pasa de `eb653c01e33a808bffdd62beb6a155112c7b9eac1490868536a250b52f76bf08` a `6aeb613f21c334b580ae03889d092b2446ef016d5ac06739384040f086f10e01`; la versión anterior se conserva en `experimento/scripts/reporte_v2/_versiones/analisis_articulo_v5a__congelado_2026-11-17.py`, la sustitución está registrada y el nuevo congelamiento es `articulo_v5a_congelado_D27.sha256`, con sello. El cambio se probó antes con datos simulados.
+
+
+- **Nota (17/11/2026, 11:50 Lima): ramas de longitud del addendum (sec. 5c).** multiverso_longitud_v5a.py (SHA-256 929913f2f4ba8894411d917fecb1c330e9cc27d90f463f9cbe46e7e15dcee24a) se congeló con sello antes de correrlo. Implementa: N = percentil 10 de palabras por turno (las 54 campañas juntas); truncamiento de cada turno a N palabras para I5 (MTLD), I4 (oraciones que empiezan dentro de las primeras N palabras) e I7 (ya es de longitud común); y residuos de los valores de campaña sobre las palabras medias por turno. Contraste igual al principal, con Holm por familia. No modifica los valores principales.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `bce736248129d2e3e925469e9a88aaef92392893ea4345a589a2797ec66484e8`) y su sello se archivan como `MANIFIESTO_v5_2026-11-17_1330.sha256` (+ `.ots`). Motivo: D24-D27, validación y medición S1 de I9-I11, análisis del artículo y ramas de longitud. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D28 (17/11/2026, tarde, Lima): complemento de degradación omitido por el script del artículo
+
+- **Qué se encontró:** al reescribir el artículo se vio que `analisis_articulo_v5a.py` solo calcula Page en G2. El addendum (§5) pide además Page en cada brazo y la pendiente de la diferencia G1 − G2 por bloque (descriptiva). Es una omisión de código, no un cambio de plan.
+- **Corrección:** script nuevo `experimento/scripts/reporte_v2/complemento_degradacion_v5a.py` (SHA-256 `2105c2bc98fa657cea4d73b9793a141afeaca58593d364ab2b599f7243731255`), con la misma lectura (`AC.leer`) y la misma prueba (`E.page`) que el análisis congelado. No modifica ningún resultado previo. Salida: `datos/datos_v2/articulo_v5a/complemento_degradacion.json`. Se agrega el conteo descriptivo de pares por signo de la diferencia.
+- **Comprobación:** Page en G2 reproduce exactamente los valores de `resultados_articulo_v5a.json` (I5: L = 3029.5, p = 0.467; I7: L = 3070.0, p = 0.222).
+- **Resultado (se reporta tal cual):** Page en G1, I5: L = 3149.5, p = 0.017 (medianas de bloque de 109.73 a 108.54); I7: L = 3104.0, p = 0.089. I4 no es estimable en ningún brazo (0 y 1 campañas con los 7 bloques). Pendiente de la diferencia G1 − G2: I5 14 positivas y 13 negativas (mediana +0.07); I7 13 y 14. Signos por par: I4 G1 mayor en 7 de 10; I5 en 15 de 27; I7 en 23 de 27.
+- **Pendiente:** congelar con sello OpenTimestamps y rotar el manifiesto junto con el siguiente lote de cambios; aprobación de B. Marin y L. Mostacero.
+
+- **Aprobación de D28 (17/11/2026, 14:56 Lima): B. Marin.** El script y su salida quedan congelados en `articulo_v5a_congelado_D28.sha256` (script `2105c2bc…31255`; salida `ebc9fb74…82c4bd`), sellado con OpenTimestamps en 4 calendarios. Queda pendiente la confirmación de L. Mostacero.
+
+- **Nota (17/11/2026): errata del addendum sobre los dados.** La RQ1 del addendum (`addendum_v5_jair.md`, §1) dice «las mismas semillas de dados». No es exacto: la semilla de cada tirada es sha256(campaign_id|turno|habilidad), y cada brazo tiene su propio `campaign_id` (UUID). Lo compartido es el **mecanismo** de dados, no la secuencia, como ya mostraba `experimento/scripts/verificacion/verificar_dados_pareados.py`. El addendum congelado no se modifica. El artículo (v6) dice «mismo mecanismo de dados» y lo declara en Limitaciones. No afecta a ningún análisis, porque la unidad es el par y no se asumió igualdad de tiradas.
+
+- **Nota (17/11/2026): Q3 del envío a JAIR.** Los autores declaran que no hay publicación previa formal ni informal del trabajo (B. Marin, 14:56 Lima). Walter Cueva figura como coautor, con ORCID 0000-0001-9660-6354 tomado del documento de tesis.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `1807fec7b11ce96f3a30ba09ff806c764708bf3b94e20f5dc50bd1fe68e2aa6e`) y su sello se archivan como `MANIFIESTO_v5_2026-11-17_1505.sha256` (+ `.ots`). Motivo: D28 (complemento de degradación, aprobado), errata de dados y nota Q3; artículo v6 reescrito. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+**Fusión del registro (17/11/2026, 17:05 Lima).** Al alinear la copia de B. Marin con el historial purgado, origin tenía el registro hasta la nota del commit de respaldo del 16/11 más las tres notas de L. Mostacero del 17/11; la copia local tenía D22–D28 y las notas del 16–17/11, que no estaban en origin. Se concatenan sin modificar ninguna línea: primero la copia local íntegra, después las notas de L. Mostacero tal como están en origin. Ambas versiones previas se conservan en `validacion_v2/_trabajo/fusion_registro/`.
+
 **Purga del historial por privacidad (17/11/2026, 16:15 Lima): L. Mostacero.**
 - **Motivo:** dos archivos del repositorio relacionaban los códigos de los evaluadores con sus datos personales. No se reproduce aquí ningún nombre.
 - **Rutas purgadas (de todo el historial):** `datos/validacion_v2/entregables_documento/resumen_para_luis_2026-11-01.md`, `datos/validacion_v2/entregables_documento/correcciones_pendientes_final.md`, sus equivalentes en la ruta anterior `validacion_v2/entregables_documento/` y los archivos de bloqueo de Word (`~$*`). Se purgó con `git filter-repo --invert-paths` sobre un clon espejo y se subió con `git push --force --mirror` a `origin`. GitHub rechazó solo las referencias `refs/pull/*` (esperado).
@@ -245,3 +497,53 @@ Cada desviación se registra **antes** de ejecutar la medición que afecta, con 
 - **`verificar_v5.py`:** las partes 1 y 2 (manifiesto y congelamientos) se ejecutaron sin fallos. La parte 3 (reproducción) no se pudo correr en este equipo porque falta `scipy`. El registro es de solo agregar y su prefijo sellado se conserva, así que esta nota y la anterior no invalidan el manifiesto del 16/11.
 
 - **Manifiesto rotado (17/11/2026, 16:19 Lima):** el manifiesto vigente (SHA-256 `b5eeff02192b00fbfda68bd3ad04cd61fb8cedec3a6fbe83143eb00b5701306d`, 1 220 archivos) sustituye al anterior, que se archiva como `MANIFIESTO_v5_2026-11-17_1619.sha256` (+ `.ots`; SHA-256 `bc25a09aec796397f1e6501540773dde3b38eb66aac01b0f586909ac9d7f0a1f`). Motivo: la purga por privacidad eliminó del repositorio dos archivos de `entregables_documento/` que el manifiesto anterior listaba (por eso `verificar_v5.py` los daba como faltantes). El manifiesto nuevo no los incluye y se selló en 4 calendarios; el anclaje en Bitcoin se completa después con `actualizar_ots.py`. Los manifiestos archivados siguen listando las dos rutas con su hash de contenido, sin ningún nombre. Con el manifiesto nuevo, `verificar_v5.py` termina con código 0 (todo verificado).
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `b5eeff02192b00fbfda68bd3ad04cd61fb8cedec3a6fbe83143eb00b5701306d`) y su sello se archivan como `MANIFIESTO_v5_2026-11-17_1710.sha256` (+ `.ots`). Motivo: alineación de la copia de B. Marin con el historial purgado: fusión del registro (D22–D28 locales + notas de L. Mostacero), ots anclados del 16/11 y archivos del 17/11 que no estaban en origin. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+**Alineación de la copia de B. Marin con el historial purgado (17/11/2026, 17:10 Lima).**
+- **Antes del reset:** se comparó, archivo por archivo, el árbol de `origin/cierre-brechas-2026-10` (`3415669`) con el disco (`validacion_v2/_trabajo/comparar_disco_vs_origin.py`). Resultado: 2 152 iguales, 12 distintos, 2 que faltaban en disco y 235 que solo estaban en disco. Los 235 son el trabajo del 16 y el 17/11 que no se había subido: D22–D28, el addendum, el artículo v6 y las salidas de I9–I11. Los 12 distintos se respaldaron en `validacion_v2/_trabajo/respaldo_pre_reset_2026-11-17/`.
+- **Fuga en disco:** los dos archivos purgados seguían en `datos/validacion_v2/entregables_documento/`, sin rastrear. Se movieron a `datos/validacion_v2/privado_no_publicar/` (ignorada) para que no vuelvan al repositorio en el próximo commit.
+- **Reset:** `git reset --hard origin/cierre-brechas-2026-10`; `main` → `origin/main`. Se borraron las ramas locales `backup/*-pre-limpieza` y las referencias `refs/original/*`, que conservaban el historial con la fuga. El tag `v5-pre-geval` se actualizó a `8931e6e`. Después se ejecutó `git reflog expire` + `git gc --prune=now`. Comprobación: 0 commits con las rutas purgadas o `~$*`.
+- **Restaurados desde el respaldo** (la versión local era la vigente): los `.ots` ya anclados del 16/11 (0928, 1145, 1214, lote B), `construir_manifiesto_v5.py`, `sustituciones_v5.json`, `geval_v5.py` (D22) y `main_v5.tex`/`.pdf`. El registro se fusionó: ver la nota «Fusión del registro».
+- **Manifiesto local del 17/11 15:05** (`dae0618b…`, que reemplazó la rotación de L. Mostacero): se archiva como `MANIFIESTO_v5_2026-11-17_1505_copia_local.sha256` (+ `.ots`).
+- **Anclajes en Bitcoin al 17:10:**
+  - addendum: 976292 y 976295;
+  - `articulo_v5a_congelado`: 976299;
+  - D26: 976301 y 976302;
+  - D27: 976303 y 976320;
+  - D28 y ramas de longitud: 976316 y 976320;
+  - manifiestos 1330: 976292 y 976295; 1505 y 1505_copia_local: 976316 y 976320; 1619: 976159, 976167 y 976170.
+  - El de 1710 (`b5eeff02…`, la rotación de L. Mostacero) todavía no está anclado.
+- **Pendiente para L. Mostacero:** los 235 archivos nuevos solo están en el disco de B. Marin. Hay que subirlos en el próximo commit, desde esta copia o con un paquete, y después alinear su copia.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `49417f2b0e4bc6ca1bb32dc2b0c15a74475aa363d3f7b1af9cd523224c7a5619`) y su sello se archivan como `MANIFIESTO_v5_2026-11-17_1715.sha256` (+ `.ots`). Motivo: nota de alineación y anclajes en Bitcoin. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D29 (17/11/2026, 17:20 Lima): ramas de robustez del addendum que faltaban (multiverso de I4, MATTR W = 50, I9 con XLM-R)
+
+- **Qué faltaba:** el addendum (§5) hereda el multiverso de v5 y agrega la elección del NLI de I9. El artículo v6 citaba MATTR W = 50 como robustez de I5, pero su contraste no se había corrido. Tampoco las 16 especificaciones de I4 (modelo × τ × unidad), ni I9 con XLM-R.
+- **Scripts nuevos** (congelados en `articulo_v5a_congelado_D29.sha256` y sellados con OpenTimestamps antes de ver sus resultados):
+  - `robustez_articulo_v5a.py` (`AC.comparar` sobre los valores ya calculados de `v5_valores/multiverso`; no mide nada nuevo);
+  - `multiverso_i9_xlmr_v5a.py` (I9 sobre S1 con el NLI «secundario»; resto idéntico al congelado).
+  - **Declaración:** el `.ots` se generó primero solo con el script de XLM-R; luego se agregó la línea de `robustez_articulo_v5a.py` y se volvió a sellar. El sello vigente es el segundo, posterior en 1–2 minutos al inicio de la medición con XLM-R y anterior a cualquier resultado de ambos scripts.
+- **Aprobación:** B. Marin, 17/11/2026 17:13 Lima (pidió correr A4 y A5 del checklist).
+- **Resultados de `robustez_articulo_v5a.py`** (`robustez_articulo.json`):
+  - **I4, 16 especificaciones:** en las 16, G1 tiene más contradicciones (HL de +0.04 a +0.22). En ninguna gana G1. En 10 de 16 la diferencia es significativa en contra de G1 (p < .05 unilateral, sin ajuste). La principal (mDeBERTa, τ = 0.8, turno) está entre las más débiles.
+    - Conclusión con la regla del 80 %: «G1 no es mejor» se sostiene en todas.
+    - «G1 es peor» se cumple en el 62 %: no alcanza el 80 % y se reporta como tendencia.
+  - **I6b (MATTR W = 50):** G2 es mayor. G1 0.8244 frente a G2 0.8274; HL −0.0033 [−0.0048, −0.0016]; r = −0.67; p unilateral en contra de G1 = 0.0008. Va en dirección opuesta a I7 (distinct-2). Se reporta sin valor decisorio.
+- **I9 con XLM-R:** en curso (unos 1.4 turnos/s). Su resultado se anota cuando termine.
+
+- **Resultado de D29, I9 con XLM-R (17/11/2026, 19:20 Lima):** se midieron los 7 560 turnos de S1 con `multiverso_i9_xlmr_v5a.py`, sin cambios después del congelamiento, y se obtuvo `multiverso_I9_xlmr.json`. G1 = 0.221 y G2 = 0.436 (mediana de la proporción de turnos marcados); HL −0.211 [−0.261, −0.168]; r = +0.90 a favor de G1; p unilateral = 2.2e-6. Va en la misma dirección que con mDeBERTa (0.15 frente a 0.25), con una tasa base mayor. La agregación de `--resumir` (media de turnos por bloque y media de bloques por campaña) reproduce exactamente las medianas de mDeBERTa sobre `valores_S1.csv`. I9 sigue siendo exploratorio y esta rama no tiene valor decisorio.
+
+- **Anclajes en Bitcoin (17/11/2026, 19:22 Lima):**
+  - manifiesto 1710 (`b5eeff02…`): bloques 976325 y 976330;
+  - manifiesto 1715 (`49417f2b…`): bloques 976330 y 976331;
+  - `articulo_v5a_congelado_D29.sha256`: bloques 976335 y 976338. El sello de D29 queda anclado antes de este registro de resultados.
+- **Otros cambios:** se agregó `scripts/instrumentos/_cache/` (pickles regenerables) a `.gitignore`. El artículo v6 incluye D28, D29, la Figura 1 y el DOI de Zenodo reservado (10.5281/zenodo.24324083).
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `d49ffeeee926ea140816cd3cb0344db046d30d74cd932dced0ca26ba4ed75005`) y su sello se archivan como `MANIFIESTO_v5_2026-11-17_1925.sha256` (+ `.ots`). Motivo: resultado de D29 (I9 con XLM-R), anclajes y artículo v6 con Figura 1. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.

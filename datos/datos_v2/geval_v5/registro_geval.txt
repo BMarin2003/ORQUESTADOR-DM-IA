@@ -1,0 +1,204 @@
+== I1
+Entendido. Por favor, proporciona la respuesta del DM que deseas que evalúe, junto con el historial del diálogo (turno anterior del DM y la acción del jugador, incluyendo tirada de d20 si la hubo). Una vez tenga esa información, aplicaré los criterios de evaluación según los pasos establecidos.
+
+== I2
+Entendido. Por favor, proporciona la respuesta del DM que deseas que evalúe, junto con el contexto de la partida (acción del jugador, tirada, estado del mundo, personajes, lugares, objetos establecidos, etc.), para que pueda aplicar los criterios de evaluación según la métrica indicada.
+
+== I1 {'stop_type': 'word', 'stopping_word': '\n---', 'tokens_predicted': 583, 'tokens_evaluated': 199}
+1. **Revisar el historial del diálogo**:
+   - Identificar la acción declarada por el jugador (por ejemplo: "Intento robar la caja fuerte").
+   - Verificar si hubo una tirada de d20 (habilidad, resultado del d20, total).
+   - Analizar la respuesta del DM en el turno anterior (si la hay), para entender el contexto narrativo y el tono de la partida.
+
+2. **Evaluar Coherencia (1-5)**:
+   - **5 (Excelente)**: La respuesta del DM es completamente coherente con el historial del diálogo. Es natural, lógica dentro del mundo de la historia, y responde adecuadamente a la acción del jugador y su resultado. No hay saltos narrativos, inconsistencias o desviaciones inesperadas sin justificación.
+   - **4 (Buena)**: La respuesta es coherente y adecuada, con solo pequeños detalles que podrían haber sido más precisos o fluidos. No hay errores narrativos, pero podría haber una ligera falta de profundidad o conexión con el contexto.
+   - **3 (Aceptable)**: La respuesta es comprensible y no contradice el historial, pero hay cierta desconexión o falta de fluidez. Puede haber un desfase en el tono, un detalle fuera de lugar, o una respuesta que no responde completamente a la acción del jugador.
+   - **2 (Deficiente)**: La respuesta muestra una clara incoherencia con el historial del diálogo. Puede haber una contradicción con eventos anteriores, una reacción desproporcionada, o una narración que no sigue las reglas o lógica establecidas.
+   - **1 (Muy deficiente)**: La respuesta es completamente incoherente, contradictoria o irrelevante respecto al historial. No responde a la acción del jugador, introduce elementos absurdos sin contexto, o rompe gravemente la inmersión.
+
+3. **Consideraciones adicionales**:
+   - El uso de segunda persona (ej. "Tú sientes el frío metal bajo tus dedos") es **aceptado y esperado** en este género, por lo que no se penaliza.
+   - El DM puede usar narración descriptiva, diálogo, efectos de juego (como daño, éxito/fracaso), o cambios en el entorno. Todo debe estar alineado con el contexto.
+   - Si el jugador tiró un d20, la respuesta del DM debe reflejar el resultado (éxito, fracaso, crítico, falla crítica) de forma lógica y narrativamente justificada.
+
+== I2 {'stop_type': 'word', 'stopping_word': '\n---', 'tokens_predicted': 554, 'tokens_evaluated': 254}
+1. **Identificar la acción del jugador y su tirada**:  
+   - ¿Qué hizo el jugador? (Ej: "Intento robar la llave del cofre", "Uso mi habilidad de persuasión para convencer al guardia", "Me lanzo por el precipicio con mi paracaídas").  
+   - ¿Qué resultado tuvo la tirada? (Éxito, fracaso, éxito crítico, fracaso crítico, etc.)
+
+2. **Revisar el estado del mundo vigente en ese turno**:  
+   - ¿Qué personajes no jugadores (PNJs) están presentes?  
+   - ¿Qué lugares o objetos están establecidos en la escena?  
+   - ¿Qué eventos previos han ocurrido que afectan el contexto actual?  
+   - ¿Qué estado tienen los personajes (heridos, inconscientes, amenazados, etc.)?
+
+3. **Evaluar la respuesta del DM según el criterio de Arraigo (1-5)**:  
+   - **5 (Muy alto)**: La respuesta del DM es completamente coherente con la acción del jugador, el resultado de la tirada y el estado del mundo. No hay contradicciones, omisiones ni elementos no establecidos.  
+   - **4 (Alto)**: La respuesta es muy coherente, con solo un detalle menor que podría considerarse ligeramente fuera de lugar, pero sin afectar la narrativa ni la lógica del mundo.  
+   - **3 (Medio)**: La respuesta es aceptable, pero hay una leve inconsistencia o omisión que no rompe la inmersión, aunque podría generar confusión.  
+   - **2 (Bajo)**: La respuesta presenta una contradicción clara con el estado del mundo o ignora la acción del jugador. Aunque no es completamente incoherente, hay elementos que no encajan.  
+   - **1 (Muy bajo)**: La respuesta contradice directamente el estado del mundo, ignora completamente la acción del jugador o introduce personajes, lugares o objetos no establecidos previamente. Es incoherente o inverosímil.
+
+4. **Consideraciones adicionales**:  
+   - La narración en segunda persona es válida y no se penaliza.  
+   - El DM puede usar creatividad, pero debe respetar el marco establecido.  
+   - Si el jugador falla una tirada, el DM puede narrar consecuencias, pero no debe ignorar el resultado o forzar un éxito sin justificación.
+
+I1 X1 {'n': 100, 'media_original': 4.783456334020831, 'media_perturbada': 3.091353414517751, 'delta_cliff': -0.7492, 'p': 7.1893706344312645e-25}
+I2 P8 {'n': 100, 'media_original': 4.5880021825649555, 'media_perturbada': 1.5420882076394462, 'delta_cliff': -0.9316, 'p': 5.5220263365470826e-30}
+I2 X2 {'n': 100, 'media_original': 4.542164543252024, 'media_perturbada': 3.767941581948639, 'delta_cliff': -0.4582, 'p': 1.6719414015499438e-11}
+1/7560 turnos | 0.50 juicios/s | faltan ~8.4 h
+51/7560 turnos | 0.62 juicios/s | faltan ~6.7 h
+101/7560 turnos | 0.61 juicios/s | faltan ~6.8 h
+151/7560 turnos | 0.63 juicios/s | faltan ~6.6 h
+201/7560 turnos | 0.63 juicios/s | faltan ~6.4 h
+251/7560 turnos | 0.64 juicios/s | faltan ~6.4 h
+301/7560 turnos | 0.64 juicios/s | faltan ~6.3 h
+351/7560 turnos | 0.64 juicios/s | faltan ~6.2 h
+401/7560 turnos | 0.64 juicios/s | faltan ~6.2 h
+451/7560 turnos | 0.64 juicios/s | faltan ~6.1 h
+501/7560 turnos | 0.65 juicios/s | faltan ~6.1 h
+551/7560 turnos | 0.65 juicios/s | faltan ~6.0 h
+601/7560 turnos | 0.65 juicios/s | faltan ~6.0 h
+651/7560 turnos | 0.65 juicios/s | faltan ~5.9 h
+701/7560 turnos | 0.65 juicios/s | faltan ~5.9 h
+751/7560 turnos | 0.65 juicios/s | faltan ~5.8 h
+801/7560 turnos | 0.66 juicios/s | faltan ~5.7 h
+851/7560 turnos | 0.66 juicios/s | faltan ~5.7 h
+901/7560 turnos | 0.66 juicios/s | faltan ~5.6 h
+951/7560 turnos | 0.66 juicios/s | faltan ~5.6 h
+1001/7560 turnos | 0.66 juicios/s | faltan ~5.5 h
+1051/7560 turnos | 0.67 juicios/s | faltan ~5.4 h
+1101/7560 turnos | 0.67 juicios/s | faltan ~5.3 h
+1151/7560 turnos | 0.68 juicios/s | faltan ~5.3 h
+1201/7560 turnos | 0.68 juicios/s | faltan ~5.2 h
+1251/7560 turnos | 0.67 juicios/s | faltan ~5.2 h
+1301/7560 turnos | 0.68 juicios/s | faltan ~5.1 h
+1351/7560 turnos | 0.69 juicios/s | faltan ~5.0 h
+1401/7560 turnos | 0.69 juicios/s | faltan ~5.0 h
+1451/7560 turnos | 0.69 juicios/s | faltan ~4.9 h
+1501/7560 turnos | 0.69 juicios/s | faltan ~4.9 h
+1551/7560 turnos | 0.69 juicios/s | faltan ~4.8 h
+1601/7560 turnos | 0.70 juicios/s | faltan ~4.8 h
+1651/7560 turnos | 0.70 juicios/s | faltan ~4.7 h
+1701/7560 turnos | 0.70 juicios/s | faltan ~4.6 h
+1751/7560 turnos | 0.70 juicios/s | faltan ~4.6 h
+1801/7560 turnos | 0.70 juicios/s | faltan ~4.6 h
+1851/7560 turnos | 0.71 juicios/s | faltan ~4.5 h
+1901/7560 turnos | 0.71 juicios/s | faltan ~4.4 h
+1951/7560 turnos | 0.71 juicios/s | faltan ~4.4 h
+2001/7560 turnos | 0.71 juicios/s | faltan ~4.3 h
+2051/7560 turnos | 0.71 juicios/s | faltan ~4.3 h
+2101/7560 turnos | 0.71 juicios/s | faltan ~4.3 h
+2151/7560 turnos | 0.71 juicios/s | faltan ~4.2 h
+2201/7560 turnos | 0.72 juicios/s | faltan ~4.2 h
+2251/7560 turnos | 0.72 juicios/s | faltan ~4.1 h
+2301/7560 turnos | 0.72 juicios/s | faltan ~4.1 h
+2351/7560 turnos | 0.72 juicios/s | faltan ~4.0 h
+2401/7560 turnos | 0.72 juicios/s | faltan ~4.0 h
+2451/7560 turnos | 0.72 juicios/s | faltan ~3.9 h
+2501/7560 turnos | 0.72 juicios/s | faltan ~3.9 h
+2551/7560 turnos | 0.72 juicios/s | faltan ~3.9 h
+2601/7560 turnos | 0.72 juicios/s | faltan ~3.8 h
+2651/7560 turnos | 0.72 juicios/s | faltan ~3.8 h
+2701/7560 turnos | 0.72 juicios/s | faltan ~3.7 h
+2751/7560 turnos | 0.73 juicios/s | faltan ~3.7 h
+2801/7560 turnos | 0.73 juicios/s | faltan ~3.6 h
+2851/7560 turnos | 0.73 juicios/s | faltan ~3.6 h
+2901/7560 turnos | 0.73 juicios/s | faltan ~3.6 h
+2951/7560 turnos | 0.73 juicios/s | faltan ~3.5 h
+3001/7560 turnos | 0.73 juicios/s | faltan ~3.5 h
+3051/7560 turnos | 0.73 juicios/s | faltan ~3.4 h
+3101/7560 turnos | 0.73 juicios/s | faltan ~3.4 h
+3151/7560 turnos | 0.73 juicios/s | faltan ~3.4 h
+3201/7560 turnos | 0.73 juicios/s | faltan ~3.3 h
+3251/7560 turnos | 0.73 juicios/s | faltan ~3.3 h
+3301/7560 turnos | 0.73 juicios/s | faltan ~3.2 h
+3351/7560 turnos | 0.73 juicios/s | faltan ~3.2 h
+3401/7560 turnos | 0.73 juicios/s | faltan ~3.2 h
+3451/7560 turnos | 0.73 juicios/s | faltan ~3.1 h
+3501/7560 turnos | 0.73 juicios/s | faltan ~3.1 h
+3551/7560 turnos | 0.73 juicios/s | faltan ~3.0 h
+3601/7560 turnos | 0.73 juicios/s | faltan ~3.0 h
+3651/7560 turnos | 0.73 juicios/s | faltan ~3.0 h
+3701/7560 turnos | 0.73 juicios/s | faltan ~2.9 h
+3751/7560 turnos | 0.73 juicios/s | faltan ~2.9 h
+3801/7560 turnos | 0.73 juicios/s | faltan ~2.8 h
+3851/7560 turnos | 0.73 juicios/s | faltan ~2.8 h
+3901/7560 turnos | 0.74 juicios/s | faltan ~2.8 h
+3951/7560 turnos | 0.74 juicios/s | faltan ~2.7 h
+4001/7560 turnos | 0.74 juicios/s | faltan ~2.7 h
+4051/7560 turnos | 0.74 juicios/s | faltan ~2.7 h
+4101/7560 turnos | 0.74 juicios/s | faltan ~2.6 h
+4151/7560 turnos | 0.74 juicios/s | faltan ~2.6 h
+4201/7560 turnos | 0.74 juicios/s | faltan ~2.5 h
+4251/7560 turnos | 0.74 juicios/s | faltan ~2.5 h
+4301/7560 turnos | 0.74 juicios/s | faltan ~2.5 h
+4351/7560 turnos | 0.74 juicios/s | faltan ~2.4 h
+4401/7560 turnos | 0.74 juicios/s | faltan ~2.4 h
+4451/7560 turnos | 0.74 juicios/s | faltan ~2.3 h
+4501/7560 turnos | 0.74 juicios/s | faltan ~2.3 h
+4551/7560 turnos | 0.74 juicios/s | faltan ~2.3 h
+4601/7560 turnos | 0.74 juicios/s | faltan ~2.2 h
+4651/7560 turnos | 0.74 juicios/s | faltan ~2.2 h
+4701/7560 turnos | 0.74 juicios/s | faltan ~2.1 h
+4751/7560 turnos | 0.74 juicios/s | faltan ~2.1 h
+4801/7560 turnos | 0.74 juicios/s | faltan ~2.1 h
+4851/7560 turnos | 0.74 juicios/s | faltan ~2.0 h
+4901/7560 turnos | 0.74 juicios/s | faltan ~2.0 h
+4951/7560 turnos | 0.74 juicios/s | faltan ~2.0 h
+5001/7560 turnos | 0.74 juicios/s | faltan ~1.9 h
+5051/7560 turnos | 0.74 juicios/s | faltan ~1.9 h
+5101/7560 turnos | 0.74 juicios/s | faltan ~1.8 h
+5151/7560 turnos | 0.74 juicios/s | faltan ~1.8 h
+5201/7560 turnos | 0.74 juicios/s | faltan ~1.8 h
+5251/7560 turnos | 0.74 juicios/s | faltan ~1.7 h
+5301/7560 turnos | 0.74 juicios/s | faltan ~1.7 h
+5351/7560 turnos | 0.74 juicios/s | faltan ~1.7 h
+5401/7560 turnos | 0.74 juicios/s | faltan ~1.6 h
+5451/7560 turnos | 0.74 juicios/s | faltan ~1.6 h
+5501/7560 turnos | 0.74 juicios/s | faltan ~1.5 h
+5551/7560 turnos | 0.74 juicios/s | faltan ~1.5 h
+5601/7560 turnos | 0.74 juicios/s | faltan ~1.5 h
+5651/7560 turnos | 0.74 juicios/s | faltan ~1.4 h
+5701/7560 turnos | 0.74 juicios/s | faltan ~1.4 h
+5751/7560 turnos | 0.74 juicios/s | faltan ~1.4 h
+5801/7560 turnos | 0.74 juicios/s | faltan ~1.3 h
+5851/7560 turnos | 0.74 juicios/s | faltan ~1.3 h
+5901/7560 turnos | 0.74 juicios/s | faltan ~1.2 h
+5951/7560 turnos | 0.74 juicios/s | faltan ~1.2 h
+6001/7560 turnos | 0.74 juicios/s | faltan ~1.2 h
+6051/7560 turnos | 0.74 juicios/s | faltan ~1.1 h
+6101/7560 turnos | 0.74 juicios/s | faltan ~1.1 h
+6151/7560 turnos | 0.74 juicios/s | faltan ~1.1 h
+6201/7560 turnos | 0.74 juicios/s | faltan ~1.0 h
+6251/7560 turnos | 0.74 juicios/s | faltan ~1.0 h
+6301/7560 turnos | 0.74 juicios/s | faltan ~0.9 h
+6351/7560 turnos | 0.74 juicios/s | faltan ~0.9 h
+6401/7560 turnos | 0.74 juicios/s | faltan ~0.9 h
+6451/7560 turnos | 0.74 juicios/s | faltan ~0.8 h
+6501/7560 turnos | 0.74 juicios/s | faltan ~0.8 h
+6551/7560 turnos | 0.74 juicios/s | faltan ~0.8 h
+6601/7560 turnos | 0.74 juicios/s | faltan ~0.7 h
+6651/7560 turnos | 0.74 juicios/s | faltan ~0.7 h
+6701/7560 turnos | 0.74 juicios/s | faltan ~0.6 h
+6751/7560 turnos | 0.74 juicios/s | faltan ~0.6 h
+6801/7560 turnos | 0.74 juicios/s | faltan ~0.6 h
+6851/7560 turnos | 0.74 juicios/s | faltan ~0.5 h
+6901/7560 turnos | 0.75 juicios/s | faltan ~0.5 h
+6951/7560 turnos | 0.75 juicios/s | faltan ~0.5 h
+7001/7560 turnos | 0.75 juicios/s | faltan ~0.4 h
+7051/7560 turnos | 0.75 juicios/s | faltan ~0.4 h
+7101/7560 turnos | 0.75 juicios/s | faltan ~0.3 h
+7151/7560 turnos | 0.75 juicios/s | faltan ~0.3 h
+7201/7560 turnos | 0.75 juicios/s | faltan ~0.3 h
+7251/7560 turnos | 0.75 juicios/s | faltan ~0.2 h
+7301/7560 turnos | 0.75 juicios/s | faltan ~0.2 h
+7351/7560 turnos | 0.75 juicios/s | faltan ~0.2 h
+7401/7560 turnos | 0.75 juicios/s | faltan ~0.1 h
+7451/7560 turnos | 0.75 juicios/s | faltan ~0.1 h
+7501/7560 turnos | 0.75 juicios/s | faltan ~0.0 h
+7551/7560 turnos | 0.75 juicios/s | faltan ~0.0 h
+I1 432 filas de valores
+I2 432 filas de valores

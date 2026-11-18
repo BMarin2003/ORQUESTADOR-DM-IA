@@ -1,0 +1,3 @@
+# I9-I11 con I10/I11 en GPU (D26); el resto del congelamiento del 17/11 no cambia.
+ba8a5c6e76edf34fec9ce87c449af3903f04736db8ac16fbd8a0b70267d6edd4  experimento/scripts/reporte_v2/articulo_instr_v5a.py
+8ca9a756a506aa521aa3aa8734995328f32b24d673453d5eab6738629742bb2f  experimento/scripts/reporte_v2/_versiones/articulo_instr_v5a__congelado_2026-11-17.py

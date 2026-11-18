@@ -1,0 +1,16 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+C:\BMARIN2003\DEV\herramientas\venv-tesis\Lib\site-packages\torch\jit\_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  35%|███▌      | 71/202 [00:00<00:00, 709.61it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1148.40it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:   6%|▋         | 25/391 [00:00<00:01, 242.44it/s]Loading weights:  13%|█▎        | 50/391 [00:00<00:01, 212.32it/s]Loading weights:  18%|█▊        | 72/391 [00:00<00:02, 155.10it/s]Loading weights:  23%|██▎       | 89/391 [00:00<00:02, 139.16it/s]Loading weights:  27%|██▋       | 104/391 [00:00<00:02, 137.48it/s]Loading weights:  31%|███▏      | 123/391 [00:00<00:02, 124.15it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 414.14it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.

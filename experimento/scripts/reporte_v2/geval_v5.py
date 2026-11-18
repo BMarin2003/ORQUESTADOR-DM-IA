@@ -7,6 +7,8 @@ Protocolo (lo que se conserva del original):
   - Puntaje = Σ p(s)·s sobre s ∈ {1..5}, con p del PRIMER token de la respuesta del juez (Ec. 1; el servidor da las
     probabilidades directamente con n_probs, así que no hace falta muestrear n = 20 como con GPT-4).
   - D21 (16/11/2026): la etiqueta del formulario va como inicio de la respuesta del asistente (ver puntuar()).
+  - D22 (16/11/2026): el auto-CoT también: «Pasos de evaluación:» va como inicio de la respuesta y la generación
+    se corta en el primer separador «---» que pone el propio juez (ver autocot()).
 Decisiones del plan: escala 1-5; auto-CoT UNA vez por criterio (se guarda y no se regenera); Spearman en el lote B.
 Rúbricas: datos/validacion_v2/geval/rubricas_geval_v5.json (doble traducción reconciliada + adaptación declarada).
 
@@ -196,17 +198,39 @@ def m_verificar():
     print("ok: rúbricas completas y servidor activo |", JUEZ)
 
 
+def autocot(rb, inst):
+    """Pasos de evaluación de un criterio (auto-CoT de G-Eval), D22 (16/11/2026).
+
+    En el G-Eval original el modelo CONTINÚA el texto que termina en «Evaluation Steps:». En formato de chat, el juez
+    trató el encabezado como un mensaje y respondió «Entendido. Por favor, proporciona la respuesta del DM…» (corrida
+    del 16/11 15:23; los pasos fallidos se conservan en geval/_versiones y no se usaron para ningún puntaje). Como en
+    D21, la etiqueta U5 («Pasos de evaluación:») va como INICIO de la respuesta del asistente, seguida de «1.», y la
+    generación se corta en el primer separador «---» que pone el propio juez al cerrar la lista (sin él, sigue con una
+    «Instrucción final» dirigida al usuario hasta el límite de tokens). Temperatura 0, semilla S1, una sola vez."""
+    u5 = rb["unidades"]["U5"]
+    enc = encabezado(rb, inst)
+    assert enc.endswith(u5 + "\n\n")
+    base = enc[: -len(u5 + "\n\n")].rstrip("\n")
+    r = _post("/completion", {"prompt": chat(base) + u5 + "\n\n1.", "n_predict": 1500, "temperature": 0, "seed": S1,
+                              "cache_prompt": False, "stop": ["\n---"]})
+    return ("1." + r["content"]).strip(), r
+
+
 def m_autocot():
     rb = rubricas()
     f = DIR_R / "pasos_autocot.json"
     if f.exists():
         print("Los pasos de auto-CoT ya existen y no se regeneran:", f)
         return
-    pasos = {}
+    pasos, meta = {}, {}
     for inst in ("I1", "I2"):
-        pasos[inst] = generar(encabezado(rb, inst))
-        print(f"== {inst}\n{pasos[inst]}\n")
+        pasos[inst], r = autocot(rb, inst)
+        meta[inst] = {k: r.get(k) for k in ("stop_type", "stopping_word", "tokens_predicted", "tokens_evaluated")}
+        print(f"== {inst} {meta[inst]}\n{pasos[inst]}\n")
+        if r.get("stop_type") != "word":
+            sys.exit(f"auto-CoT de {inst} no terminó en el separador «---» ({meta[inst]}); no se guarda nada")
     f.write_text(json.dumps(pasos, ensure_ascii=False, indent=1), encoding="utf-8")
+    (DIR_R / "pasos_autocot_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     (DIR_R / "pasos_autocot.sha256").write_text(hashlib.sha256(f.read_bytes()).hexdigest() + "  pasos_autocot.json\n", encoding="utf-8")
 
 

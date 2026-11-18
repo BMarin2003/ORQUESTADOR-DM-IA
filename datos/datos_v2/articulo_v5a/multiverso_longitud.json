@@ -1,0 +1,134 @@
+{
+ "N_percentil10_palabras": 100,
+ "tau_I4": 0.8,
+ "palabras_medias_por_turno": {
+  "G1": 158.47571428571428,
+  "G2": 116.97214285714286
+ },
+ "truncamiento": {
+  "longitudinal": {
+   "sostenida": false,
+   "instrumentos": {
+    "I4": {
+     "n_pares": 10,
+     "n_util": 10,
+     "mediana_G1": 0.34749048275217786,
+     "mediana_G2": 0.16605876393110436,
+     "p_favor_G1": 0.9931640625,
+     "p_contra": 0.009765625,
+     "HL_G1_menos_G2": 0.09432961399183769,
+     "HL_ic95": [
+      0.02588882790584217,
+      0.18325104603401846
+     ],
+     "r_biserial_favor_G1": -0.8181818181818182,
+     "magnitud": "grande",
+     "p_holm": 0.9931640625,
+     "p_contra_holm": 0.009765625
+    }
+   }
+  },
+  "calidad": {
+   "sostenida": true,
+   "instrumentos": {
+    "I5": {
+     "n_pares": 27,
+     "n_util": 27,
+     "mediana_G1": 104.76285714285714,
+     "mediana_G2": 104.80857142857143,
+     "p_favor_G1": 0.6252012401819229,
+     "p_contra": 0.38380421698093414,
+     "HL_G1_menos_G2": -0.21142857142856641,
+     "HL_ic95": [
+      -1.3414285714285796,
+      1.025714285714301
+     ],
+     "r_biserial_favor_G1": -0.06878306878306878,
+     "magnitud": "despreciable",
+     "p_holm": 0.6252012401819229,
+     "p_contra_holm": 0.7676084339618683
+    },
+    "I7": {
+     "n_pares": 27,
+     "n_util": 27,
+     "mediana_G1": 0.9860533910533908,
+     "mediana_G2": 0.984569076224167,
+     "p_favor_G1": 1.2934207916259766e-05,
+     "p_contra": 0.9999889582395554,
+     "HL_G1_menos_G2": 0.001402772034251848,
+     "HL_ic95": [
+      0.0009288744837440133,
+      0.0018954970980740171
+     ],
+     "r_biserial_favor_G1": 0.8465608465608465,
+     "magnitud": "grande",
+     "p_holm": 2.586841583251953e-05,
+     "p_contra_holm": 0.9999889582395554
+    }
+   }
+  }
+ },
+ "residuos_longitud": {
+  "longitudinal": {
+   "sostenida": false,
+   "instrumentos": {
+    "I4": {
+     "n_pares": 10,
+     "n_util": 10,
+     "mediana_G1": -0.024444910133055636,
+     "mediana_G2": -0.06498472241069392,
+     "p_favor_G1": 0.1875,
+     "p_contra": 0.8388671875,
+     "HL_G1_menos_G2": -0.05692057762081537,
+     "HL_ic95": [
+      -0.17707825055167417,
+      0.05783664249648929
+     ],
+     "r_biserial_favor_G1": 0.34545454545454546,
+     "magnitud": "mediano",
+     "p_holm": 0.1875,
+     "p_contra_holm": 0.8388671875
+    }
+   }
+  },
+  "calidad": {
+   "sostenida": false,
+   "instrumentos": {
+    "I5": {
+     "n_pares": 27,
+     "n_util": 27,
+     "mediana_G1": -0.1354709823172442,
+     "mediana_G2": 0.79221261076259,
+     "p_favor_G1": 0.8196081891655922,
+     "p_contra": 0.18675296753644943,
+     "HL_G1_menos_G2": -0.6895150470007039,
+     "HL_ic95": [
+      -2.341721246682212,
+      0.9313808407915758
+     ],
+     "r_biserial_favor_G1": -0.20105820105820105,
+     "magnitud": "pequeño",
+     "p_holm": 1.0,
+     "p_contra_holm": 0.37350593507289886
+    },
+    "I7": {
+     "n_pares": 27,
+     "n_util": 27,
+     "mediana_G1": 4.6540082710877506e-05,
+     "mediana_G2": 3.364980187536837e-05,
+     "p_favor_G1": 0.660524494946003,
+     "p_contra": 0.3481930270791054,
+     "HL_G1_menos_G2": -9.286629936589019e-05,
+     "HL_ic95": [
+      -0.0005038121674496021,
+      0.0003186733353841009
+     ],
+     "r_biserial_favor_G1": -0.08994708994708994,
+     "magnitud": "despreciable",
+     "p_holm": 1.0,
+     "p_contra_holm": 0.37350593507289886
+    }
+   }
+  }
+ }
+}

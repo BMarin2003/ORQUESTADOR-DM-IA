@@ -1,0 +1,4 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+C:\BMARIN2003\DEV\herramientas\venv-tesis\Lib\site-packages\torch\jit\_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   0%|          | 1/202 [00:00<00:32,  6.14it/s]Loading weights:  21%|██        | 42/202 [00:00<00:00, 191.56it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 564.56it/s]

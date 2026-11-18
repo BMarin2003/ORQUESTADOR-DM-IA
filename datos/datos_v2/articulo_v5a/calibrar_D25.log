@@ -1,0 +1,12 @@
+0 {'tiradas': 'todas', 'accion': 'completa', 'emparejamiento': 'global'} {'tau': 0.5, 'precision': 0.546, 'exhaustividad': 0.873, 'f1': 0.672, 'tasa_originales': 0.727}
+1 {'tiradas': 'todas', 'accion': 'completa', 'emparejamiento': 'anclado'} {'tau': 0.5, 'precision': 0.76, 'exhaustividad': 0.613, 'f1': 0.679, 'tasa_originales': 0.193}
+2 {'tiradas': 'todas', 'accion': 'sin_dialogo', 'emparejamiento': 'global'} {'tau': 0.5, 'precision': 0.547, 'exhaustividad': 0.887, 'f1': 0.677, 'tasa_originales': 0.733}
+3 {'tiradas': 'todas', 'accion': 'sin_dialogo', 'emparejamiento': 'anclado'} {'tau': 0.5, 'precision': 0.734, 'exhaustividad': 0.627, 'f1': 0.676, 'tasa_originales': 0.227}
+4 {'tiradas': 'critico', 'accion': 'completa', 'emparejamiento': 'global'} {'tau': 0.5, 'precision': 0.543, 'exhaustividad': 0.887, 'f1': 0.673, 'tasa_originales': 0.747}
+5 {'tiradas': 'critico', 'accion': 'completa', 'emparejamiento': 'anclado'} {'tau': 0.5, 'precision': 0.796, 'exhaustividad': 0.6, 'f1': 0.684, 'tasa_originales': 0.153}
+6 {'tiradas': 'critico', 'accion': 'sin_dialogo', 'emparejamiento': 'global'} {'tau': 0.8, 'precision': 0.577, 'exhaustividad': 0.82, 'f1': 0.678, 'tasa_originales': 0.6}
+7 {'tiradas': 'critico', 'accion': 'sin_dialogo', 'emparejamiento': 'anclado'} {'tau': 0.5, 'precision': 0.756, 'exhaustividad': 0.62, 'f1': 0.681, 'tasa_originales': 0.2}
+
+ganadora: {'tiradas': 'critico', 'accion': 'completa', 'emparejamiento': 'anclado'} {'tau': 0.5, 'precision': 0.7964601769911505, 'exhaustividad': 0.6, 'f1': 0.6844106463878327, 'tasa_originales': 0.15333333333333332} 
+baja clara: True 
+elegida: {'tiradas': 'critico', 'accion': 'completa', 'emparejamiento': 'anclado'} tau 0.5

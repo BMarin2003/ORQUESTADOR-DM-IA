@@ -15,3 +15,10 @@ website/docs/referencia/
 # carpeta conectada antigua (raiz): nunca publicar
 validacion_v2/privado_no_publicar/
 validacion_v2/_trabajo/
+
+# caché de instrumentos (pickles regenerables; 17/11/2026)
+scripts/instrumentos/_cache/
+# datos externos con licencia propia (esXNLI): no se redistribuyen
+datos/externos/
+__MACOSX/
+.DS_Store

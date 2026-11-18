@@ -1,0 +1,295 @@
+{
+ "AlignScore": {
+  "doi": "10.18653/v1/2023.acl-long.634",
+  "ok": true,
+  "titulo": "AlignScore: Evaluating Factual Consistency with A Unified Alignment Function",
+  "anio": 2023,
+  "sede": "Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "autor1": "Zha"
+ },
+ "FaithDial": {
+  "doi": "10.1162/tacl_a_00529",
+  "ok": true,
+  "titulo": "<scp>FaithDial</scp>: A Faithful Benchmark for Information-Seeking Dialogue",
+  "anio": 2022,
+  "sede": "Transactions of the Association for Computational Linguistics",
+  "autor1": "Dziri"
+ },
+ "Q2": {
+  "doi": "10.18653/v1/2021.emnlp-main.619",
+  "ok": true,
+  "titulo": "Q2: : Evaluating Factual Consistency in Knowledge-Grounded Dialogues via Question Generation and Question Answering",
+  "anio": 2021,
+  "sede": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+  "autor1": "Honovich"
+ },
+ "USL-H": {
+  "doi": "10.18653/v1/2020.coling-main.368",
+  "ok": true,
+  "titulo": "Deconstruct to Reconstruct a Configurable Evaluation Metric for Open-Domain Dialogue Systems",
+  "anio": 2020,
+  "sede": "Proceedings of the 28th International Conference on Computational Linguistics",
+  "autor1": "Phy"
+ },
+ "ConStory": {
+  "doi": "10.18653/v1/2026.findings-acl.410",
+  "ok": true,
+  "titulo": "Lost in Stories: Consistency Bugs in Long Story Generation by LLMs",
+  "anio": 2026,
+  "sede": "Findings of the Association for Computational Linguistics: ACL 2026",
+  "autor1": "Li"
+ },
+ "Gehrmann JAIR": {
+  "doi": "10.1613/jair.1.13715",
+  "ok": true,
+  "titulo": "Repairing the Cracked Foundation: A Survey of Obstacles in Evaluation Practices for Generated Text",
+  "anio": 2023,
+  "sede": "Journal of Artificial Intelligence Research",
+  "autor1": "Gehrmann"
+ },
+ "Steegen": {
+  "doi": "10.1177/1745691616658637",
+  "ok": true,
+  "titulo": "Increasing Transparency Through a Multiverse Analysis",
+  "anio": 2016,
+  "sede": "Perspectives on Psychological Science",
+  "autor1": "Steegen"
+ },
+ "Sai CheckLists": {
+  "doi": "10.18653/v1/2021.emnlp-main.575",
+  "ok": true,
+  "titulo": "Perturbation CheckLists for Evaluating NLG Evaluation Metrics",
+  "anio": 2021,
+  "sede": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+  "autor1": "Sai"
+ },
+ "Khalid Lee": {
+  "doi": "10.18653/v1/2022.naacl-main.430",
+  "ok": true,
+  "titulo": "Explaining Dialogue Evaluation Metrics using Adversarial Behavioral Analysis",
+  "anio": 2022,
+  "sede": "Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies",
+  "autor1": "Khalid"
+ },
+ "DEAM": {
+  "doi": "10.18653/v1/2022.acl-long.57",
+  "ok": true,
+  "titulo": "DEAM: Dialogue Coherence Evaluation using AMR-based Semantic Manipulations",
+  "anio": 2022,
+  "sede": "Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "autor1": "Ghazarian"
+ },
+ "Riedl Young": {
+  "doi": "10.1613/jair.2989",
+  "ok": true,
+  "titulo": "Narrative Planning: Balancing Plot and Character",
+  "anio": 2010,
+  "sede": "Journal of Artificial Intelligence Research",
+  "autor1": "Riedl"
+ },
+ "Plaat": {
+  "doi": "10.1613/jair.1.18675",
+  "ok": true,
+  "titulo": "Agentic Large Language Models, a Survey",
+  "anio": 2025,
+  "sede": "Journal of Artificial Intelligence Research",
+  "autor1": "Plaat"
+ },
+ "Becker": {
+  "doi": "10.1613/jair.1.22258",
+  "ok": true,
+  "titulo": "Text Generation: A Systematic Literature Review of Tasks, Evaluation, and Challenges",
+  "anio": 2026,
+  "sede": "Journal of Artificial Intelligence Research",
+  "autor1": "Becker"
+ },
+ "Gundersen 2024": {
+  "doi": "10.1613/jair.1.16905",
+  "ok": true,
+  "titulo": "Improving Reproducibility in AI Research: Four Mechanisms Adopted by JAIR",
+  "anio": 2024,
+  "sede": "Journal of Artificial Intelligence Research",
+  "autor1": "Gundersen"
+ },
+ "La Malfa": {
+  "doi": "10.1613/jair.1.15865",
+  "ok": true,
+  "titulo": "Language-Models-as-a-Service: Overview of a New Paradigm and its Challenges",
+  "anio": 2024,
+  "sede": "Journal of Artificial Intelligence Research",
+  "autor1": "La Malfa"
+ },
+ "Dror 2018": {
+  "doi": "10.18653/v1/P18-1128",
+  "ok": true,
+  "titulo": "The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing",
+  "anio": 2018,
+  "sede": "Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "autor1": "Dror"
+ },
+ "Fernandez-Mira": {
+  "doi": "10.1075/ijlcr.20017.fer",
+  "ok": true,
+  "titulo": "Lexical diversity in an L2 Spanish learner corpus",
+  "anio": 2021,
+  "sede": "International Journal of Learner Corpus Research",
+  "autor1": "Fernández-Mira"
+ },
+ "Stanza": {
+  "doi": "10.18653/v1/2020.acl-demos.14",
+  "ok": true,
+  "titulo": "Stanza: A Python Natural Language Processing Toolkit for Many Human Languages",
+  "anio": 2020,
+  "sede": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics: System Demonstrations",
+  "autor1": "Qi"
+ },
+ "Callison-Burch 2022": {
+  "doi": "10.18653/v1/2022.emnlp-main.637",
+  "ok": true,
+  "titulo": "Dungeons and Dragons as a Dialog Challenge for Artificial Intelligence",
+  "anio": 2022,
+  "sede": "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing",
+  "autor1": "Callison-Burch"
+ },
+ "FIREBALL": {
+  "doi": "10.18653/v1/2023.acl-long.229",
+  "ok": true,
+  "titulo": "FIREBALL: A Dataset of Dungeons and Dragons Actual-Play with Structured Game State Information",
+  "anio": 2023,
+  "sede": "Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "autor1": "Zhu"
+ },
+ "CALYPSO": {
+  "doi": "10.1609/aiide.v19i1.27534",
+  "ok": true,
+  "titulo": "CALYPSO: LLMs as Dungeon Master's Assistants",
+  "anio": 2023,
+  "sede": "Proceedings of the AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment",
+  "autor1": "Zhu"
+ },
+ "Zhou 2023": {
+  "doi": "10.18653/v1/2023.acl-long.624",
+  "ok": true,
+  "titulo": "I Cast Detect Thoughts: Learning to Converse and Guide with Intents and Theory-of-Mind in Dungeons and Dragons",
+  "anio": 2023,
+  "sede": "Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "autor1": "Zhou"
+ },
+ "Song 2020": {
+  "doi": "10.1609/aaai.v34i05.6417",
+  "ok": true,
+  "titulo": "Generating Persona Consistent Dialogues by Exploiting Natural Language Inference",
+  "anio": 2020,
+  "sede": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "autor1": "Song"
+ },
+ "Gundersen 2022 FGCS": {
+  "doi": "10.1016/j.future.2021.06.014",
+  "ok": true,
+  "titulo": "Do machine learning platforms provide out-of-the-box reproducibility?",
+  "anio": 2022,
+  "sede": "Future Generation Computer Systems",
+  "autor1": "Gundersen"
+ },
+ "StoryVerse": {
+  "doi": "10.1145/3649921.3655987",
+  "ok": false,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "LIGHT": {
+  "doi": "10.18653/v1/D19-1062",
+  "ok": true,
+  "titulo": "Learning to Speak and Act in a Fantasy Text Adventure Game",
+  "anio": 2019,
+  "sede": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+  "autor1": "Urbanek"
+ },
+ "BEGIN": {
+  "doi": "10.1162/tacl_a_00506",
+  "ok": true,
+  "titulo": "Evaluating Attribution in Dialogue Systems: The BEGIN Benchmark",
+  "anio": 2022,
+  "sede": "Transactions of the Association for Computational Linguistics",
+  "autor1": "Dziri"
+ },
+ "Welleck DNLI": {
+  "doi": "10.18653/v1/P19-1363",
+  "ok": true,
+  "titulo": "Dialogue Natural Language Inference",
+  "anio": 2019,
+  "sede": "Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics",
+  "autor1": "Welleck"
+ },
+ "Barzilay Lapata": {
+  "doi": "10.1162/coli.2008.34.1.1",
+  "ok": true,
+  "titulo": "Modeling Local Coherence: An Entity-Based Approach",
+  "anio": 2008,
+  "sede": "Computational Linguistics",
+  "autor1": "Barzilay"
+ },
+ "Re3": {
+  "doi": "10.18653/v1/2022.emnlp-main.296",
+  "ok": true,
+  "titulo": "Re3: Generating Longer Stories With Recursive Reprompting and Revision",
+  "anio": 2022,
+  "sede": "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing"
+ },
+ "DOC": {
+  "doi": "10.18653/v1/2023.acl-long.190",
+  "ok": true,
+  "titulo": "DOC: Improving Long Story Coherence With Detailed Outline Control",
+  "anio": 2023,
+  "sede": "Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+ },
+ "Dramatron": {
+  "doi": "10.1145/3544548.3581225",
+  "ok": true,
+  "titulo": "Co-Writing Screenplays and Theatre Scripts with Language Models: Evaluation by Industry Professionals",
+  "anio": 2023,
+  "sede": "Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems"
+ },
+ "Generative Agents": {
+  "doi": "10.1145/3586183.3606763",
+  "ok": true,
+  "titulo": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "anio": 2023,
+  "sede": "Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology"
+ },
+ "Jericho": {
+  "ok": false,
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "DialEvalML": {
+  "ok": false,
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Mendonca DSTC11": {
+  "ok": false,
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "DSTC11 T4": {
+  "ok": false,
+  "candidatos": [
+   [
+    "A Study on Automatic Open-Domain Dialogue Evaluation Metrics",
+    "10.1109/icce59016.2024.10444444"
+   ],
+   [
+    "Towards Multilingual Automatic Open-Domain Dialogue Evaluati",
+    "10.18653/v1/2023.sigdial-1.11"
+   ],
+   [
+    "Engagingness in Open-Domain Dialogue Systems: A Systematic S",
+    "10.5772/acrt.deposit.c.8398947.v1"
+   ]
+  ]
+ },
+ "Dziri 2019": {
+  "doi": "10.18653/v1/n19-1381",
+  "ok": true,
+  "titulo": "Evaluating Coherence in Dialogue Systems using Entailment",
+  "anio": 2019,
+  "sede": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)"
+ }
+}

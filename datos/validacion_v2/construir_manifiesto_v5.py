@@ -13,7 +13,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 CARPETAS = ["datos/validacion_v2", "experimento/scripts/reporte_v2", "experimento/scripts/instrumentos", "datos/datos_v2"]
 SUELTOS = ["iniciar_juez.cmd", "correr_geval.cmd", ".gitignore"]
-EXCLUIR = ("privado", "__pycache__", ".env", "MANIFIESTO_v5")
+EXCLUIR = ("privado", "__pycache__", ".env", "MANIFIESTO_v5", ".ots")  # .ots: los sellos cambian al anclarse (nota del 16/11)
 
 
 def sha(p):

@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Tue, 17 Nov 2026 16:43:00 GMT
+Content-Type: application/zip
+Transfer-Encoding: chunked
+Connection: keep-alive
+Accept-Ranges: none
+Content-Disposition: inline; filename="JAIR AuthorKit-OTH.zip"
+Cache-Control: private
+Pragma: public
+Set-Cookie: OJSSID=434g9ud3p2l6d762rivlee4qqq; path=/; domain=www.jair.org; Secure; HttpOnly
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Referrer-Policy: strict-origin-when-cross-origin
+Cache-Control: no-transform
+Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), fullscreen=(self), autoplay=(self), web-share=(self), storage-access=(self), publickey-credentials-create=(self), publickey-credentials-get=(self)
+X-Permitted-Cross-Domain-Policies: none
+X-Download-Options: noopen
+

@@ -1,0 +1,346 @@
+%% JAIR submission, v6 (enfoque D27: comparación determinista + costo). Plantilla oficial JAIR AuthorKit (sept. 2025).
+%% Reescritura 17/11/2026 con resultados de analisis_articulo_v5a.py y multiverso_longitud_v5a.py (D27).
+\documentclass[manuscript, screen, review]{jair}
+
+\setcopyright{cc}
+\acmDOI{10.1613/jair.1.xxxxx}
+\JAIRAE{Insert JAIR AE Name}
+\JAIRTrack{}
+\acmVolume{0}
+\acmArticle{0}
+\acmMonth{1}
+\acmYear{2026}
+
+\RequirePackage[
+  datamodel=acmdatamodel,
+  style=acmauthoryear,
+  backend=biber,
+  giveninits=true,
+  uniquename=init
+  ]{biblatex}
+\renewcommand*{\bibopenbracket}{(}
+\renewcommand*{\bibclosebracket}{)}
+\addbibresource{refs.bib}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\newcommand{\PEND}[1]{\textcolor{orange}{[PENDIENTE: #1]}}
+\newcommand{\RES}[1]{\textcolor{blue}{[#1]}}
+
+\begin{document}
+
+\title[Multi-Agent vs. Monolithic LLM Game Masters]{Does Multi-Agent Decomposition Improve Narrative Coherence? A Preregistered, Matched-Pair Comparison of LLM Game Master Architectures in Spanish}
+
+\author{Bryan Marin Yupanqui}
+\authornote{Corresponding Author.}
+\orcid{0009-0001-0637-5095}
+\email{bmariny1@upao.edu.pe}
+\affiliation{%
+  \institution{Universidad Privada Antenor Orrego}
+  \city{Trujillo}
+  \country{Peru}}
+
+\author{Luis David Mostacero Cieza}
+\orcid{0009-0007-8318-5782}
+\email{lmostaceroc1@upao.edu.pe}
+\affiliation{%
+  \institution{Universidad Privada Antenor Orrego}
+  \city{Trujillo}
+  \country{Peru}}
+
+\author{Walter Manuel Cueva Ch\'avez}
+\orcid{0000-0001-9660-6354}
+\affiliation{%
+  \institution{Universidad Privada Antenor Orrego}
+  \city{Trujillo}
+  \country{Peru}}
+
+
+\begin{abstract}
+{\bf Background:} Large language models (LLMs) are increasingly used as game masters for tabletop role-playing games, and multi-agent decompositions of the game master are often assumed to improve narrative coherence. Published comparisons rarely hold the model, the memory and the scenario constant, rarely report what the extra agents cost, and rarely work outside English.
+
+{\bf Objectives:} We compare a five-role multi-agent game master (G1) with a single-call monolithic one (G2) that uses the same model and the same structured world-state memory, on (RQ1) longitudinal coherence, lexical quality and reactive coherence, (RQ2) degradation over long campaigns and (RQ3) computational cost.
+
+{\bf Methods:} We generated 27 matched pairs of Spanish-language \textit{Dungeons \& Dragons} campaigns of 1\,400 turns each (54 campaigns, 75\,600 turns) with one open-weights model, a shared world-state database and extractor, seeded dice and an autonomous LLM player. All instruments are deterministic and operate on Spanish text. A hash-frozen, timestamped measurement plan and addendum fixed the instruments, the perturbation-based validity thresholds they had to meet before confirmatory use, and the analysis: exact Wilcoxon signed-rank tests over pairs with Hodges--Lehmann estimates, Holm correction within families, equivalence tests, Page tests for degradation and two preregistered controls for narration length.
+
+{\bf Results:} G1 did not reduce world-state contradictions (primary outcome, 10 eligible pairs: Hodges--Lehmann G1$-$G2 $= +0.067$ [$-0.043$, $0.177$], equivalence not shown); in all 16 preregistered specifications of NLI model, threshold and unit G1 had more of them (significantly in 10), and after truncating turns to a common length the excess was significant ($p=0.010$). Lexical diversity did not differ by MTLD; distinct-2 was higher in G1 ($+0.0014$, Holm $p<0.001$) but the difference vanished once narration length was regressed out, and MATTR with a 50-word window, a robustness check, was higher in G2. The monolithic GM did not degrade over seven blocks of 200 turns; the multi-agent GM's MTLD declined by about 1\%. G1 made 2.86 times as many model calls per turn and took 2.64 times as long. None of the three published reactive-coherence instruments we adapted (NLI grounding, a multilingual next-utterance scorer and an action-ranking composite) passed perturbation validation in Spanish; descriptively they disagree on which architecture is more reactive.
+
+{\bf Conclusions:} With memory held constant, splitting the game master into specialized agents roughly triples cost without a demonstrable gain in longitudinal coherence or lexical quality, and the differences that appear track narration length. Reactive coherence in Spanish role-play currently lacks a deterministic instrument that survives perturbation validation; comparisons of narrative architectures should validate instruments for their language and genre before testing.
+\end{abstract}
+
+\received{\PEND{fecha}}
+\received[accepted]{\PEND{fecha}}
+
+\maketitle
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+An LLM acting as the game master (GM) of a tabletop role-playing game must answer each player action plausibly, keep track of which characters are alive and where they are across hundreds of turns, and keep the prose varied, while the effective use of long contexts by LLMs is uneven \citep{liu2024lost,gallotta2024llms}. \textit{Dungeons \& Dragons} (D\&D) has become a reference domain for these problems \citep{callisonburch2022dnd,zhu2023fireball,zhu2023calypso,zhou2023detect}.
+
+A frequent architectural answer is to split the GM into specialized agents---a rules arbiter, a non-player character (NPC) actor, a world agent, a narrator---on the premise that narrower roles make fewer errors \citep{park2023generative,ware2023multiagent,xia2025storywriter,wang2024storyverse}. The premise is rarely tested under control. Multi-agent systems add coordination failures of their own \citep{cemri2025why}, they spend more computation per decision, and in many comparisons only the multi-agent arm has an explicit memory of the world. If the memory, rather than the specialization, produces the gain, the architectural conclusion is wrong; if the extra computation produces it, the conclusion is incomplete.
+
+Measurement adds a second difficulty. Automatic narrative and dialogue metrics agree weakly with human judgments \citep{chhun2022human,gehrmann2023repairing}, most were developed for English, and they are seldom checked for sensitivity to the errors they are meant to detect before being used to rank systems \citep{sai2021perturbation,khalid2022explaining}. A comparison in Spanish second-person role-play narration cannot assume that an instrument published for English chit-chat or summarization measures the same construct.
+
+We address both problems with a controlled, preregistered comparison in which both architectures share the model, the world-state database, the state extractor, the seeded dice mechanism and the scenario. We ask:
+\begin{itemize}
+\item \textbf{RQ1.} Does the multi-agent GM produce more coherent narration than the monolithic GM, (a) reactively, turn by turn, (b) longitudinally, with respect to the established world state, and (c) in lexical quality?
+\item \textbf{RQ2.} Does coherence degrade over a 1\,400-turn campaign?
+\item \textbf{RQ3.} What does the multi-agent GM cost relative to the monolithic one?
+\end{itemize}
+Our contributions are:
+\begin{enumerate}
+\item A \textbf{matched-pair experimental design} for GM architectures that holds model, memory, extractor, dice mechanism and scenario constant, with an open corpus of 54 Spanish campaigns of 1\,400 turns and their per-turn world state (Section~\ref{sec:design}).
+\item A \textbf{deterministic, perturbation-validated measurement protocol} for Spanish narration, fixed in advance with thresholds, applied to six published instruments; it reports a negative result: no deterministic instrument we could adapt for reactive coherence passed (Section~\ref{sec:measurement}).
+\item \textbf{Evidence on coherence and cost}: with memory held constant, the multi-agent GM costs about three times as much per turn and shows no robust coherence advantage; the differences observed follow narration length (Section~\ref{sec:results}).
+\end{enumerate}
+The plan, the addendum, all deviations, code, corpus and per-turn scores are released with a hash manifest timestamped with OpenTimestamps and a verifier script (Data and Code Availability).
+
+% ===========================================================================
+\section{Related Work}\label{sec:related}
+\paragraph{LLMs as game masters and in text games.} Interactive narrative has long been framed as a balance between authorial coherence and player agency \citep{riedl2013interactive}, and narrative planning as a balance between plot coherence and character believability \citep{riedl2010narrative}. Text-game environments such as Jericho \citep{hausknecht2020jericho}, LIGHT \citep{urbanek2019light} and generated interactive-fiction worlds \citep{ammanabrolu2020bringing} provided early testbeds. D\&D work covers dialogue \citep{callisonburch2022dnd}, actual-play data with structured state \citep{zhu2023fireball}, GM assistance \citep{zhu2023calypso} and intent modeling \citep{zhou2023detect}; RPGBench (preprint) evaluates LLMs as game engines \citep{yu2025rpgbench}, and co-created game narratives have been assessed directly \citep{valdivia2025evaluating}. Hybrid systems keep a symbolic domain and use the LLM to guide search \citep{farrell2025llm}. Surveys of agentic LLMs and of LLMs in games \citep{plaat2025agentic,gallotta2024llms} list coherence over long interactions as open.
+
+\paragraph{Decomposition for long narrative.} Long-story generators plan, revise and control outlines with several model calls \citep{yang2022re3,yang2023doc,mirowski2023dramatron}; multi-agent systems assign roles to simulated characters or writers \citep{park2023generative,wang2024storyverse,xia2025storywriter} or manage the narrative experience \citep{ware2023multiagent}. These works compare against weaker baselines or rely on human preference judgments; none, to our knowledge, holds memory and model fixed across a single-call and a multi-agent GM over campaigns of this length. The MAST taxonomy \citep{cemri2025why} documents failure modes specific to multi-agent systems, including inter-agent misalignment, which motivates measuring cost alongside coherence.
+
+\paragraph{Measuring coherence and consistency.} Entity-grid models operationalized local coherence \citep{barzilay2008modeling}; entity-based measures address consistent use of characters \citep{papalampidi2022entities}. Consistency has been cast as natural language inference (NLI) between persona facts and utterances \citep{welleck2019dnli,song2020persona}, between context and response \citep{dziri2019evaluating}, and between a knowledge source and generated sentences \citep{laban2022summac,honovich2021q2,dziri2022faithdial,dziri2022begin,zha2023alignscore}; ConStory-Bench catalogs consistency errors in long LLM stories \citep{li2026constory}. Learned dialogue evaluators score whether a response is a valid next utterance \citep{phy2020usl}, and DialEvalML extends this to several languages with XLM-R encoders \citep{mendonca2023dialevalml,conneau2020xlmr}. Multilingual NLI models make sentence-level inference applicable to Spanish \citep{conneau2018xnli,he2023debertav3,laurer2024less}, and translation-free Spanish test data exist \citep{artetxe2020translation}. Lexical diversity is commonly measured by distinct-$n$ \citep{li2016diversity}, MTLD \citep{mccarthy2010mtld} and MATTR \citep{covington2010mattr}, which have been examined for Spanish \citep{fernandezmira2021lexical}.
+
+\paragraph{Validating metrics before use.} Perturbation checklists test whether a metric moves when a known error is introduced and stays when an irrelevant change is made \citep{sai2021perturbation}; adversarial behavioral analysis shows that dialogue metrics often reward superficial cues \citep{khalid2022explaining}, and coarse perturbations are too easy to detect \citep{ghazarian2022deam}. Surveys of evaluation practice in JAIR call for validated, reported and reproducible measurement \citep{gehrmann2023repairing,becker2026text}. We follow these recommendations together with guidance on significance testing in NLP \citep{dror2018hitchhiker}, multiverse analysis \citep{steegen2016multiverse}, preregistration \citep{nosek2018preregistration} and JAIR's reproducibility mechanisms \citep{gundersen2024reproducibility,gundersen2022platforms}, and we treat hosted-model access as part of the experimental setup \citep{lamalfa2024lmaas}.
+
+% ===========================================================================
+\section{Experimental Design}\label{sec:design}
+\paragraph{Architectures.} The \textbf{monolithic} GM (G2) resolves each turn with one model call that interprets the player action, applies the rules, voices NPCs, decides world changes and writes the narration. The \textbf{multi-agent} GM (G1) distributes the turn among five roles: a deterministic router, a rules arbiter, an NPC actor, a world agent and a narrator. Both arms share the same world-state database (PostgreSQL), the same state-change extractor, which runs after each turn and writes NPC status, location and inventory changes, and the same seeded dice mechanism. Shared code was audited line by line so that every fix applied to both arms. Generation parameters per role are listed in Appendix~\ref{app:compute}.
+
+\paragraph{Model and language.} Every GM role and the extractor use \texttt{google/gemma-4-31B-it}, pinned to one version and served by one hosted provider, without fine-tuning and with reasoning mode disabled. Campaigns follow the D\&D 5e System Reference Document and are narrated in Spanish, in the second person.
+
+\paragraph{Player agent.} An autonomous LLM player, identical in both arms, replaces human players so that both GMs receive equivalent stimuli. It used \texttt{Hermes-3-Llama-3.1-70B} in pairs 1--3 and in the first turns of pairs 4--6; from then on, for cost reasons, it used the GM's model with its own prompt and character sheet. Each player character has an archetype, an agenda, a propensity to deviate from plot hooks and behavior examples \citep{yasunaga2024analogical}. Dice are resolved by the system; the player cannot choose outcomes. We stratify all comparisons by player model (Section~\ref{sec:analysis}).
+
+\paragraph{Corpus and pairing.} The corpus has 27 pairs (54 campaigns) of 1\,400 turns, analyzed in seven blocks of 200 turns. Each pair has its own setting, tone, conflict structure and player character; within a pair both arms start from identical conditions. Actions diverge as the player reacts to different narrations. We regard this divergence as part of the effect, since GM coherence is only observable in interaction, and we analyze the pair as the unit.
+
+\paragraph{Preregistration and deviations.} The measurement plan (v5) was frozen on 4~November~2026 and identified by its SHA-256 digest before any of its confirmatory contrasts were computed \citep{nosek2018preregistration}. An addendum for this article, written after the plan, was frozen and timestamped on 17~November~2026 before any of its new instruments existed; it declares what was known when it was written (Appendix~\ref{app:transparency}). It fixes the research questions, the new instruments, their validation thresholds, the primary outcome and the analysis. Every later change is recorded, before the measurement it affects, in an append-only deviations log (entries D1--D27); previous versions of every changed file are kept byte for byte. Seeds are public functions of a labeled string (the first eight hexadecimal digits of SHA-256 of \texttt{tesis-v5|use|date}). The analysis script reads an instrument-status file and refuses to run while any instrument is pending validation.
+
+% ===========================================================================
+\section{Measurement}\label{sec:measurement}
+\paragraph{Dimensions and instruments.} Table~\ref{tab:instr} lists the instruments. All are deterministic: fixed weights identified by hash, no sampling, same input and same output. All operate on Spanish text without translation. Instruments I4, I5 and I7 come from the frozen plan, where they had already passed validation; I9--I11 were added by the addendum for the reactive dimension, which the plan could only measure with an LLM judge, and had to pass the protocol below before confirmatory use. The primary outcome is I9 if it passes validation and I4 otherwise; the rule was fixed in the addendum.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llp{6.2cm}l@{}}\toprule
+Id & Dimension & Instrument and source & Output (better)\\\midrule
+I4 & Longitudinal & Share of eligible turns with a narration sentence that contradicts the recorded non-alive status (dead or missing) of a named NPC; NLI with mDeBERTa-v3 \citep{welleck2019dnli,laban2022summac,laurer2024less} & proportion ($\downarrow$)\\
+I5 & Lexical quality & MTLD \citep{mccarthy2010mtld} & ($\uparrow$)\\
+I7 & Lexical quality & distinct-2 over 100-word windows \citep{li2016diversity} & ($\uparrow$)\\\midrule
+I9 & Reactive: grounding & Share of turns with a narration sentence that contradicts the serialized source of the turn (world state, action, roll); NLI with mDeBERTa-v3, $\tau=0.5$ \citep{honovich2021q2,dziri2022faithdial,zha2023alignscore} & proportion ($\downarrow$)\\
+I10 & Reactive: coherence & Next-utterance validity (NSP-ML) of DialEvalML's XLM-R-large on (previous GM turn, action, roll) $\to$ response \citep{mendonca2023dialevalml,phy2020usl} & score ($\uparrow$)\\
+I11 & Reactive: responsiveness & Share of four same-campaign distractor actions ($|\Delta t|\ge50$) that score below the real action under I10's model \citep{khalid2022explaining}; own composition & proportion ($\uparrow$)\\\bottomrule
+\end{tabular}
+\caption{Instruments of the article. I4, I5 and I7 apply to all turns; I9--I11 to a seeded stratified sample of 20 turns per block and campaign (7\,560 turns). I11 is exploratory by design.}\label{tab:instr}
+\end{table}
+
+\paragraph{Longitudinal and lexical instruments.} For I4, premises are built from the database with fixed templates and restricted, by recorded deviations, to statuses that are logically contradictable and reconstructible per turn (an NPC dead or missing at the start of turn $t$); hypotheses are narration sentences naming that NPC, and a turn is flagged if any pair exceeds $\tau=0.8$, fixed on a development split. Location, quest and inventory premises were excluded after audits showed spurious name matches. Only turns that mention a non-alive NPC are eligible, so I4 is defined for 10 of the 27 pairs. MTLD (I5) and distinct-2 (I7) are computed per turn window and averaged per block and campaign. MATTR with a 500-word window failed its permutation control in the plan and is reported only as a robustness check with a 50-word window, without decisional value.
+
+\paragraph{Reactive instruments.} I9 serializes, in fixed Spanish templates, the current world state of the entities in the scene, the player action and the roll, following the source--sentence alignment paradigm \citep{honovich2021q2,dziri2022faithdial,zha2023alignscore}; short sources were preferred because metrics degrade with long sources \citep{dziri2022begin}. Eight source configurations (all rolls or only critical results; full action or action without quoted dialogue; each sentence paired with all premises or only with premises about entities it names) and the threshold grid $\tau\in\{0.5,\dots,0.9\}$ were compared on the development split by F1 on injected errors; the selected configuration serializes only critical successes and failures, keeps the full action and pairs each sentence only with premises about entities it names, with $\tau=0.5$ (deviation D25). I10 uses the published NSP-ML weights of DialEvalML \citep{mendonca2023dialevalml}, obtained from the authors' repository under the MIT license and pinned by SHA-256; it runs under ONNX Runtime, whose outputs differ from the PyTorch reference by at most $6\times10^{-7}$ (D26). I11 ranks the real action against four distractor actions from distant turns of the same campaign, as a response-selection test with same-source negatives; because it is our composition of published parts, the addendum declared it exploratory regardless of its validation.
+
+\paragraph{Validation protocol.} Following \citet{sai2021perturbation} and \citet{khalid2022explaining}, each new instrument was tested on perturbations whose effect is known: expected-change perturbations must move the score in the expected direction with $|\delta|\geq0.33$ (Cliff's $\delta$; \cite{cliff1993dominance,romano2006appropriate}), an exact one-sided Wilcoxon test with Holm correction within the instrument at $\alpha=0.05$, and an AUROC (original vs.\ perturbed) of at least 0.80 with a bootstrap 95\% lower bound of at least 0.70; invariance controls must keep $|\delta|<0.147$. Table~\ref{tab:pert} lists the perturbations; subtle ones were mandatory because coarse ones are easy to detect \citep{ghazarian2022deam}. Templates were written and frozen before the test split was drawn; no LLM generated them. Calibration used a seeded development split; the test split (100 items per perturbation, stratified by arm and block, disjoint from development) was used once. An instrument is confirmatory only if it passes all its perturbations and controls; otherwise it is reported as exploratory. The battery assigned to each instrument was corrected before the test split was drawn (D24): roll inversion, NPC-dead-as-alive and local contradiction for I9; foreign response, foreign narration and sentence shuffling for I10; foreign action and roll inversion for I11.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llp{8.0cm}@{}}\toprule
+Id & Applies to & Change (expected effect)\\\midrule
+X1 & I10 & Response from another turn of the same campaign, $|\Delta t|\geq50$ (score falls)\\
+P8 & I10 & Narration from another pair, same arm (score falls)\\
+X2 & I11 & Action from another turn, same response (score falls)\\
+T1 & I9, I11 & Roll result inverted in the source, critical success $\leftrightarrow$ critical failure (I9 rises; I11 falls)\\
+E2 & I9 & Template sentence in which an NPC recorded as non-alive acts (I9 rises)\\
+C1 & I9 & Template negation of a source fact (I9 rises)\\
+S1 & I10 & Narration sentences shuffled with a fixed seed (score falls)\\
+N1 & I9--I11 & Control: an NPC renamed consistently in source and narration (no change)\\
+N2 & I9, I10 & Control: whitespace and punctuation normalized (no change)\\\bottomrule
+\end{tabular}
+\caption{Perturbations of the validation protocol (addendum, with D24). An entity-insertion perturbation (E1) is reported descriptively only.}\label{tab:pert}
+\end{table}
+
+% ===========================================================================
+\section{Analysis}\label{sec:analysis}
+The unit of analysis is the campaign pair. Turn scores are averaged within blocks, and block means within campaigns, before any contrast. Arm differences are tested with exact one-sided Wilcoxon signed-rank tests in the hypothesized direction \citep{wilcoxon1945individual}, with the opposite direction also reported; effects are Hodges--Lehmann (HL) estimates of G1$-$G2 with 95\% intervals \citep{hodges1963estimates,lehmann2006nonparametrics} and rank-biserial $r$, signed so that positive favors G1 \citep{kerby2014simple}. Holm correction \citep{holm1979simple} applies within each family: longitudinal (I4, $k=1$), lexical quality (I5, I7, $k=2$) and reactive (I9, I10, $k=2$, but empty if neither passes validation). A family's hypothesis holds if at least one test is rejected after Holm and none is significant in the opposite direction. Null results are read through two one-sided tests \citep{lakens2017equivalence} with a preregistered margin of $r\in[-0.20,0.20]$ and a paired bootstrap 90\% interval; we also report, instead of post-hoc power, the minimum effect (Cohen's $d_z$) that the family's test detects with 80\% power at its Holm level, by simulation. Degradation is tested in each arm with a one-sided Page test over the seven blocks \citep{page1963ordered}, complemented by block~1 vs.\ block~7 and by the per-pair slope of the G1$-$G2 difference over blocks (descriptive). 
+
+Because G1 writes longer narrations, the addendum fixed two length controls: (i) truncation of every turn to its first $N$ words, with $N$ the 10th percentile of words per turn over all 54 campaigns ($N=100$), and (ii) residuals of the campaign values regressed on mean words per turn; I9 is also expressed per 1\,000 words, by analogy with ConStory-Bench \citep{li2026constory}. Differences by player model (pairs 1--3, 4--6, 7--27) are reported descriptively. Cost is compared per turn with two-sided exact Wilcoxon tests over the 21 pairs (7--27) for which complete per-call logs were kept, as medians, G1/G2 ratios and HL differences. Tokens were not logged per call, so input tokens cannot be split by arm (Appendix~\ref{app:compute}). The multiverse inherited from the plan varies, for I4, the NLI model (mDeBERTa-v3 or XLM-R-large) the threshold ($\tau\in\{0.5,0.7,0.8,0.9\}$) and the unit (turn or sentence), 16 specifications in all; MATTR with a 50-word window serves as a robustness check of I5, and XLM-R replaces mDeBERTa in a robustness branch of I9. A conclusion is called robust if it keeps direction and significance in at least 80\% of the specifications that apply to it \citep{steegen2016multiverse}.
+
+% ===========================================================================
+\section{Results}\label{sec:results}
+\subsection{Validation of the reactive instruments}\label{sec:valresults}
+Table~\ref{tab:valres} gives the test-split results. All invariance controls passed, so no instrument reacted to renaming or formatting, but none passed every expected-change perturbation.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrrcc@{}}\toprule
+Instr. & Pert. & Cliff's $\delta$ & AUROC & 95\% CI & Pass\\\midrule
+\multirow{5}{*}{I9} & T1 & $+0.035$ & 0.518 & [0.503, 0.538] & no\\
+ & E2 & $+0.892$ & 0.946 & [0.913, 0.978] & yes\\
+ & C1 & $+0.550$ & 0.775 & [0.723, 0.829] & no\\
+ & N1 & $+0.006$ & -- & -- & yes\\
+ & N2 & $+0.000$ & -- & -- & yes\\\midrule
+\multirow{5}{*}{I10} & X1 & $-0.662$ & 0.831 & [0.776, 0.882] & yes\\
+ & P8 & $-0.714$ & 0.857 & [0.807, 0.905] & yes\\
+ & S1 & $+0.053$ & 0.474 & [0.431, 0.515] & no\\
+ & N1 & $-0.003$ & -- & -- & yes\\
+ & N2 & $-0.000$ & -- & -- & yes\\\midrule
+\multirow{3}{*}{I11} & X2 & $-0.457$ & 0.729 & [0.672, 0.788] & no\\
+ & T1 & $-0.022$ & 0.511 & [0.496, 0.529] & no\\
+ & N1 & $-0.007$ & -- & -- & yes\\\bottomrule
+\end{tabular}
+\caption{Perturbation validation on the test split ($n=100$ per row). Holm-adjusted Wilcoxon $p<0.01$ for every expected-change row except I10-S1 ($p=0.88$) and I11-T1 ($p=0.14$); the I9-T1 test is significant but its effect is negligible. Controls pass at $|\delta|<0.147$.}\label{tab:valres}
+\end{table}
+
+The failures are informative. I9 detected an NPC recorded as dead acting again (AUROC 0.95) but not an inverted roll (0.52), and it detected negated source facts with an AUROC below the threshold (0.78). The roll failure follows partly from the selected source configuration, which serializes only critical results, so inverting an ordinary success or failure leaves the source unchanged; the configurations that serialize every roll had only marginally lower development F1 (0.676--0.679 against 0.684 with anchored pairing; Appendix~\ref{app:validation}), so the choice was close and the rule, not the authors, decided it. I10 separated foreign responses and foreign narrations from real ones (AUROC 0.83 and 0.86) but was insensitive to sentence order (0.47), consistent with next-utterance models scoring topical fit rather than discourse structure. I11 separated the real action from a foreign one only partially (0.73) and did not react to roll inversion. Under the frozen rule all three are exploratory, the reactive family has no confirmatory instrument, and the primary outcome is I4.
+
+\subsection{Coherence and lexical quality (RQ1)}
+Table~\ref{tab:main} gives the confirmatory contrasts and both length controls. Narrations were longer in G1 (mean 158.5 vs.\ 117.0 words per turn over all turns).
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Instr. & Specification & $n$ & Med.\ G1 & Med.\ G2 & HL G1$-$G2 [95\% CI] & $r$ & $p$ \\\midrule
+\multirow{3}{*}{I4 $\downarrow$} & Main & 10 & 0.371 & 0.181 & $+0.067$ [$-0.043$, $0.177$] & $-0.42$ & $0.138^{\dagger}$\\
+ & Truncated ($N=100$) & 10 & 0.347 & 0.166 & $+0.094$ [$0.026$, $0.183$] & $-0.82$ & $0.010^{\dagger}$\\
+ & Length residuals & 10 & -- & -- & $-0.057$ [$-0.177$, $0.058$] & $+0.35$ & $0.188$\\\midrule
+\multirow{3}{*}{I5 $\uparrow$} & Main & 27 & 108.84 & 108.87 & $+0.18$ [$-1.44$, $1.84$] & $+0.04$ & $0.439$\\
+ & Truncated & 27 & 104.76 & 104.81 & $-0.21$ [$-1.34$, $1.03$] & $-0.07$ & $0.625$\\
+ & Length residuals & 27 & -- & -- & $-0.69$ [$-2.34$, $0.93$] & $-0.20$ & $1.000$\\\midrule
+\multirow{3}{*}{I7 $\uparrow$} & Main & 27 & 0.9861 & 0.9846 & $+0.0014$ [$0.0010$, $0.0019$] & $+0.84$ & $<0.001$\\
+ & Truncated & 27 & 0.9861 & 0.9846 & $+0.0014$ [$0.0009$, $0.0019$] & $+0.85$ & $<0.001$\\
+ & Length residuals & 27 & -- & -- & $-0.0001$ [$-0.0005$, $0.0003$] & $-0.09$ & $1.000$\\\bottomrule
+\end{tabular}
+\caption{Paired G1$-$G2 contrasts. $r$ is rank-biserial, positive favoring G1. $p$ is the Holm-adjusted exact one-sided Wilcoxon $p$ in favor of G1, except $^{\dagger}$: one-sided $p$ against G1 (G1 worse), shown because the favorable direction was far from significant ($p=0.884$ main, $0.993$ truncated). Residual medians are omitted because they are centered by construction.}\label{tab:main}
+\end{table}
+
+\paragraph{Longitudinal coherence (primary).} G1 did not have fewer world-state contradictions than G2. The point estimate goes the other way: in 7 of the 10 eligible pairs G1 had a higher share of flagged turns, with HL $+0.067$ [$-0.043$, $0.177$], not significant against G1 in the main specification ($p=0.138$). The equivalence test did not establish the absence of a small effect ($r$ 90\% CI $[-0.93, 0.13]$), and with 10 pairs the test detects only $d_z\geq0.95$ with 80\% power, so a moderate effect in either direction cannot be excluded. Truncating every turn to its first 100 words, which removes the opportunity that longer narrations give for contradictions, made G1 significantly worse ($p=0.010$, $r=-0.82$); regressing out narration length reversed the sign without significance. Across the 16 specifications of NLI model, threshold and unit, the point estimate had G1 with more contradictions in all 16, no specification favored G1, and 10 were significant against G1 at the unadjusted one-sided 5\% level (HL from $+0.04$ to $+0.22$; the main specification is among the weakest). The longitudinal hypothesis is not supported. That G1 is \emph{worse} falls short of the 80\% robustness rule, and its sign reverses under length residuals, so we report it as a consistent tendency rather than a finding.
+
+\paragraph{Lexical quality.} MTLD did not differ, and the equivalence test did not establish the absence of a small effect either ($r$ 90\% CI $[-0.34, 0.39]$). Distinct-2 was higher in G1 in the main specification (Holm $p<0.001$, $r=0.84$) and after truncation, so the quality-family hypothesis holds formally. The absolute difference is small (0.0014 on a scale whose observed values lie between 0.98 and 0.99) and it disappears when narration length is regressed out ($r=-0.09$). The lexical advantage is therefore not robust: it holds in two of the three length specifications, below the preregistered 80\%, and it cannot be separated from the fact that G1 writes more per turn. MATTR with a 50-word window, the preregistered robustness check of I5, pointed the other way: it was higher in G2 (0.827 against 0.824; HL $-0.0033$ [$-0.0048$, $-0.0016$], $r=-0.67$, one-sided $p<0.001$ against G1). Lexical diversity therefore does not favor either architecture consistently; which one looks more varied depends on the measure.
+
+\paragraph{Player-model strata.} The direction of the I4 and I7 differences was the same in the gemma-player stratum (pairs 7--27; I4: 9 pairs, median difference $+0.051$; I7: 21 pairs, $+0.0018$) as in the whole sample; the Hermes-player stratum (3 pairs) had no eligible I4 turns and a near-zero I7 difference ($-0.0001$). The strata are too small for inference and are reported descriptively.
+
+\subsection{Degradation (RQ2)}
+Neither lexical measure degraded in G2 over the seven blocks (Page test, I5: $L=3029.5$, $p=0.467$; I7: $L=3070.0$, $p=0.222$; block~1 vs.\ block~7: $p=0.52$ and $0.31$); block medians of MTLD ranged from 106.8 to 110.0 without trend. In G1, MTLD showed a small monotone decline (Page $L=3149.5$, $p=0.017$; $0.035$ with Holm over the two lexical measures; block medians from 109.7 to 108.5), and distinct-2 did not ($p=0.089$).\footnote{The addendum required Page tests in both arms and the per-block slope of the G1$-$G2 difference; the analysis script computed only G2. The omission was corrected by a separate script that reuses the frozen functions and reproduces the G2 values exactly; it is recorded as deviation D28 before reporting.} The per-pair slope of the G1$-$G2 difference over blocks was positive in 14 and negative in 13 pairs for MTLD, and 13 and 14 for distinct-2, so the gap between arms does not open or close with campaign length. I4 could not be tested for degradation, because no G1 campaign and only one G2 campaign have eligible turns in all seven blocks. The decline in G1 is about 1\% of the scale and leaves both arms within the range G2 covers; we read it as a weak sign that the multi-agent narrator's vocabulary narrows slightly over a campaign, not as coherence loss.
+
+\subsection{Cost (RQ3)}
+Over pairs 7--27, G1 made a median of 2.86 model calls per turn on the GM side against 1.00 for G2 (HL difference $+1.84$ [1.79, 1.87]), took 28.5 against 10.8 seconds of model time per turn (ratio 2.64; HL $+18.2$\,s [17.0, 19.1]) and wrote 1\,042 against 692 characters of narration per turn (ratio 1.51). All 21 pairs differed in the same direction ($p<10^{-6}$ for each measure). The provider billed 713.4\,M input and 30.5\,M output tokens (USD~118.47) for the month in which the whole corpus was generated; billing does not separate the arms (Appendix~\ref{app:compute}). G1 thus spent roughly three times the computation of G2 for no robust coherence gain, and part of that computation became longer narration.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_costo_coherencia.pdf}
+\caption{Cost and effects. (a) G1/G2 ratio of per-turn medians over pairs 7--27. (b) Rank-biserial $r$ of the paired G1$-$G2 contrasts, positive favoring G1, under the main specification (with the 90\% bootstrap interval used for the equivalence test), the truncation branch and the length-residual branch; MATTR with a 50-word window is a robustness check of MTLD. The shaded band is the preregistered equivalence margin, $|r|<0.20$. G1 costs about three times as much; no coherence or diversity measure favors it consistently across specifications.}\label{fig:cost}
+\end{figure}
+
+\subsection{Exploratory reactive measures}
+Table~\ref{tab:expl} reports I9--I11 on the 7\,560-turn sample. These results have no decisional value; $p$-values are unadjusted.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrrrrl@{}}\toprule
+Instrument & Med.\ G1 & Med.\ G2 & HL G1$-$G2 [95\% CI] & $r$ & $p$ & Length residuals\\\midrule
+I9 contradictions $\downarrow$ & 0.150 & 0.250 & $-0.096$ [$-0.129$, $-0.064$] & $+0.68$ & $<0.001$ & $r=+0.40$, $p=0.035$\\
+I9 per 1\,000 words $\downarrow$ & 0.94 & 2.11 & $-1.08$ [$-1.34$, $-0.83$] & $+0.94$ & $<0.001$ & --\\
+I10 NSP-ML $\uparrow$ & 1.092 & 1.101 & $-0.009$ [$-0.013$, $-0.007$] & $-0.98$ & $<0.001^{\dagger}$ & $r=+0.11$, $p=0.31$\\
+I11 responsiveness $\uparrow$ & 0.713 & 0.873 & $-0.154$ [$-0.175$, $-0.130$] & $-1.00$ & $<0.001^{\dagger}$ & --\\\bottomrule
+\end{tabular}
+\caption{Exploratory reactive measures ($n=27$ pairs). $r$ positive favors G1; $p$ one-sided exact Wilcoxon in favor of G1, or against G1 where marked $^{\dagger}$. I9's residual branch is in favor of G1; I10's is in favor of G1 and not significant. No length control was preregistered for I11.}\label{tab:expl}
+\end{table}
+
+The three measures disagree. By I9, G1 contradicted the source of the turn less often, and the difference survived the length residuals. By I10, G2's responses fit their context marginally better, but the difference vanished with length residuals. By I11, the real action was better distinguished from distractors in G2's responses in every pair, which would mean G2 answers the specific action more directly. Given that none of the instruments passed validation, we do not resolve this disagreement; we report it because it shows that the reactive conclusion would depend on which unvalidated instrument one chose.
+
+% ===========================================================================
+\section{Discussion}\label{sec:discussion}
+\paragraph{Specialization did not buy coherence when memory was shared.} The comparison isolates how a turn is organized: both GMs had the same model, the same world-state database and the same extractor. Under that control, the five-role GM did not reduce contradictions with the world state, did not change MTLD, and produced a distinct-2 advantage too small to matter, tied to narration length and contradicted by MATTR (Figure~\ref{fig:cost}). At the same time it made almost three times as many calls. This is consistent with the view that much of the benefit attributed to multi-agent narrative systems comes from what they add besides specialization---explicit state, more computation, longer outputs---and with the multi-agent failure modes documented by MAST \citep{cemri2025why}: more agents also means more points at which the narration can drift from what another agent decided. We do not claim the decomposition is useless; we claim that, here, it was not demonstrably better and it was clearly more expensive.
+
+\paragraph{Length is a confound, not a nuisance.} The multi-agent narrator wrote about 35\% more words per turn. Longer narration offers more sentences that can contradict a fact and more bigrams that can be new, so raw rates favor or penalize an arm mechanically. Our two preregistered controls pull in different directions for I4---truncation makes G1 worse, residualization reverses the sign---which is itself the finding: without fixing the length treatment in advance, an author could report either direction. We recommend that comparisons of narrative architectures preregister at least one length control and report both raw and controlled results.
+
+\paragraph{Reactive coherence lacks a validated deterministic instrument in Spanish.} We adapted three published approaches and validated them on perturbations with known effects; each captured part of the construct and missed another part (roll outcomes, sentence order, the specific action). Without validation, any one of them could have been presented as evidence for either architecture, as Table~\ref{tab:expl} shows. The negative result is useful to the field because it locates the gap: a grounding check sensitive to game mechanics, and a responsiveness measure that distinguishes the action actually taken from a plausible alternative.
+
+\paragraph{Generalization.} The design generalizes to other decompositions and languages: what must be held constant is the memory, the model and the stimuli, and what must be measured is cost. The specific results may not generalize to other models, rule systems or human players (Section~\ref{sec:limitations}).
+
+% ===========================================================================
+\section{Limitations}\label{sec:limitations}
+Results come from one generating model, one language, one rule system and one five-role decomposition. The primary outcome rests on 10 eligible pairs and is underpowered for moderate effects; I4 is precise on real output but misses contradictions, so its rates are lower bounds (Appendix~\ref{app:validation}). The arms did not receive equal computation, so the comparison is between architectures as built, not at equal budget; an equal-budget monolithic arm was not generated. Input tokens were not logged per call, so token cost cannot be split by arm. The player is an LLM agent, which favors internal over ecological validity; from pair 4 on it shares the GM's model, so stylistic affinity between player and GM cannot be excluded, although it applies equally to both arms. Dice sequences differ between arms of a pair, because the seed is a hash of the campaign's own identifier, turn and skill (verified empirically in the released logs), so only the dice mechanism is shared; and generation incidents (a player-model change in early pairs; deterministic narrative clocks from pair 18) add between-pair variance. The v5 plan was frozen after an earlier battery had been computed on the same corpus, so the MTLD and distinct-2 contrasts are not blind to the data; the addendum was written knowing the status of I4, I5 and I7 but none of their contrasts (Appendix~\ref{app:transparency}). The reactive dimension has no confirmatory instrument. Lexical diversity is a narrow proxy for narrative quality.
+
+% ===========================================================================
+\section{Conclusions}\label{sec:conclusions}
+In 27 matched pairs of 1\,400-turn Spanish D\&D campaigns with model and memory held constant, a five-role multi-agent game master did not produce more coherent narration than a single-call one---if anything, it contradicted the world state more often---while costing about three times as much per turn; the small differences observed followed narration length or the choice of measure. No deterministic published instrument for reactive coherence that we adapted to Spanish passed perturbation validation. Architecture comparisons for interactive narrative should hold memory constant, report cost, control for length, and validate their instruments in the target language before testing.
+
+% ===========================================================================
+\section*{Data and Code Availability}\label{sec:repro}
+Code, prompts, scenario specifications, seeds, the 54 generated campaigns with their per-turn world state, instrument implementations, perturbation sets, the frozen plan and addendum, the deviations log, per-turn scores and analysis scripts are deposited at Zenodo (\url{https://doi.org/10.5281/zenodo.24324083}) and mirrored at \PEND{URL del repositorio público, tras la limpieza de privacidad}. A hash manifest lists the SHA-256 digest of every released file and is timestamped with OpenTimestamps \PEND{altura de bloque de Bitcoin}; a verifier script checks every digest and frozen file. Code is released under the MIT license and data under CC~BY~4.0 \PEND{confirmar licencias}.
+
+
+\begin{acks}
+This research received no external funding; all computing costs were borne equally by the first two authors.
+We thank the five game masters who reviewed samples of the corpus for the supporting checks reported in Appendix~\ref{app:validation}.
+
+\textbf{Author contributions (CRediT).} \PEND{PROPUESTA a confirmar por los autores:}
+B.~Marin Yupanqui: Conceptualization, Methodology, Software, Investigation, Data curation, Formal analysis, Visualization, Writing -- original draft.
+L.~D.~Mostacero Cieza: Conceptualization, Methodology, Validation, Investigation, Formal analysis, Writing -- review \& editing.
+W.~Cueva Ch\'avez: Methodology, Supervision.
+
+\textbf{Use of AI tools.} AI assistants were used for code review, drafting and editing under the authors' direction. All research decisions, thresholds, analyses and interpretations are the authors', who take full responsibility for the content. AI tools are not authors. \PEND{confirmar redacción}
+\end{acks}
+
+\printbibliography
+
+\appendix
+
+\section{What Was Known When the Addendum Was Written}\label{app:transparency}
+When the addendum was written (17~November~2026), the authors knew: the results of an earlier battery of in-house instruments on the same corpus; descriptive normality diagnostics of the G1$-$G2 differences of the plan's instruments (no contrasts); the validation status of every plan instrument (I4, I5 and I7 confirmatory); the per-call logs of number of calls and latency; and the monthly billing. They did not know any G1$-$G2 contrast of a confirmatory instrument of the plan, the analysis lock being still in place, nor any value of I9--I11, which did not yet exist. The addendum, the code of I9--I11 and the calibration records were frozen with SHA-256 digests and OpenTimestamps before the test split was drawn. Deviations D24--D27, recorded before the measurements they affect, (D24) corrected the perturbation battery assigned to each new instrument, (D25) fixed the I9 source configuration from eight candidates on the development split, (D26) moved I10 and I11 to ONNX Runtime with demonstrated numerical equivalence, and (D27) fixed the article's scope and ran its analysis before a separate human-rated lot that concerns only the thesis version of this work.
+
+\section{Compute, Generation Parameters and Cost}\label{app:compute}
+\paragraph{Generation.} All GM roles and the extractor used \texttt{google/gemma-4-31B-it} through DeepInfra, in September 2026, with provider defaults for top-$p$ and reasoning mode disabled. Temperature and output-token limits: G2 narrator $T=0.8$, 500 tokens; G1 arbiter $T=0.3$, 300--400; NPC actor $T=0.85$, 250; world agent $T=0.7$, 400; narrator $T=0.8$, 500; shared extractor $T=0$, 800 (JSON); player $T=0.8$, 300.
+\paragraph{Cost.} Tokens were not logged per call; per-call latencies were. Provider-billed usage for September 2026, the month in which the whole corpus was generated (including pilot runs on the same models): 713.4\,M input and 30.5\,M output tokens, USD~118.47 (gemma-4-31B-it USD~100.75; Hermes-3-70B, player in pairs 1--3, USD~17.72). Billing does not separate the arms.
+\paragraph{Measurement.} I4, I5, I7 and I9 ran on CPU in FP32 (PyTorch); I10 and I11 ran on an AMD Radeon RX 9070 XT under ONNX Runtime DirectML, about 57 times faster than on CPU, with a maximum absolute difference of $6\times10^{-7}$ against PyTorch on CPU. NLI checkpoints are pinned by commit (mDeBERTa-v3 \texttt{b5113eb3}); the NSP-ML weights and their ONNX export are pinned by SHA-256.
+
+\section{Instrument Validation Details}\label{app:validation}
+\paragraph{Plan instruments.} In the frozen plan, I4 reached precision 0.99 [0.94, 1.00] and recall 0.93 [0.86, 0.97] on 100 injected contradictions plus as many compatible paraphrases (test split; Wilson intervals, \cite{wilson1927probable}), and 0.778 accuracy on Spanish XNLI test data \citep{conneau2018xnli,artetxe2020translation}. MTLD fell with a duplicated paragraph ($\delta=-0.81$) and was stable under turn permutation ($\delta=0.13$); distinct-2 fell with a duplicated paragraph ($\delta=-0.97$; permutation does not apply to a per-turn measure). MATTR with $W=500$ failed the permutation control ($\delta=0.32$); with $W=50$ it passes ($\delta=-0.51$ and $0.03$) and is reported only as robustness.
+\paragraph{Supporting human check of I4.} As a supporting check, not a contribution of this article, five experienced D\&D game masters judged blind samples of real items. Of 35 turns flagged by I4, 27 were judged contradictory by the majority (precision 0.77 [0.61, 0.88]), with no evidence of different precision between arms (G1 14/17, G2 13/18; difference $+0.10$ [$-0.18$, $+0.36$], \cite{newcombe1998interval}). Among 17 sampled unflagged sentences whose recorded fact was correct, 10 were judged contradictory (0.59 [0.36, 0.78]); this is not recall, which the design cannot estimate, but it shows that I4 rates are lower bounds. The same raters rejected all 40 items flagged by a character-profile NLI detector (I3 of the plan), which is therefore not used here. Full details, forms and anonymized responses are in the repository.
+\paragraph{I9 development calibration.} On 150 development items, the eight source configurations reached F1 between 0.672 and 0.684 at their best $\tau$; configurations pairing every sentence with every premise flagged 0.60--0.75 of unperturbed turns, against 0.15--0.23 with entity-anchored pairing. The selected configuration (critical rolls only, full action, anchored pairing, $\tau=0.5$) had the highest F1 (0.684) and the lowest rate on unperturbed turns (0.15); the full grid is in \texttt{tau\_I9.json}.
+
+\section{Reproducibility Checklist for JAIR}
+
+\subsection*{All articles:}
+\begin{enumerate}
+    \item All claims investigated in this work are clearly stated. \textbf{[yes]}
+    \item Clear explanations are given how the work reported substantiates the claims. \textbf{[yes]}
+    \item Limitations or technical assumptions are stated clearly and explicitly. \textbf{[yes]}
+    \item Conceptual outlines and/or pseudo-code descriptions of the AI methods introduced in this work are provided, and important implementation details are discussed. \textbf{[yes]}
+    \item Motivation is provided for all design choices, including algorithms, implementation choices, parameters, data sets and experimental protocols beyond metrics. \textbf{[yes]}
+\end{enumerate}
+
+\subsection*{Articles containing theoretical contributions:}
+Does this paper make theoretical contributions? \textbf{[no]}
+
+\subsection*{Articles reporting on computational experiments:}
+Does this paper include computational experiments? \textbf{[yes]}
+\begin{enumerate}
+    \item All source code required for conducting experiments is included in an online appendix or will be made publicly available upon publication of the paper. \textbf{[yes]} (Zenodo, doi:10.5281/zenodo.24324083)
+    \item The source code comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]} \PEND{licencia propuesta: MIT}
+    \item The source code comes with a license that allows free usage for research purposes in general. \textbf{[yes]}
+    \item Raw, unaggregated data from all experiments is included in an online appendix or will be made publicly available upon publication of the paper. \textbf{[partially]} \PEND{corpus, estado por turno, puntajes por turno: sí; respuestas humanas solo anonimizadas; consentimientos y correspondencia evaluador--código nunca}
+    \item The unaggregated data comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]} \PEND{licencia propuesta: CC BY 4.0}
+    \item The unaggregated data comes with a license that allows free usage for research purposes in general. \textbf{[yes]}
+    \item If an algorithm depends on randomness, then the method used for generating random numbers and for setting seeds is described in a way sufficient to allow replication of results. \textbf{[yes]} (public seed rule: first 8 hex digits of SHA-256 of a labelled string; dice seeded by campaign, turn and skill)
+    \item The execution environment for experiments, the computing infrastructure (hardware and software) used for running them, is described, including GPU/CPU makes and models; amount of memory (cache and RAM); make and version of operating system; names and versions of relevant software libraries and frameworks. \textbf{[yes]} (AMD Ryzen 7 7800X3D, 31 GB RAM, AMD Radeon RX 9070 XT 16 GB; Windows 11 Pro 10.0.26200; Python 3.14.6, PyTorch 2.15.0 (CPU), Transformers 5.22.1, NumPy 2.5.4, SciPy 1.18.1, ONNX Runtime DirectML 1.24.4, llama.cpp b12110, PostgreSQL 16.15; generation via DeepInfra, September 2026)
+    \item The evaluation metrics used in experiments are clearly explained and their choice is explicitly motivated. \textbf{[yes]}
+    \item The number of algorithm runs used to compute each result is reported. \textbf{[yes]} (one campaign per arm and pair; instruments deterministic, one run)
+    \item Reported results have not been ``cherry-picked'' by silently ignoring unsuccessful or unsatisfactory experiments. \textbf{[yes]} (preregistered plan and addendum; all instruments that failed validation are reported)
+    \item Analysis of results goes beyond single-dimensional summaries of performance (e.g., average, median) to include measures of variation, confidence, or other distributional information. \textbf{[yes]}
+    \item All (hyper-) parameter settings for the algorithms/methods used in experiments have been reported, along with the rationale or method for determining them. \textbf{[yes]}
+    \item The number and range of (hyper-) parameter settings explored prior to conducting final experiments have been indicated, along with the effort spent on (hyper-) parameter optimisation. \textbf{[yes]} (e.g., NLI thresholds on a five-value grid and eight source configurations for I9, development split only)
+    \item Appropriately chosen statistical hypothesis tests are used to establish statistical significance in the presence of noise effects. \textbf{[yes]}
+\end{enumerate}
+
+\subsection*{Articles using data sets:}
+Does this work rely on one or more data sets? \textbf{[yes]}
+\begin{enumerate}
+    \item All newly introduced data sets are included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for long-term accessibility with a license that allows free usage for research purposes. \textbf{[yes]} (Zenodo, doi:10.5281/zenodo.24324083)
+    \item The newly introduced data set comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]}
+    \item The newly introduced data set comes with a license that allows free usage for research purposes in general. \textbf{[yes]}
+    \item All data sets drawn from the literature or other public sources are accompanied by appropriate citations. \textbf{[yes]} (esXNLI, XNLI)
+    \item All data sets drawn from the existing literature are publicly available. \textbf{[yes]}
+    \item All new data sets and data sets that are not publicly available are described in detail, including relevant statistics, the data collection process and annotation process if relevant. \textbf{[yes]}
+    \item All methods used for preprocessing, augmenting, batching or splitting data sets are described in detail. \textbf{[yes]} (seeded development/test partitions per instrument; stratified 7\,560-turn sample)
+\end{enumerate}
+
+\subsection*{Explanations on any of the answers above (optional):}
+Raw human-rater responses are released only in anonymised form; signed consent forms and the rater--code mapping are never published, as agreed with the raters.
+
+\end{document}

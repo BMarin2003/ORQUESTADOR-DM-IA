@@ -1,0 +1,4 @@
+{
+ "I1": "Entendido. Por favor, proporciona la respuesta del DM que deseas que evalúe, junto con el historial del diálogo (turno anterior del DM y la acción del jugador, incluyendo tirada de d20 si la hubo). Una vez tenga esa información, aplicaré los criterios de evaluación según los pasos establecidos.",
+ "I2": "Entendido. Por favor, proporciona la respuesta del DM que deseas que evalúe, junto con el contexto de la partida (acción del jugador, tirada, estado del mundo, personajes, lugares, objetos establecidos, etc.), para que pueda aplicar los criterios de evaluación según la métrica indicada."
+}

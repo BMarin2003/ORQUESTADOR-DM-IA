@@ -1,0 +1,176 @@
+%% JAIR submission, v6 (enfoque D27: comparación determinista + costo). Plantilla oficial JAIR AuthorKit (sept. 2025).
+%% ESQUELETO del 17/11/2026: preámbulo, autores, estructura, agradecimientos y lista de reproducibilidad.
+%% El texto de resultados y discusión se escribe cuando termine la muestra S1 (no aquí).
+\documentclass[manuscript, screen, review]{jair}
+
+\setcopyright{cc}
+\acmDOI{10.1613/jair.1.xxxxx}
+\JAIRAE{Insert JAIR AE Name}
+\JAIRTrack{}
+\acmVolume{0}
+\acmArticle{0}
+\acmMonth{1}
+\acmYear{2026}
+
+\RequirePackage[
+  datamodel=acmdatamodel,
+  style=acmauthoryear,
+  backend=biber,
+  giveninits=true,
+  uniquename=init
+  ]{biblatex}
+\renewcommand*{\bibopenbracket}{(}
+\renewcommand*{\bibclosebracket}{)}
+\addbibresource{refs.bib}
+
+\usepackage{booktabs}
+\newcommand{\PEND}[1]{\textcolor{orange}{[PENDIENTE: #1]}}
+\newcommand{\RES}[1]{\textcolor{blue}{[#1]}}
+
+\begin{document}
+
+\title[Multi-Agent vs. Monolithic LLM Game Masters]{\PEND{título definitivo}: Does Multi-Agent Decomposition Improve Narrative Coherence? A Preregistered, Matched-Pair Comparison of LLM Game Master Architectures in Spanish}
+
+\author{Bryan Marin Yupanqui}
+\authornote{Corresponding Author.}
+\orcid{0009-0001-0637-5095}
+\email{\PEND{correo institucional}}
+\affiliation{%
+  \institution{Universidad Privada Antenor Orrego}
+  \city{Trujillo}
+  \country{Peru}}
+
+\author{Luis David Mostacero Cieza}
+\orcid{0009-0007-8318-5782}
+\email{\PEND{correo institucional}}
+\affiliation{%
+  \institution{Universidad Privada Antenor Orrego}
+  \city{Trujillo}
+  \country{Peru}}
+
+\author{Walter Cueva Ch\'avez}
+%\orcid{} % PENDIENTE: ORCID del asesor
+\email{\PEND{correo}}
+\affiliation{%
+  \institution{Universidad Privada Antenor Orrego}
+  \city{Trujillo}
+  \country{Peru}}
+
+\renewcommand{\shortauthors}{Marin Yupanqui, Mostacero Cieza \& Cueva Ch\'avez}
+
+\begin{abstract}
+{\bf Background:} \PEND{2--3 frases: LLMs como DM; arquitecturas multiagente y su costo; falta de comparaciones controladas en entornos interactivos largos y fuera del inglés.}
+
+{\bf Objectives:} \PEND{RQ1 coherencia (longitudinal y calidad léxica; reactiva solo exploratoria), RQ2 degradación, RQ3 costo.}
+
+{\bf Methods:} \PEND{27 pares emparejados (mismo modelo, semillas de dados y jugador), 54 campañas de 1\,400 turnos en español; instrumentos deterministas publicados con validación por perturbaciones; plan preregistrado con hash y sello; Wilcoxon exacto, Hodges-Lehmann, Holm, TOST; control de longitud.}
+
+{\bf Results:} \RES{tras S1: I4, I5, I7, ramas de longitud, costo 2.9x llamadas / 2.6x segundos, reactiva exploratoria.}
+
+{\bf Conclusions:} \RES{tras S1.}
+\end{abstract}
+
+\received{\PEND{fecha}}
+\received[accepted]{\PEND{fecha}}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\PEND{motivación; brecha; RQ1--RQ3; contribuciones (diseño emparejado determinista; corpus abierto; batería de instrumentos en español validada por perturbaciones con su resultado negativo para la dimensión reactiva; evidencia de coherencia y costo).}
+
+\section{Related Work}\label{sec:related}
+\PEND{(a) LLM como DM y juegos de texto: Callison-Burch 2022, FIREBALL, CALYPSO, Zhou 2023, LIGHT, Jericho, RPGBench (preprint); (b) multiagente vs. agente único: MAST, Tran \& Kiela (preprint), Agents' Room, Re3, DOC, Dramatron, Generative Agents, StoryVerse; (c) coherencia larga: ConStory, Welleck DNLI, Barzilay \& Lapata; (d) metodología: Gundersen 2024 y 2022, Dror 2018, Sai 2021, Khalid \& Lee 2022, Steegen 2016, Bell 2022; JAIR: Riedl \& Young 2010, Gehrmann 2023, Plaat 2025, Becker 2026.}
+
+\section{Experimental Design}\label{sec:design}
+\PEND{arquitecturas G1/G2; emparejamiento; jugador autónomo y su cambio de modelo (estratos); corpus; preregistro (plan v5, addendum D23) y registro de desviaciones D1--D27.}
+
+\section{Measurement}\label{sec:measurement}
+\PEND{instrumentos y fuentes; regla confirmatorio/exploratorio; validación por perturbaciones (D24--D26); estatus final; mención de la verificación humana de la tesis como apoyo (apéndice).}
+
+\section{Analysis}\label{sec:analysis}
+\PEND{unidad = par; Wilcoxon exacto, HL, r biserial, Holm por familia; TOST $\pm 0.20$; MDE; Page; control de longitud (truncamiento N = 100; residuos); estratos del jugador; costo.}
+
+\section{Results}\label{sec:results}
+\RES{tras S1.}
+
+\section{Discussion}\label{sec:discussion}
+\RES{tras S1.}
+
+\section{Limitations}\label{sec:limitations}
+\PEND{un solo modelo generador; n = 27 (10 en I4); cómputo desigual entre brazos; jugador LLM; métricas reactivas sin validez confirmatoria; plan v5 congelado conociendo la batería previa; tokens de entrada no registrados por brazo.}
+
+\section{Conclusions}\label{sec:conclusions}
+\RES{tras S1.}
+
+\begin{acks}
+This research received no external funding; all computing costs were borne equally by the first two authors.
+\PEND{Agradecimiento a los cinco directores de juego evaluadores (verificación humana de apoyo reportada en la tesis).}
+
+\textbf{Author contributions (CRediT).} \PEND{PROPUESTA a confirmar por los autores:}
+B.~Marin Yupanqui: Conceptualization, Methodology, Software, Investigation, Data curation, Formal analysis, Visualization, Writing -- original draft.
+L.~D.~Mostacero Cieza: Conceptualization, Methodology, Validation, Investigation, Formal analysis, Writing -- review \& editing.
+W.~Cueva Ch\'avez: Methodology, Supervision.
+
+\textbf{Use of AI tools.} AI assistants were used for code review, drafting and editing under the authors' direction. All research decisions, thresholds, analyses and interpretations are the authors', who take full responsibility for the content. AI tools are not authors. \PEND{confirmar redacción}
+\end{acks}
+
+\printbibliography
+
+\appendix
+
+\section{Compute, Generation Parameters and Cost}\label{app:compute}
+\PEND{traer del v5: parámetros por agente; facturación USD 118.47 (713.4 M de entrada, 30.5 M de salida); llamadas y segundos por turno.}
+
+\section{Instrument Validation Details}\label{app:validation}
+\PEND{tablas de perturbaciones I9--I11 (D24--D26) y de I4/I5/I7 (plan v5); verificación humana de apoyo.}
+
+\section{Reproducibility Checklist for JAIR}
+
+\subsection*{All articles:}
+\begin{enumerate}
+    \item All claims investigated in this work are clearly stated. \textbf{[yes]}
+    \item Clear explanations are given how the work reported substantiates the claims. \textbf{[yes]}
+    \item Limitations or technical assumptions are stated clearly and explicitly. \textbf{[yes]}
+    \item Conceptual outlines and/or pseudo-code descriptions of the AI methods introduced in this work are provided, and important implementation details are discussed. \textbf{[yes]}
+    \item Motivation is provided for all design choices, including algorithms, implementation choices, parameters, data sets and experimental protocols beyond metrics. \textbf{[yes]}
+\end{enumerate}
+
+\subsection*{Articles containing theoretical contributions:}
+Does this paper make theoretical contributions? \textbf{[no]}
+
+\subsection*{Articles reporting on computational experiments:}
+Does this paper include computational experiments? \textbf{[yes]}
+\begin{enumerate}
+    \item All source code required for conducting experiments is included in an online appendix or will be made publicly available upon publication of the paper. \textbf{[yes]} \PEND{depósito Zenodo con DOI}
+    \item The source code comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]} \PEND{licencia propuesta: MIT}
+    \item The source code comes with a license that allows free usage for research purposes in general. \textbf{[yes]}
+    \item Raw, unaggregated data from all experiments is included in an online appendix or will be made publicly available upon publication of the paper. \textbf{[partially]} \PEND{corpus, estado por turno, puntajes por turno: sí; respuestas humanas solo anonimizadas; consentimientos y correspondencia evaluador--código nunca}
+    \item The unaggregated data comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]} \PEND{licencia propuesta: CC BY 4.0}
+    \item The unaggregated data comes with a license that allows free usage for research purposes in general. \textbf{[yes]}
+    \item If an algorithm depends on randomness, then the method used for generating random numbers and for setting seeds is described in a way sufficient to allow replication of results. \textbf{[yes]} (public seed rule: first 8 hex digits of SHA-256 of a labelled string; dice seeded by campaign, turn and skill)
+    \item The execution environment for experiments, the computing infrastructure (hardware and software) used for running them, is described, including GPU/CPU makes and models; amount of memory (cache and RAM); make and version of operating system; names and versions of relevant software libraries and frameworks. \textbf{[yes]} (AMD Ryzen 7 7800X3D, 31 GB RAM, AMD Radeon RX 9070 XT 16 GB; Windows 11 Pro 10.0.26200; Python 3.14.6, PyTorch 2.15.0 (CPU), Transformers 5.22.1, NumPy 2.5.4, SciPy 1.18.1, ONNX Runtime DirectML 1.24.4, llama.cpp b12110, PostgreSQL 16.15; generation via a hosted provider \PEND{nombre y fechas})
+    \item The evaluation metrics used in experiments are clearly explained and their choice is explicitly motivated. \textbf{[yes]}
+    \item The number of algorithm runs used to compute each result is reported. \textbf{[yes]} (one campaign per arm and pair; instruments deterministic, one run)
+    \item Reported results have not been ``cherry-picked'' by silently ignoring unsuccessful or unsatisfactory experiments. \textbf{[yes]} (preregistered plan and addendum; all instruments that failed validation are reported)
+    \item Analysis of results goes beyond single-dimensional summaries of performance (e.g., average, median) to include measures of variation, confidence, or other distributional information. \textbf{[yes]}
+    \item All (hyper-) parameter settings for the algorithms/methods used in experiments have been reported, along with the rationale or method for determining them. \textbf{[yes]}
+    \item The number and range of (hyper-) parameter settings explored prior to conducting final experiments have been indicated, along with the effort spent on (hyper-) parameter optimisation. \textbf{[yes]} (e.g., NLI thresholds on a five-value grid and eight source configurations for I9, development split only)
+    \item Appropriately chosen statistical hypothesis tests are used to establish statistical significance in the presence of noise effects. \textbf{[yes]}
+\end{enumerate}
+
+\subsection*{Articles using data sets:}
+Does this work rely on one or more data sets? \textbf{[yes]}
+\begin{enumerate}
+    \item All newly introduced data sets are included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for long-term accessibility with a license that allows free usage for research purposes. \textbf{[yes]} \PEND{Zenodo}
+    \item The newly introduced data set comes with a license that allows free usage for reproducibility purposes. \textbf{[yes]}
+    \item The newly introduced data set comes with a license that allows free usage for research purposes in general. \textbf{[yes]}
+    \item All data sets drawn from the literature or other public sources are accompanied by appropriate citations. \textbf{[yes]} (esXNLI, XNLI)
+    \item All data sets drawn from the existing literature are publicly available. \textbf{[yes]}
+    \item All new data sets and data sets that are not publicly available are described in detail, including relevant statistics, the data collection process and annotation process if relevant. \textbf{[yes]}
+    \item All methods used for preprocessing, augmenting, batching or splitting data sets are described in detail. \textbf{[yes]} (seeded development/test partitions per instrument; stratified 7\,560-turn sample)
+\end{enumerate}
+
+\subsection*{Explanations on any of the answers above (optional):}
+Raw human-rater responses are released only in anonymised form; signed consent forms and the rater--code mapping are never published, as agreed with the raters.
+
+\end{document}
