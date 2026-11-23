@@ -566,3 +566,9 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `efc631ffb5106b1fd5a02a97b5cbbd1a37811b734503ae15cd1c29a688a765ba`) y su sello se archivan como `MANIFIESTO_v5_2026-11-18_1740.sha256` (+ `.ots`). Motivo: purga de grabaciones, licencias y artículo v6 sin pendientes. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+**Nota de trazabilidad (23/11/2026, 10:15 Lima): códigos de evaluadores y consentimientos.** Hubo un cambio de evaluadores y luego se renumeró al grupo. Por eso, en dos consentimientos firmados el código impreso no coincide con el código de análisis: los códigos E1 y E5 están intercambiados entre esos dos documentos. Los otros tres coinciden. Todos los datos, lotes, exclusiones y resultados usan el código de análisis, así que el cambio no afecta ningún resultado. Los documentos firmados no se modifican. La correspondencia vigente entre código y persona está en una nota privada, fuera del repositorio. Confirmó B. Marin.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `2b816a369ec999126bea1f6aa1bb9b20cb325e7459c04e61da6661989045e09c`) y su sello se archivan como `MANIFIESTO_v5_2026-11-23_1015.sha256` (+ `.ots`). Motivo: nota de códigos de evaluadores y consentimientos. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
