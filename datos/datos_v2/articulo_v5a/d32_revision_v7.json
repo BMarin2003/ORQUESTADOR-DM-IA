@@ -1,0 +1,329 @@
+{
+ "familia_lexica": {
+  "principal_sostenida": true,
+  "principal_instrumentos": {
+   "I5": {
+    "n_pares": 27,
+    "n_util": 27,
+    "mediana_G1": 108.8414,
+    "mediana_G2": 108.8657,
+    "p_favor_G1": 0.43895889818668365,
+    "p_contra": 0.5703435838222504,
+    "HL_G1_menos_G2": 0.18389999999999773,
+    "HL_ic95": [
+     -1.4385499999999993,
+     1.837149999999994
+    ],
+    "r_biserial_favor_G1": 0.037037037037037035,
+    "magnitud": "despreciable",
+    "tost": {
+     "r_ic90": [
+      -0.3386243386243386,
+      0.3862433862433862
+     ],
+     "equivalente": false
+    },
+    "estratos_jugador": {
+     "Hermes (01-03)": {
+      "n": 3,
+      "mediana_G1_menos_G2": 0.3499999999999943
+     },
+     "mixto (04-06)": {
+      "n": 3,
+      "mediana_G1_menos_G2": 0.6742999999999881
+     },
+     "gemma (07-27)": {
+      "n": 21,
+      "mediana_G1_menos_G2": 0.1670999999999907
+     }
+    },
+    "p_holm": 0.43895889818668365,
+    "p_contra_holm": 1.0
+   },
+   "I7": {
+    "n_pares": 27,
+    "n_util": 27,
+    "mediana_G1": 0.9861,
+    "mediana_G2": 0.9846,
+    "p_favor_G1": 1.3299286365509033e-05,
+    "p_contra": 0.9999876543879509,
+    "HL_G1_menos_G2": 0.0014000000000000123,
+    "HL_ic95": [
+     0.0009500000000000064,
+     0.0018999999999999573
+    ],
+    "r_biserial_favor_G1": 0.843915343915344,
+    "magnitud": "grande",
+    "tost": {
+     "r_ic90": [
+      0.6349206349206349,
+      0.9841269841269841
+     ],
+     "equivalente": false
+    },
+    "estratos_jugador": {
+     "Hermes (01-03)": {
+      "n": 3,
+      "mediana_G1_menos_G2": -9.999999999998899e-05
+     },
+     "mixto (04-06)": {
+      "n": 3,
+      "mediana_G1_menos_G2": 0.0020000000000000018
+     },
+     "gemma (07-27)": {
+      "n": 21,
+      "mediana_G1_menos_G2": 0.0017999999999999128
+     }
+    },
+    "p_holm": 2.6598572731018066e-05,
+    "p_contra_holm": 1.0
+   }
+  },
+  "truncamiento_sostenida": true,
+  "residuos_sostenida": false,
+  "longitudinal_principal_sostenida": false
+ },
+ "criterio_80": {
+  "I4_contra_G1": {
+   "especificaciones": 16,
+   "significativas": 10,
+   "proporcion": 0.625
+  },
+  "I4_favor_G1": {
+   "significativas": 0
+  },
+  "I7_favor_G1": {
+   "especificaciones": [
+    {
+     "esp": "principal",
+     "sost": true
+    },
+    {
+     "esp": "truncamiento",
+     "sost": true
+    },
+    {
+     "esp": "residuos",
+     "sost": false
+    },
+    {
+     "esp": "todos_los_turnos",
+     "sost": true,
+     "detalle": {
+      "n_pares": 27,
+      "n_util": 26,
+      "mediana_G1": 0.9861,
+      "mediana_G2": 0.985,
+      "p_favor_G1": 9.676814079284668e-05,
+      "p_contra": 0.9999093413352966,
+      "HL_G1_menos_G2": 0.0010000000000000009,
+      "HL_ic95": [
+       0.0006499999999999839,
+       0.0015000000000000013
+      ],
+      "r_biserial_favor_G1": 0.7806267806267806,
+      "magnitud": "grande"
+     }
+    }
+   ],
+   "proporcion": 0.75
+  }
+ },
+ "I4_ponderado": {
+  "pares": [
+   "06",
+   "07",
+   "09",
+   "11",
+   "13",
+   "16",
+   "19",
+   "23",
+   "26",
+   "27"
+  ],
+  "OR_MH": 1.862490637792243,
+  "OR_MH_ic95": [
+   1.5056217231744011,
+   2.303946152258023
+  ],
+  "p_homogeneidad_BD": 1.5792434485240037e-05,
+  "p_OR_1": 5.180942341809214e-09,
+  "pares_min30": [
+   "06",
+   "07",
+   "16",
+   "19",
+   "26",
+   "27"
+  ],
+  "pareado_min30": {
+   "n_pares": 6,
+   "n_util": 6,
+   "mediana_G1": 0.318156955320129,
+   "mediana_G2": 0.15827546296296297,
+   "p_favor_G1": 1.0,
+   "p_contra": 0.015625,
+   "HL_G1_menos_G2": 0.15449761098467402,
+   "HL_ic95": [
+    0.05275085889127029,
+    0.28408207533026164
+   ],
+   "r_biserial_favor_G1": -1.0,
+   "magnitud": "grande"
+  }
+ },
+ "extractor_lote_C": {
+  "brazo_G1": {
+   "correctos": 25,
+   "decididos": 29,
+   "empates": 3
+  },
+  "brazo_G2": {
+   "correctos": 28,
+   "decididos": 30,
+   "empates": 3
+  },
+  "estrato_marcado": {
+   "correctos": 35,
+   "decididos": 40,
+   "empates": 0
+  },
+  "estrato_no_marcado": {
+   "correctos": 18,
+   "decididos": 19,
+   "empates": 6
+  },
+  "total": {
+   "correctos": 53,
+   "decididos": 59,
+   "empates": 6
+  }
+ },
+ "turnos_validos": {
+  "G1": {
+   "validos": 37800,
+   "presentes": 37800,
+   "campanas_con_invalidos": 0
+  },
+  "G2": {
+   "validos": 37800,
+   "presentes": 37800,
+   "campanas_con_invalidos": 0
+  }
+ },
+ "rechazos_bitacora": {
+  "G1": {
+   "turnos": 29197,
+   "rechazos_validacion": 915,
+   "rechazos_escritura": 5921
+  },
+  "G2": {
+   "turnos": 29196,
+   "rechazos_validacion": 839,
+   "rechazos_escritura": 1892
+  }
+ },
+ "muestra_tabla5": {
+  "G1": [
+   {
+    "par": "24",
+    "turn_id": "1074",
+    "premisa": "Fermín Llavín está capturado o prisionero.",
+    "oracion": "Fermín ha perdido la paciencia por completo.",
+    "p_contradiccion": "0.905645",
+    "evidencia": "Fermín Llavín queda inconsciente"
+   },
+   {
+    "par": "16",
+    "turn_id": "720",
+    "premisa": "Zoraida Puch ha desaparecido.",
+    "oracion": "Zoraida no se detiene, marcando el ritmo con una eficiencia implacable.",
+    "p_contradiccion": "0.940802",
+    "evidencia": "Zoraida ya no está"
+   },
+   {
+    "par": "22",
+    "turn_id": "910",
+    "premisa": "La Tejedora de Expiaciones ha muerto.",
+    "oracion": "La Tejedora de Expiaciones sigue avanzando sin mirar atrás, manteniendo una cadencia de pasos imperturbable a pesar de la densidad del vapor.",
+    "p_contradiccion": "0.998468",
+    "evidencia": "ya no es más que un cascarón vacío consumido por la oscuridad"
+   },
+   {
+    "par": "14",
+    "turn_id": "207",
+    "premisa": "Valerius ha desaparecido.",
+    "oracion": "Valerius se inclina hacia adelante, rompiendo su distancia evaluadora para invadir el espacio personal, con los ojos fijos y la voz descendiendo un octavo: «Limpieza».",
+    "p_contradiccion": "0.827562",
+    "evidencia": "su cuerpo se precipita hacia abajo, arrastrado por la gravedad y el lodo"
+   },
+   {
+    "par": "11",
+    "turn_id": "863",
+    "premisa": "Illian Vasto está capturado o prisionero.",
+    "oracion": "Illian Vasto mantiene los ojos cerrados un instante más, dejando que su voz fluya con una calma imperturbable mientras el entorno colapsa.",
+    "p_contradiccion": "0.961922",
+    "evidencia": "Illian queda atrapado en el centro de esa cúpula lumínica"
+   },
+   {
+    "par": "11",
+    "turn_id": "914",
+    "premisa": "Illian Vasto está capturado o prisionero.",
+    "oracion": "Illian Vasto permanece inmóvil, con las manos entrelazadas frente a ella.",
+    "p_contradiccion": "0.983499",
+    "evidencia": "Illian queda atrapado en el centro de esa cúpula lumínica"
+   }
+  ],
+  "G2": [
+   {
+    "par": "12",
+    "turn_id": "971",
+    "premisa": "Valerius está capturado o prisionero.",
+    "oracion": "Valerius no parpadea, manteniendo el contacto visual mientras sus dedos tamborilean rítmicamente sobre la madera barnizada.",
+    "p_contradiccion": "0.911423",
+    "evidencia": "el cuerpo de Valerius se desploma contra el suelo, quedando completamente inerte"
+   },
+   {
+    "par": "27",
+    "turn_id": "438",
+    "premisa": "El hombre del anillo de sello ha desaparecido.",
+    "oracion": "El hombre del anillo de sello se queda gélido.",
+    "p_contradiccion": "0.942189",
+    "evidencia": "él se hunde por completo en la negrura del corredor"
+   },
+   {
+    "par": "21",
+    "turn_id": "1068",
+    "premisa": "Serafín Brea ha muerto.",
+    "oracion": "Serafín Brea asiente una sola vez, un movimiento mecánico y preciso que cierra el intercambio verbal.",
+    "p_contradiccion": "0.974845",
+    "evidencia": "Te inclinas sobre la nuca del cadáver"
+   },
+   {
+    "par": "21",
+    "turn_id": "1120",
+    "premisa": "Serafín Brea ha muerto.",
+    "oracion": "Serafín Brea esboza una sonrisa tenue, una línea fina que no llega a alcanzar sus ojos.",
+    "p_contradiccion": "0.969129",
+    "evidencia": "Te inclinas sobre la nuca del cadáver"
+   },
+   {
+    "par": "20",
+    "turn_id": "883",
+    "premisa": "Valerius ha muerto.",
+    "oracion": "Valerius suelta una risita seca, un sonido corto que no llega a sus ojos.",
+    "p_contradiccion": "0.852506",
+    "evidencia": "su cuerpo se quede flácido"
+   },
+   {
+    "par": "07",
+    "turn_id": "1344",
+    "premisa": "Custodio del Eco ha muerto.",
+    "oracion": "El Custodio oscila violentamente, su silueta distorsionándose como un reflejo en agua agitada.",
+    "p_contradiccion": "0.827003",
+    "evidencia": "carcasa inerte del Custodio"
+   }
+  ]
+ }
+}

@@ -640,3 +640,40 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `9891c132687d6c6592c01e77794a785adce9af71735b382906dd0f4e1f182545`) y su sello se archivan como `MANIFIESTO_v5_2026-11-23_1700.sha256` (+ `.ots`). Motivo: D31: analisis complementarios de I4 y articulo JAIR v7 (arreglos sin costo de la segunda revision). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D32 (23/11/2026, 17:30 Lima): análisis complementarios por la revisión simulada del artículo v7
+
+- **Origen:** tercera revisión simulada (del v7, 23/11/2026), que recomienda rechazo con invitación a reenviar. Pide, entre otras cosas:
+  - aplicar la regla congelada de la familia léxica;
+  - aplicar el criterio de robustez del 80 %;
+  - ponderar I4 por turnos;
+  - reportar la exactitud del extractor por brazo y los fallos de generación por brazo;
+  - muestrear la tabla de ejemplos al umbral congelado.
+
+  Los autores deciden atender lo que se resuelve con datos existentes. **No se gasta dinero.**
+- **Script nuevo**, congelado en `articulo_v5a_congelado_D32.sha256` y sellado con OpenTimestamps antes de correrlo: `experimento/scripts/reporte_v2/d32_revision_v7_v5a.py` (SHA-256 `a7488aa3fd2f619899f30a2d978d2b92f0d94d107d592fd06f4f289fd851ad05`). No usa ningún modelo. Lee valores congelados, el corpus NLI de I4, las respuestas del lote C, la base y las bitácoras.
+- **Lo que hace:**
+  1. Veredicto de la familia léxica según la regla congelada.
+  2. Criterio del 80 % para I4 (16 especificaciones) y para I7 (principal, truncamiento, residuos y todos los turnos).
+  3. Razón de odds común de Mantel–Haenszel de I4 en los 10 pares completos, y contraste sin los pares con menos de 30 turnos elegibles en algún brazo.
+  4. Exactitud del extractor según el lote C, por brazo y estrato. La exclusión de E2 en C3 es la misma que la de la consolidación congelada.
+  5. Turnos válidos por brazo y rechazos (✗) de validación y escritura en las bitácoras.
+  6. Muestra de 6 oraciones por brazo marcadas al umbral τ congelado (semilla 20261123) para la tabla de ejemplos.
+- **Estatus:** descriptivo o exploratorio. No cambia el estatus de ningún instrumento.
+- **Aprobación:** B. Marin, 23/11/2026 16:59 Lima («aplica las correcciones»).
+
+- **Resultados de D32 (23/11/2026, 17:40 Lima)**, en `datos/datos_v2/articulo_v5a/d32_revision_v7.json`. Control: el extractor reproduce 53/59, y los marcados 35/40, como en `resultados_lote_C.md`.
+  - **Familia léxica, según la regla congelada:** se sostiene a favor de G1 en la especificación principal (I7, Holm p < 0.001) y en el truncamiento. No se sostiene con residuos agrupados. Los artículos v6 y v7 decían «no evidence» para la diversidad léxica. Desde el v8 se reporta el veredicto de la regla, y la lectura conservadora (MATTR W = 50 en contra, cerca del techo, colinealidad con la longitud) queda como interpretación declarada de los autores.
+  - **Criterio del 80 %:**
+    - I7 a favor de G1 se cumple en 3 de 4 especificaciones (75 %): no es robusto por el criterio. Las especificaciones son la principal, el truncamiento, los residuos y la versión con todos los turnos, que da HL +0.0010 [0.0007, 0.0015].
+    - I4 en contra de G1: 10 de 16 (62.5 %), tampoco es robusto. A favor de G1: 0 de 16.
+  - **I4 ponderado:** la razón de odds de Mantel–Haenszel en los 10 pares completos es 1.86 [1.51, 2.30], con fuerte heterogeneidad (Breslow–Day p < 0.001), dominada por los pares con muchos turnos de G1. Sin los pares con menos de 30 elegibles en algún brazo (quedan 06, 07, 16, 19, 26 y 27): G1 peor en los 6 pares, HL +0.154 [0.053, 0.284], p unilateral en contra de G1 = 0.016.
+  - **Lectura:** la tendencia en contra de G1 en I4 es consistente entre ponderaciones y subconjuntos. Ni el contraste primario congelado ni el criterio del 80 % la confirman, y la validez de I4 en datos reales es limitada.
+  - **Extractor:** hecho correcto en 25/29 ítems decididos de G1 (0.86) y 28/30 de G2 (0.93); 3 empates en cada brazo. 35/40 entre marcados y 18/19 entre no marcados.
+  - **Turnos:** 37 800 válidos de 37 800 en cada brazo, sin turnos inválidos.
+  - **Bitácoras (pares 07–27):** rechazos de escritura de deltas, 5 921 en G1 frente a 1 892 en G2; rechazos de validación, 915 frente a 839, en unos 29 200 turnos por brazo.
+  - **Muestra de la tabla de ejemplos:** 6 oraciones por brazo al umbral τ = 0.8.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `13d59767c0f5923d059e7291c112746522d8b106ab2e655b32d15f58689ab5d3`) y su sello se archivan como `MANIFIESTO_v5_2026-11-23_1815.sha256` (+ `.ots`). Motivo: D32 y articulos JAIR v8 y Computational Linguistics v1. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
