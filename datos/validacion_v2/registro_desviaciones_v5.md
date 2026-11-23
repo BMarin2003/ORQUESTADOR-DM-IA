@@ -614,3 +614,29 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `5361ec5148a0af10debbabb55e6ed2a10846cb3df79fdc20651b89eec34a5176`) y su sello se archivan como `MANIFIESTO_v5_2026-11-23_1510.sha256` (+ `.ots`). Motivo: D30: reanálisis por la revisión y artículo v6 reescrito. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D31 (23/11/2026, 16:40 Lima): análisis complementarios de I4 por la segunda revisión simulada
+
+- **Origen:** segunda revisión simulada del artículo (23/11/2026), que recomendó rechazo. Señaló que las premisas de I4 incluyen «capturado o prisionero» y el texto solo decía «muerto o desaparecido»; que la elegibilidad de I4 difiere por brazo; que el GEE de D30 incluye pares con un solo brazo elegible; y que no se sabe si el DM tenía en su contexto el dato que contradice. Los autores decidieron atender todo lo que se resuelve con datos existentes. **No se gasta dinero.**
+- **Script nuevo**, congelado en `articulo_v5a_congelado_D31.sha256` y sellado con OpenTimestamps antes de correrlo: `experimento/scripts/reporte_v2/d31_i4_estado_presencia_v5a.py` (SHA-256 `5fb8d2a03ee1bd8252c67bfde031e14501e092d5b851646d7c676a4625869144`). Lee el corpus NLI de I4 (`nli_v5/corpus/I4_principal`), la base y las bitácoras; no puntúa texto nuevo. Usa el umbral congelado de I4.
+  1. I4 por tipo de estado (muerto, desaparecido, capturado o prisionero): turnos, contradicciones y comparación pareada donde ambos brazos tienen turnos del tipo.
+  2. Tasa incondicional: turnos con contradicción sobre todos los turnos válidos (1–1400), 27 pares.
+  3. GEE binomial por bloque solo con los pares con elegibles en ambos brazos, con errores robustos y con la corrección de Mancl y DeRouen (`bias_reduced`).
+  4. Presencia en el prompt: para cada mención elegible en los pares con bitácora completa (07–27), si el PNJ figuraba en el bloque [1] del contexto del DM y con qué estado.
+- **Control:** el script verifica que la tasa global por campaña reproduce `v5_valores/I4.csv`.
+- **Estatus:** todo es exploratorio. No cambia el estatus de I4 ni el resultado primario.
+- **Aprobación:** B. Marin, 23/11/2026 16:14 Lima («haz los arreglos»).
+
+- **Resultados de D31 (23/11/2026, 16:50 Lima)**, en `datos/datos_v2/articulo_v5a/d31_i4_estado_presencia.json`. El control reproduce `I4.csv` exactamente (diferencia máxima 0.0; τ = 0.8).
+  - **Por tipo de estado** (turnos elegibles, contradicciones):
+    - muerto: G1 1 298 (607), G2 1 595 (485); 6 pares con ambos brazos, HL +0.109 [−0.080, 0.328], r = −0.52;
+    - desaparecido: G1 1 769 (706), G2 150 (28); 3 pares, HL +0.070, r = 0.00;
+    - capturado o prisionero: G1 1 754 (545), G2 941 (110); 3 pares, HL +0.174, r = −1.00 (p en contra de G1 = 0.125).
+    - Un turno puede tener premisas de más de un tipo. En los tres tipos la tendencia es la misma (más contradicciones en G1), con muy pocos pares por tipo.
+  - **Tasa incondicional** (27 pares): medianas 0.023 (G1) y 0.007 (G2); HL +0.026 [0.003, 0.054]; r = −0.47; p en contra de G1 = 0.017. Mezcla dos cosas: G1 nombra más a PNJ no vivos y, al nombrarlos, los contradice más.
+  - **GEE con los 10 pares completos:** OR de G1 1.16; IC 95 % robusto [0.67, 2.00] y con corrección de Mancl y DeRouen [0.60, 2.26] (p = 0.66). El OR de 1.47 de D30 dependía en parte de pares con un solo brazo elegible.
+  - **Presencia en el prompt** (pares 07–27): en G1, las 4 290 menciones elegibles tenían al PNJ en el bloque [1] con el mismo estado; en G2, 2 082 de 2 208 (94 %). Tasa de contradicción con el dato presente: G1 0.39, G2 0.26. Las contradicciones que mide I4 no se explican por falta del dato en el contexto.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `9891c132687d6c6592c01e77794a785adce9af71735b382906dd0f4e1f182545`) y su sello se archivan como `MANIFIESTO_v5_2026-11-23_1700.sha256` (+ `.ots`). Motivo: D31: analisis complementarios de I4 y articulo JAIR v7 (arreglos sin costo de la segunda revision). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
