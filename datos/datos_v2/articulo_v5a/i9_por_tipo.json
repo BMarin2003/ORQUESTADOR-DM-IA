@@ -1,0 +1,99 @@
+{
+ "tau": 0.5,
+ "S1": {
+  "turnos": 7560,
+  "accion": {
+   "turnos_con_premisa": 4585,
+   "contraste": {
+    "n_pares": 27,
+    "n_util": 27,
+    "mediana_G1": 0.27751296322724894,
+    "mediana_G2": 0.2591159270725834,
+    "p_favor_G1": 0.5329570323228836,
+    "p_contra": 0.47644658386707306,
+    "HL_G1_menos_G2": 0.0012764672691142967,
+    "HL_ic95": [
+     -0.03359909415858106,
+     0.041995548679538086
+    ],
+    "r_biserial_favor_G1": -0.015873015873015872,
+    "magnitud": "despreciable"
+   },
+   "tasa_global_G1": [
+    409,
+    1377
+   ],
+   "tasa_global_G2": [
+    858,
+    3208
+   ]
+  },
+  "tirada": {
+   "turnos_con_premisa": 461,
+   "contraste": {
+    "n_pares": 25,
+    "n_util": 25,
+    "mediana_G1": 0.16666666666666666,
+    "mediana_G2": 0.35,
+    "p_favor_G1": 0.07045760750770569,
+    "p_contra": 0.9331799745559692,
+    "HL_G1_menos_G2": -0.09444444444444441,
+    "HL_ic95": [
+     -0.22083333333333333,
+     0.04702380952380954
+    ],
+    "r_biserial_favor_G1": 0.3415384615384615,
+    "magnitud": "mediano"
+   },
+   "tasa_global_G1": [
+    36,
+    131
+   ],
+   "tasa_global_G2": [
+    110,
+    330
+   ]
+  },
+  "estado": {
+   "turnos_con_premisa": 728,
+   "contraste": {
+    "n_pares": 10,
+    "n_util": 10,
+    "mediana_G1": 0.5213815789473684,
+    "mediana_G2": 0.22500000000000003,
+    "p_favor_G1": 0.9580078125,
+    "p_contra": 0.052734375,
+    "HL_G1_menos_G2": 0.24360380116959063,
+    "HL_ic95": [
+     -0.01897408963585434,
+     0.4666666666666667
+    ],
+    "r_biserial_favor_G1": -0.6,
+    "magnitud": "grande"
+   },
+   "tasa_global_G1": [
+    261,
+    472
+   ],
+   "tasa_global_G2": [
+    94,
+    256
+   ]
+  }
+ },
+ "I4_elegibles": {
+  "turnos": 0,
+  "estado": {
+   "turnos_con_premisa": 0,
+   "contraste": null,
+   "tasa_global_G1": [
+    0,
+    0
+   ],
+   "tasa_global_G2": [
+    0,
+    0
+   ]
+  }
+ }
+}

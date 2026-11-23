@@ -572,3 +572,45 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `2b816a369ec999126bea1f6aa1bb9b20cb325e7459c04e61da6661989045e09c`) y su sello se archivan como `MANIFIESTO_v5_2026-11-23_1015.sha256` (+ `.ots`). Motivo: nota de códigos de evaluadores y consentimientos. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D30 (23/11/2026, 12:10 Lima): reanálisis exploratorio por la revisión simulada del artículo
+
+- **Origen:** revisión simulada de tipo JAIR, hecha por B. Marin, L. Mostacero y un asistente de IA el 23/11/2026. Señaló diez hallazgos mayores, M1–M10. Los autores decidieron atender todo lo que se puede resolver con los datos existentes. **No se gasta dinero:** no se genera ningún brazo ni corpus nuevo, porque es la principal limitación del proyecto.
+- **Scripts nuevos**, congelados en `articulo_v5a_congelado_D30.sha256` y sellados con OpenTimestamps antes de correrlos:
+  - `reanalisis_revision_v5a.py`. Lee valores ya calculados y cuenta palabras desde la base:
+    - denominadores de I4;
+    - GEE binomial por bloque para I4;
+    - modelos de longitud con efectos fijos de par (longitud centrada dentro del brazo y centrada globalmente) y solapamiento de longitudes;
+    - sensibilidad por subconjuntos de pares (sin 01–06; 07–17 frente a 18–27);
+    - costo del sistema completo;
+    - conciliación de palabras y caracteres.
+  - `i9_por_tipo_v5a.py`. Desagrega I9 por tipo de premisa (acción, tirada, estado) en S1 y aplica sus premisas de estado a todos los turnos elegibles de I4. Usa las mismas funciones congeladas de I9 (D25).
+- **Estatus:** todo es exploratorio. No cambia el estatus de ningún instrumento, ni el resultado primario, ni las decisiones del análisis congelado.
+- **Aprobación:** B. Marin, 23/11/2026 11:33 Lima.
+
+- **Corrección de hora (23/11/2026):** el encabezado de D30 dice «12:10 Lima». La entrada se escribió a las 11:39 Lima, antes de correr los dos scripts (11:39–11:41).
+
+- **Nota a D30 (23/11/2026, 11:55 Lima): el modo `--i4` de `i9_por_tipo_v5a.py` no se ejecuta.**
+  - **Qué iba a medir:** las premisas de estado de I9 (PNJ muerto o desaparecido, misma plantilla `PV.PLANTILLAS["estado_pnj"]`, mismo mDeBERTa) sobre los turnos elegibles de I4. Son los mismos pares (premisa, oración que nombra al PNJ) que ya puntúa I4, con el umbral de I9 (τ = 0.5). Eso equivale a la especificación del multiverso `I4__mdeberta_t0.5`, ya calculada y congelada antes de D29.
+  - **Diferencia:** I9 también considera los PNJ mencionados en los tres turnos anteriores. Por eso la equivalencia es aproximada, y así se declara.
+  - **Resultado que se usa:** el de esa especificación. HL +0.136; r = −0.85; p unilateral en contra de G1 = 0.007 (10 pares).
+  - **Motivo:** la medición por CPU habría tomado unas 4 h y no agrega nada a ese resultado.
+  - **Sin cambios:** el modo `--s1` sigue corriendo, y el script congelado no se modifica.
+
+- **Resultados de D30 (23/11/2026, 15:05 Lima).**
+  - **`reanalisis_revision.json`.** I4: 4 821 turnos elegibles en G1 (16 campañas) y 2 683 en G2 (20); 10 pares con turnos elegibles en ambos brazos. Wilcoxon «G1 con más elegibles»: p = 0.092. GEE por bloque (26 pares, 7 504 turnos): OR de G1 1.47 [0.93, 2.33], p = 0.10; OR por bloque 1.07 [0.93, 1.24].
+  - **Longitud.** Medias de campaña: G1 de 142 a 176 palabras por turno, G2 de 111 a 146; solo 2 campañas de cada brazo caen dentro del rango del otro. Pendiente dentro del brazo:
+    - I7: +6.2e-5 por palabra (p = 0.011);
+    - I4, I5 e I9: no significativa.
+  - **Efecto de I9 según cómo se centra la longitud:** −0.088 [−0.133, −0.042] con la longitud centrada en cada brazo; −0.167 [−0.305, −0.030] con la longitud centrada globalmente.
+  - **Sensibilidad (sin los pares 01–06; 07–17 frente a 18–27):** la dirección de I7 e I9 se mantiene; I4 e I5 son nulos en todos los subconjuntos.
+  - **`i9_por_tipo.json` (S1).**
+    - **Acción:** sin diferencia (r = −0.02). Sí difiere la cobertura: en G1, 1 377 de 3 780 turnos tienen algún par acción–oración, frente a 3 208 en G2. Con un par presente, las tasas son similares: 409 de 1 377 (0.30) y 858 de 3 208 (0.27).
+    - **Tirada:** 25 pares, r = +0.34, p = 0.07.
+    - **Estado:** 10 pares, G1 peor (r = −0.60; p en contra de G1 = 0.053), en la misma dirección que I4.
+    - **Conclusión:** la diferencia global de I9 a favor de G1 viene sobre todo de la menor cobertura de pares de acción en G1, no de una menor tasa de contradicción cuando el par existe.
+  - **Nota técnica:** el modo `--resumir` del script congelado lee también el archivo de `--i4`, que no se ejecutó (nota anterior). Para correr el script sin modificarlo, se creó ese archivo solo con el encabezado. Por eso su sección del JSON sale vacía (0 turnos), y no se usa.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `5361ec5148a0af10debbabb55e6ed2a10846cb3df79fdc20651b89eec34a5176`) y su sello se archivan como `MANIFIESTO_v5_2026-11-23_1510.sha256` (+ `.ots`). Motivo: D30: reanálisis por la revisión y artículo v6 reescrito. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
