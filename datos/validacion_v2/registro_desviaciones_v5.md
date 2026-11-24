@@ -716,3 +716,14 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `8160f7145c6e50ace23c8ea00a02991fe0eb72e15511daeb1897f74806ac4bc1`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_1145.sha256` (+ `.ots`). Motivo: D34 y articulo JAIR v11. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+- **Nota a D34 (24/11/2026, 11:35 Lima): alineación del texto con el estimando (artículo v12).** Séptima revisión simulada. No hay análisis nuevos.
+  1. La longitud se describe como mediadora del efecto total, no como confusor: cambian el resumen, §6.3, la figura de longitud, §7 y las conclusiones.
+  2. El mensaje metodológico pasa a ser «el instrumento y el estimando elegido para la longitud cambian al ganador aparente», en vez de «pueden invertir la conclusión».
+  3. Se retira «G1 is dominated» y se escribe «sin ganancia medible a 2.86 veces las llamadas»: distinct-2 favorece a G1 y el nulo de I4 descansa en 10 pares.
+  4. La tasa incondicional de I4 (D31) se presenta como la cantidad descriptiva coherente con el estimando, porque no condiciona en una variable post-tratamiento, junto al primario congelado, que no cambia.
+  5. Se declara en §5 que el estimando se escribió después del análisis principal.
+  6. Se corrige el conteo: cinco agregados interpretativos, cuatro en D33 y uno en D34.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `6d9ffed95fc2a55c2368128675deeb908dea45fb8993e19939c4321ca42340cd`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_1150.sha256` (+ `.ots`). Motivo: nota a D34 y articulo JAIR v12. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
