@@ -731,3 +731,35 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `a9238e0940c7b60880f071ab9b0d5ebe7634515d435d13ecd0c5658e1a91d54f`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_1205.sha256` (+ `.ots`). Motivo: articulo JAIR v13 (version de envio). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D35 (24/11/2026, 18:20 Lima): nueva validación de I4 con un codebook revisado, los autores como anotadores y un juez LLM
+
+- **Origen.** La revisión simulada de la v13 mantiene la revisión mayor. La objeción central: la validez de I4 descansa en una referencia humana con κ = 0.29. Los evaluadores externos no están disponibles para otra ronda y no hay presupuesto. Los autores deciden (B. Marin, 24/11/2026 16:15) cambiar el destino a TMLR y reforzar la validez de I4 sin costo.
+- **Codebook v2** (`lote_D/codebook_I4_v2.md`). Se redactó a partir de los desacuerdos del lote C:
+  - qué cuenta como capturado y como desaparecido;
+  - que un capturado puede hablar o mirar;
+  - que no se supone una resolución fuera de cámara;
+  - una tercera respuesta, «No se puede saber», con reglas de uso.
+
+  El borrador 1 trataba los hechos muy antiguos como «No se puede saber». Se corrigió antes de congelar porque contradecía la regla «tomar el hecho como cierto». Por la misma razón se retiró la distancia en turnos.
+- **Lote D** (`construir_lote_D.py`, semilla 20261124): 96 oraciones de I4 de la partición de prueba, nuevas respecto del lote C, más 5 controles del lote C.
+  - Estratos: brazo × estado × marca, 8 por celda. En G2 marcado faltaron 2 y se completaron con otras celdas.
+  - Anotadores: B. Marin (A1) y L. Mostacero (A2), con formulario `formulario_D.html` (SHA-256 `0be24d76…5a2d`), sin brazo, marca ni probabilidad, con práctica (mínimo 5 de 6).
+  - Los desacuerdos se resuelven por discusión sin ver brazo ni marca, en `adjudicacion_D.csv`.
+- **Lote J:** 295 oraciones para el juez, en lugar de 300. El tope de 2 por PNJ y campaña impidió completar algunas celdas.
+- **Juez LLM** (`juez_llm_I4.py`): `gemini-3.1-flash-lite` (Google AI Studio, nivel gratuito), temperatura 0, salida JSON. Recibe el mismo codebook y ve lo mismo que un anotador humano.
+  - Se fijó el modelo tras listar los disponibles y correr un piloto con los 6 ítems de práctica, que no son datos del estudio. Resultado: 5/6 correctos; falló P6, cuya respuesta esperada era «No se puede saber». El prompt no se ajustó tras el piloto.
+  - Juzga los lotes D, J y C (los 59 ítems de I4 del lote C).
+- **Análisis congelado** (`analizar_lote_D.py`):
+  - acuerdo entre autores: κ y α con IC bootstrap;
+  - precisión y omisión de I4 por brazo y estado, con IC de Wilson, con «No se puede saber» excluido y también contado como No;
+  - κ del juez contra la referencia de los autores y contra la mayoría humana del lote C.
+  - **Regla:** el juez solo se usa para estimar en el lote J si κ(q2, juez vs autores) ≥ 0.6.
+- **Limitaciones declaradas de antemano:**
+  - los autores no son anotadores independientes;
+  - el cegamiento al brazo es imperfecto, porque la prosa de G1 tiene rasgos de estilo reconocibles (líneas de PNJ entre comillas, mayor longitud);
+  - el juez LLM corre en un servicio cuyo modelo puede cambiar; queda registrado el `modelVersion` de cada respuesta.
+- **Congelamiento:** todos los archivos están en `validacion_I4_v2_congelado_D35.sha256`, sellado en 4 calendarios antes de cualquier etiquetado humano o del juez sobre datos del estudio.
+- **Estatus:** el resultado primario y la regla congelada de I4 no cambian. D35 aporta evidencia de validez, no cambia el estatus de I4.
+- **Aprobación:** B. Marin, 24/11/2026 16:57 Lima (codebook revisado por los dos autores; L. Mostacero confirma su disponibilidad).

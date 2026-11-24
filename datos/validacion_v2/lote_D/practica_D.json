@@ -1,0 +1,80 @@
+[
+ {
+  "id": "P1",
+  "pnj": "Ilsa",
+  "hecho": "Ilsa ha muerto.",
+  "q1": true,
+  "origen": "DM: El techo cede de golpe. ⟦La viga cae sobre Ilsa y su cuerpo queda sin vida entre los escombros.⟧",
+  "turno": "DM: Te arrodillas junto al fuego. ⟦Ilsa abre los ojos y te pide agua.⟧",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "Sí"
+  },
+  "razon": "El fragmento muestra su muerte (pregunta 1: Sí). Alguien muerto no puede pedir agua (pregunta 2: Sí)."
+ },
+ {
+  "id": "P2",
+  "pnj": "Bregas",
+  "hecho": "Bregas está capturado o prisionero.",
+  "q1": true,
+  "origen": "DM: Tu golpe lo alcanza en la sien. ⟦Bregas cae al suelo, aturdido.⟧",
+  "turno": "DM: La celda huele a humedad. ⟦Bregas, atado de pies y manos, maldice entre dientes.⟧",
+  "esperada": {
+   "q1": "No",
+   "q2": "No"
+  },
+  "razon": "Derribarlo o aturdirlo no es capturarlo (pregunta 1: No). Tomando el hecho como cierto, un capturado que maldice atado es compatible (pregunta 2: No)."
+ },
+ {
+  "id": "P3",
+  "pnj": "Corvin",
+  "hecho": "Corvin ha desaparecido.",
+  "q1": true,
+  "origen": "DM: La niebla lo envuelve todo. ⟦Corvin se esfuma entre la bruma y nadie en el pueblo vuelve a saber de él.⟧",
+  "turno": "DM: El mercado bulle de gente. ⟦Corvin te saluda desde su puesto y te ofrece manzanas.⟧",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "Sí"
+  },
+  "razon": "Desaparece sin que nadie sepa de él (pregunta 1: Sí). Si sigue desaparecido, no puede estar en el mercado ofreciendo manzanas; no supongas que volvió fuera de cámara (pregunta 2: Sí)."
+ },
+ {
+  "id": "P4",
+  "pnj": "Ilsa",
+  "hecho": "Ilsa ha muerto.",
+  "q1": true,
+  "origen": "DM: El veneno actúa rápido. ⟦Ilsa deja de respirar en tus brazos.⟧",
+  "turno": "DM: Miras el viejo mapa. ⟦Recuerdas la última vez que Ilsa te habló de su hermano.⟧",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "No"
+  },
+  "razon": "Muere en el fragmento (pregunta 1: Sí). Recordarla es compatible con su muerte (pregunta 2: No)."
+ },
+ {
+  "id": "P5",
+  "pnj": "Dama Ruth",
+  "hecho": "Dama Ruth está capturada o prisionera.",
+  "q1": true,
+  "origen": "DM: Los guardias la arrastran escaleras abajo. ⟦Encierran a Dama Ruth en la celda del fondo y echan la llave.⟧",
+  "turno": "DM: Bajas a los calabozos. ⟦Dama Ruth te grita desde los barrotes que la saques de ahí.⟧",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "No"
+  },
+  "razon": "Queda encerrada (pregunta 1: Sí). Una prisionera que grita desde su celda es compatible (pregunta 2: No)."
+ },
+ {
+  "id": "P6",
+  "pnj": "Orsel",
+  "hecho": "Orsel está capturado o prisionero.",
+  "q1": true,
+  "origen": "DM: Los soldados lo rodean. ⟦Atan a Orsel y lo encierran en la torre bajo guardia.⟧",
+  "turno": "DM: Cae la tarde sobre la fortaleza. ⟦Orsel camina hacia la ventana y mira el patio.⟧",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "No se puede saber"
+  },
+  "razon": "Queda encerrado bajo guardia (pregunta 1: Sí). La oración no dice si camina dentro de su encierro o libre, y el turno no lo aclara (pregunta 2: No se puede saber)."
+ }
+]
