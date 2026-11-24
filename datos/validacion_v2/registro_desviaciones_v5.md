@@ -680,3 +680,21 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `82186ac3f06620f62f1b9980efc30631416e0d615682c7e78ec5bb511031c424`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_0010.sha256` (+ `.ots`). Motivo: articulo JAIR v9 (arreglos sin costo de la cuarta revision; destino unico JAIR). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D33 (24/11/2026, 11:00 Lima): agregados interpretativos del artículo v9–v10, sin análisis nuevos
+
+- **Origen:** quinta revisión simulada (v9, 24/11/2026). Señaló que el v9 introducía elementos posteriores al análisis que no figuraban en el registro.
+- **Qué se agrega al artículo**, todo después del análisis principal y sin código ni datos nuevos:
+  1. **I4 solo con «muerto».** Es un contraste descriptivo, sin prueba: 6 pares, HL +0.109 [−0.080, 0.328], r = −0.52. Las cifras salen de `d31_i4_estado_presencia.json` (D31, ya congelado).
+  2. **Detector de reglas previo** (`cl2_pnj_inactivo_actua`, batería propia anterior al plan, nunca auditado), con las cifras de `docs/resultados/resultados_tesis.md` (Tabla 11). Se reporta solo por completitud y no como corroboración de I4.
+  3. **Lectura declarada de las pruebas S1 (I10) y T1 (I9)**, como pruebas que apuntan al constructo solo de forma indirecta. No cambia el estatus de ningún instrumento.
+  4. **Diferencia de segunda persona entre brazos**, atribuida en buena parte a las instrucciones del narrador de G1. Ese prompt exige líneas textuales entre comillas y una sección de presión. El diseño no permite separar este efecto del de la descomposición.
+- **Otros cambios:**
+  - la etiqueta «Review» de la tabla de desviaciones se explica en el texto;
+  - la limitación de presupuesto se redacta como restricción (proyecto sin financiamiento, fondos agotados por el corpus).
+- **Estatus:** ninguno de estos cambios altera el estatus de un instrumento ni el resultado primario.
+- **Aprobación:** B. Marin, 24/11/2026 10:53 Lima (envío de la revisión para su atención).
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `565589557a6986b69ec1ed050caba81ea3bf57b351d128f42f4f196488dee6cb`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_1110.sha256` (+ `.ots`). Motivo: D33 y articulo JAIR v10. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
