@@ -698,3 +698,21 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `565589557a6986b69ec1ed050caba81ea3bf57b351d128f42f4f196488dee6cb`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_1110.sha256` (+ `.ots`). Motivo: D33 y articulo JAIR v10. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D34 (24/11/2026, 11:40 Lima): estimando explícito del artículo (v11), sin análisis nuevos
+
+- **Origen:** sexta revisión simulada (v10) y consulta de B. Marin sobre cómo defender que G1 gaste más y escriba más largo sin generar ramas nuevas, que el proyecto no puede financiar.
+- **Qué se agrega al texto** (interpretativo y posterior al análisis principal; no cambia el estatus de ningún instrumento ni el resultado primario):
+  1. El estimando es el efecto total de reemplazar un diseño por el otro tal como se construyeron.
+  2. Las llamadas extra y la mayor longitud de G1 son consecuencias del tratamiento, no diferencias previas entre brazos. Ajustarlas estima otro efecto (a presupuesto o longitud fijos) y puede sesgar el efecto total (Rosenbaum, 1984; Montgomery, Nyhan y Torres, 2018). Por eso los análisis ajustados por longitud se presentan como sensibilidad y no como corrección.
+  3. El costo se reporta junto a cada resultado (Kapoor et al., 2025).
+  4. En la Discusión, un argumento lógico: para una afirmación de «no mejora», el cómputo extra de G1 juega en contra de la conclusión. Se declara el riesgo opuesto: un beneficio de la estructura cancelado por un costo de las llamadas extra, que solo una rama con presupuesto igualado descartaría.
+- **Correcciones menores del v10:**
+  - la comparación de prompts ahora se presenta como inferencia (los dos prompts piden detenerse tras la reacción);
+  - el contraste de «muerto» lleva su intervalo como descriptivo;
+  - D33 tiene cuatro agregados, no tres.
+- **Aprobación:** B. Marin, 24/11/2026 11:18 Lima.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `8160f7145c6e50ace23c8ea00a02991fe0eb72e15511daeb1897f74806ac4bc1`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_1145.sha256` (+ `.ots`). Motivo: D34 y articulo JAIR v11. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
