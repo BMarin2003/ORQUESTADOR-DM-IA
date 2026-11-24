@@ -677,3 +677,6 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `13d59767c0f5923d059e7291c112746522d8b106ab2e655b32d15f58689ab5d3`) y su sello se archivan como `MANIFIESTO_v5_2026-11-23_1815.sha256` (+ `.ots`). Motivo: D32 y articulos JAIR v8 y Computational Linguistics v1. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `82186ac3f06620f62f1b9980efc30631416e0d615682c7e78ec5bb511031c424`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_0010.sha256` (+ `.ots`). Motivo: articulo JAIR v9 (arreglos sin costo de la cuarta revision; destino unico JAIR). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
