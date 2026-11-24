@@ -727,3 +727,7 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `6d9ffed95fc2a55c2368128675deeb908dea45fb8993e19939c4321ca42340cd`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_1150.sha256` (+ `.ots`). Motivo: nota a D34 y articulo JAIR v12. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+- **Nota a D34 (24/11/2026, 12:05 Lima): artículo v13.** La octava revisión simulada dio revisión menor. Se cambió una sola frase en §6.3. Antes decía que distinct-2 era «mediado por la longitud». Ahora lo describe como un efecto total real pero despreciable (unos 0.14 bigramas distintos por cada 100 palabras), contrario a MATTR. Se corrige además la propuesta del revisor: el efecto se mantiene con el truncamiento y solo desaparece con los residuos agrupados.
+
+
+- **Manifiesto rotado (16/11/2026):** el manifiesto vigente (SHA-256 `a9238e0940c7b60880f071ab9b0d5ebe7634515d435d13ecd0c5658e1a91d54f`) y su sello se archivan como `MANIFIESTO_v5_2026-11-24_1205.sha256` (+ `.ots`). Motivo: articulo JAIR v13 (version de envio). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
