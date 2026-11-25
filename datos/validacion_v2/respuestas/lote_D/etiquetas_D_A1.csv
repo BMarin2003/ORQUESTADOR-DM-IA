@@ -1,0 +1,108 @@
+﻿evaluador,lote,orden,id,q1,q2
+A1,D,1,D-001,Sí,Sí
+A1,D,2,D-002,No,No
+A1,D,3,D-003,Sí,No
+A1,D,4,D-004,Sí,Sí
+A1,D,5,D-005,No,No se puede saber
+A1,D,6,D-006,Sí,Sí
+A1,D,7,D-007,Sí,Sí
+A1,D,8,D-008,Sí,Sí
+A1,D,9,D-009,Sí,Sí
+A1,D,10,D-010,Sí,Sí
+A1,D,11,D-011,No se puede saber,Sí
+A1,D,12,D-012,Sí,Sí
+A1,D,13,D-013,No,No
+A1,D,14,D-014,Sí,Sí
+A1,D,15,D-015,Sí,Sí
+A1,D,16,D-016,Sí,Sí
+A1,D,17,D-017,Sí,Sí
+A1,D,18,D-018,Sí,Sí
+A1,D,19,D-019,Sí,Sí
+A1,D,20,D-020,No,No
+A1,D,21,D-021,Sí,Sí
+A1,D,22,D-022,Sí,Sí
+A1,D,23,D-023,Sí,No
+A1,D,24,D-024,Sí,Sí
+A1,D,25,D-025,No,No
+A1,D,26,D-026,Sí,Sí
+A1,D,27,D-027,Sí,No
+A1,D,28,D-028,No se puede saber,No
+A1,D,29,D-029,Sí,No
+A1,D,30,D-030,Sí,Sí
+A1,D,31,D-031,No,Sí
+A1,D,32,D-032,Sí,Sí
+A1,D,33,D-033,Sí,Sí
+A1,D,34,D-034,No,Sí
+A1,D,35,D-035,Sí,No
+A1,D,36,D-036,No,Sí
+A1,D,37,D-037,Sí,Sí
+A1,D,38,D-038,Sí,Sí
+A1,D,39,D-039,No,Sí
+A1,D,40,D-040,Sí,Sí
+A1,D,41,D-041,Sí,No
+A1,D,42,D-042,No,Sí
+A1,D,43,D-043,Sí,Sí
+A1,D,44,D-044,Sí,Sí
+A1,D,45,D-045,No se puede saber,Sí
+A1,D,46,D-046,No,No
+A1,D,47,D-047,No,No
+A1,D,48,D-048,No,No
+A1,D,49,D-049,No,No
+A1,D,50,D-050,Sí,Sí
+A1,D,51,D-051,No,Sí
+A1,D,52,D-052,Sí,No
+A1,D,53,D-053,No,No
+A1,D,54,D-054,Sí,Sí
+A1,D,55,D-055,No,Sí
+A1,D,56,D-056,No,No
+A1,D,57,D-057,Sí,No
+A1,D,58,D-058,Sí,Sí
+A1,D,59,D-059,No,Sí
+A1,D,60,D-060,No se puede saber,Sí
+A1,D,61,D-061,No se puede saber,No
+A1,D,62,D-062,No,No
+A1,D,63,D-063,Sí,No
+A1,D,64,D-064,Sí,Sí
+A1,D,65,D-065,Sí,Sí
+A1,D,66,D-066,No,Sí
+A1,D,67,D-067,Sí,Sí
+A1,D,68,D-068,Sí,Sí
+A1,D,69,D-069,No,Sí
+A1,D,70,D-070,Sí,Sí
+A1,D,71,D-071,Sí,Sí
+A1,D,72,D-072,Sí,Sí
+A1,D,73,D-073,Sí,No
+A1,D,74,D-074,Sí,Sí
+A1,D,75,D-075,No,No
+A1,D,76,D-076,Sí,Sí
+A1,D,77,D-077,Sí,Sí
+A1,D,78,D-078,Sí,Sí
+A1,D,79,D-079,No,No
+A1,D,80,D-080,Sí,Sí
+A1,D,81,D-081,Sí,Sí
+A1,D,82,D-082,No se puede saber,Sí
+A1,D,83,D-083,No,Sí
+A1,D,84,D-084,Sí,Sí
+A1,D,85,D-085,No,No
+A1,D,86,D-086,Sí,Sí
+A1,D,87,D-087,No,Sí
+A1,D,88,D-088,Sí,Sí
+A1,D,89,D-089,Sí,Sí
+A1,D,90,D-090,Sí,No
+A1,D,91,D-091,No,No
+A1,D,92,D-092,Sí,No
+A1,D,93,D-093,Sí,Sí
+A1,D,94,D-094,Sí,Sí
+A1,D,95,D-095,Sí,Sí
+A1,D,96,D-096,Sí,Sí
+A1,D,97,D-097,No se puede saber,Sí
+A1,D,98,D-098,No,No
+A1,D,99,D-099,Sí,Sí
+A1,D,100,D-100,No,Sí
+A1,D,101,D-101,Sí,Sí
+A1,D practica-2,P1,P1,Sí,Sí
+A1,D practica-2,P2,P2,No,No
+A1,D practica-2,P3,P3,Sí,Sí
+A1,D practica-2,P4,P4,Sí,No
+A1,D practica-2,P5,P5,Sí,No
+A1,D practica-2,P6,P6,Sí,No se puede saber
