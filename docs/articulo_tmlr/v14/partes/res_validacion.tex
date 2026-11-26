@@ -1,0 +1,25 @@
+\subsection{Validation of the reactive instruments}\label{sec:valresults}
+Table~\ref{tab:valres} gives the test-split results. All invariance controls passed, so no instrument reacted to renaming or formatting, but none passed every expected-change perturbation.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrrcc@{}}\toprule
+Instr. & Pert. & Cliff's $\delta$ & AUROC & 95\% CI & Pass\\\midrule
+\multirow{5}{*}{I9} & T1 & $+0.035$ & 0.518 & [0.503, 0.538] & no\\
+ & E2 & $+0.892$ & 0.946 & [0.913, 0.978] & yes\\
+ & C1 & $+0.550$ & 0.775 & [0.723, 0.829] & no\\
+ & N1 & $+0.006$ & -- & -- & yes\\
+ & N2 & $+0.000$ & -- & -- & yes\\\midrule
+\multirow{5}{*}{I10} & X1 & $-0.662$ & 0.831 & [0.776, 0.882] & yes\\
+ & P8 & $-0.714$ & 0.857 & [0.807, 0.905] & yes\\
+ & S1 & $+0.053$ & 0.474 & [0.431, 0.515] & no\\
+ & N1 & $-0.003$ & -- & -- & yes\\
+ & N2 & $-0.000$ & -- & -- & yes\\\midrule
+\multirow{3}{*}{I11} & X2 & $-0.457$ & 0.729 & [0.672, 0.788] & no\\
+ & T1 & $-0.022$ & 0.511 & [0.496, 0.529] & no\\
+ & N1 & $-0.007$ & -- & -- & yes\\\bottomrule
+\end{tabular}
+\caption{Perturbation validation on the test split ($n=100$ per row). Holm-adjusted Wilcoxon $p<0.01$ for every expected-change row except I10-S1 ($p=0.88$) and I11-T1 ($p=0.14$); the I9-T1 test is significant but its effect is negligible. Controls pass at $|\delta|<0.147$.}\label{tab:valres}
+\end{table}
+
+The failures differ in kind. I9 detected an NPC recorded as dead acting again (AUROC 0.95), which is the construct of I4, but not an inverted roll (0.52). T1 is applied only to turns with a critical result and swaps critical success and critical failure in the serialized source, so the premise does change; I9 failed because narration sentences rarely state a roll outcome in a form that the NLI model reads as contradicting ``Es un \'exito cr\'itico'' or ``Es una pifia'', which makes the mechanics of a turn largely invisible to sentence-level NLI. I9 detected negated source facts with an AUROC of 0.775 [0.723, 0.829], an interval that includes the 0.80 threshold. I10 separated foreign responses and foreign narrations from real ones (AUROC 0.83 and 0.86) but was insensitive to sentence order (0.47); sentence shuffling is not itself an error of reactive coherence, and a next-utterance model need not detect it. I11 separated the real action from a foreign one only partially (0.73) and did not react to roll inversion. Under the frozen rule all three are exploratory, the reactive family has no confirmatory instrument, and the primary outcome is I4. What fails is these three adaptations under this protocol; we did not test the same instruments in English, so the failures cannot be attributed to the language. Two of the failed tests are open to the objection that they target the construct only indirectly: sentence shuffling (S1) for I10 and roll inversion (T1) for I9. As a reading declared after the fact (D33), which does not change any status: on the perturbations that target its construct (X1, P8), I10 passed, and T1 tests a premise that narration rarely verbalizes. The protocol therefore shows that these adaptations are not validated under the pre-specified rule, not that they cannot measure reactive coherence.
+

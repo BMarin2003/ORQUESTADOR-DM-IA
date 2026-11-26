@@ -1,0 +1,36 @@
+Figure~\ref{fig:arch} summarizes one turn in each arm. Both arms use the same turn loop, the same database and the same post-turn extractor; they differ only in how the GM's response is produced.
+
+\paragraph{Shared context and memory.} Before the GM acts, the system builds a scene context from the PostgreSQL world-state database for the NPCs present in the scene: recorded status (alive, dead, missing, captured), affinity toward the player character, known facts, bonds, ideals and flaws, and secrets not yet revealed. From pair 18 on, deterministic narrative clocks fire faction events, which are also passed as facts to be narrated. The GM additionally receives the campaign configuration (tone, register, rules visibility, content limits), its own previous narration and the player's action with the dice already resolved by the system. No transcript history beyond the previous narration is passed: long-term memory is the database alone, in both arms. After the narration, a shared extractor ($T=0$, JSON) writes events, state changes and new entities to the database; it is the source of the NPC statuses that the longitudinal instrument checks.
+
+\paragraph{Monolithic GM (G2).} One call receives the full scene context, including NPC secrets, and writes the narration.
+
+\paragraph{Multi-agent GM (G1).} A deterministic router classifies the action (in or out of character, whether a rules verdict is needed, which NPCs answer, whether the world changes). A rules arbiter returns the mechanical verdict; in most turns it is computed deterministically from the roll and the difficulty, and the arbiter model is called only for edge cases (median 0 calls per turn). An NPC actor (one call per answering NPC, JSON) speaks for each NPC with its full persona, including secrets. A world agent (JSON) proposes environment details and state changes. A narrator composes the final prose from these fragments and from the scene context without secrets, so that secrets reach the narration only through what the actor chose to say. The narrator writes three labeled sections: narrative, mechanics (a restatement of the roll outcome) and pressure (a short hook). The mechanics section is removed before measurement; the narrative and pressure sections are measured. The pressure section is a design feature of G1 and accounts for part of its longer narration.
+
+\paragraph{What differs between the arms.} Beyond the number of agents, the arms differ in the number of calls per turn, in their prompts and temperatures (Appendix~\ref{app:compute}), in who sees NPC secrets (the G2 call; in G1 only the actor) and in the output format (G1's pressure section). We did not ablate these components, so the treatment is the package; the shared parts are what the design holds constant.
+
+\paragraph{Safeguards.} In both arms, from pair 18 on, a narration that breaks character with meta-commentary is regenerated up to twice. Shared code was audited line by line so that every fix applied to both arms. Prompts are listed in Appendix~\ref{app:prompts}; generation parameters are in Appendix~\ref{app:compute}.
+
+\begin{figure}[t]\centering\small
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={font=\scriptsize}, box/.style={draw, rounded corners=1pt, align=center, minimum height=6mm, inner sep=2pt}, sh/.style={box, fill=black!8}, ar/.style={-{Stealth[length=1.6mm]}}]
+\node[sh] (db) {World-state DB\\(PostgreSQL)};
+\node[sh, right=of db] (ctx) {Scene context\\+ previous narration};
+\node[sh, below=of db] (pl) {Player agent\\(LLM)};
+\node[sh, right=of pl] (dice) {Dice\\(system)};
+\node[box, right=8mm of ctx, yshift=4mm] (g2) {G2: one call\\(context incl.\ secrets)};
+\node[box, right=8mm of dice, yshift=-2mm] (r) {G1 router\\(deterministic)};
+\node[box, right=of r, yshift=6mm] (arb) {Arbiter};
+\node[box, right=of r, yshift=-6mm] (act) {NPC actor(s)\\(persona+secrets)};
+\node[box, right=of act] (wld) {World\\agent};
+\node[box, above=of wld, yshift=-1mm] (nar) {Narrator\\(no secrets)};
+\node[sh, right=12mm of g2] (ext) {Extractor\\($T=0$, JSON)};
+\draw[ar] (db) -- (ctx); \draw[ar] (pl) -- (dice);
+\draw[ar] (ctx) -- (g2); \draw[ar] (dice) -- (g2);
+\draw[ar] (ctx) -- (r); \draw[ar] (dice) -- (r);
+\draw[ar] (r) -- (arb); \draw[ar] (r) -- (act); \draw[ar] (act) -- (wld);
+\draw[ar] (arb) -- (nar); \draw[ar] (wld) -- (nar);
+\draw[ar] (g2) -- node[above]{narration} (ext); \draw[ar] (nar) -| (ext);
+\draw[ar] (ext) |- ++(0,1.0) -| (db);
+\end{tikzpicture}
+\caption{One turn in each arm. Shaded components are shared. G2 answers with one model call; G1 routes the turn deterministically and composes the answer from an arbiter verdict, the NPC actors' lines and the world agent's proposals. Both arms read the same database and write to it only through the same extractor.}\label{fig:arch}
+\end{figure}
+

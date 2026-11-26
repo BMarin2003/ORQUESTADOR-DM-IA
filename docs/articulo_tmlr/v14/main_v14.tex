@@ -1,0 +1,168 @@
+%% TMLR v14 (esqueleto, 26/11/2026). Base: articulo JAIR v13 + revisiones ciegas (JAIR y TMLR, 25/11) + D35/D36.
+%% Plantilla oficial TMLR (JmlrOrg/tmlr-style-file, sin modificar). Anonimo: sin [accepted] ni [preprint].
+%% Marcas: \TODO{} = texto nuevo por escribir; \DTF{} = numero de D35 pendiente; partes/*.tex = texto de v13 por condensar.
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\input{math_commands.tex}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\newcommand{\PEND}[1]{\textcolor{orange}{[PENDIENTE: #1]}}
+\newcommand{\RES}[1]{\textcolor{blue}{[#1]}}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\DTF}[1]{\textcolor{violet}{[D35: #1]}}
+
+\title{When the Measure Picks the Winner: A Matched-Pair Case Study of One Multi-Agent and One Single-Call LLM Game Master in Spanish \textit{Dungeons \& Dragons} Campaigns}
+
+\author{\name Anonymous authors \\ \addr Paper under double-blind review}
+
+\def\month{MM}
+\def\year{YYYY}
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare one multi-agent game-master design for LLM-run tabletop role-playing (G1: router, rules arbiter, NPC actor, world agent and narrator) with one single-call design (G2). Both share the model, a structured world-state database, a state extractor, the dice mechanism and the scenario, over 27 matched pairs of Spanish \textit{Dungeons \& Dragons} campaigns of 1\,400 turns. (i) We find no evidence that this multi-agent design reduces contradictions of the recorded world state. (ii) With 10 pairs in the frozen primary contrast, only effects of $d_z\geq0.95$ were detectable, so the result is inconclusive rather than evidence of no effect. (iii) Most estimates, including the unconditional rate over all 27 pairs that we report as co-primary, point to more contradictions in G1; we do not treat this as confirmed, because in G1 each campaign's contradictions concern a single NPC and the recorded state itself is unstable. (iv) Our main finding is methodological: which design looks better depends on the instrument, on how narration length is treated and on the estimand. Truncated distinct-2 favors G1 while expectation-adjusted distinct and MATTR do not; length residuals reverse the sign of the contradiction measure while per-word density does not; turn-weighted and pair-weighted contrasts disagree. G1 also used 2.86 times the model calls per turn and 1.82 times the latency. We release the anonymized corpus, the frozen measurement protocol with its documented validity limits, and a deviations log that separates analyses fixed before and after seeing the data.
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+\TODO{Condensar los cuatro primeros parrafos de la introduccion de v13 (problema, premisa multiagente, dificultad de medicion, que comparamos). Cambiar el cierre: la pregunta comparativa es el caso; la contribucion principal es la sensibilidad de la conclusion a instrumento, longitud y estimando.}
+
+We ask:
+\begin{itemize}
+\item \textbf{RQ1.} Does this multi-agent GM produce fewer contradictions of the recorded world state and higher lexical diversity than this single-call GM?
+\item \textbf{RQ2} (descriptive). How do the arms evolve over a 1\,400-turn campaign?
+\item \textbf{RQ3.} How many more model calls and how much more latency does the multi-agent GM use?
+\item \textbf{RQ4} (methodological). How much do the answers to RQ1 depend on the instrument, the treatment of narration length and the estimand?
+\end{itemize}
+Our contributions are:
+\begin{enumerate}
+\item \textbf{A demonstration that measurement choices decide the comparison} (RQ4): across instruments, length treatments and weightings, the sign of the G1$-$G2 difference changes on the same corpus (Section~\ref{sec:forest}, Figure~\ref{fig:forest}).
+\item \textbf{A controlled case study}: one multi-agent and one single-call GM that share model, memory, extractor, dice and scenario, with an explicit list of what the pairing does and does not control (Table~\ref{tab:control}).
+\item \textbf{A measurement protocol with documented validity limits} for Spanish narration, including three adapted reactive-coherence instruments that failed perturbation validation, and a rule-based re-annotation of the primary instrument with an LLM judge (Section~\ref{sec:measurement}).
+\item \textbf{An anonymized corpus} of 54 campaigns (75\,600 turns) with per-turn world state, plans, deviations and scripts (Section~\ref{sec:repro}).
+\end{enumerate}
+
+% ===========================================================================
+\section{Related Work}\label{sec:related}
+\input{partes/related.tex}
+\TODO{Anadir un parrafo breve: comparaciones agente unico vs. multiagente con computo igualado (Tran y Kiela; Jwalapuram et al.; Yang y Shi, el simulador de usuario mueve los resultados) y sensibilidad de metricas a la longitud (Liu et al. 2022, EAD).}
+
+% ===========================================================================
+\section{Study Design}\label{sec:design}
+\subsection{Architectures}\label{sec:arch}
+\input{partes/arch.tex}
+
+\subsection{Model, player and corpus}
+\input{partes/corpus.tex}
+\TODO{Anadir: turnos con Hermes en pares 4--6 (par 04: G1 1--27, G2 1--39; par 05: 1--2 en ambos; par 06: G1 ninguno, G2 1--2) (D36-7). Modelo servido: endpoint estandar, sin top\_p (valor por defecto del proveedor), razonamiento desactivado; unica huella del modelo anterior a la generacion (D36-8).}
+
+\subsection{What the pairing controls}\label{sec:control}
+\begin{table}[t]\centering\small
+\caption{What the matched pairing holds constant and what it does not.}\label{tab:control}
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}\toprule
+Held constant within a pair & Not held constant \\\midrule
+Model and serving endpoint identifier & Number of calls and computation per turn (2.86 vs.\ 1.00 GM calls) \\
+World-state database and its schema & Prompts, temperatures and the narrator's access to NPC secrets \\
+State extractor (temperature 0) & G1's ``pressure'' section (32 of G1's 158 words per turn) \\
+Scenario, character and opening & Dice sequences (seeds depend on campaign, turn and skill) \\
+Player agent (same model in both arms of a pair) & Player model across pairs (Hermes-3 in pairs 1--3 and the first turns of 4--6) \\
+Safeguards (from pair 18 in both arms) & Repetitions: one run per arm and pair \\
+\bottomrule\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Measurement}\label{sec:measurement}
+\input{partes/measurement.tex}
+\paragraph{Rule-based re-annotation of I4 (D35).} \TODO{Codebook v2, lote D (96 + 5 controles, dos anotadores autores ciegos a brazo y marca), lote J (295, juez LLM), regla congelada $\kappa\geq0.6$. Limitaciones: autores no independientes; cegamiento imperfecto.} \DTF{kappa A1--A2, kappa juez--autores, precision y omision por brazo, exactitud del extractor por brazo}
+
+% ===========================================================================
+\section{Analysis}\label{sec:analysis}
+\paragraph{Chronology and status of each analysis.} The corpus existed before any analysis plan. Table~\ref{tab:crono} lists what had been seen at each point; only the instruments I9--I11 were specified before they existed. We therefore call the study \emph{pre-specified after data generation (not blind)} and label every result as confirmatory (frozen before its contrast was computed) or exploratory.
+\begin{table}[t]\centering\small
+\caption{Chronology of the study and status of each analysis.}\label{tab:crono}
+\begin{tabular}{@{}lp{0.40\linewidth}p{0.36\linewidth}@{}}\toprule
+Date (2026) & Event & Already seen \\\midrule
+September & Corpus generated (54 campaigns) & --- \\
+4 Nov & Measurement plan v5 frozen (I4, I5, I7 confirmatory) & An earlier in-house battery on the same corpus; per-call cost logs \\
+17 Nov & Addendum frozen; I9--I11 written and validated; main analysis; D28--D29 & No between-arm test of a plan instrument before this date \\
+23--24 Nov & D30--D34 after simulated reviews (estimand stated in D34) & All primary and secondary results \\
+24 Nov & D35 frozen before any labeling (codebook v2, judge) & All results above \\
+25--26 Nov & D36 sensitivity analyses after blind reviews & All results above \\
+\bottomrule\end{tabular}
+\end{table}
+\TODO{Declarar aqui (no solo en apendice) que D30--D36 surgieron de revisiones asistidas por IA y que los autores revisaron y defienden cada una.}
+
+\paragraph{Estimands.} \TODO{Dos co-primarios. (a) El congelado: tasa de I4 entre turnos elegibles, en los 10 pares con elegibles en ambos brazos; condiciona en una variable post-tratamiento \citep{montgomery2018conditioning}, por eso queda condicional. (b) El incondicional: turnos marcados sobre todos los turnos validos, 27 pares; es el efecto total del diseno (fijado a posteriori en D34).}
+\input{partes/analysis.tex}
+\TODO{Declarar todos los tests como bilaterales; quitar Holm con $k=1$; marcar el test de Page como exploratorio.}
+
+% ===========================================================================
+\section{Results}\label{sec:results}
+\subsection{How measurement choices change the comparison (RQ4)}\label{sec:forest}
+\begin{figure}[t]\centering
+\fbox{\parbox{0.9\linewidth}{\centering\vspace{2cm}\TODO{Figura central tipo forest: para cada instrumento y estimando, HL G1$-$G2 con IC 95\% estandarizado; filas agrupadas: I4 (condicionado, incondicional, por 10\,000 palabras, por oracion, sin presion, solo muertos, residuos de longitud, conteos sumados con bootstrap de pares, GEE); lexico (distinct-2 truncado, EAD por turno, EAD por campana, MATTR, MTLD); longitud (total, sin presion); costo (llamadas, latencia).}\vspace{2cm}}}
+\caption{Direction and 95\% interval of the G1$-$G2 difference by instrument and estimand.}\label{fig:forest}
+\end{figure}
+\TODO{Texto corto: cuantas filas favorecen a cada brazo, cuales cambian de signo y por que (longitud, ponderacion por turnos).}
+
+\subsection{Validation of the reactive instruments}\label{sec:valresults}
+\input{partes/res_validacion.tex}
+\TODO{Mover el detalle a apendice; dejar una tabla resumen.}
+
+\subsection{World-state contradictions (RQ1)}\label{sec:resI4}
+\input{partes/res_i4.tex}
+\paragraph{Where the contradictions come from (D36).} \TODO{En G1, cada una de las 16 campanas con turnos elegibles tiene un solo PNJ no vivo, que reune el 100\% de las marcas (G2: 50 PNJ en 20 campanas, 86\%). Persistencia mediana 0.36 vs.\ 0.03. Estado inestable: 8 de 12 PNJ muertos en G1 y 18 de 46 en G2 cambian despues a otro estado. Sin la seccion de presion: condicionado HL $+0.065$ [$-0.054$, $0.181$]; incondicional HL $+0.025$ [$0.003$, $0.051$], $p=0.017$. Por 10\,000 palabras: HL $+1.50$ [$-0.09$, $3.37$]. Conteos sumados en los 10 pares: OR 2.47, bootstrap de pares [1.63, 3.83], permutacion $p=0.002$; GEE con correccion: 1.16 [0.60, 2.26].}
+\paragraph{Correction for the extractor's error by arm (D35).} \DTF{exactitud del estado por brazo y por PNJ; tasa de I4 corregida; cota}
+
+\subsection{Lexical diversity and narration length}
+\input{partes/res_lex_len.tex}
+\TODO{Anadir EAD (D36-4): por turno G1 0.970 vs.\ 0.982; sin presion 0.9816 vs.\ 0.9816; por campana 0.332 vs.\ 0.382. Retirar la diversidad como hallazgo; presentarla como ejemplo de RQ4. Longitud: 1.35 veces; 1.06 sin presion.}
+
+\subsection{Change over the campaign (RQ2, descriptive)}
+\TODO{Traer el parrafo de v13 (sec. 6.4) y anadir epocas (D36-5): sin interaccion brazo $\times$ epoca (Kruskal--Wallis $p=0.14$, $0.73$, $0.43$).}
+
+\subsection{Cost (RQ3)}
+\input{partes/res_cost.tex}
+\TODO{Afirmar solo llamadas y latencia; declarar que no hay tokens por llamada ni por brazo; explicar por que faltan los registros completos de los pares 1--6.}
+
+\subsection{Exploratory reactive measures}\label{sec:resreact}
+\input{partes/res_react.tex}
+\TODO{Dar mas peso a I11 (G2 gana en 27/27) y destacar la advertencia de la segunda persona en I9.}
+
+% ===========================================================================
+\section{Discussion}\label{sec:discussion}
+\input{partes/discussion.tex}
+\TODO{Reordenar: primero RQ4 (sensibilidad), despues lo que el caso permite afirmar, despues computo desigual.}
+
+\section{Limitations}\label{sec:limitations}
+\input{partes/limitations.tex}
+\TODO{Anadir: unidad efectiva de I4 en G1 (16 PNJ); estado de referencia inestable; sin evaluacion humana del resultado; huella del modelo previa a la generacion.}
+
+\section{Conclusions}\label{sec:conclusions}
+\input{partes/conclusions.tex}
+
+% ===========================================================================
+\section*{Broader Impact Statement}
+\TODO{(1) Sujetos humanos: cinco evaluadores voluntarios con consentimiento escrito, sin revision por comite, riesgo bajo (anotacion de texto sintetico); compensacion; proteccion de datos. (2) Contenido generado: no hubo filtrado dedicado mas alla de los controles del proveedor; el corpus se libera sin revision de contenido y con aviso. (3) Patron de agente con informacion oculta que la administra estrategicamente. (4) Uso de asistentes de IA en codigo, analisis y redaccion, y su papel en D30--D36.}
+
+\section*{Data and Code Availability}\label{sec:repro}
+\TODO{Enlace anonimo (OSF view-only o anonymous.4open.science) y suplemento de menos de 100 MB; sin DOI de Zenodo ni nombres.}
+
+\bibliography{refs}
+\bibliographystyle{tmlr}
+
+\appendix
+\section{What Was Known When the Addendum Was Written}\label{app:transparency}
+\input{partes/apendices.tex}
+
+\end{document}
