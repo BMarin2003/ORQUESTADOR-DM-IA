@@ -1,0 +1,97 @@
+{
+ "V_bigramas_corpus": 1031281,
+ "original": {
+  "EAD2_por_turno": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.9700785194553844,
+   "mediana_G2": 0.9815934995243631,
+   "p_favor_G1": 1.0,
+   "p_contra": 7.450580596923828e-09,
+   "HL_G1_menos_G2": -0.010731395959267226,
+   "HL_ic95": [
+    -0.011967084243909187,
+    -0.00949148876811079
+   ],
+   "r_biserial_favor_G1": -1.0,
+   "magnitud": "grande"
+  },
+  "EAD2_por_campana": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.33237266876189414,
+   "mediana_G2": 0.3822217966358094,
+   "p_favor_G1": 1.0,
+   "p_contra": 7.450580596923828e-09,
+   "HL_G1_menos_G2": -0.049914150689206446,
+   "HL_ic95": [
+    -0.05719003506554682,
+    -0.04408690988493169
+   ],
+   "r_biserial_favor_G1": -1.0,
+   "magnitud": "grande"
+  },
+  "distinct2_por_turno_sin_truncar": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.9700067660603778,
+   "mediana_G2": 0.9815410212461708,
+   "p_favor_G1": 1.0,
+   "p_contra": 7.450580596923828e-09,
+   "HL_G1_menos_G2": -0.010745572190816843,
+   "HL_ic95": [
+    -0.011982655319971058,
+    -0.00951400282166398
+   ],
+   "r_biserial_favor_G1": -1.0,
+   "magnitud": "grande"
+  }
+ },
+ "G1_sin_presion": {
+  "EAD2_por_turno": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.9816105411508607,
+   "mediana_G2": 0.9815934995243631,
+   "p_favor_G1": 0.4203915670514107,
+   "p_contra": 0.58883086591959,
+   "HL_G1_menos_G2": 6.38241668896311e-05,
+   "HL_ic95": [
+    -0.0007911734688782479,
+    0.0009465226646871994
+   ],
+   "r_biserial_favor_G1": 0.047619047619047616,
+   "magnitud": "despreciable"
+  },
+  "EAD2_por_campana": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.33489480638994296,
+   "mediana_G2": 0.3822217966358094,
+   "p_favor_G1": 1.0,
+   "p_contra": 7.450580596923828e-09,
+   "HL_G1_menos_G2": -0.047029825743381895,
+   "HL_ic95": [
+    -0.05398706686862631,
+    -0.040665958555558435
+   ],
+   "r_biserial_favor_G1": -1.0,
+   "magnitud": "grande"
+  },
+  "distinct2_por_turno_sin_truncar": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.9815474705583045,
+   "mediana_G2": 0.9815410212461708,
+   "p_favor_G1": 0.4203915670514107,
+   "p_contra": 0.58883086591959,
+   "HL_G1_menos_G2": 5.7989252313345174e-05,
+   "HL_ic95": [
+    -0.0007994427841152008,
+    0.000944997859917307
+   ],
+   "r_biserial_favor_G1": 0.047619047619047616,
+   "magnitud": "despreciable"
+  }
+ }
+}
