@@ -813,3 +813,9 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `8f4de086fbe1a00bdccfde7388ab270ec51462ad4be562d726ed4d2cae9042b4`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_0955.sha256` (+ `.ots`). Motivo: aprobacion de D36. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Nota a D35 (26/11/2026, 10:20 Lima): adjudicación.** B. Marin y L. Mostacero resolvieron los 40 desacuerdos por discusión entre ambos, sin ver brazo ni marca, a partir de `lote_D/desacuerdos_D.html` (disponible desde el 25/11/2026). Entregaron `adjudicacion_D.csv` el 26/11/2026 a las 10:13. El archivo completa exactamente las preguntas en desacuerdo, con valores válidos. Se corrió `analizar_lote_D.py` con el lote J del juez aún incompleto (229 de 295); el análisis se repite al completarlo.
+
+
+- **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `9bce2f64a7faedb7e79c4fa272384bdd5da67eeb52249d2053f1344ea6a3b046`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1020.sha256` (+ `.ots`). Motivo: nota a D35 (adjudicacion). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
