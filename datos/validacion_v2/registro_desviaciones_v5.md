@@ -854,3 +854,9 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `5999c8ea6298318ae1ab497c97a60ecd7db46645c064aca61422db26c841a467`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1705.sha256` (+ `.ots`). Motivo: resultados de D35 (lote J completo) y D37. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Aprobación de D37:** B. Marin, 26/11/2026 17:12 Lima.
+
+
+- **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `f416c6ec3328c7ffd0e4d6c904753b396b6cdc55e4493b13d62cd7864f3ce810`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1713.sha256` (+ `.ots`). Motivo: aprobacion de D37. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
