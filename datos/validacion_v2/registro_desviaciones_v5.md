@@ -763,3 +763,47 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 - **Congelamiento:** todos los archivos están en `validacion_I4_v2_congelado_D35.sha256`, sellado en 4 calendarios antes de cualquier etiquetado humano o del juez sobre datos del estudio.
 - **Estatus:** el resultado primario y la regla congelada de I4 no cambian. D35 aporta evidencia de validez, no cambia el estatus de I4.
 - **Aprobación:** B. Marin, 24/11/2026 16:57 Lima (codebook revisado por los dos autores; L. Mostacero confirma su disponibilidad).
+
+
+- **Nota a D35 (26/11/2026, 10:30 Lima): etiquetas y juez.**
+  - **A2** llegó como `.xlsx` generado con openpyxl, con todos los valores como texto. Se reconstruyó el CSV en el formato del formulario y se conservó el original como `etiquetas_D_A2_recibido.xlsx`. El orden de los ítems y de la práctica coincide exactamente con el barajado del formulario para el código A2.
+  - **A1** no es el export crudo del formulario: su columna `orden` sigue a los id y las filas de práctica tienen las columnas corridas. Los autores deciden (B. Marin, 25/11/2026 14:19) aceptar ambos archivos como finales. Las respuestas se emparejan por id.
+  - **Desacuerdos A1/A2:** 40 de 96 ítems (q1: 25; q2: 20). Se listan sin brazo ni marca en `lote_D/desacuerdos_D.html` (`listar_desacuerdos_D.py`).
+  - **Juez:** el 25/11 a las 23:05 se cortó por falta de red. El mensaje de error de `requests` escribió la URL con la clave en `juez.err`; se redactó, se verificó que no está en ningún otro archivo ni en el historial de git, y el lanzador `_trabajo/correr_juez.py` ahora redacta cualquier clave antes de escribir el log. `juez_llm_I4.py`, congelado, no cambió. Los autores rotan la clave.
+
+
+## D36 (26/11/2026, 10:30 Lima): análisis exploratorios pedidos por las revisiones ciegas de v13 (JAIR y TMLR)
+
+- **Origen.** Dos revisiones simuladas ciegas de la v13 (25/11/2026), una con criterios de JAIR y otra con los de TMLR, piden análisis que pueden hacerse sin datos nuevos. Todos los análisis son exploratorios, solo leen datos ya calculados o la base con SELECT, usan el umbral congelado y no cambian el estatus de ningún resultado ni el primario.
+- **(1) I4 sin la sección «presión» de G1** (`d36_i4_sin_presion_v5a.py`). El script reproduce el original.
+  - Salen 1 370 de 6 605 pares de G1; los turnos elegibles pasan de 4 821 a 4 791 y los marcados de 1 858 a 1 805.
+  - Condicionado: HL +0.065 [−0.054, 0.181].
+  - Incondicional: HL +0.025 [0.003, 0.051], p = 0.017 contra G1.
+- **(2) Longitud e I4 normalizado** (`d36_i4_densidad_v5a.py`).
+  - Palabras por turno: G1 158.5 frente a G2 117.0 (razón por par 1.35). Sin «presión», 126.0 (razón 1.06).
+  - Marcas por cada 10 000 palabras: G1 1.38 frente a 0.58, HL +1.50 [−0.09, 3.37], p = 0.033 contra G1. Sin «presión», HL +1.98 [0.09, 4.11].
+  - Marcas por oración elegible: HL +0.079 (p = 0.065). Sin «presión», +0.101 [0.003, 0.194].
+- **(3) Origen de la elegibilidad y estado de referencia** (`d36_i4_densidad_v5a.py`, `d36_pnj_no_vivos_v5a.py`, `d36_reversiones_estado_v5a.py`).
+  - Concentración: en G1, cada una de las 16 campañas con turnos elegibles tiene un solo PNJ no vivo (16 en total), que reúne el 100 % de las marcas. En G2 hay 50 PNJ en 20 campañas, y el PNJ con más marcas reúne el 86 %.
+  - Persistencia mediana (turnos elegibles sobre los turnos restantes desde el cambio de estado): G1 0.36, G2 0.03.
+  - En la base, G1 tiene 109 PNJ y G2 242. Pasan a «dead» 12 y 46, y de ellos cambian después a otro estado 8 y 18.
+  - Lectura: I4 en G1 depende de un PNJ central por campaña que la narración sigue mencionando, y el estado de referencia no es estable en ninguno de los dos brazos. Se reporta como descripción, no como medida de resultado.
+- **(4) EAD** (`d36_ead_v5a.py`), sobre el texto completo, con V = 1 031 281 bigramas distintos del corpus.
+  - EAD-2 por turno: G1 0.970 frente a 0.982 (G1 menor). Sin «presión», 0.9816 frente a 0.9816.
+  - EAD-2 por campaña: 0.332 frente a 0.382 (G1 menor, también sin «presión»).
+  - La ventaja de G1 en I7 (truncado a 100 palabras) no se mantiene con EAD.
+- **(5) Épocas** (pares 01–06, 07–17 y 18–27; `d36_epocas_bootstrap_v5a.py`): sin interacción brazo × época. Kruskal–Wallis de las diferencias: I4 condicionado p = 0.14, incondicional p = 0.73, I7 p = 0.43.
+- **(6) Contraste por pares remuestreados** (10 pares completos, conteos sumados).
+  - Diferencia de proporción +0.179, bootstrap de pares [0.099, 0.257].
+  - OR 2.47 [1.63, 3.83]; permutación exacta dentro de pares, p bilateral = 0.002.
+  - Discrepa del GEE con corrección de Mancl–DeRouen (OR 1.16 [0.60, 2.26]) porque los conteos sumados ponderan por turnos elegibles (pares 11 y 13). Se reporta como otra muestra de que el estimando cambia el resultado.
+- **(7) Jugador Hermes en los pares 4–6** (`verificacion/modelo_jugador_mixtos.py`):
+  - par 04: G1 turnos 1–27, G2 turnos 1–39;
+  - par 05: turnos 1–2 en ambos brazos;
+  - par 06: G1 ninguno (se regeneró desde el turno 1), G2 turnos 1–2.
+- **(8) Modelo servido.** Los GM llaman a `google/gemma-4-31B-it` por la API compatible con OpenAI de DeepInfra (endpoint estándar; `-turbo` y `-Ultra` tienen otros identificadores), sin `top_p` (valor por defecto del proveedor) y con razonamiento desactivado (`enable_thinking: False`). La única huella del modelo (`motor/entorno/manifiesto_2026-08-28.json`) es anterior a la generación, así que un cambio del proveedor durante septiembre no puede descartarse.
+- **Estatus:** ningún análisis cambia el primario, la regla congelada ni el estatus de las hipótesis. En el artículo van como análisis de sensibilidad posteriores a la revisión, marcados como tales.
+- **Aprobación:** pendiente de los autores.
+
+
+- **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `b3a73b194675ed8bd832ad6cc6a15fb8492442e62a4a527730bc877d0640bb43`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1040.sha256` (+ `.ots`). Motivo: D36 (analisis exploratorios de las revisiones ciegas de v13) y nota a D35. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
