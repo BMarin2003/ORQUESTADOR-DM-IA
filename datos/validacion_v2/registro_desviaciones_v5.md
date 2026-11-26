@@ -819,3 +819,38 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `9bce2f64a7faedb7e79c4fa272384bdd5da67eeb52249d2053f1344ea6a3b046`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1020.sha256` (+ `.ots`). Motivo: nota a D35 (adjudicacion). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Resultados de D35 (26/11/2026, 17:05 Lima): análisis congelado con el lote J completo (295/295)** (`lote_D/resultados_lote_D.json`).
+  - **Controles:** A1 no falló ninguno; A2 falló 1 de 5.
+  - **Acuerdo entre autores:** P1 κ = 0.44 [0.26, 0.60]; P2 κ = 0.39 [0.21, 0.57].
+  - **Juez frente a la referencia adjudicada:**
+    - P2: κ = 0.76 [0.57, 0.89]. **El juez es válido por la regla congelada (≥ 0.6).**
+    - P1: κ = 0.24; no se usa para auditar el estado.
+    - Frente a la mayoría del lote C (P2): κ = 0.68.
+  - **I4 en el lote D (referencia de los autores):** precisión 31/33 = 0.94 [0.80, 0.98]; omisión 26/28 = 0.93 [0.77, 0.98].
+  - **I4 en el lote J (juez):**
+    - Total: precisión 99/122 = 0.81 [0.73, 0.87]; omisión 93/119 = 0.78 [0.70, 0.85].
+    - G1: precisión 0.84 [0.73, 0.91]; omisión 0.80 [0.68, 0.88].
+    - G2: precisión 0.79 [0.67, 0.87]; omisión 0.76 [0.64, 0.85].
+  - **Lectura:** la mayoría de las oraciones elegibles contradicen el estado registrado, estén marcadas o no. La marca de NLI discrimina poco y su error no difiere entre brazos.
+
+
+## D37 (26/11/2026, 17:05 Lima): corrección de I4 por el error del estado de referencia, por brazo (exploratorio)
+
+- **Origen.** La revisión ciega con criterios de TMLR (cambio crítico C4) pide comprobar que el resultado contra G1 no se debe a que el extractor registra el estado con distinta exactitud en cada brazo.
+- **Método** (`correccion_extractor_D37.py`). Se usan las etiquetas ya existentes del lote D (referencia adjudicada de los autores) y del lote J (juez). Para cada brazo se pondera cada celda estado × marca por su tamaño en la población de pares oración–PNJ de la partición de prueba. Se estiman P(P1 = Sí), que es la exactitud del estado, y P(P1 = Sí y P2 = Sí), que es la contradicción real entre los pares elegibles. «No se puede saber» cuenta como No. Los IC salen de un bootstrap de ítems por celda (2000 réplicas, semilla 20261124). No se generan etiquetas nuevas.
+- **Resultados:**
+  - Autores (lote D, 8 ítems por celda):
+    - estado correcto: G1 0.70 [0.60, 0.81], G2 0.45 [0.29, 0.59];
+    - contradicción real: G1 0.65 [0.56, 0.76], G2 0.40 [0.24, 0.54].
+  - Juez (lote J):
+    - estado correcto: G1 0.78 [0.70, 0.85], G2 0.82 [0.75, 0.88];
+    - contradicción real: G1 0.63 [0.54, 0.71], G2 0.65 [0.59, 0.71].
+    - P1 del juez no está validada (κ = 0.24).
+- **Lectura:** ninguna de las dos fuentes indica que el estado de G1 sea menos exacto. La proporción de contradicciones reales entre los pares elegibles es igual o mayor en G1, y G1 tiene más pares elegibles por palabra (D36). El error del extractor no explica la dirección contra G1. Son estimaciones agrupadas por brazo, no inferencia por par.
+- **Estatus:** exploratorio. No cambia el primario ni ninguna regla congelada.
+- **Aprobación:** pendiente de los autores.
+
+
+- **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `5999c8ea6298318ae1ab497c97a60ecd7db46645c064aca61422db26c841a467`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1705.sha256` (+ `.ots`). Motivo: resultados de D35 (lote J completo) y D37. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.

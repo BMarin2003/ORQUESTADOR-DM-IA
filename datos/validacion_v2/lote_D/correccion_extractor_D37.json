@@ -114,101 +114,101 @@
   }
  },
  "lote_J_juez": {
-  "items": 231,
+  "items": 295,
   "G1": {
    "exactitud_estado": null,
    "todos": {
-    "P_estado_correcto": 0.8324377006674022,
-    "P_contradiccion_real": 0.6559695870421438,
+    "P_estado_correcto": 0.7803624316930666,
+    "P_contradiccion_real": 0.6269793942247271,
     "ic95_estado": [
-     0.7465883248511932,
-     0.9089297187884331
+     0.7035075913851093,
+     0.8528379081940857
     ],
     "ic95_contradiccion": [
-     0.5668138507581202,
-     0.7475559894944824
+     0.5442100126306675,
+     0.7056032715476247
     ]
    },
    "marcados": {
-    "P_estado_correcto": 0.7970573575646038,
-    "P_contradiccion_real": 0.6899145004217468,
+    "P_estado_correcto": 0.7920495683653579,
+    "P_contradiccion_real": 0.6595795043163464,
     "ic95_estado": [
-     0.6931466145234261,
-     0.8961045932060425
+     0.695784948482317,
+     0.883328692100622
     ],
     "ic95_contradiccion": [
-     0.5892508243232881,
-     0.7905781765202055
+     0.5670684813886568,
+     0.7543032929546085
     ]
    },
    "no_marcados": {
-    "P_estado_correcto": 0.8464094617339064,
-    "P_contradiccion_real": 0.6425646797526641,
+    "P_estado_correcto": 0.7757471604204735,
+    "P_contradiccion_real": 0.6141055521701597,
     "ic95_estado": [
-     0.7388841611244672,
-     0.943835997632301
+     0.6751682249708258,
+     0.8761672458418057
     ],
     "ic95_contradiccion": [
-     0.5196441860548939,
-     0.7627769723537223
+     0.5073076338402618,
+     0.7230854271416888
     ]
    },
    "celdas_sin_muestra": [],
    "n_por_celda": {
-    "capturado|no_marcado": 13,
-    "capturado|marcado": 16,
-    "desaparecido|no_marcado": 19,
-    "desaparecido|marcado": 23,
-    "muerto|no_marcado": 23,
-    "muerto|marcado": 21
+    "capturado|no_marcado": 22,
+    "capturado|marcado": 19,
+    "desaparecido|no_marcado": 23,
+    "desaparecido|marcado": 24,
+    "muerto|no_marcado": 29,
+    "muerto|marcado": 28
    }
   },
   "G2": {
    "exactitud_estado": null,
    "todos": {
-    "P_estado_correcto": 0.8606450164030943,
-    "P_contradiccion_real": 0.6738561079903251,
+    "P_estado_correcto": 0.8179171912042666,
+    "P_contradiccion_real": 0.6525411425773895,
     "ic95_estado": [
-     0.7987880525991545,
-     0.9215156701900695
+     0.7547578886868448,
+     0.8798238777585299
     ],
     "ic95_contradiccion": [
-     0.6151205877800742,
-     0.7311337102554999
+     0.5942163038390772,
+     0.7107140984274631
     ]
    },
    "marcados": {
-    "P_estado_correcto": 0.9062443438914026,
-    "P_contradiccion_real": 0.7797285067873304,
+    "P_estado_correcto": 0.9010741258741257,
+    "P_contradiccion_real": 0.7765482517482518,
     "ic95_estado": [
-     0.8313122171945702,
-     0.9673529411764701
+     0.8289062937062937,
+     0.9616000000000001
     ],
     "ic95_contradiccion": [
-     0.676923076923077,
-     0.8731221719457015
+     0.6915804195804196,
+     0.8615160839160839
     ]
    },
    "no_marcados": {
-    "P_estado_correcto": 0.8479350837841405,
-    "P_contradiccion_real": 0.6443462198179181,
+    "P_estado_correcto": 0.7947388003228736,
+    "P_contradiccion_real": 0.6179765538290788,
     "ic95_estado": [
-     0.7719026256762106,
-     0.9239675418920702
+     0.7130055935324388,
+     0.8764472555746141
     ],
     "ic95_contradiccion": [
-     0.5776157804459692,
-     0.7110766591898667
+     0.541046564423368,
+     0.6873297346382807
     ]
    },
    "celdas_sin_muestra": [],
    "n_por_celda": {
-    "capturado|no_marcado": 26,
-    "capturado|marcado": 17,
-    "desaparecido|no_marcado": 8,
-    "desaparecido|marcado": 5,
-    "muerto|no_marcado": 26,
-    "muerto|marcado": 34
+    "capturado|no_marcado": 32,
+    "capturado|marcado": 25,
+    "desaparecido|no_marcado": 9,
+    "desaparecido|marcado": 6,
+    "muerto|no_marcado": 34,
+    "muerto|marcado": 44
    }
   }
  }
