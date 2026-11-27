@@ -1,0 +1,134 @@
+{
+ "confirmatorio": true,
+ "pendientes": [],
+ "familias": {
+  "reactiva": {
+   "k": 0,
+   "H1d": {
+    "sostenida": null,
+    "instrumentos": {}
+   },
+   "H1a": {
+    "sostenida": null,
+    "instrumentos": {}
+   }
+  },
+  "longitudinal": {
+   "k": 1,
+   "H1e": {
+    "sostenida": false,
+    "instrumentos": {
+     "I4": {
+      "n_pares": 10,
+      "n_util": 10,
+      "mediana_G1": 0.3714847961344123,
+      "mediana_G2": 0.18074646811760214,
+      "p_favor_G1": 0.8837890625,
+      "p_contra": 0.1376953125,
+      "HL_G1_menos_G2": 0.06738229890666284,
+      "HL_ic95": [
+       -0.043349130521181,
+       0.17670843879251807
+      ],
+      "r_biserial_favor_G1": -0.41818181818181815,
+      "magnitud": "mediano",
+      "p_holm": 0.8837890625,
+      "p_contra_holm": 0.1376953125
+     }
+    }
+   },
+   "H1b": {
+    "sostenida": null,
+    "instrumentos": {
+     "I4": {
+      "n_campanas": 1,
+      "p": null,
+      "p_holm": null
+     }
+    }
+   }
+  },
+  "calidad": {
+   "k": 2,
+   "H1f": {
+    "sostenida": true,
+    "instrumentos": {
+     "I5": {
+      "n_pares": 27,
+      "n_util": 27,
+      "mediana_G1": 108.8414,
+      "mediana_G2": 108.8657,
+      "p_favor_G1": 0.43895889818668365,
+      "p_contra": 0.5703435838222504,
+      "HL_G1_menos_G2": 0.18389999999999773,
+      "HL_ic95": [
+       -1.4385499999999993,
+       1.837149999999994
+      ],
+      "r_biserial_favor_G1": 0.037037037037037035,
+      "magnitud": "despreciable",
+      "p_holm": 0.43895889818668365,
+      "p_contra_holm": 1.0
+     },
+     "I7": {
+      "n_pares": 27,
+      "n_util": 27,
+      "mediana_G1": 0.9861,
+      "mediana_G2": 0.9846,
+      "p_favor_G1": 1.3299286365509033e-05,
+      "p_contra": 0.9999876543879509,
+      "HL_G1_menos_G2": 0.0014000000000000123,
+      "HL_ic95": [
+       0.0009500000000000064,
+       0.0018999999999999573
+      ],
+      "r_biserial_favor_G1": 0.843915343915344,
+      "magnitud": "grande",
+      "p_holm": 2.6598572731018066e-05,
+      "p_contra_holm": 1.0
+     }
+    }
+   },
+   "H1c": {
+    "sostenida": false,
+    "instrumentos": {
+     "I5": {
+      "n_campanas": 27,
+      "L": 3029.5,
+      "p": 0.4674553254467455,
+      "metodo": "permutación dentro de filas (100 000; S5)",
+      "medianas_bloque": [
+       109.68,
+       108.6,
+       107.28,
+       106.77,
+       107.28,
+       108.84,
+       109.96
+      ],
+      "B7_vs_B1_p": 0.5235534161329269,
+      "p_holm": 0.4674553254467455
+     },
+     "I7": {
+      "n_campanas": 27,
+      "L": 3070.0,
+      "p": 0.22239303907481608,
+      "metodo": "exacto (scipy)",
+      "medianas_bloque": [
+       0.9850402761795166,
+       0.9848205815056644,
+       0.9844877344877344,
+       0.9844302901627742,
+       0.9849370902002481,
+       0.984029484029484,
+       0.9846659364731655
+      ],
+      "B7_vs_B1_p": 0.3054666817188263,
+      "p_holm": 0.44478607814963217
+     }
+    }
+   }
+  }
+ },
+ "Hg": false
+}

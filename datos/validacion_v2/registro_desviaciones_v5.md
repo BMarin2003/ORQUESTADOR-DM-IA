@@ -918,3 +918,37 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `580e73bbb5dc91e77740cc93703173beb33fd8f8749c5ae71810c0278cc5f3dd`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_2240.sha256` (+ `.ots`). Motivo: aprobacion de D38. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## Estatus de I1 e I2 y análisis confirmatorio de la tesis (27/11/2026, 09:10 Lima)
+
+- **Estatus de I1 e I2 (regla mecánica del plan v5, §4).** Con el lote B consolidado (D38), ninguno de los dos cumple el criterio de relación con el juicio humano:
+  - I1: ρ = 0.15 [−0.05, 0.33];
+  - I2: ρ = 0.20 [0.01, 0.38];
+  - el criterio pide ρ ≥ 0.40 y límite inferior ≥ 0.20, con n = 100;
+  - ambos superan la sensibilidad, pero un instrumento es confirmatorio solo si supera todos sus umbrales.
+  - **Cambio:** en `estatus_instrumentos_v5.json`, I1 e I2 pasan de «pendiente» a «anexo» (Anexo 10 de la tesis). Ningún otro instrumento cambia.
+- **Candado liberado.** Ya no queda ningún instrumento pendiente.
+  - Antes de correr, `verificar_v5.py` confirmó que los congelamientos están íntegros; el único cambio era el archivo de estatus.
+  - Se corrieron por primera vez sobre datos reales, sin modificarlos, los programas congelados:
+    - `analisis_confirmatorio_v5.py`;
+    - `signos_I5_v5.py` (D20);
+    - `figuras_v5.py` (requirió reinstalar matplotlib 3.11.2 en el entorno);
+    - `multiverso_v5.py`.
+  - Las salidas quedan en `datos/datos_v2/v5_resultados/`.
+- **Resultados confirmatorios del plan v5 (tesis):**
+  - **H1d y H1a (dimensión reactiva):** no se pueden contrastar porque no queda ningún instrumento confirmatorio. No se sostienen.
+  - **H1e:** no se sostiene. I4, 10 pares: HL +0.067 [−0.043, 0.177]; p a favor de G1 = 0.88; p en contra (Holm) = 0.14.
+  - **H1b:** no se puede contrastar. Solo 1 campaña de G2 tiene I4 en los 7 bloques.
+  - **H1f:** se sostiene por la regla congelada.
+    - I7 (distinct-2 truncado): HL +0.0014 [0.00095, 0.0019], p Holm = 2.7e−5, r = 0.84.
+    - I5 (MTLD): p = 0.44.
+    - Ninguna prueba en contra.
+  - **H1c:** no se sostiene. Page: I5 p = 0.47; I7 p Holm = 0.44.
+  - **Hg:** no se sostiene.
+  - **D20 (signos de I5, descriptivo):** 15 a 12, p bilateral = 0.70.
+- **Lectura obligatoria junto a H1f:** el artículo (D29, D36) muestra que la dirección de la diversidad léxica depende del instrumento: MATTR y EAD favorecen a G2. La tesis reporta H1f como se sostiene según la regla, con esa advertencia.
+- **Estatus:** es la aplicación mecánica del plan. No hubo ninguna decisión de los autores.
+
+
+- **Manifiesto rotado (27/11/2026):** el manifiesto vigente (SHA-256 `e3bf6e6a3c5dca2a700261e85a8458c583491542f29b24281fae8447ce4ef2f3`) y su sello se archivan como `MANIFIESTO_v5_2026-11-27_0912.sha256` (+ `.ots`). Motivo: estatus de I1 e I2 y analisis confirmatorio de la tesis. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.

@@ -3,14 +3,14 @@
  "I1": {
   "dimension": "reactiva",
   "mejor": "mayor",
-  "estatus": "pendiente",
-  "evidencia": "G-Eval sin correr; lote B"
+  "estatus": "anexo",
+  "evidencia": "Lote B (D38), 4 evaluadores retenidos por lote: rho de Spearman juez-humanos 0.15 [-0.05, 0.33], n = 100 (criterio .40 / .20): no cumple; sensibilidad: supera. Decision 27/11/2026"
  },
  "I2": {
   "dimension": "reactiva",
   "mejor": "mayor",
-  "estatus": "pendiente",
-  "evidencia": "G-Eval sin correr; lote B"
+  "estatus": "anexo",
+  "evidencia": "Lote B (D38), 4 evaluadores retenidos por lote: rho de Spearman juez-humanos 0.20 [0.01, 0.38], n = 100 (criterio .40 / .20): no cumple; sensibilidad: supera. Decision 27/11/2026"
  },
  "I3": {
   "dimension": "longitudinal",
