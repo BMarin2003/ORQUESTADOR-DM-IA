@@ -1,0 +1,291 @@
+{
+ "avisos": [],
+ "evaluadores": {
+  "E1|B1": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 0,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 1,
+   "excluido": false
+  },
+  "E1|B2": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 0,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 1,
+   "excluido": false
+  },
+  "E2|B1": {
+   "respondidos": 45,
+   "de": 55,
+   "controles_fallados": 0,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 1,
+   "excluido": false
+  },
+  "E2|B2": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 4,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 3,
+   "excluido": true
+  },
+  "E3|B1": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 0,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 1,
+   "excluido": false
+  },
+  "E3|B2": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 0,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 1,
+   "excluido": false
+  },
+  "E4|B1": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 0,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 5,
+   "excluido": false
+  },
+  "E4|B2": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 0,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 3,
+   "excluido": false
+  },
+  "E5|B1": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 2,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 1,
+   "excluido": true
+  },
+  "E5|B2": {
+   "respondidos": 55,
+   "de": 55,
+   "controles_fallados": 1,
+   "controles_respondidos": 5,
+   "respuesta_unica": false,
+   "intentos_practica": 2,
+   "excluido": false
+  }
+ },
+ "lotes": {
+  "B1": {
+   "retenidos": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "referencia_debil": false,
+   "q1": {
+    "items_con_referencia": 50,
+    "items_completos": 40,
+    "CCI_2_1": 0.3104,
+    "CCI_2_k": 0.6429,
+    "alfa_krippendorff_ordinal": 0.1433,
+    "media_referencia": 4.533
+   },
+   "q2": {
+    "items_con_referencia": 50,
+    "items_completos": 40,
+    "CCI_2_1": 0.4106,
+    "CCI_2_k": 0.7359,
+    "alfa_krippendorff_ordinal": 0.2054,
+    "media_referencia": 4.34
+   },
+   "controles_media_humana": {
+    "B1-007": {
+     "q1": 1.0,
+     "q2": 1.0,
+     "esperada": [
+      "",
+      "bajo"
+     ]
+    },
+    "B1-008": {
+     "q1": 1.0,
+     "q2": 1.25,
+     "esperada": [
+      "bajo",
+      "bajo"
+     ]
+    },
+    "B1-021": {
+     "q1": 5.0,
+     "q2": 5.0,
+     "esperada": [
+      "alto",
+      "alto"
+     ]
+    },
+    "B1-026": {
+     "q1": 1.0,
+     "q2": 1.0,
+     "esperada": [
+      "bajo",
+      "bajo"
+     ]
+    },
+    "B1-038": {
+     "q1": 5.0,
+     "q2": 5.0,
+     "esperada": [
+      "alto",
+      "alto"
+     ]
+    }
+   }
+  },
+  "B2": {
+   "retenidos": [
+    "E1",
+    "E3",
+    "E4",
+    "E5"
+   ],
+   "referencia_debil": false,
+   "q1": {
+    "items_con_referencia": 50,
+    "items_completos": 50,
+    "CCI_2_1": 0.0665,
+    "CCI_2_k": 0.2217,
+    "alfa_krippendorff_ordinal": -0.1138,
+    "media_referencia": 4.57
+   },
+   "q2": {
+    "items_con_referencia": 50,
+    "items_completos": 50,
+    "CCI_2_1": 0.1178,
+    "CCI_2_k": 0.3483,
+    "alfa_krippendorff_ordinal": -0.0609,
+    "media_referencia": 3.755
+   },
+   "controles_media_humana": {
+    "B2-011": {
+     "q1": 1.0,
+     "q2": 1.25,
+     "esperada": [
+      "bajo",
+      "bajo"
+     ]
+    },
+    "B2-031": {
+     "q1": 5.0,
+     "q2": 4.5,
+     "esperada": [
+      "alto",
+      "alto"
+     ]
+    },
+    "B2-042": {
+     "q1": 1.0,
+     "q2": 2.25,
+     "esperada": [
+      "bajo",
+      "bajo"
+     ]
+    },
+    "B2-043": {
+     "q1": 2.25,
+     "q2": 1.25,
+     "esperada": [
+      "",
+      "bajo"
+     ]
+    },
+    "B2-048": {
+     "q1": 5.0,
+     "q2": 5.0,
+     "esperada": [
+      "alto",
+      "alto"
+     ]
+    }
+   }
+  }
+ },
+ "criterio": {
+  "I1": {
+   "total": {
+    "rho": 0.1468,
+    "n": 100,
+    "ic95": [
+     -0.0511,
+     0.3336
+    ]
+   },
+   "G1": {
+    "rho": 0.0983,
+    "n": 50,
+    "ic95": [
+     -0.1852,
+     0.3666
+    ]
+   },
+   "G2": {
+    "rho": 0.2613,
+    "n": 50,
+    "ic95": [
+     -0.0184,
+     0.503
+    ]
+   },
+   "cumple_criterio": false,
+   "sensibilidad_pasa": true,
+   "confirmatorio_si_se_mantiene": false
+  },
+  "I2": {
+   "total": {
+    "rho": 0.2037,
+    "n": 100,
+    "ic95": [
+     0.0076,
+     0.3848
+    ]
+   },
+   "G1": {
+    "rho": 0.1017,
+    "n": 50,
+    "ic95": [
+     -0.1818,
+     0.3696
+    ]
+   },
+   "G2": {
+    "rho": 0.2625,
+    "n": 50,
+    "ic95": [
+     -0.0171,
+     0.504
+    ]
+   },
+   "cumple_criterio": false,
+   "sensibilidad_pasa": true,
+   "confirmatorio_si_se_mantiene": false
+  }
+ }
+}

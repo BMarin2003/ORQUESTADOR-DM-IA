@@ -43,6 +43,50 @@
   "margen": 0.15,
   "clase": "sin evidencia de diferencial, equivalencia no demostrada"
  },
+ "I1": {
+  "medida": "ρ de Spearman (lote B)",
+  "G1": [
+   0.0983,
+   50
+  ],
+  "G2": [
+   0.2613,
+   50
+  ],
+  "diferencia": -0.16299999999999998,
+  "ic95": [
+   -0.5355187473027394,
+   0.22457888499102052
+  ],
+  "ic90": [
+   -0.47869914202541114,
+   0.1634326108853949
+  ],
+  "margen": 0.2,
+  "clase": "sin evidencia de diferencial, equivalencia no demostrada"
+ },
+ "I2": {
+  "medida": "ρ de Spearman (lote B)",
+  "G1": [
+   0.1017,
+   50
+  ],
+  "G2": [
+   0.2625,
+   50
+  ],
+  "diferencia": -0.1608,
+  "ic95": [
+   -0.5332259762574951,
+   0.22641710739108734
+  ],
+  "ic90": [
+   -0.4763959555122243,
+   0.16533661875657524
+  ],
+  "margen": 0.2,
+  "clase": "sin evidencia de diferencial, equivalencia no demostrada"
+ },
  "I8_v4.2": {
   "medida": "exhaustividad (inyección; anexo, descriptivo)",
   "G1": [

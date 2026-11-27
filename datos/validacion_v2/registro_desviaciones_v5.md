@@ -876,3 +876,39 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `5d61bdfdb0fa40e7a8ccc6653c8d47e6c813ea733766ab96cb068b2b15f906e5`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1942.sha256` (+ `.ots`). Motivo: nota a D36: OR de Mantel-Haenszel y via de escritura del estado. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D38 (26/11/2026, 21:48 Lima): lote B completo, archivos reparados y consolidación (solo tesis)
+
+- **E4 escribió el código E3 por error.** Envió `etiquetas_B1_E3.csv` y `etiquetas_B2_E3.csv` y avisó por mensaje que había puesto «E3 de casualidad».
+  - **Verificación:** en ambos lotes, el orden de los 55 ítems y el de la práctica coinciden con la semilla del código escrito (`valB-B1-E3` con intento de práctica 5; `valB-B2-E3` con intento 3), no con la de E4.
+  - Las respuestas no son las del E3 real: coinciden 13 de 55 en B1 y 6 de 55 en B2. Los intentos de práctica también difieren (el E3 real aprobó en el primero).
+  - **Archivos:** los originales quedan sin cambios en `recibidos/originales_recibidos/` como `*_E4_recibido_como_E3.csv`. Las copias para consolidar (`etiquetas_B1_E4.csv`, `etiquetas_B2_E4.csv`) solo cambian la columna `evaluador` de E3 a E4.
+  - **Consecuencia:** E4 vio los ítems en el mismo orden que E3, no en un orden propio. El orden no entra en ninguna regla congelada; se declara.
+- **B2_E2 llegó guardado desde Excel.**
+  - Problemas: la marca BOM quedó dentro del nombre de la primera columna, y `consolidar_lote_B.py` no podía leerlo (KeyError «evaluador»). Además, las comillas habían desaparecido.
+  - Se generó `etiquetas_B2_E2.csv`, con el encabezado reparado y los valores idénticos. Tiene 55 ítems y su orden coincide con la semilla `valB-B2-E2`.
+  - El archivo recibido pasa a `originales_recibidos/`.
+- **Consolidación** con `consolidar_lote_B.py --respuestas datos/validacion_v2/respuestas/lote_B/recibidos`. El script congelado no se modificó.
+  - Se excluyen E2 en B2 (4 de 5 controles fallados) y E5 en B1 (2 de 5). Quedan 4 evaluadores retenidos por lote.
+  - Acuerdo entre humanos:
+    - B1: CCI(2,k) 0.64 (I1) y 0.74 (I2);
+    - B2: 0.22 y 0.35, con α ordinal negativo.
+  - Criterio (ρ ≥ 0.40 y límite inferior ≥ 0.20):
+    - I1: ρ = 0.15 [−0.05, 0.33];
+    - I2: ρ = 0.20 [0.01, 0.38].
+  - **Ninguno cumple:** G-Eval (I1, I2) no queda validado.
+  - Invarianza entre brazos (`invarianza_v5.py`): sin evidencia de funcionamiento diferencial, pero tampoco se demuestra equivalencia.
+- **Estatus:** solo tesis; el artículo no usa I1 ni I2. No cambia ninguna regla congelada.
+- **Aprobación:** pendiente de los autores.
+
+
+- **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `bcd112868bd70c79322c670ac1521bd9a4bb68e0fb44657d2e65ea771bd16ee7`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_2148.sha256` (+ `.ots`). Motivo: D38: lote B completo y consolidado. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Nota a D38 (26/11/2026, 21:55 Lima): nueva línea base de reproducción de `invarianza_v5.py`.**
+  - Al existir `geval_v5/lote_B_por_brazo.json`, la salida del script ganó las filas I1 e I2. Ninguna otra fila cambió.
+  - La línea base anterior se archiva como `invarianza_v5_salida_antes_D38.md`, y `verificar_v5.py` generó la nueva.
+
+
+- **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `4c2eda21fb45205eebb32ef15fbae391fac110c9e0b28ef0bbd83ff671d2e38a`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_2155.sha256` (+ `.ots`). Motivo: D38: nueva linea base de invarianza. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
