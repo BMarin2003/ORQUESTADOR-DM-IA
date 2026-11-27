@@ -912,3 +912,9 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `4c2eda21fb45205eebb32ef15fbae391fac110c9e0b28ef0bbd83ff671d2e38a`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_2155.sha256` (+ `.ots`). Motivo: D38: nueva linea base de invarianza. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Aprobación de D38:** B. Marin, 26/11/2026 21:54 Lima.
+
+
+- **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `580e73bbb5dc91e77740cc93703173beb33fd8f8749c5ae71810c0278cc5f3dd`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_2240.sha256` (+ `.ots`). Motivo: aprobacion de D38. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
