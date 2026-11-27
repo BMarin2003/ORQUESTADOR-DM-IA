@@ -952,3 +952,9 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (27/11/2026):** el manifiesto vigente (SHA-256 `e3bf6e6a3c5dca2a700261e85a8458c583491542f29b24281fae8447ce4ef2f3`) y su sello se archivan como `MANIFIESTO_v5_2026-11-27_0912.sha256` (+ `.ots`). Motivo: estatus de I1 e I2 y analisis confirmatorio de la tesis. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Precisión a la entrada anterior (27/11/2026, 09:50 Lima):** la regla de decisión del plan (§4.7.3 del PI) dice que, si una dimensión no tiene instrumentos confirmatorios, la hipótesis «se declarará sin decisión confirmatoria». Por eso H1a y H1d (sin instrumento) y H1b (Page no aplicable) se declaran **sin decisión confirmatoria**, no «no se sostienen». La salida del programa (`resultados_confirmatorios_v5.md`: «sin instrumentos») ya era coherente con esto. Hg sigue sin sostenerse, porque H1e no se sostiene. La tesis v5_4 usa esta redacción.
+
+
+- **Manifiesto rotado (27/11/2026):** el manifiesto vigente (SHA-256 `3ea36c055531d052ada117ecdfc58fbb9366d96200c835b5295c8cdbf205a7d1`) y su sello se archivan como `MANIFIESTO_v5_2026-11-27_1005.sha256` (+ `.ots`). Motivo: precision: H1a H1b H1d sin decision confirmatoria. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
