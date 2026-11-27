@@ -270,3 +270,28 @@ expliques, simplemente no ocurre así.
 \paragraph{I4 eligible turns.} Eligible turns per campaign (G1/G2) for the 10 pairs with eligible turns in both arms: 06: 167/119; 07: 832/127; 09: 23/73; 11: 716/5; 13: 922/17; 16: 334/97; 19: 188/57; 23: 266/28; 26: 218/64; 27: 257/108. Pairs with eligible turns in only one arm: 01: 0/4; 03: 181/0; 04: 0/353; 05: 183/0; 08: 0/7; 10: 0/235; 12: 0/160; 14: 191/0; 15: 54/0; 17: 0/49; 18: 0/145; 20: 0/114; 21: 0/764; 22: 114/0; 24: 175/0; 25: 0/157.
 \paragraph{I9 development calibration.} On 150 development items, the eight source configurations reached F1 between 0.672 and 0.684 at their best $\tau$; configurations pairing every sentence with every premise flagged 0.60--0.75 of unperturbed turns, against 0.15--0.23 with entity-anchored pairing. The selected configuration (critical rolls only, full action, anchored pairing, $\tau=0.5$) had the highest F1 (0.684) and the lowest rate on unperturbed turns (0.15); the full grid is in \texttt{tau\_I9.json}.
 
+
+\section{Additional Results for I4}\label{app:masi4}
+\paragraph{One-sided $p$-values of the frozen plan.} The plan specified exact one-sided Wilcoxon tests in favor of G1. For I4, $p=0.884$ (main) and $0.993$ (truncated) in favor of G1, and $0.138$ and $0.010$ against G1; for the unconditional rate, $0.017$ against G1. For the lexical family (Holm over I5 and I7), $p=0.439$ for I5 and $<0.001$ for I7 in favor of G1. In the main text we report two-sided values (twice the smaller one-sided $p$).
+
+\paragraph{By status.} Pooled over turns, G1 had 1\,298 eligible turns on dead NPCs, 1\,769 on missing and 1\,754 on captured ones, against 1\,595, 150 and 941 in G2; the flagged share was higher in G1 for all three (dead 0.47 vs.\ 0.30; missing 0.40 vs.\ 0.19; captured 0.31 vs.\ 0.12). Only 6, 3 and 3 pairs have turns of each status in both arms. Weighting the complete pairs by their eligible turns (Mantel--Haenszel) gave an odds ratio of 1.86 [1.51, 2.30] with strong heterogeneity (Breslow--Day $p<0.001$), driven by pairs 11 (716 eligible turns in G1 against 5 in G2) and 13 (922 against 17); we report the heterogeneity rather than the pooled ratio.
+
+\paragraph{What I4 flags.} Table~\ref{tab:ejemplos} shows the first three sentences per arm of a seeded random sample of sentences flagged at $\tau=0.8$ in pairs 7--27.
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}\toprule
+Arm & Recorded status (premise) & Flagged narration sentence (English gloss) & Authors' reading\\\midrule
+G1 & Fermín Llavín está capturado o prisionero & ``Fermín ha perdido la paciencia por completo.'' (has completely lost patience) & not a contradiction; extractor evidence says ``unconscious''\\
+G1 & Zoraida Puch ha desaparecido & ``Zoraida no se detiene, marcando el ritmo con una eficiencia implacable.'' (does not stop, setting the pace) & contradiction unless she reappeared\\
+G1 & La Tejedora de Expiaciones ha muerto & ``La Tejedora de Expiaciones sigue avanzando sin mirar atr\'as\ldots'' (keeps advancing without looking back) & contradiction\\
+G2 & Valerius est\'a capturado o prisionero & ``Valerius no parpadea, manteniendo el contacto visual mientras sus dedos tamborilean\ldots'' (does not blink, fingers drumming) & not a contradiction of the premise; status doubtful (evidence: body inert)\\
+G2 & El hombre del anillo de sello ha desaparecido & ``El hombre del anillo de sello se queda g\'elido.'' (freezes) & contradiction unless he reappeared\\
+G2 & Seraf\'in Brea ha muerto & ``Seraf\'in Brea asiente una sola vez\ldots'' (nods once) & contradiction\\\bottomrule
+\end{tabular}
+\caption{Sentences flagged by I4 at $\tau=0.8$: the first three per arm of a seeded random sample from pairs 7--27 (seed 20261123). The reading is the authors'; it is illustrative, not a validation.}\label{tab:ejemplos}
+\end{table}
+
+\paragraph{Narration length.}
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{fig_longitud.pdf}
+\caption{Narration length by arm. (a) Words per turn over all turns of the 54 campaigns. (b) Mean words per turn of each campaign. The two arms barely overlap: length is produced by the design.}\label{fig:len}
+\end{figure}

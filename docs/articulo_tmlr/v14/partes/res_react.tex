@@ -1,16 +1,13 @@
-Table~\ref{tab:expl} reports I9--I11 on the 7\,560-turn sample. These results have no decisional value; $p$-values are unadjusted.
+Table~\ref{tab:expl} reports I9--I11 on the 7\,560-turn sample; none of them passed validation, and the $p$-values are unadjusted.
 
 \begin{table}[t]\centering\small
-\begin{tabular}{@{}lrrrrrl@{}}\toprule
-Instrument & Med.\ G1 & Med.\ G2 & HL G1$-$G2 [95\% CI] & $r$ & $p$ & Pooled length residuals\\\midrule
-I9 contradictions $\downarrow$ & 0.150 & 0.250 & $-0.096$ [$-0.129$, $-0.064$] & $+0.68$ & $<0.001$ & $r=+0.40$, $p=0.035$\\
-I9 per 1\,000 words $\downarrow$ & 0.94 & 2.11 & $-1.08$ [$-1.34$, $-0.83$] & $+0.94$ & $<0.001$ & --\\
-I10 NSP-ML $\uparrow$ & 1.092 & 1.101 & $-0.009$ [$-0.013$, $-0.007$] & $-0.98$ & $<0.001^{\dagger}$ & $r=+0.11$, $p=0.31$\\
-I11 responsiveness $\uparrow$ & 0.713 & 0.873 & $-0.154$ [$-0.175$, $-0.130$] & $-1.00$ & $<0.001^{\dagger}$ & --\\\bottomrule
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Instrument & Med.\ G1 & Med.\ G2 & HL G1$-$G2 [95\% CI] & $p$ \\\midrule
+I9 contradictions with the source $\downarrow$ & 0.150 & 0.250 & $-0.096$ [$-0.129$, $-0.064$] & $<0.001$\\
+I10 next-sentence fit (NSP-ML) $\uparrow$ & 1.092 & 1.101 & $-0.009$ [$-0.013$, $-0.007$] & $<0.001$\\
+I11 responsiveness to the action $\uparrow$ & 0.713 & 0.873 & $-0.154$ [$-0.175$, $-0.130$] & $<0.001$\\\bottomrule
 \end{tabular}
-\caption{Exploratory reactive measures ($n=27$ pairs). $r$ positive favors G1; $p$ one-sided exact Wilcoxon in favor of G1, or against G1 where marked $^{\dagger}$. I9's residual branch is in favor of G1; I10's is in favor of G1 and not significant. No length control was pre-specified for I11.}\label{tab:expl}
+\caption{Exploratory reactive measures (27 pairs; two-sided exact Wilcoxon, unadjusted). I9 favors G1; I10 and I11 favor G2.}\label{tab:expl}
 \end{table}
 
-The three measures disagree. By I9, G1 contradicted the source of the turn less often; the difference survived the length analyses and the replacement of mDeBERTa by XLM-R-large, which flags more turns overall but keeps the direction (medians 0.221 vs.\ 0.436; HL $-0.211$ [$-0.261$, $-0.168$], $r=+0.90$). Broken down by premise type (D30), the picture changes. On NPC status (dead, missing or captured; 10 pairs) G1 had more contradictions, as with I4 ($r=-0.60$, $p=0.053$ against G1). On roll outcomes (25 pairs) G1 had fewer ($r=+0.34$, $p=0.07$). On the player's action there was no difference ($r=-0.02$), but coverage differed sharply: action and roll premises are paired only with sentences addressed to the player in the second person, and such sentences produced an action pairing in 3\,208 of 3\,780 sampled G2 turns against 1\,377 of 3\,780 in G1. Given a pairing, the share of flagged turns was similar (0.30 in G1, 0.27 in G2). Most of I9's overall difference therefore reflects how often each GM addresses the player directly, not how often it contradicts the source. By I10, G2's responses fit their context marginally better, but the difference vanished with length residuals. By I11, the real action was better distinguished from distractors in G2's responses in every pair, which would mean G2 answers the specific action more directly. Since none of the instruments passed validation, we do not resolve this disagreement; we report it because it shows that the reactive conclusion would depend on which unvalidated instrument one chose.
-
-% ===========================================================================
+The three measures disagree. I11 favored G2 in all 27 pairs: the player's real action was better distinguished from distractor actions in G2's responses, which suggests that the single-call GM answers the specific action more directly. I9 favored G1, but its advantage comes mostly from coverage: its action and roll premises are paired only with sentences addressed to the player in the second person, and such sentences produced a pairing in 3\,208 of 3\,780 sampled G2 turns against 1\,377 in G1; given a pairing, the flagged share was similar (0.30 and 0.27), and on NPC status I9 also had more contradictions in G1, as I4 does. This is a general caution for sentence-level NLI grounding: what is counted depends on which sentences can be paired with the source. Since none of the instruments is validated we do not resolve the disagreement; it shows that the reactive conclusion would depend on which unvalidated instrument one chose.

@@ -35,7 +35,11 @@ We compare one multi-agent game-master design for LLM-run tabletop role-playing 
 
 % ===========================================================================
 \section{Introduction}\label{sec:intro}
-\TODO{Condensar los cuatro primeros parrafos de la introduccion de v13 (problema, premisa multiagente, dificultad de medicion, que comparamos). Cambiar el cierre: la pregunta comparativa es el caso; la contribucion principal es la sensibilidad de la conclusion a instrumento, longitud y estimando.}
+An LLM acting as the game master (GM) of a tabletop role-playing game must answer each player action plausibly, keep track of which characters are alive and where they are across hundreds of turns, and keep the prose varied, while the effective use of long contexts by LLMs is uneven \citep{liu2024lost,gallotta2024llms}. \textit{Dungeons \& Dragons} (D\&D) has become a reference domain for these problems \citep{callisonburch2022dnd,zhu2023fireball,zhu2023calypso,zhou2023detect}. A frequent architectural answer is to split the GM into specialized agents (a rules arbiter, a non-player character (NPC) actor, a world agent, a narrator), on the premise that narrower roles make fewer errors \citep{park2023generative,ware2023multiagent,xia2025storywriter,wang2024storyverse,jorgensen2025static}. The premise is rarely tested under control: multi-agent systems add coordination failures of their own \citep{cemri2025why}, spend more computation per decision, and in many comparisons only the multi-agent arm has an explicit memory of the world. When computation is matched, single-agent systems can match or exceed multi-agent ones on reasoning tasks \citep{tran2026single}.
+
+Measuring the outcome is as hard as building the systems. Automatic narrative metrics agree weakly with human judgments \citep{chhun2022human,gehrmann2023repairing}, most were developed for English, and they are seldom checked for sensitivity to the errors they target before being used to rank systems \citep{sai2021perturbation,khalid2022explaining}. When the systems being compared also write texts of different length, a further choice, how to treat that length, enters every comparison.
+
+We compare one multi-agent GM (G1) with one single-call GM (G2) that share the model, the world-state database, the state extractor, the dice mechanism and the scenario, over 27 matched pairs of Spanish campaigns of 1\,400 turns. The two GMs differ in more than the number of agents (Table~\ref{tab:control}), so our treatment is the design as a whole and our conclusions concern these two designs, not decomposition in isolation. The comparison turned out to be most informative about measurement: depending on the instrument, the treatment of length and the estimand, the same corpus favors either design.
 
 We ask:
 \begin{itemize}
@@ -55,7 +59,8 @@ Our contributions are:
 % ===========================================================================
 \section{Related Work}\label{sec:related}
 \input{partes/related.tex}
-\TODO{Anadir un parrafo breve: comparaciones agente unico vs. multiagente con computo igualado (Tran y Kiela; Jwalapuram et al.; Yang y Shi, el simulador de usuario mueve los resultados) y sensibilidad de metricas a la longitud (Liu et al. 2022, EAD).}
+\paragraph{Single- versus multi-agent under matched resources, and length-sensitive metrics.} Recent comparisons that match computation find that single-agent systems match or exceed multi-agent ones on multi-hop reasoning \citep{tran2026single} and that automatically generated multi-agent systems underperform self-consistency at several times the cost \citep{jwalapuram2026illusion}; agent evaluations that ignore cost can reach mistaken conclusions about where gains come from \citep{kapoor2025agents}. These studies concern question answering and tool use; we study long-horizon narration with persistent state, where the multi-agent premise is that role separation protects that state. On measurement, distinct-$n$ penalizes longer texts and its expectation-adjusted version corrects for this \citep{liu2022rethinking}; we use both because our arms differ in length.
+
 
 % ===========================================================================
 \section{Study Design}\label{sec:design}
@@ -64,7 +69,7 @@ Our contributions are:
 
 \subsection{Model, player and corpus}
 \input{partes/corpus.tex}
-\TODO{Anadir: turnos con Hermes en pares 4--6 (par 04: G1 1--27, G2 1--39; par 05: 1--2 en ambos; par 06: G1 ninguno, G2 1--2) (D36-7). Modelo servido: endpoint estandar, sin top\_p (valor por defecto del proveedor), razonamiento desactivado; unica huella del modelo anterior a la generacion (D36-8).}
+
 
 \subsection{What the pairing controls}\label{sec:control}
 \begin{table}[t]\centering\small
@@ -83,6 +88,8 @@ Safeguards (from pair 18 in both arms) & Repetitions: one run per arm and pair \
 % ===========================================================================
 \section{Measurement}\label{sec:measurement}
 \input{partes/measurement.tex}
+\paragraph{Validation outcome of the reactive instruments.} None of the three reactive adaptations (I9--I11) passed every expected-change perturbation, although all passed the invariance controls (Appendix~\ref{sec:valresults}). Under the frozen rule all three are exploratory, the reactive family has no confirmatory instrument, and the primary outcome is I4. The failures are of these adaptations under this protocol; we did not test the same instruments in English.
+
 \paragraph{Rule-based re-annotation of I4 (D35).} Because the first human check reached only $\kappa=0.29$, we wrote a codebook (v2) that resolves the four ambiguities behind those disagreements (captured versus knocked down, missing versus out of the scene, off-screen resolution, and a captive who speaks) and froze, before any labeling, a new sample, the analysis and an acceptance rule for an LLM judge. Lot D (96 sentences stratified by arm $\times$ state $\times$ flag, plus 5 controls) was labeled independently by two of the authors, blind to arm, flag and probability; their 40 disagreements were adjudicated by discussion, still blind. A judge (\texttt{gemini-3.1-flash-lite}, temperature 0, with the same codebook and the same view as the annotators) labeled lot D, the 59 I4 items of the first check and lot J (295 further sentences). Its labels on lot J were to be used only if its agreement with the adjudicated reference on the contradiction question reached $\kappa\geq0.6$. Agreement between the two authors was moderate ($\kappa=0.44$ on whether the source passage shows the recorded state, 0.39 on contradiction). The judge reached $\kappa=0.76$ [0.57, 0.89] on contradiction (0.68 against the majority of the first check), so it passed the rule; on the state question it did not ($\kappa=0.24$) and is not used there. The authors are not independent annotators, and blinding to arm is imperfect because G1's prose is recognizable.
 
 % ===========================================================================
@@ -100,11 +107,11 @@ September & Corpus generated (54 campaigns) & --- \\
 25--26 Nov & D36 sensitivity analyses after blind reviews & All results above \\
 \bottomrule\end{tabular}
 \end{table}
-\TODO{Declarar aqui (no solo en apendice) que D30--D36 surgieron de revisiones asistidas por IA y que los autores revisaron y defienden cada una.}
+Deviations D30--D37 arose from simulated pre-submission reviews carried out with an AI assistant (Claude); each was accepted, dated and approved by the authors, who take responsibility for every analytic decision (Appendix~\ref{app:dev}).
 
-\paragraph{Estimands.} \TODO{Dos co-primarios. (a) El congelado: tasa de I4 entre turnos elegibles, en los 10 pares con elegibles en ambos brazos; condiciona en una variable post-tratamiento \citep{montgomery2018conditioning}, por eso queda condicional. (b) El incondicional: turnos marcados sobre todos los turnos validos, 27 pares; es el efecto total del diseno (fijado a posteriori en D34).}
+
 \input{partes/analysis.tex}
-\TODO{Declarar todos los tests como bilaterales; quitar Holm con $k=1$; marcar el test de Page como exploratorio.}
+
 
 % ===========================================================================
 \section{Results}\label{sec:results}
@@ -115,9 +122,6 @@ September & Corpus generated (54 campaigns) & --- \\
 \end{figure}
 Figure~\ref{fig:forest} puts every estimate on one oriented scale. Eleven of the twelve contradiction estimates point against G1 and five of them exclude zero; the exception is the length-residual specification, which points the other way. In the lexical family, the frozen truncated distinct-2 favors G1 by 0.14\% of G2's median, MTLD shows no difference, and MATTR and both expectation-adjusted variants favor G2; the per-turn EAD difference vanishes once G1's pressure section is removed. Weighting matters as much as the instrument: summing counts over the ten complete pairs gives an odds ratio of 2.47 [1.63, 3.83] against G1 (exact within-pair permutation $p=0.002$), whereas the GEE with a small-sample correction gives 1.16 [0.60, 2.26], because summed counts are dominated by pairs 11 and 13. Cost is the only family in which every estimate agrees.
 
-\subsection{Validation of the reactive instruments}\label{sec:valresults}
-\input{partes/res_validacion.tex}
-\TODO{Mover el detalle a apendice; dejar una tabla resumen.}
 
 \subsection{World-state contradictions (RQ1)}\label{sec:resI4}
 \input{partes/res_i4.tex}
@@ -134,39 +138,42 @@ Figure~\ref{fig:forest} puts every estimate on one oriented scale. Eleven of the
 Expectation-adjusted distinct \citep{liu2022rethinking}, computed on full turns without truncation, reverses the frozen lexical result: 0.970 for G1 against 0.982 for G2 per turn, a gap that disappears without G1's pressure section (0.9816 in both), and 0.332 against 0.382 over whole campaigns, which holds without that section. We therefore make no claim about lexical diversity; the family serves as an illustration of RQ4. G1 writes 1.35 times as many words per turn as G2, but only 1.06 times as many without its pressure section.
 
 \subsection{Change over the campaign (RQ2, descriptive)}
-\TODO{Traer el parrafo de v13 (sec. 6.4).} The direction does not depend on the period of the corpus (pairs 1--6, 7--17 and 18--27, which differ in player model and safeguards): Kruskal--Wallis tests of the paired differences across the three periods give $p=0.14$ for the conditional rate, $0.73$ for the unconditional rate and $0.43$ for distinct-2.
+Neither lexical measure degraded over the seven blocks in G2 (Page test, MTLD $p=0.47$, distinct-2 $p=0.22$). In G1, MTLD showed a small monotone decline (block medians from 109.7 to 108.5; $p=0.017$, a test added after the main analysis and therefore exploratory), and distinct-2 did not ($p=0.09$). The G1$-$G2 gap neither opened nor closed over blocks (per-pair slopes positive in 14 and negative in 13 pairs for MTLD). I4 could not be tested for degradation, because no G1 campaign has eligible turns in all seven blocks. The direction of the arm differences does not depend on the period of the corpus (pairs 1--6, 7--17 and 18--27, which differ in player model and safeguards): Kruskal--Wallis tests of the paired differences across periods give $p=0.14$ for the conditional I4 rate, $0.73$ for the unconditional rate and $0.43$ for distinct-2.
 
 \subsection{Cost (RQ3)}
 \input{partes/res_cost.tex}
-\TODO{Afirmar solo llamadas y latencia; declarar que no hay tokens por llamada ni por brazo; explicar por que faltan los registros completos de los pares 1--6.}
+
 
 \subsection{Exploratory reactive measures}\label{sec:resreact}
 \input{partes/res_react.tex}
-\TODO{Dar mas peso a I11 (G2 gana en 27/27) y destacar la advertencia de la segunda persona en I9.}
+
 
 % ===========================================================================
 \section{Discussion}\label{sec:discussion}
 \input{partes/discussion.tex}
-\TODO{Reordenar: primero RQ4 (sensibilidad), despues lo que el caso permite afirmar, despues computo desigual.}
+
 
 \section{Limitations}\label{sec:limitations}
 \input{partes/limitations.tex}
-\TODO{Anadir: unidad efectiva de I4 en G1 (16 PNJ); estado de referencia inestable; sin evaluacion humana del resultado; huella del modelo previa a la generacion.}
+
 
 \section{Conclusions}\label{sec:conclusions}
 \input{partes/conclusions.tex}
 
 % ===========================================================================
 \section*{Broader Impact Statement}
-\TODO{(1) Sujetos humanos: cinco evaluadores voluntarios con consentimiento escrito, sin revision por comite, riesgo bajo (anotacion de texto sintetico); compensacion; proteccion de datos. (2) Contenido generado: no hubo filtrado dedicado mas alla de los controles del proveedor; el corpus se libera sin revision de contenido y con aviso. (3) Patron de agente con informacion oculta que la administra estrategicamente. (4) Uso de asistentes de IA en codigo, analisis y redaccion, y su papel en D30--D36.}
+\textit{Human participants.} Five volunteer game masters and two of the authors annotated generated text to validate the instruments. The volunteers gave written informed consent; \PEND{compensation: confirm}; their responses are stored under codes, and the correspondence between codes and identities is kept by the authors and is not released. The annotation involved only synthetic fiction and posed minimal risk; it was not reviewed by an ethics board. \textit{Generated content.} The campaigns were generated without content filtering beyond the model provider's defaults, and the released corpus has not been reviewed turn by turn; it may contain fictional violence and other mature themes typical of the genre, and is released with a notice to that effect. \textit{Dual use.} The NPC actor holds secrets and administers them strategically within the fiction; agents that manage hidden information toward a user have uses outside games, including manipulative ones. \textit{Use of AI assistants.} The authors used an AI assistant (Claude) for code, analysis scripts and editing, and for simulated pre-submission reviews that led to the deviations D30--D37; the authors reviewed, approved and take responsibility for every decision and every number reported.
 
 \section*{Data and Code Availability}\label{sec:repro}
-\TODO{Enlace anonimo (OSF view-only o anonymous.4open.science) y suplemento de menos de 100 MB; sin DOI de Zenodo ni nombres.}
+The corpus (54 campaigns, per-turn narration and world state), the anonymized human annotations, the frozen plans, the deviations log, the hash manifest with its OpenTimestamps proofs, and all scripts are available to reviewers at an anonymized link (\PEND{URL}) and in the supplementary material; a permanent DOI will be added on acceptance.
 
 \bibliography{refs}
 \bibliographystyle{tmlr}
 
 \appendix
+\section{Validation of the Reactive Instruments}\label{sec:valresults}
+\input{partes/res_validacion.tex}
+
 \section{What Was Known When the Addendum Was Written}\label{app:transparency}
 \input{partes/apendices.tex}
 
