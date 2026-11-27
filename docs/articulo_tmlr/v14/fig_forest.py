@@ -36,7 +36,7 @@ def fila(etq, c, menos_es_mejor, base=None, nota="", orientar=True):
 
 I4 = [
     fila("Frozen primary: conditional rate, 10 pairs", prim, True),
-    fila("Unconditional rate, 27 pairs (co-primary)", d31["I4_incondicional"]["comparacion"], True),
+    fila("Unconditional rate, 27 pairs (exploratory)", d31["I4_incondicional"]["comparacion"], True),
     fila("Per eligible sentence", dens["I4_por_oracion_elegible"]["original"], True),
     fila("Per 10,000 words", dens["I4_por_10000_palabras"]["original"], True),
     fila("Without G1's pressure section", sinp["condicionado"]["G1_sin_presion"], True),
@@ -65,7 +65,9 @@ COSTO = [
 ]
 pc = epo["pares_completos"]
 gee = d31["I4_GEE_pares_completos"]["bias_reduced"]
-OR = [("Turn-weighted pooled odds ratio, pair bootstrap", pc["OR_combinada"], pc["bootstrap_ic95_OR"]),
+mh = epo["pares_completos_MH"]
+OR = [("Summed counts (not stratified), pair bootstrap", pc["OR_combinada"], pc["bootstrap_ic95_OR"]),
+      ("Mantel-Haenszel by pair, pair bootstrap", mh["OR_MH"], mh["bootstrap_ic95_OR_MH"]),
       ("GEE odds ratio, small-sample correction", gee["OR_G1"], gee["OR_G1_ic95"])]
 
 paneles = [("World-state contradictions (I4)", I4), ("Lexical diversity", LEX), ("Cost and length", COSTO)]

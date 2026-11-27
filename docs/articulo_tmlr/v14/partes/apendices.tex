@@ -1,7 +1,7 @@
 When the addendum was written (17~November~2026), the corpus had existed since September 2026, and the authors knew: the results of an earlier battery of in-house instruments on the same corpus; descriptive normality diagnostics of the G1$-$G2 differences of the plan's instruments, which required computing those differences but no tests on them; the validation status of every plan instrument (I4, I5 and I7 confirmatory); the per-call logs of number of calls and latency, so the cost comparison (RQ3) was not blind; and the monthly billing. They did not know any between-arm test of a plan instrument, the analysis lock being still in place, nor any value of I9--I11, which did not yet exist. The addendum, the code of I9--I11 and the calibration records were frozen with SHA-256 digests and OpenTimestamps before the test split was drawn.
 
 \section{Deviations Log}\label{app:dev}
-Table~\ref{tab:dev} summarizes the deviations. ``Before'' means that the entry was frozen before the measurement it affects was computed; ``after'' marks analyses added after the main analysis, which the text labels as such. ``Review'' marks entries prompted by pre-submission reviews of the manuscript carried out by the authors with the help of an AI assistant (see the declaration of generative AI use); none changed the status of an instrument or the primary result. Entries that concern only the thesis version of this work (G-Eval and the agency detector) are listed for completeness.
+Table~\ref{tab:dev} summarizes the deviations. ``Before'' means that the entry was frozen before the measurement it affects was computed; ``after'' marks analyses added after the main analysis, which the text labels as such. ``Review'' marks entries prompted by pre-submission reviews of the manuscript carried out by the authors with the help of an AI assistant (see the Broader Impact Statement); none changed the status of an instrument or the primary result. Entries that concern only instruments outside this article (G-Eval and the agency detector) are listed for completeness.
 \begin{table}[h]\centering\scriptsize
 \begin{tabular}{@{}lllp{8.2cm}l@{}}\toprule
 D & Date & Scope & Change & Timing\\\midrule
@@ -29,7 +29,10 @@ D30 & 23/11 & Review & Eligibility, GEE, length models, sensitivity subsets, I9 
 D31 & 23/11 & Review & I4 by status, unconditional rate, GEE on complete pairs with small-sample correction, status present in context & after\\
 D32 & 23/11 & Review & Lexical rule verdict, 80\% criterion, Mantel--Haenszel I4, extractor and failures by arm, example sample at $\tau$ & after\\
 D33 & 24/11 & Review & Descriptive dead-only I4, earlier rule-based detector reported, reading of S1/T1, prompt attribution of address & after\\
-D34 & 24/11 & Review & Estimand stated as the total effect of the design; length-adjusted analyses framed as sensitivity; cost reported jointly & after\\\bottomrule
+D34 & 24/11 & Review & Estimand stated as the total effect of the design; length-adjusted analyses framed as sensitivity; cost reported jointly & after\\
+D35 & 24--26/11 & I4 & Codebook v2, re-annotation of lot D by two authors with adjudication, LLM judge with an acceptance rule frozen before labeling, lot J & before\\
+D36 & 25--26/11 & Review & I4 without the pressure section, per word and per eligible sentence, census of non-alive NPCs, state reversals, EAD, periods, pooled and Mantel--Haenszel odds ratios, write path of the recorded state & after\\
+D37 & 26/11 & Review & Correction of I4 for the error of the reference state, by arm & after\\\bottomrule
 \end{tabular}
 \caption{Deviations from the frozen plan and addendum (dates in 2026). The full log, with reasons, evidence and approvals, is in the deposit.}\label{tab:dev}
 \end{table}
@@ -274,7 +277,7 @@ expliques, simplemente no ocurre así.
 \section{Additional Results for I4}\label{app:masi4}
 \paragraph{One-sided $p$-values of the frozen plan.} The plan specified exact one-sided Wilcoxon tests in favor of G1. For I4, $p=0.884$ (main) and $0.993$ (truncated) in favor of G1, and $0.138$ and $0.010$ against G1; for the unconditional rate, $0.017$ against G1. For the lexical family (Holm over I5 and I7), $p=0.439$ for I5 and $<0.001$ for I7 in favor of G1. In the main text we report two-sided values (twice the smaller one-sided $p$).
 
-\paragraph{By status.} Pooled over turns, G1 had 1\,298 eligible turns on dead NPCs, 1\,769 on missing and 1\,754 on captured ones, against 1\,595, 150 and 941 in G2; the flagged share was higher in G1 for all three (dead 0.47 vs.\ 0.30; missing 0.40 vs.\ 0.19; captured 0.31 vs.\ 0.12). Only 6, 3 and 3 pairs have turns of each status in both arms. Weighting the complete pairs by their eligible turns (Mantel--Haenszel) gave an odds ratio of 1.86 [1.51, 2.30] with strong heterogeneity (Breslow--Day $p<0.001$), driven by pairs 11 (716 eligible turns in G1 against 5 in G2) and 13 (922 against 17); we report the heterogeneity rather than the pooled ratio.
+\paragraph{By status.} Pooled over turns, G1 had 1\,298 eligible turns on dead NPCs, 1\,769 on missing and 1\,754 on captured ones, against 1\,595, 150 and 941 in G2; the flagged share was higher in G1 for all three (dead 0.47 vs.\ 0.30; missing 0.40 vs.\ 0.19; captured 0.31 vs.\ 0.12). Only 6, 3 and 3 pairs have turns of each status in both arms. Statuses do not add up to the eligible total in G2 (2\,686 against 2\,683) because a turn that mentions NPCs of two statuses counts under both. Stratifying the complete pairs by pair (Mantel--Haenszel) gave an odds ratio of 1.86 [1.17, 2.94] (pair bootstrap; Wald interval 1.51--2.30) with strong heterogeneity (Breslow--Day $p<0.001$), driven by pairs 11 (716 eligible turns in G1 against 5 in G2) and 13 (922 against 17); we report the heterogeneity rather than the pooled ratio.
 
 \paragraph{What I4 flags.} Table~\ref{tab:ejemplos} shows the first three sentences per arm of a seeded random sample of sentences flagged at $\tau=0.8$ in pairs 7--27.
 \begin{table}[h]\centering\scriptsize
@@ -290,7 +293,34 @@ G2 & Seraf\'in Brea ha muerto & ``Seraf\'in Brea asiente una sola vez\ldots'' (n
 \caption{Sentences flagged by I4 at $\tau=0.8$: the first three per arm of a seeded random sample from pairs 7--27 (seed 20261123). The reading is the authors'; it is illustrative, not a validation.}\label{tab:ejemplos}
 \end{table}
 
-\paragraph{Narration length.}
+
+\paragraph{The 16 central NPCs of G1.} Table~\ref{tab:pnj16} lists, for each G1 campaign with eligible turns, the single non-alive NPC that carries all of its eligible turns and flags, with the sequence of recorded states. Persistence is the share of the turns after the first non-alive record in which the NPC is named. Seven of the 16 return to alive at some point, and in pair 19 the recorded state changes 12 times.
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.0cm}rrrr@{}}\toprule
+Pair & NPC & Recorded states (first turn) & Elig. & Flag. & Share & Pers.\\\midrule
+03 & Yenna Roldós & missing (1217) & 181 & 94 & 0.52 & 0.99\\
+05 & Damil Quiroga & dead (145) $\to$ captured (225) & 183 & 51 & 0.28 & 0.15\\
+06 & Bregas Coll & captured (304) & 167 & 32 & 0.19 & 0.15\\
+07 & Sargento Vane & captured (394) $\to$ alive (978) $\to$ dead (997) $\to$ missing (1050) & 832 & 228 & 0.27 & 0.83\\
+09 & Abuelo Julián & dead (486) $\to$ alive (521) & 23 & 4 & 0.17 & 0.03\\
+11 & Illian Vasto & captured (660) & 716 & 336 & 0.47 & 0.97\\
+13 & Baldemar Cruz & dead (224) $\to$ alive (595) $\to$ missing (843) & 922 & 351 & 0.38 & 0.78\\
+14 & Valerius & missing (114) & 191 & 90 & 0.47 & 0.15\\
+15 & entidad orgánica & dead (1138) $\to$ alive (1193) & 54 & 28 & 0.52 & 0.21\\
+16 & Zoraida Puch & missing (464) $\to$ alive (815) & 334 & 121 & 0.36 & 0.36\\
+19 & Leo Varga & captured (780) $\to$ alive (812) $\to$ dead (830) $\to$ \ldots{} (12 changes) $\to$ captured (1311) & 188 & 73 & 0.39 & 0.30\\
+22 & La Tejedora de Expiaciones & dead (818) & 114 & 73 & 0.64 & 0.20\\
+23 & masa blindada & dead (1114) $\to$ alive (1145) $\to$ dead (1148) & 266 & 146 & 0.55 & 0.93\\
+24 & Fermín Llavín & captured (976) & 175 & 51 & 0.29 & 0.41\\
+26 & Nicasio Tala & missing (218) & 218 & 57 & 0.26 & 0.18\\
+27 & Anselmo Vela & dead (1138) & 257 & 123 & 0.48 & 0.98\\\bottomrule
+\end{tabular}
+\caption{The non-alive NPC of each G1 campaign with eligible turns (names as generated). Elig.: eligible turns; Flag.: turns flagged at $\tau=0.8$; Share: Flag./Elig.; Pers.: persistence. All eligible turns and flags of each campaign concern this NPC.}\label{tab:pnj16}
+\end{table}
+
+\paragraph{Who writes the recorded state.} Both arms write the world state through the same extractor; G1's world agent can also propose changes. In the database, every accepted change of an NPC's status came from the extractor in both arms (82 in G1, 56 of them to a non-alive state; 324 and 298 in G2); the world agent's proposals were accepted once for an NPC in all of G1, never for a status, and 30 of its status proposals were rejected by the database. In the complete logs (pairs 7--27), the write step discarded 2\,745 world-agent proposals in G1 (1\,815 on entities absent from the database, 845 rejected by the database's field and value checks, the rest malformed) and 3\,176 extractor proposals in G1 against 1\,892 in G2, mostly references to NPCs or entities absent from the database.
+
+\paragraph{Narration length.} Figure~\ref{fig:len} shows the distribution of words per turn and of campaign means. Campaign means range from 142 to 176 words per turn in G1 and from 111 to 146 in G2, so only two campaigns of each arm fall inside the other arm's range; length is produced by the design, and a length adjustment extrapolates outside the observed overlap.
 \begin{figure}[h]\centering
 \includegraphics[width=\linewidth]{fig_longitud.pdf}
 \caption{Narration length by arm. (a) Words per turn over all turns of the 54 campaigns. (b) Mean words per turn of each campaign. The two arms barely overlap: length is produced by the design.}\label{fig:len}
