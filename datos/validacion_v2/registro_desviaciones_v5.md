@@ -958,3 +958,15 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (27/11/2026):** el manifiesto vigente (SHA-256 `3ea36c055531d052ada117ecdfc58fbb9366d96200c835b5295c8cdbf205a7d1`) y su sello se archivan como `MANIFIESTO_v5_2026-11-27_1005.sha256` (+ `.ots`). Motivo: precision: H1a H1b H1d sin decision confirmatoria. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+**Revisión del coautor (27/11/2026, 10:46 Lima): L. Mostacero.**
+- **Alcance:** D21 a D38 y todas sus notas, hasta el 26/11/2026. La revisión anterior de L. Mostacero cubrió D1-D20.
+- **Resultado:** conforme con D21-D38.
+- **Confirmaciones escritas que estaban pendientes:** D23 y D24 (17/11/2026) y D25. Con esta entrada quedan confirmadas.
+- **Cómo se registró:** la confirmación la comunicó B. Marin el 27/11/2026 a las 10:46 Lima, porque L. Mostacero no estaba presente para escribirla él mismo. Es el mismo procedimiento que se usó en D25 («comunicado por B. Marin»).
+- **Fuera del alcance:** la entrada «Estatus de I1 e I2 y análisis confirmatorio de la tesis» (27/11/2026) y su nota de precisión. Las dos aplican reglas del plan de forma mecánica y no contienen decisiones de los autores.
+- **Estatus:** no cambia ningún análisis ni ningún archivo congelado.
+
+
+- **Manifiesto rotado (27/11/2026):** el manifiesto vigente (SHA-256 `d90869a0efeed27c598592d8d65a5ee49b1bec669bdc209b6f94626f28af5d5a`) y su sello se archivan como `MANIFIESTO_v5_2026-11-27_1050.sha256` (+ `.ots`). Motivo: revision del coautor de D21-D38 (L. Mostacero). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
