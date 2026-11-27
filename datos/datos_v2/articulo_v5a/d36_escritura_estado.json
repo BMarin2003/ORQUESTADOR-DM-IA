@@ -1,0 +1,51 @@
+{
+ "deltas_pnj_aceptados": {
+  "G2": {
+   "campanas_en_bd": 31,
+   "mundo": 0,
+   "extractor_u_otros": 4032,
+   "mundo_status": 0,
+   "extractor_status": 324,
+   "mundo_status_no_vivo": 0,
+   "extractor_status_no_vivo": 298
+  },
+  "G1": {
+   "campanas_en_bd": 28,
+   "mundo": 1,
+   "extractor_u_otros": 3648,
+   "mundo_status": 0,
+   "extractor_status": 82,
+   "mundo_status_no_vivo": 0,
+   "extractor_status_no_vivo": 56
+  }
+ },
+ "rechazos_escritura": {
+  "G1": {
+   "total": 5921,
+   "mundo": 2745,
+   "por_motivo": {
+    "extractor/eventos: PNJ inexistente": 2386,
+    "mundo: entidad inexistente": 1815,
+    "mundo: delta rechazado por la base": 815,
+    "extractor/eventos: entidad inexistente": 711,
+    "extractor/eventos: referencia inexistente": 75,
+    "mundo: delta malformado": 65,
+    "mundo: delta rechazado por la base [status]": 30,
+    "mundo: propagación sugerida malformada": 13,
+    "mundo: entity_type no reconocido": 7,
+    "extractor/eventos: delta rechazado por la base [status]": 2,
+    "extractor/eventos: delta rechazado por la base": 2
+   }
+  },
+  "G2": {
+   "total": 1892,
+   "mundo": 0,
+   "por_motivo": {
+    "extractor/eventos: PNJ inexistente": 1310,
+    "extractor/eventos: entidad inexistente": 567,
+    "extractor/eventos: delta rechazado por la base [status]": 9,
+    "extractor/eventos: referencia inexistente": 6
+   }
+  }
+ }
+}

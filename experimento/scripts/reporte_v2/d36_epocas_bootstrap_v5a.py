@@ -75,6 +75,28 @@ def main():
                 x[i] = x[i][[2, 3, 0, 1]]
         perm.append(resumen(x)[1])
     perm = np.array(perm)
+
+    # Nota D36 (26/11): la OR de conteos sumados no estratifica por par; al permutar se mueven celdas de tamano
+    # muy distinto entre brazos y la observada resulta ser la maxima (p = 2/1024, el piso). Se anade la OR de
+    # Mantel-Haenszel estratificada por par, con su bootstrap de pares y su permutacion exacta dentro de par.
+    def mh(x):
+        a, n1, c, n2 = x.T
+        return np.sum(a * (n2 - c) / (n1 + n2)) / np.sum((n1 - a) * c / (n1 + n2))
+    mh0 = mh(m)
+    rng2 = np.random.default_rng(20261126)
+    bs_mh = np.array([mh(m[rng2.integers(0, len(m), len(m))]) for _ in range(2000)])
+    perm_mh = []
+    for signos in itertools.product((0, 1), repeat=len(m)):
+        x = m.copy()
+        for i, s in enumerate(signos):
+            if s:
+                x[i] = x[i][[2, 3, 0, 1]]
+        perm_mh.append(mh(x))
+    perm_mh = np.array(perm_mh)
+    res["pares_completos_MH"] = {"OR_MH": float(mh0),
+                                 "bootstrap_ic95_OR_MH": [float(v) for v in np.percentile(bs_mh, [2.5, 97.5])],
+                                 "permutacion_p_bilateral_OR_MH": float(np.mean(np.abs(np.log(perm_mh)) >= abs(np.log(mh0)) - 1e-12)),
+                                 "nota": "la OR de conteos sumados alcanza el piso de la permutacion (2/1024) porque no estratifica por par"}
     res["pares_completos"] = {"pares": comp, "dif_proporcion_combinada": float(dif0), "OR_combinada": float(or0),
                               "bootstrap_ic95_dif": [float(v) for v in np.percentile(bs[:, 0], [2.5, 97.5])],
                               "bootstrap_ic95_OR": [float(v) for v in np.percentile(bs[:, 1], [2.5, 97.5])],

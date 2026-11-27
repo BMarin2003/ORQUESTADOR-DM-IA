@@ -83,6 +83,15 @@
    }
   }
  },
+ "pares_completos_MH": {
+  "OR_MH": 1.862490637792243,
+  "bootstrap_ic95_OR_MH": [
+   1.1747978406149513,
+   2.939322195255252
+  ],
+  "permutacion_p_bilateral_OR_MH": 0.04296875,
+  "nota": "la OR de conteos sumados alcanza el piso de la permutacion (2/1024) porque no estratifica por par"
+ },
  "pares_completos": {
   "pares": [
    "06",

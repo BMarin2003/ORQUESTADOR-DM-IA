@@ -860,3 +860,19 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `f416c6ec3328c7ffd0e4d6c904753b396b6cdc55e4493b13d62cd7864f3ce810`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1713.sha256` (+ `.ots`). Motivo: aprobacion de D37. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Nota a D36 (26/11/2026, 19:42 Lima): prueba de permutación de la OR combinada y vía de escritura del estado.** Ambas surgen de la revisión ciega de v14.
+  - **(6) Permutación.** El cálculo de p = 2/1024 = 0.002 es correcto, pero esa p es el piso de la prueba. La OR de conteos sumados (2.47) no estratifica por par. Al intercambiar los brazos de un par se mueven entre brazos celdas de tamaño muy distinto: el par 11 tiene 716 turnos elegibles en G1 y 5 en G2, y el par 13 tiene 922 y 17. Por eso la configuración observada es la de OR máxima, aunque en 3 de los 10 pares (11, 13 y 23) la proporción marcada sea mayor en G2. La p mide el contraste de brazo junto con las diferencias de elegibilidad entre pares, no solo la tasa. Se añade al mismo script (`d36_epocas_bootstrap_v5a.py`, clave `pares_completos_MH`) la OR de Mantel-Haenszel estratificada por par:
+    - OR 1.86, con IC 95 % por bootstrap de pares [1.17, 2.94] (2000 réplicas, semilla 20261126);
+    - permutación exacta dentro de par: p bilateral 0.043.
+  - La prueba por par sobre la diferencia de proporciones sigue siendo la del primario (Wilcoxon exacto, p = 0.28). En el artículo, la p de la OR sumada deja de presentarse como evidencia y se reporta la de Mantel-Haenszel.
+  - **Vía de escritura del estado** (`d36_escritura_estado_v5a.py` → `d36_escritura_estado.json`). En la base, todos los cambios de status de PNJ aceptados vienen del extractor compartido, en ambos brazos: G1 82 cambios, 56 de ellos a un estado no vivo; G2 324 y 298. El Agente del Mundo de G1 logró escribir un solo delta sobre un PNJ, que no era de status.
+  - En las bitácoras completas (pares 07-27), las 5,921 líneas de rechazo de escritura de G1 se reparten así:
+    - 2,745 son del Mundo: 1,815 por entidad inexistente, 845 rechazadas por la base (30 de ellas de status) y el resto mal formadas;
+    - 3,176 son del extractor o de los eventos, sobre todo PNJ o entidades inexistentes.
+  - Las 1,892 líneas de G2 son todas del extractor o de los eventos. El texto de v14 que decía «sobre todo propuestas del Mundo» se corrige.
+  - **Estatus:** exploratorio. No cambia el primario ni ninguna regla congelada.
+
+
+- **Manifiesto rotado (26/11/2026):** el manifiesto vigente (SHA-256 `5d61bdfdb0fa40e7a8ccc6653c8d47e6c813ea733766ab96cb068b2b15f906e5`) y su sello se archivan como `MANIFIESTO_v5_2026-11-26_1942.sha256` (+ `.ots`). Motivo: nota a D36: OR de Mantel-Haenszel y via de escritura del estado. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
