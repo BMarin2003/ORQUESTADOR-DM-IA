@@ -970,3 +970,49 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (27/11/2026):** el manifiesto vigente (SHA-256 `d90869a0efeed27c598592d8d65a5ee49b1bec669bdc209b6f94626f28af5d5a`) y su sello se archivan como `MANIFIESTO_v5_2026-11-27_1050.sha256` (+ `.ots`). Motivo: revision del coautor de D21-D38 (L. Mostacero). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D39 (28/11/2026, 10:12 Lima): análisis exploratorios y reencuadre por la revisión simulada de la v14
+
+- **Origen.** Una revisión simulada de la v14 con criterios de TMLR (28/11/2026) se inclina por el rechazo. La v15 recorta afirmaciones y se apoya en análisis que se pueden hacer en local, sin generar datos nuevos y sin gasto. **Todos los análisis de esta entrada se definen después de ver los datos y son exploratorios.** Ninguno cambia el primario, una regla congelada ni el estatus de las hipótesis.
+- **Análisis locales** (`experimento/scripts/reporte_v2/d39_reencuadre_v5a.py` → `datos/datos_v2/articulo_v5a/d39_reencuadre.json`). Usan el umbral congelado de I4 y la misma estadística del plan (`estadistica_v5.py`):
+  - **(1) Tasa de mención (C1).** Turnos y oraciones elegibles de I4 por brazo, por turno válido y por cada 10 000 palabras. Contraste pareado sobre los 27 pares: Wilcoxon exacto, HL e IC 95 %.
+  - **(2) Fracción de contradicciones reales que capta la marca (M3).** Se rehace la cifra «0.30 / 0.26» en una sola unidad, la oración, con la fórmula escrita. Se compara con la fracción por turno (1 858 / 4 821) y se explica cuál corresponde.
+  - **(3) Equivalencia léxica (C6).** Márgenes declarados post hoc: ±1 % de la mediana de G2 para distinct-2 truncado y para MATTR-50, ±5 % para EAD. Dos pruebas unilaterales (TOST) pareadas con Wilcoxon exacto y, además, el IC 90 % del HL. Fracción de turnos de menos de 100 palabras por brazo.
+  - **(4) Efecto mínimo detectable (R8).** Para n = 10 y n = 27, α = 0.05 unilateral y potencia 0.80, en d_z y en puntos porcentuales de la tasa condicional e incondicional, con la varianza observada de las diferencias por par. Pares necesarios para detectar la diferencia observada.
+  - **(5) Por época (R9).** HL condicional e incondicional en los pares 07–27 y 18–27, con IC.
+  - **(6) Estadístico pareado de la validación por perturbaciones (R10).** **No se calcula.** `articulo_instr_v5a.py --validar` no guarda las puntuaciones por ítem: solo escribe los agregados de `validacion_v5a.json`. Recalcularlas exigiría correr otra vez la validación, y eso no se hace. La frase de v14 que dice que el estadístico «can be computed from the deposited item scores» es incorrecta y se corrige en la v15.
+  - **(7) Ceros en el Wilcoxon (M6).** Se confirma en el código qué tratamiento de los ceros usa el Wilcoxon exacto y se cuentan las diferencias nulas de la tasa incondicional.
+- **Auditoría de los PNJ no vivos (regla fijada antes de generar la hoja y de abrir la clave).**
+  - **Población:** los 16 PNJ no vivos de G1 con turnos elegibles, más 16 PNJ de G2 elegidos al azar entre sus 50 con turnos elegibles. Semilla: los 8 primeros dígitos hexadecimales de SHA-256(`"tesis-v5|D39-auditoria|20261128"`), es decir, `129e0b56` (312 347 478).
+  - **Ciego:** se presentan mezclados en un orden aleatorio, con la misma semilla, sin brazo ni número de par.
+  - **Material por PNJ:**
+    - la secuencia de estados registrados;
+    - el pasaje del turno en que se registró el estado no vivo, con 2 turnos de contexto antes;
+    - 5 menciones posteriores elegidas al azar con la semilla, cada una con su turno completo.
+  - **P1.** Según el pasaje, ¿era correcto registrar el estado no vivo? Respuestas: sí, no o dudoso.
+  - **P2.** En las menciones posteriores, ¿la narración presenta al PNJ de forma incompatible con ese estado? Respuestas: sí, no o mixto.
+    - Muerto: actúa como vivo.
+    - Capturado: aparece libre, sin custodia o en otro lugar, sin un evento de liberación.
+    - Desaparecido: está presente sin un evento de reaparición.
+  - **Procedimiento:** dos autores anotan por separado y después adjudican por discusión, sin ver el brazo.
+  - **Consecuencia fijada:**
+    - los PNJ con P1 = «no» se excluyen;
+    - con esa exclusión se recalculan el HL condicional de I4 (pares completos), la tasa incondicional (27 pares) y el subconjunto de PNJ muertos;
+    - se reportan los conteos de P1 y P2 por brazo;
+    - los PNJ «dudoso» se mantienen, y se reporta además una sensibilidad que también los excluye.
+- **Juez local de contradicción (fijado antes de correrlo).**
+  - **Modelo:** `Qwen3-30B-A3B-Instruct-2507`, GGUF `Q5_K_M` (SHA-256 `74cf6e525344a184e59f8dbd1d18e59587f1a03eaff66f6b1fbd0ee3a53a3d68`). Es un LLM instruct multilingüe abierto, de mezcla de expertos con unos 3B parámetros activos. Ya estaba descargado en la máquina, así que no hay descarga ni gasto. El archivo (20.2 GB) no entra entero en los 16 GB de la RX 9070 XT. Se sirve con `llama-server` de llama.cpp b12110 (Vulkan): las capas van en la GPU y parte de los tensores de expertos en la CPU. Contexto de 8 192 tokens, temperatura 0, semilla de muestreo = los 8 primeros dígitos hexadecimales de SHA-256(`"tesis-v5|D39-juez|20261128"`).
+  - **Pregunta:** solo la de contradicción, nunca la de estado. Dado el estado registrado como correcto, ¿la oración presenta al PNJ de forma incompatible con ese estado? Para «capturado» y «desaparecido», la pregunta es si aparece libre o presente sin un evento previo de liberación o de reaparición. Recibe como contexto los 3 turnos anteriores y el turno de la oración, que va marcada. Responde «Sí», «No» o «No se puede saber», las categorías de la referencia.
+  - **Validación primero, con la regla congelada de D35:** el juez solo se usa para estimar si κ(q2, juez vs autores) ≥ 0.6. La referencia es la adjudicada de los autores en el lote D, que son los únicos ítems con referencia humana adjudicada: las etiquetas del lote J son del juez de D35, no humanas. Como en D35, el umbral se aplica a la estimación puntual. Se reportan además κ con su IC bootstrap, la precisión y la falsa omisión de I4 con las etiquetas del juez, con IC de Wilson, y el κ frente a la mayoría humana del lote C. Si no supera la regla, no se aplica y se reporta así.
+  - **Aplicación, solo si supera la validación:** una muestra de hasta 30 oraciones elegibles por PNJ (pares oración–PNJ únicos del corpus de I4), con la semilla del juez, en todos los PNJ con turnos elegibles de ambos brazos. Se estima la tasa de contradicción real por mención y por PNJ, por brazo y por estado (muerto, capturado y desaparecido), con bootstrap por par. También se hace el contraste pareado de la tasa por par (Wilcoxon exacto y HL en los pares con menciones en los dos brazos). Las respuestas se guardan una a una y el proceso se puede reanudar → `datos/datos_v2/articulo_v5a/d39_juez_local.json`.
+  - **Estatus:** exploratorio.
+- **Artículo.** En la v15 las desviaciones se citan como «Dev-1…Dev-39». La numeración de este registro no cambia.
+- **Estatus:** exploratorio. No cambia el primario, ninguna regla congelada ni el estatus de las hipótesis.
+- **Aprobación:** B. Marin, 28/11/2026 (al lanzar este prompt).
+
+
+- **Manifiesto rotado (28/11/2026):** el manifiesto vigente (SHA-256 `40736d4ddc8073d3a97699cab7be2bff69865f175ebe0563f493ed162046262c`) y su sello se archivan como `MANIFIESTO_v5_2026-11-28_1000.sha256` (+ `.ots`). Motivo: D39. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Precisión a D39 (28/11/2026, 10:03 Lima):** la entrada se escribió a las 10:00 Lima, antes de rotar el manifiesto (`MANIFIESTO_v5_2026-11-28_1000`). Su encabezado dice 10:12 por error. No cambia nada más.
