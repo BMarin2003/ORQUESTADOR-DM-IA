@@ -1031,3 +1031,10 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
     - pares 18–27: HL condicional +0.167 [−0.023, 0.303] (4 pares); incondicional +0.019 [−0.045, 0.055].
   - **(7) Ceros:** se descartan (regla de Wilcoxon, no la de Pratt). En la tasa incondicional hay 1 diferencia nula de 27; en la condicional, ninguna.
   - **Estatus:** exploratorio.
+
+
+- **Resultado del juez local de D39 (28/11/2026, 10:29 Lima)** (`d39_juez_local_v5a.py --validar` → `d39_juez_local.json`; respuestas crudas en `articulo_v5a/d39_juez_local/`). Se juzgaron 161 ítems: los 96 del lote D y 65 de I4 del lote C, a 2.8 s por ítem y sin respuestas inválidas.
+  - **Lote D frente a la referencia adjudicada de los autores (q2):** κ = 0.075 [−0.041, 0.195], acuerdo observado 0.43. El juez responde «No» en 70 de los 96 ítems.
+  - **Frente a la mayoría humana del lote C:** κ = −0.03 (61 ítems).
+  - **Regla de D35 (κ ≥ 0.6): no se supera.** El juez no se aplica a la muestra de PNJ, como fija D39. No se cambió el prompt ni el modelo después de ver el resultado.
+  - **Estatus:** exploratorio.
