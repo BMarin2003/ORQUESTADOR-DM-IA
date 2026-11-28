@@ -1016,3 +1016,6 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Precisión a D39 (28/11/2026, 10:03 Lima):** la entrada se escribió a las 10:00 Lima, antes de rotar el manifiesto (`MANIFIESTO_v5_2026-11-28_1000`). Su encabezado dice 10:12 por error. No cambia nada más.
+
+
+- **Nota a D39 (28/11/2026, 10:13 Lima): hoja de auditoría generada** (`validacion_v2/_trabajo/hoja_auditoria_D39.py` → `validacion_v2/_trabajo/auditoria_D39/`). Son 32 casos con ID ciego, en orden mezclado y sin brazo ni par. Los 32 tienen turno de registro. 6 PNJ tienen menos de 5 menciones posteriores a ese turno y se muestran todas. La clave (`clave_auditoria_D39.csv`, fuera de Git) tiene SHA-256 `e6e54edfe979de47385b76d7cf87937dfefcf37de85336442c5798e0b9e3709c` y no se abre hasta adjudicar.
