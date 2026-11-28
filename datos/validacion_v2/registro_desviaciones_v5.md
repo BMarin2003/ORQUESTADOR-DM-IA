@@ -1019,3 +1019,15 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Nota a D39 (28/11/2026, 10:13 Lima): hoja de auditoría generada** (`validacion_v2/_trabajo/hoja_auditoria_D39.py` → `validacion_v2/_trabajo/auditoria_D39/`). Son 32 casos con ID ciego, en orden mezclado y sin brazo ni par. Los 32 tienen turno de registro. 6 PNJ tienen menos de 5 menciones posteriores a ese turno y se muestran todas. La clave (`clave_auditoria_D39.csv`, fuera de Git) tiene SHA-256 `e6e54edfe979de47385b76d7cf87937dfefcf37de85336442c5798e0b9e3709c` y no se abre hasta adjudicar.
+
+
+- **Resultados de D39, análisis locales (28/11/2026, 10:18 Lima)** (`d39_reencuadre_v5a.py` → `d39_reencuadre.json`). El script reproduce la Tabla 4 de v14 (HL condicional +0.067, p = 0.28; incondicional +0.026, p = 0.034).
+  - **(1) Tasa de mención:** 26 pares útiles; un par no tiene elegibles en ningún brazo. Turnos elegibles por turno válido: medianas G1 0.081 y G2 0.041, HL +0.044 [−0.019, 0.119], p bilateral = 0.18. Por 10 000 palabras: 5.04 frente a 3.62, HL +2.34 [−3.12, 6.85], p = 0.53. Oraciones elegibles por 10 000 palabras: 6.63 frente a 3.96, p = 0.35. Totales: 4 821 y 2 683 turnos elegibles, 6 605 y 3 020 oraciones elegibles.
+  - **(2) Fracción captada:** con la oración como unidad y la referencia de los autores, G1 0.27 y G2 0.23. La cifra de v14 (0.30 / 0.26) se reproduce con las celdas del juez de D37, que dependen de su respuesta de estado. La variante por turno (1 858 / 4 821) da 0.37 / 0.25 y mezcla unidades.
+  - **(3) Equivalencia léxica:** hay equivalencia por TOST y por el IC 90 % del HL en distinct-2 truncado (HL +0.0014, margen ±0.0098), MATTR-50 (−0.0033, ±0.0083) y EAD por turno (−0.0107, ±0.049). **No la hay en EAD por campaña:** −0.050 [−0.056, −0.045] con margen ±0.019. Turnos de menos de 100 palabras: G1 0.3 %, G2 18.3 %.
+  - **(4) Efecto mínimo detectable:** con n = 10, d_z = 0.95, que equivale a 15.4 pp de la tasa condicional y 8.0 pp de la incondicional. Con n = 27, d_z = 0.55, que equivale a 8.9 pp y 4.6 pp. El d_z observado es 0.41 en la condicional y 0.39 en la incondicional; para detectarlo con potencia 0.80 harían falta 38 y 39 pares.
+  - **(5) Por época:**
+    - pares 07–27: HL condicional +0.064 [−0.077, 0.193] (9 pares); incondicional +0.030 [0.001, 0.069], p = 0.050;
+    - pares 18–27: HL condicional +0.167 [−0.023, 0.303] (4 pares); incondicional +0.019 [−0.045, 0.055].
+  - **(7) Ceros:** se descartan (regla de Wilcoxon, no la de Pratt). En la tasa incondicional hay 1 diferencia nula de 27; en la condicional, ninguna.
+  - **Estatus:** exploratorio.

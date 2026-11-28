@@ -1,0 +1,356 @@
+{
+ "tau": 0.8,
+ "estatus": "exploratorio (D39), posterior a ver los datos",
+ "C1_tasa_de_mencion": {
+  "turnos_elegibles_por_turno_valido": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 0.08142857142857143,
+   "mediana_G2": 0.04071428571428572,
+   "p_favor_G1": 0.9103674590587616,
+   "p_contra": 0.09172189235687256,
+   "HL_G1_menos_G2": 0.04446428571428572,
+   "HL_ic95": [
+    -0.019285714285714285,
+    0.11857142857142858
+   ],
+   "r_biserial_favor_G1": -0.301994301994302,
+   "magnitud": "pequeño",
+   "p_bilateral": 0.18344378471374512
+  },
+  "oraciones_elegibles_por_turno_valido": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 0.10714285714285714,
+   "mediana_G2": 0.045714285714285714,
+   "p_favor_G1": 0.9321093410253525,
+   "p_contra": 0.07135795056819916,
+   "HL_G1_menos_G2": 0.06214285714285715,
+   "HL_ic95": [
+    -0.01892857142857143,
+    0.1617857142857143
+   ],
+   "r_biserial_favor_G1": -0.3333333333333333,
+   "magnitud": "mediano",
+   "p_bilateral": 0.14271590113639832
+  },
+  "turnos_elegibles_por_10000_palabras": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 5.039943764837992,
+   "mediana_G2": 3.624248127471801,
+   "p_favor_G1": 0.7423496097326279,
+   "p_contra": 0.2658315747976303,
+   "HL_G1_menos_G2": 2.33607917244143,
+   "HL_ic95": [
+    -3.1167404111036214,
+    6.853385439006155
+   ],
+   "r_biserial_favor_G1": -0.1452991452991453,
+   "magnitud": "despreciable",
+   "p_bilateral": 0.5316631495952606
+  },
+  "oraciones_elegibles_por_10000_palabras": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 6.631504953734201,
+   "mediana_G2": 3.95896854097237,
+   "p_favor_G1": 0.829834371805191,
+   "p_contra": 0.17666061222553253,
+   "HL_G1_menos_G2": 3.1590962271349112,
+   "HL_ic95": [
+    -2.824425123153481,
+    9.33981434126295
+   ],
+   "r_biserial_favor_G1": -0.21367521367521367,
+   "magnitud": "pequeño",
+   "p_bilateral": 0.35332122445106506
+  },
+  "totales": {
+   "G1": {
+    "turnos_elegibles": 4821,
+    "oraciones_elegibles": 6605,
+    "turnos_marcados": 1858,
+    "turnos_validos": 37800,
+    "palabras": 5983601,
+    "campanas_con_elegibles": 16
+   },
+   "G2": {
+    "turnos_elegibles": 2683,
+    "oraciones_elegibles": 3020,
+    "turnos_marcados": 623,
+    "turnos_validos": 37800,
+    "palabras": 4528763,
+    "campanas_con_elegibles": 20
+   }
+  }
+ },
+ "M3_fraccion_captada": {
+  "formula": "f = m·P / (m·P + (1 − m)·O); m = fracción marcada de los pares oración–PNJ elegibles de la partición de prueba (marco del lote D); P = precisión y O = falsa omisión de la referencia de los autores en el lote D, por brazo, condicionadas a q1 = Sí, «No se puede saber» = No",
+  "por_brazo": {
+   "G1": {
+    "m_oracion_prueba": [
+     945,
+     3338,
+     0.2831036548831636
+    ],
+    "P_autores": [
+     16,
+     18,
+     0.8888888888888888
+    ],
+    "O_autores": [
+     14,
+     15,
+     0.9333333333333333
+    ],
+    "f_oracion_autores": 0.27330701488004855,
+    "m_turno_todas": [
+     1858,
+     4821,
+     0.38539722049367353
+    ],
+    "f_turno_autores_mezcla_unidades": 0.37390700622842943,
+    "reproduce_v14_juez_D37": 0.29782377232489066
+   },
+   "G2": {
+    "m_oracion_prueba": [
+     325,
+     1491,
+     0.21797451374916163
+    ],
+    "P_autores": [
+     15,
+     15,
+     1.0
+    ],
+    "O_autores": [
+     12,
+     13,
+     0.9230769230769231
+    ],
+    "f_oracion_autores": 0.23192622275896138,
+    "m_turno_todas": [
+     623,
+     2683,
+     0.2322027581065971
+    ],
+    "f_turno_autores_mezcla_unidades": 0.24677778116335047,
+    "reproduce_v14_juez_D37": 0.2593977858760255
+   }
+  },
+  "lectura": "P y O son tasas por par oración–PNJ (el lote D muestrea y estratifica por la marca de la oración), así que m debe ser la fracción marcada de esas mismas unidades. La fracción por turno (1 858 / 4 821) cuenta como marcado todo turno con alguna oración marcada e incluye en él oraciones no marcadas: mezcla unidades y sobrestima m. La cifra de v14 (0.30 / 0.26) usaba las celdas del juez de D37, que dependen de su respuesta de estado (q1, κ = 0.24) y no están condicionadas a un estado correcto."
+ },
+ "C6_equivalencia_lexica": {
+  "nota": "márgenes declarados post hoc (D39)",
+  "I7_distinct2_truncado": {
+   "n": 27,
+   "mediana_G1": 0.9861,
+   "mediana_G2": 0.9846,
+   "margen_pct_mediana_G2": 0.01,
+   "margen": 0.009846,
+   "HL": 0.0014000000000000123,
+   "HL_ic90": [
+    0.0010000000000000009,
+    0.0018000000000000238
+   ],
+   "p_TOST_inferior": 7.450580596923828e-09,
+   "p_TOST_superior": 7.450580596923828e-09,
+   "p_TOST": 7.450580596923828e-09,
+   "equivalencia_TOST_wilcoxon": true,
+   "equivalencia_IC90_HL": true
+  },
+  "MATTR50": {
+   "n": 27,
+   "mediana_G1": 0.8244,
+   "mediana_G2": 0.8274,
+   "margen_pct_mediana_G2": 0.01,
+   "margen": 0.008274,
+   "HL": -0.0032999999999999974,
+   "HL_ic90": [
+    -0.0045499999999999985,
+    -0.0017999999999999683
+   ],
+   "p_TOST_inferior": 9.98377799987793e-07,
+   "p_TOST_superior": 2.2351741790771484e-08,
+   "p_TOST": 9.98377799987793e-07,
+   "equivalencia_TOST_wilcoxon": true,
+   "equivalencia_IC90_HL": true
+  },
+  "EAD2_por_turno": {
+   "n": 27,
+   "mediana_G1": 0.9700785194553844,
+   "mediana_G2": 0.9815934995243631,
+   "margen_pct_mediana_G2": 0.05,
+   "margen": 0.04907967497621816,
+   "HL": -0.010731395959267226,
+   "HL_ic90": [
+    -0.011794749334015586,
+    -0.009725352820984523
+   ],
+   "p_TOST_inferior": 7.450580596923828e-09,
+   "p_TOST_superior": 7.450580596923828e-09,
+   "p_TOST": 7.450580596923828e-09,
+   "equivalencia_TOST_wilcoxon": true,
+   "equivalencia_IC90_HL": true
+  },
+  "EAD2_por_campana": {
+   "n": 27,
+   "mediana_G1": 0.33237266876189414,
+   "mediana_G2": 0.3822217966358094,
+   "margen_pct_mediana_G2": 0.05,
+   "margen": 0.01911108983179047,
+   "HL": -0.049914150689206446,
+   "HL_ic90": [
+    -0.056453461785306996,
+    -0.044996409596474524
+   ],
+   "p_TOST_inferior": 0.9999999925494194,
+   "p_TOST_superior": 7.450580596923828e-09,
+   "p_TOST": 0.9999999925494194,
+   "equivalencia_TOST_wilcoxon": false,
+   "equivalencia_IC90_HL": false
+  },
+  "V_bigramas_corpus": 1031281,
+  "fraccion_turnos_menos_de_100_palabras": {
+   "por_campana": {
+    "n_pares": 27,
+    "n_util": 27,
+    "mediana_G1": 0.0014285714285714286,
+    "mediana_G2": 0.18,
+    "p_favor_G1": 7.450580596923828e-09,
+    "p_contra": 1.0,
+    "HL_G1_menos_G2": -0.1819642857142857,
+    "HL_ic95": [
+     -0.2125,
+     -0.15392857142857141
+    ],
+    "r_biserial_favor_G1": 1.0,
+    "magnitud": "grande",
+    "p_bilateral": 1.4901161193847656e-08
+   },
+   "agrupada": {
+    "G1": 0.0026719576719576718,
+    "G2": 0.18298941798941798
+   }
+  }
+ },
+ "R8_efecto_minimo_detectable": {
+  "metodo": "analisis_articulo_v5a.mde: Wilcoxon exacto unilateral, α = 0.05, potencia 0.80, diferencias normales, B = 400, semilla S5, paso 0.05 en d_z",
+  "reproduce_tabla4": {
+   "condicional": [
+    0.06738229890666284,
+    0.275390625
+   ],
+   "incondicional": [
+    0.02589285714285714,
+    0.03396564722061157
+   ]
+  },
+  "condicional": {
+   "n_pares": 10,
+   "media_dif": 0.06610187704779202,
+   "de_dif": 0.16239246473271254,
+   "dz_observado": 0.4070501495041129,
+   "pares_necesarios_para_dz_observado": 38
+  },
+  "incondicional": {
+   "n_pares": 27,
+   "media_dif": 0.03267195767195767,
+   "de_dif": 0.08379597723242584,
+   "dz_observado": 0.389898880006317,
+   "pares_necesarios_para_dz_observado": 39
+  },
+  "mde_n10": {
+   "dz": 0.95,
+   "pp_condicional": 15.427284149607692,
+   "pp_incondicional": 7.960617837080455
+  },
+  "mde_n27": {
+   "dz": 0.55,
+   "pp_condicional": 8.93158556029919,
+   "pp_incondicional": 4.608778747783422
+  }
+ },
+ "R9_por_epoca": {
+  "07-27": {
+   "condicional": {
+    "n_pares": 9,
+    "n_util": 9,
+    "mediana_G1": 0.3806941431670282,
+    "mediana_G2": 0.18556701030927836,
+    "p_favor_G1": 0.849609375,
+    "p_contra": 0.1796875,
+    "HL_G1_menos_G2": 0.06358240800682377,
+    "HL_ic95": [
+     -0.07664132398034187,
+     0.19316687235241137
+    ],
+    "r_biserial_favor_G1": -0.37777777777777777,
+    "magnitud": "mediano",
+    "p_bilateral": 0.359375
+   },
+   "incondicional": {
+    "n_pares": 21,
+    "n_util": 21,
+    "mediana_G1": 0.03642857142857143,
+    "mediana_G2": 0.007857142857142858,
+    "p_favor_G1": 0.9770035743713379,
+    "p_contra": 0.02509593963623047,
+    "HL_G1_menos_G2": 0.030357142857142853,
+    "HL_ic95": [
+     0.0010714285714285739,
+     0.06892857142857142
+    ],
+    "r_biserial_favor_G1": -0.48917748917748916,
+    "magnitud": "grande",
+    "p_bilateral": 0.05019187927246094
+   }
+  },
+  "18-27": {
+   "condicional": {
+    "n_pares": 4,
+    "n_util": 4,
+    "mediana_G1": 0.4334485470651544,
+    "mediana_G2": 0.15827546296296297,
+    "p_favor_G1": 0.9375,
+    "p_contra": 0.125,
+    "HL_G1_menos_G2": 0.16661266239783412,
+    "HL_ic95": [
+     -0.022556390977443552,
+     0.30267329586395736
+    ],
+    "r_biserial_favor_G1": -0.8,
+    "magnitud": "grande",
+    "p_bilateral": 0.25
+   },
+   "incondicional": {
+    "n_pares": 10,
+    "n_util": 10,
+    "mediana_G1": 0.038571428571428576,
+    "mediana_G2": 0.011785714285714285,
+    "p_favor_G1": 0.8388671875,
+    "p_contra": 0.1875,
+    "HL_G1_menos_G2": 0.018571428571428572,
+    "HL_ic95": [
+     -0.04535714285714286,
+     0.055357142857142855
+    ],
+    "r_biserial_favor_G1": -0.34545454545454546,
+    "magnitud": "mediano",
+    "p_bilateral": 0.375
+   }
+  }
+ },
+ "M6_ceros": {
+  "tratamiento": "Wilcoxon (1945): las diferencias nulas se descartan antes de asignar rangos (estadistica_v5.wilcoxon_exacto: d = d[d != 0]); no Pratt",
+  "diferencias_nulas_incondicional": 1,
+  "pares_incondicional": 27,
+  "diferencias_nulas_condicional": 0,
+  "n_util_incondicional": 26
+ },
+ "R10_estadistico_pareado": {
+  "calculado": false,
+  "motivo": "articulo_instr_v5a.py --validar no guarda las puntuaciones por ítem; solo validacion_v5a.json con agregados (D39)"
+ }
+}
