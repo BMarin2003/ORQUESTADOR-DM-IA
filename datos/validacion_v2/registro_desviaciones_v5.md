@@ -1038,3 +1038,39 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
   - **Frente a la mayoría humana del lote C:** κ = −0.03 (61 ítems).
   - **Regla de D35 (κ ≥ 0.6): no se supera.** El juez no se aplica a la muestra de PNJ, como fija D39. No se cambió el prompt ni el modelo después de ver el resultado.
   - **Estatus:** exploratorio.
+
+
+## D40 (29/11/2026, Lima): juez de contradicción con la API de Claude
+
+- **Motivo.** El juez local de D39 no superó la regla de D35 (κ = 0.075), y la revisión simulada pide estimar la tasa de contradicción real; es su condición para pasar a aceptación. Ahora hay créditos de la API de Claude de la cuenta personal de B. Marin. **Es exploratorio y posterior a ver los datos.** No cambia el primario, ninguna regla congelada ni el estatus de las hipótesis.
+- **Modelo (fijo; no se prueba ningún otro):** `claude-sonnet-5-5`, por la API de lotes (Message Batches). Parámetros exactos:
+  - temperatura: no se envía. Sonnet 5.5 rechaza (error 400) cualquier valor de muestreo distinto del predeterminado, así que no la admite;
+  - `thinking: {"type": "between_tools"}`: sin pensamiento extendido (el modelo no piensa antes de responder y, sin herramientas, no hay pensamiento entre llamadas);
+  - `output_config.effort: "low"`, explícito, el mínimo admitido;
+  - `output_config.format`: JSON Schema con `q1` y `q2`, cada una con uno de «Sí», «No», «No se puede saber». Es el equivalente del modo JSON del juez de D35;
+  - `max_tokens: 64` (el JSON de respuesta ocupa unos 25 tokens);
+  - sin `fallbacks` ni reintento en otro modelo. Una respuesta con `stop_reason` distinto de `end_turn` (por ejemplo, un rechazo) o con un valor fuera de las tres categorías cuenta como inválida; se reporta y queda fuera.
+- **Prompt:** el del juez de D35 sin ningún cambio: `juez_llm_I4.prompt()` con `juez_llm_I4.regla_texto()`, importados del script congelado (SHA-256 `2d22e65f…4233`, igual al de `validacion_I4_v2_congelado_D35.sha256`; `regla_D.html`, `a5bf6b68…4b71`). La plantilla con los campos vacíos (`{pnj}`, `{hecho}`, `{origen}`, `{turno}`) tiene SHA-256 `5ff03caa28ca035dc890bbe7ba60579ad512cc0eca7dae163c4afc76f613d7a6`. El prompt pide también la pregunta de estado (q1); se conserva igual, pero **solo se usa q2**.
+- **Qué se envía a la API:** el prompt con el nombre del PNJ, su estado registrado, el fragmento de origen y el turno, todo texto narrativo del corpus. Nada de evaluadores, consentimientos ni `privado_no_publicar/`. La clave se lee del `.env` y no se imprime ni se escribe en ningún archivo.
+- **Script:** `experimento/scripts/reporte_v2/d40_juez_claude.py`, reanudable. Respuestas crudas en `datos/datos_v2/articulo_v5a/d40_juez_claude/validacion_raw.jsonl` y `aplicacion_raw.jsonl`; resultados en `datos/datos_v2/articulo_v5a/d40_juez_claude.json`.
+- **Validación:** los 96 ítems del lote D (sin controles), con la referencia adjudicada de los autores, con el mismo cálculo de `analizar_lote_D.py`.
+  - **Regla de D35, tal como está escrita:** el juez solo se usa si κ(q2, juez vs autores) ≥ 0.6, con las tres categorías y sobre la estimación puntual.
+  - Se reportan además el IC bootstrap de κ (2000 réplicas, semilla 20261124, la de D35), el acuerdo observado, y la precisión y la falsa omisión de I4 con q2 del juez en los ítems con q1 = Sí de los autores, con IC de Wilson.
+  - Si no la supera, el juez no se aplica y se reporta así.
+- **Aplicación, solo si supera la validación:**
+  - población: todos los PNJ no vivos con oraciones elegibles de I4 de los dos brazos (16 de G1 y 50 de G2), con los pares oración–PNJ únicos del corpus de I4 (todas las particiones);
+  - muestra: hasta 30 oraciones por PNJ, con la semilla de los 8 primeros dígitos hexadecimales de SHA-256(`"tesis-v5|D40-juez|20261129"`), es decir, `1897d017` (412 602 391). Armada sin llamar a la API, son 1 365 oraciones (G1 474, G2 891);
+  - contexto: el mismo que en la validación. Cada ítem se arma con `construir_lote_C.completar` como un ítem de I4 (PNJ, hecho, fragmento de origen y turno con la oración entre ⟦ ⟧). A diferencia de D39, sí lleva el fragmento de origen, porque el prompt de D35 lo usa.
+- **Estimandos.** y = 1 si q2 = «Sí»; «No se puede saber» cuenta como No (como en D37 y D39); las inválidas quedan fuera. Cada oración juzgada pesa w = (oraciones elegibles del PNJ) / (oraciones juzgadas del PNJ).
+  1. **Tasa por mención:** Σ w·y / Σ w, por brazo y por brazo × estado (muerto, capturado y desaparecido, según la premisa de cada oración). IC 95 % por bootstrap por par: 2000 réplicas de los 27 pares con reposición, percentiles 2.5 y 97.5, generador de NumPy con la semilla de D40.
+  2. **Tasa por PNJ:** la media de y en las menciones juzgadas de cada PNJ. Se comparan los brazos con una prueba de Mann-Whitney bilateral sobre los PNJ (`scipy.stats.mannwhitneyu`, método automático). Por estado se describe con las celdas PNJ × estado.
+  3. **Tasa por turno válido, por par:** Σ w·y de la campaña dividido por sus turnos válidos (1–1400, como en `d39_reencuadre_v5a.py`); una campaña sin PNJ no vivos vale 0. Contraste pareado en los 27 pares: Wilcoxon exacto (`estadistica_v5.py`, ceros descartados), p bilateral = 2 × la menor unilateral, y HL con su IC 95 %. Se repite por estado.
+- **Auditoría:** los resultados que excluyen PNJ según la auditoría de D39 se calculan después, en la fase 2.
+- **Gasto:** tope de USD 40 en total. Antes de cada fase se estiman los tokens (`count_tokens` en hasta 100 prompts, extrapolado por caracteres) y el costo con los precios de lote de Sonnet 5.5 (USD 1 por MTok de entrada y 5 de salida, documentación de Claude consultada el 30/11/2026). Si la proyección pasa el tope, se detiene y se pregunta. Al final se reporta el gasto real con el uso que devuelve la API.
+- **Sin ajustes después de mirar.** Prompt, modelo y parámetros quedan fijos aquí. Si algo falla técnicamente (formato, tiempos de espera), solo se corrige el parsing, nunca el prompt, y se anota.
+- **Fecha.** El prompt que lanza D40 está fechado el 29/11/2026; esta entrada se escribe el 30/11/2026 a las 09:50 Lima, antes de cualquier llamada a la API.
+- **Estatus:** exploratorio.
+- **Aprobación:** B. Marin, 29/11/2026, al lanzar este prompt.
+
+
+- **Manifiesto rotado (30/11/2026):** el manifiesto vigente (SHA-256 `6638ce2a0f9242119d706a1bad772e4f6a2d2b927b6814a38d1dfae860dfd105`) y su sello se archivan como `MANIFIESTO_v5_2026-11-30_0949.sha256` (+ `.ots`). Motivo: D40. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
