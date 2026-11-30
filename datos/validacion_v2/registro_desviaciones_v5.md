@@ -1101,3 +1101,32 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (30/11/2026):** el manifiesto vigente (SHA-256 `261c244109158c9867ae972ae467ed151514a7e6b26f4268657f6f11f3d06d92`) y su sello se archivan como `MANIFIESTO_v5_2026-11-30_1006.sha256` (+ `.ots`). Motivo: resultados de D40 (validacion y aplicacion del juez de Claude). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Nota a D39 (30/11/2026, 11:15 Lima): adjudicación de la auditoría de PNJ no vivos** (`validacion_v2/_trabajo/auditoria_D39/auditoria_D39_adjudicacion.csv`, fuera de Git).
+  - **Acuerdo entre A1 y A2 antes de adjudicar:**
+    - P1 (¿era correcto registrar el estado?): 26/32, κ = 0.71 [0.44, 0.90];
+    - P2 (¿se lo narra después de forma incompatible?): 29/32, κ = 0.63 [0.00, 1.00].
+    - κ de Cohen con las tres categorías de cada pregunta; IC bootstrap por casos (2000 réplicas, semilla 20261124, como en D35). El IC de P2 es muy ancho porque casi todos los casos son «sí».
+  - **Adjudicación:** 8 casos con algún desacuerdo se resolvieron por discusión, sin abrir la clave. En los casos con acuerdo, el valor final es el común. P1 final: 14 sí, 7 no, 11 dudoso; P2 final: 27 sí, 3 no, 2 mixto. No quedan vacíos.
+  - **SHA-256 del CSV adjudicado:** `e00eba0653f262b038f5d4b21336d0de564991550b57b6e2b0cf1fec26ec8ede`. La clave (`clave_auditoria_D39.csv`) conserva el SHA-256 registrado (`e6e54edf…709c`) y se abre recién después de esta nota.
+  - **Limitación del ciego:** los autores ya conocían algunos nombres de PNJ (por ejemplo, los de la Tabla 11 del artículo, que lista el PNJ no vivo de cada campaña de G1). Para esos casos el ciego al brazo fue parcial.
+
+
+## D41 (30/11/2026, 11:15 Lima): revisión post hoc de la referencia del lote D (sensibilidad)
+
+- **Qué se hizo.** El 30/11/2026 los dos autores revisaron 12 de las 40 adjudicaciones del lote D. Aplicaron con más rigor el criterio de captura del libro de códigos (la inmovilización en una pelea o el atrapamiento por escombros sin captor no es captura) y marcaron como indeterminadas las caídas sin muerte visible. Las decisiones y sus motivos son de los autores; un asistente de IA solo dio formato al archivo.
+- **Ciego y alcance.** La revisión fue ciega a las respuestas por ítem de todos los jueces, aunque se hizo conociendo el resultado agregado del juez local y la auditoría de D39. Por eso no reemplaza a la referencia original: la referencia de todas las decisiones registradas (D35, D39 y D40) sigue siendo la adjudicación del 26/11, y la revisada se reporta solo como sensibilidad.
+- **Archivos.**
+  - `lote_D/adjudicacion_D_v2.csv`: copia de `adjudicacion_D.csv` (que no cambia) con los cambios marcados `cambia = Sí` en `adjudicacion_D_justificacion.csv`, que se guarda al lado.
+  - **Excepción de los autores:** en D-023 y D-049, q2 se queda con el valor previo («No») porque eran casos de baja confianza o límite. El cambio de q1 de D-049 a «No se puede saber» sí se aplica. Por eso D-023 no tiene ningún cambio efectivo.
+- **Los 11 cambios efectivos** (todos en q1, sobre preguntas que estaban en desacuerdo en la anotación original; q2 no cambia en ningún ítem):
+  - de «Sí» a «No»: D-001, D-005, D-026, D-037, D-083 y D-099;
+  - de «No» a «No se puede saber»: D-039, D-049, D-069 y D-100;
+  - de «No se puede saber» a «Sí»: D-060.
+- **Consecuencia previsible.** Como q2 no cambia, el κ(q2) de cada juez frente a los autores es el mismo con las dos referencias. Cambian la precisión y la falsa omisión de I4, que se condicionan a q1 = Sí.
+- **Estatus:** sensibilidad, posterior a ver los datos. No cambia ninguna decisión tomada con la referencia original.
+- **Aprobación:** B. Marin, 30/11/2026, al lanzar el prompt de la fase 2.
+
+
+- **Manifiesto rotado (30/11/2026):** el manifiesto vigente (SHA-256 `6a4d7021545c8a48747db3ecaf90115099acec51013aa4b2e0af46692cecc8f9`) y su sello se archivan como `MANIFIESTO_v5_2026-11-30_1114.sha256` (+ `.ots`). Motivo: D39 adjudicacion y D41. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.

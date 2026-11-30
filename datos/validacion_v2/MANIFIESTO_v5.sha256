@@ -1,5 +1,5 @@
-# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 30/11/2026 10:06 (UTC-5) por construir_manifiesto_v5.py.
-# 1403 archivos. Formato: <sha256>  <ruta relativa a la raíz del repositorio>.
+# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 30/11/2026 11:14 (UTC-5) por construir_manifiesto_v5.py.
+# 1405 archivos. Formato: <sha256>  <ruta relativa a la raíz del repositorio>.
 ace08c429abe46d946466227185349d98976ac540c77f8ef91bc80516c619272  .gitignore
 7dc14d7c3bfeb6b3203c801085c3315b55dabd9fd15fa839a2566b8949013573  correr_geval.cmd
 d0fc7f81380b3df9fbd33d7321cbc690b2a92b0cee1fac14c0e15374a9793793  datos/datos_v2/_esperar_paquete.sh
@@ -1181,7 +1181,9 @@ ce7fae53014e99afad25635ccf69809032f11381295252ebcbafecabea5862ce  datos/validaci
 8b2a5a339d67938cda604fd45f12e2b9d8784b75a8c922d684853bd74cd5e90d  datos/validacion_v2/lote_C/resultados_lote_C.json
 ee12870d7b89aab90680997377a7fd675f8acd82ddc4e4ef592cc8f96075836e  datos/validacion_v2/lote_C/resultados_lote_C.md
 48c175715c21c14cf9ea620f993f0b4a1120d77483ac45311bad7737a197b2fc  datos/validacion_v2/lote_D/adjudicacion_D.csv
+9ec4e2852b08e66ce18d727733cd197800bb1c84d28a7625b17ce1b5452d6d37  datos/validacion_v2/lote_D/adjudicacion_D_justificacion.csv
 08401b3fc737eb77f947dd022bee790fe6003997f5eb80f773fd4c6d884e4a97  datos/validacion_v2/lote_D/adjudicacion_D_plantilla.csv
+237eb457d6b8e868e08255809ba87882f6f681dd31c90b6f4f9a6f7b0a8394b4  datos/validacion_v2/lote_D/adjudicacion_D_v2.csv
 1a8d08293f7a526f6d90ca0ab2b802088d3954477c8c31d0a129de61d5910c8f  datos/validacion_v2/lote_D/clave_D.csv
 28862e9cd08f57fbecba8654ed4b76444baa6d02eec8d6c522b91f337dcd5d20  datos/validacion_v2/lote_D/codebook_I4_v2.md
 92ddbc9a947b3de0cfe07ae0e35d5fd0575dbd834e31672666527f8f10f621ae  datos/validacion_v2/lote_D/correccion_extractor_D37.json
@@ -1242,7 +1244,7 @@ fcfd38c152f3ccca07007b7487db32c75dfc67f572132942748000e94c226d93  datos/validaci
 8486a699580608235259323d8957ef51e776cf3ae2820d757f79914808a6cd2a  datos/validacion_v2/pool_pnj.py
 b1631a9238723dcec799e24770aa8528e752e1ed1fafda3469c4bf7ddc7215ff  datos/validacion_v2/qn1_v5_congelado.sha256
 906a9cc92e00b9ff73162896a6b5b3078ddc0f41c98c39b126fa6f0d525d585d  datos/validacion_v2/reconciliar_traduccion_geval.py
-7a5e3f42d79377a75298bf40165a491973b75de3e8630f9521448b828a8f4c3f  datos/validacion_v2/registro_desviaciones_v5.md
+ee67220946b627bf7c4eb0ebfd36f56d516e7743e68c5d279172bb8ddd1cd930  datos/validacion_v2/registro_desviaciones_v5.md
 17d7d4c294fc1e8bd5a9a51e4701fd98c894391096d73436eb65d58ca1d40b87  datos/validacion_v2/respuestas/auditoria_afinidad_respuestas.csv
 b168d3eb5e69dbc139f161e900a65ef7a3cefd7319d1b01b5750780776b81fd7  datos/validacion_v2/respuestas/descartados/LEEME.md
 aa4af93a5299e395bd1cd18ae69293d97524ed24a0f6d36553221d6f9c446c0e  datos/validacion_v2/respuestas/descartados/r0_E2_formato_invalido.csv
