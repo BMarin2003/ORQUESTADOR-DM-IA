@@ -50,23 +50,28 @@ PARAMS = {"model": MODELO, "max_tokens": 64, "thinking": {"type": "between_tools
 REGLA = J.regla_texto()
 
 
-def clave_api():
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        return os.environ["ANTHROPIC_API_KEY"]
+def leer_env(nombre):
+    """Valor de una variable del entorno o del .env de la raíz (o del checkout principal); nunca se imprime."""
+    if os.environ.get(nombre):
+        return os.environ[nombre]
     comun = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=RAIZ,
                            capture_output=True, text=True).stdout.strip()
     for raiz in (RAIZ, Path(comun).parent if comun else RAIZ):   # el .env vive en el checkout principal
         p = raiz / ".env"
         if p.exists():
             for linea in p.read_text(encoding="utf-8").splitlines():
-                if linea.strip().startswith("ANTHROPIC_API_KEY="):
+                if linea.strip().startswith(nombre + "="):
                     return linea.split("=", 1)[1].strip().strip('"').strip("'")
-    sys.exit("Falta ANTHROPIC_API_KEY")
+    return None
 
 
 def cliente():
     import anthropic
-    return anthropic.Anthropic(api_key=clave_api(), max_retries=4)
+    clave, ws = leer_env("ANTHROPIC_API_KEY"), leer_env("ANTHROPIC_WORKSPACE_ID")
+    if not clave:
+        sys.exit("Falta ANTHROPIC_API_KEY")
+    # una clave sin espacio de trabajo exige el encabezado anthropic-workspace-id (D40, nota técnica)
+    return anthropic.Anthropic(api_key=clave, max_retries=4, default_headers={"anthropic-workspace-id": ws} if ws else None)
 
 
 def cid(i):

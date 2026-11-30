@@ -1074,3 +1074,13 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (30/11/2026):** el manifiesto vigente (SHA-256 `6638ce2a0f9242119d706a1bad772e4f6a2d2b927b6814a38d1dfae860dfd105`) y su sello se archivan como `MANIFIESTO_v5_2026-11-30_0949.sha256` (+ `.ots`). Motivo: D40. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Nota a D40 (30/11/2026, 10:00 Lima): validación** (`d40_juez_claude.py --validar`; respuestas crudas en `articulo_v5a/d40_juez_claude/validacion_raw.jsonl`).
+  - **Ajuste técnico, sin cambiar prompt, modelo ni parámetros:** la primera clave no estaba asociada a un espacio de trabajo y la API rechazó la primera llamada (`count_tokens`, error 400, sin costo). B. Marin creó una clave asociada a un espacio de trabajo. El cliente envía el encabezado `anthropic-workspace-id` solo si existe `ANTHROPIC_WORKSPACE_ID`.
+  - **Costo:** proyección de la validación 192 319 tokens de entrada, cota USD 0.22; gasto real según el uso devuelto, 192 319 de entrada y 1 856 de salida, USD 0.20. La aplicación se proyecta en 2.70 M tokens de entrada, cota USD 3.14.
+  - Se juzgaron los 96 ítems, sin respuestas inválidas; las 96 terminan con `end_turn` y `model` = `claude-sonnet-5-5`. El juez responde «Sí» en 77, «No» en 16 y «No se puede saber» en 3.
+  - **Lote D frente a la referencia adjudicada de los autores (q2):** κ = 0.643 [0.438, 0.802], acuerdo observado 0.875. Solo con los ítems que ambos deciden como Sí o No (93), κ = 0.70 [0.50, 0.87].
+  - **Regla de D35 (κ ≥ 0.6, estimación puntual): se supera.** El límite inferior del IC queda por debajo de 0.6; la regla de D35 se fijó sobre la estimación puntual.
+  - **I4 en el lote D con q2 del juez** (ítems con q1 = Sí de los autores, «No se puede saber» excluido): precisión 31/33 = 0.94 [0.80, 0.98], falsa omisión 25/27 = 0.93 [0.77, 0.98]. G1: 0.89 y 0.86; G2: 1.00 y 1.00.
+  - **Estatus:** exploratorio. Se pasa a la aplicación como fija D40.
