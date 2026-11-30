@@ -1084,3 +1084,20 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
   - **Regla de D35 (κ ≥ 0.6, estimación puntual): se supera.** El límite inferior del IC queda por debajo de 0.6; la regla de D35 se fijó sobre la estimación puntual.
   - **I4 en el lote D con q2 del juez** (ítems con q1 = Sí de los autores, «No se puede saber» excluido): precisión 31/33 = 0.94 [0.80, 0.98], falsa omisión 25/27 = 0.93 [0.77, 0.98]. G1: 0.89 y 0.86; G2: 1.00 y 1.00.
   - **Estatus:** exploratorio. Se pasa a la aplicación como fija D40.
+
+
+- **Resultados de D40, aplicación (30/11/2026, Lima)** (`d40_juez_claude.py --aplicar` y `--resumir` → `articulo_v5a/d40_juez_claude.json`; respuestas crudas en `d40_juez_claude/aplicacion_raw.jsonl`).
+  - Se juzgaron las 1 365 oraciones de la muestra (G1 474 de 16 PNJ; G2 891 de 50 PNJ), sin respuestas inválidas; todas con `model` = `claude-sonnet-5-5`. «No se puede saber»: G1 13, G2 53 (cuentan como No).
+  - **Gasto real de D40** (uso devuelto por la API, validación y aplicación): 2 899 046 tokens de entrada y 28 026 de salida, USD 3.04 al precio de lote. La aplicación sola, USD 2.84 frente a una cota proyectada de 3.14.
+  - **(1) Tasa por mención** (pares oración–PNJ elegibles, ponderados; IC bootstrap por par):
+    - G1 0.79 [0.56, 0.93] (6 605 pares representados); G2 0.67 [0.47, 0.83] (3 021);
+    - muerto: G1 0.97 [0.93, 1.00], G2 0.94 [0.86, 0.96];
+    - capturado: G1 0.47 [0.19, 0.78], G2 0.21 [0.12, 0.25];
+    - desaparecido: G1 0.95 [0.93, 0.97], G2 0.97 [0.90, 1.00].
+  - **(2) Tasa por PNJ:** media G1 0.83 (mediana 0.93, 16 PNJ), G2 0.53 (mediana 0.55, 50 PNJ); Mann-Whitney U = 563.5, p bilateral = 0.014. Por estado (celdas PNJ × estado, medias): muerto 0.98 y 0.74; capturado 0.52 y 0.18; desaparecido 0.95 y 0.92.
+  - **(3) Tasa por turno válido, por par** (27 pares, 26 útiles; 37 800 turnos válidos por brazo): medianas G1 0.085 y G2 0.026 pares contradictorios por turno válido; HL +0.058 [0.000, 0.123], Wilcoxon exacto p bilateral = 0.046. Por estado: muerto HL −0.002 [−0.025, 0.032], p = 0.93; capturado HL 0.000 [−0.001, 0.024], p = 0.38; desaparecido HL 0.000 [0.000, 0.078], p = 0.055.
+  - **Lectura:** con el estado registrado tomado como cierto, la mayoría de las menciones de un PNJ no vivo lo contradicen en los dos brazos; la diferencia entre brazos por mención no se separa de cero (los IC se solapan) y viene sobre todo de los capturados. Por PNJ y por turno válido, G1 contradice más (p = 0.014 y p = 0.046, límite inferior del HL en 0), porque menciona más a sus PNJ no vivos y con una tasa algo mayor. La exactitud del estado registrado (q1) no se usa; los resultados que excluyen PNJ por la auditoría de D39 quedan para la fase 2.
+  - **Estatus:** exploratorio. No cambia el primario, ninguna regla congelada ni el estatus de las hipótesis.
+
+
+- **Manifiesto rotado (30/11/2026):** el manifiesto vigente (SHA-256 `261c244109158c9867ae972ae467ed151514a7e6b26f4268657f6f11f3d06d92`) y su sello se archivan como `MANIFIESTO_v5_2026-11-30_1006.sha256` (+ `.ots`). Motivo: resultados de D40 (validacion y aplicacion del juez de Claude). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
