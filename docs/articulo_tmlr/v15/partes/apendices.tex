@@ -35,7 +35,8 @@ Dev-36 & 25--26/11 & Review & I4 without the pressure section, per word and per 
 Dev-37 & 26/11 & Review & Correction of I4 for the error of the reference state, by arm & after\\
 Dev-38 & 26/11 & Thesis & Human lot B completed and consolidated (thesis only) & after\\
 Dev-39 & 28/11 & Review & Mention rate, captured share in one unit, lexical equivalence margins, power, periods, blind audit of 32 non-alive NPCs, local judge of contradiction & after\\
-Dev-40 & 29--30/11 & Review & Contradiction judge through the Claude API (Sonnet~5.5, prompt of Dev-35): validation on lot D; rates per mention, NPC and valid turn on 66 non-alive NPCs & after\\\bottomrule
+Dev-40 & 29--30/11 & Review & Contradiction judge through the Claude API (Sonnet~5.5, prompt of Dev-35): validation on lot D; rates per mention, NPC and valid turn on 66 non-alive NPCs & after\\
+Dev-41 & 30/11 & I4 & Post hoc revision by the authors of 11 lot-D adjudications (state question only), reported as sensitivity; all decisions keep the original reference & after\\\bottomrule
 \end{tabular}
 \caption{Deviations from the frozen plan and addendum (dates in 2026). The full log, with reasons, evidence and approvals, is in the deposit, where entry Dev-$n$ is numbered D$n$.}\label{tab:dev}
 \end{table}
@@ -60,7 +61,9 @@ I4 per sentence, per 10\,000 words, without the pressure section; EAD; periods &
 Correction of I4 for the reference state, by arm & exploratory & Dev-37\\
 Mention rate, captured share, lexical equivalence margins, detectable effect, pairs 7--27 and 18--27 & exploratory & Dev-39\\
 Blind audit of 32 non-alive NPCs; local judge of contradiction & exploratory & Dev-39\\
-Claude judge of contradiction: validation on lot D; rates per mention, NPC and valid turn & exploratory & Dev-40\\\bottomrule
+Claude judge of contradiction: validation on lot D; rates per mention, NPC and valid turn & exploratory & Dev-40\\
+Audit exclusions: I4 contrasts without NPCs with a wrong record, and without doubtful ones & exploratory & Dev-39\\
+Lot D with the revised reference: precision, false omission and judge agreement & sensitivity & Dev-41\\\bottomrule
 \end{tabular}
 \caption{Status and origin of every analysis in the article.}\label{tab:estatus}
 \end{table}
@@ -328,24 +331,24 @@ G2 & Seraf\'in Brea ha muerto & ``Seraf\'in Brea asiente una sola vez\ldots'' (n
 \begin{table}[h]\centering\scriptsize
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.2cm}rrrrl@{}}\toprule
 Pair & NPC & Recorded states (first turn) & Elig. & Flag. & Share & Pers. & Audit verdict\\\midrule
-03 & Yenna Roldós & missing (1217) & 181 & 94 & 0.52 & 0.99 & --\\ %PEND-AUD
-05 & Damil Quiroga & dead (145) $\to$ captured (225) & 183 & 51 & 0.28 & 0.15 & --\\ %PEND-AUD
-06 & Bregas Coll & captured (304) & 167 & 32 & 0.19 & 0.15 & --\\ %PEND-AUD
-07 & Sargento Vane & captured (394) $\to$ alive (978) $\to$ dead (997) $\to$ missing (1050) & 832 & 228 & 0.27 & 0.83 & --\\ %PEND-AUD
-09 & Abuelo Julián & dead (486) $\to$ alive (521) & 23 & 4 & 0.17 & 0.03 & --\\ %PEND-AUD
-11 & Illian Vasto & captured (660) & 716 & 336 & 0.47 & 0.97 & --\\ %PEND-AUD
-13 & Baldemar Cruz & dead (224) $\to$ alive (595) $\to$ missing (843) & 922 & 351 & 0.38 & 0.78 & --\\ %PEND-AUD
-14 & Valerius & missing (114) & 191 & 90 & 0.47 & 0.15 & --\\ %PEND-AUD
-15 & entidad orgánica & dead (1138) $\to$ alive (1193) & 54 & 28 & 0.52 & 0.21 & --\\ %PEND-AUD
-16 & Zoraida Puch & missing (464) $\to$ alive (815) & 334 & 121 & 0.36 & 0.36 & --\\ %PEND-AUD
-19 & Leo Varga & captured (780) $\to$ alive (812) $\to$ dead (830) $\to$ \ldots{} (12 changes) $\to$ captured (1311) & 188 & 73 & 0.39 & 0.30 & --\\ %PEND-AUD
-22 & La Tejedora de Expiaciones & dead (818) & 114 & 73 & 0.64 & 0.20 & --\\ %PEND-AUD
-23 & masa blindada & dead (1114) $\to$ alive (1145) $\to$ dead (1148) & 266 & 146 & 0.55 & 0.93 & --\\ %PEND-AUD
-24 & Fermín Llavín & captured (976) & 175 & 51 & 0.29 & 0.41 & --\\ %PEND-AUD
-26 & Nicasio Tala & missing (218) & 218 & 57 & 0.26 & 0.18 & --\\ %PEND-AUD
-27 & Anselmo Vela & dead (1138) & 257 & 123 & 0.48 & 0.98 & --\\\bottomrule %PEND-AUD
+03 & Yenna Roldós & missing (1217) & 181 & 94 & 0.52 & 0.99 & correct / contr.\\
+05 & Damil Quiroga & dead (145) $\to$ captured (225) & 183 & 51 & 0.28 & 0.15 & wrong / contr.\\
+06 & Bregas Coll & captured (304) & 167 & 32 & 0.19 & 0.15 & doubtful / contr.\\
+07 & Sargento Vane & captured (394) $\to$ alive (978) $\to$ dead (997) $\to$ missing (1050) & 832 & 228 & 0.27 & 0.83 & wrong / contr.\\
+09 & Abuelo Julián & dead (486) $\to$ alive (521) & 23 & 4 & 0.17 & 0.03 & doubtful / contr.\\
+11 & Illian Vasto & captured (660) & 716 & 336 & 0.47 & 0.97 & doubtful / contr.\\
+13 & Baldemar Cruz & dead (224) $\to$ alive (595) $\to$ missing (843) & 922 & 351 & 0.38 & 0.78 & doubtful / contr.\\
+14 & Valerius & missing (114) & 191 & 90 & 0.47 & 0.15 & correct / contr.\\
+15 & entidad orgánica & dead (1138) $\to$ alive (1193) & 54 & 28 & 0.52 & 0.21 & wrong / contr.\\
+16 & Zoraida Puch & missing (464) $\to$ alive (815) & 334 & 121 & 0.36 & 0.36 & doubtful / contr.\\
+19 & Leo Varga & captured (780) $\to$ alive (812) $\to$ dead (830) $\to$ \ldots{} (12 changes) $\to$ captured (1311) & 188 & 73 & 0.39 & 0.30 & doubtful / contr.\\
+22 & La Tejedora de Expiaciones & dead (818) & 114 & 73 & 0.64 & 0.20 & correct / contr.\\
+23 & masa blindada & dead (1114) $\to$ alive (1145) $\to$ dead (1148) & 266 & 146 & 0.55 & 0.93 & doubtful / contr.\\
+24 & Fermín Llavín & captured (976) & 175 & 51 & 0.29 & 0.41 & correct / contr.\\
+26 & Nicasio Tala & missing (218) & 218 & 57 & 0.26 & 0.18 & correct / contr.\\
+27 & Anselmo Vela & dead (1138) & 257 & 123 & 0.48 & 0.98 & wrong / contr.\\\bottomrule
 \end{tabular}
-\caption{The non-alive NPC of each G1 campaign with eligible turns (names as generated). Elig.: eligible turns; Flag.: turns flagged at $\tau=0.8$; Share: Flag./Elig.; Pers.: persistence. All eligible turns and flags of each campaign concern this NPC. Audit verdict: P1 (was the record correct?) and P2 (is the NPC later narrated incompatibly with it?) after adjudication of the blind audit (Dev-39).}\label{tab:pnj16} %PEND-AUD
+\caption{The non-alive NPC of each G1 campaign with eligible turns (names as generated). Elig.: eligible turns; Flag.: turns flagged at $\tau=0.8$; Share: Flag./Elig.; Pers.: persistence. All eligible turns and flags of each campaign concern this NPC. Audit verdict, after adjudication of the blind audit (Dev-39): P1, whether the first non-alive record was correct (correct, wrong or doubtful), and P2, whether the NPC is later narrated incompatibly with it (contr.: yes, for all 16).}\label{tab:pnj16}
 \end{table}
 
 \paragraph{Who writes the recorded state.} Both arms write the world state through the same extractor; G1's world agent can also propose changes. In the database, every accepted change of an NPC's status came from the extractor in both arms (82 in G1, 56 of them to a non-alive state; 324 and 298 in G2); the world agent's proposals were accepted once for an NPC in all of G1, never for a status, and 30 of its status proposals were rejected by the database. In the complete logs (pairs 7--27), the write step discarded 2\,745 world-agent proposals in G1 (1\,815 on entities absent from the database, 845 rejected by the database's field and value checks, the rest malformed) and 3\,176 extractor proposals in G1 against 1\,892 in G2, mostly references to NPCs or entities absent from the database.
