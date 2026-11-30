@@ -1130,3 +1130,33 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (30/11/2026):** el manifiesto vigente (SHA-256 `6a4d7021545c8a48747db3ecaf90115099acec51013aa4b2e0af46692cecc8f9`) y su sello se archivan como `MANIFIESTO_v5_2026-11-30_1114.sha256` (+ `.ots`). Motivo: D39 adjudicacion y D41. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Resultados de la auditoría de D39 (30/11/2026, 11:35 Lima)** (`experimento/scripts/reporte_v2/d39_d41_auditoria_v5a.py` → `datos/datos_v2/articulo_v5a/d39_d41_auditoria.json`). Es la regla fijada en D39; el descriptivo de las notas es post hoc. Sin sus exclusiones, el script reproduce la Tabla 4 (HL condicional +0.067, p = 0.28; incondicional +0.026, p = 0.034; premisas de muerte +0.109, 6 pares).
+  - **P1 y P2 por brazo** (P1 = «no» es el error de registro; IC de Wilson):
+    - G1 (16 de 16 PNJ): P1 sí 5, no 4, dudoso 7; P1 = no 0.25 [0.10, 0.49]; no o dudoso 0.69 [0.44, 0.86]. P2: sí en los 16.
+    - G2 (16 de 50 PNJ): P1 sí 9, no 3, dudoso 4; P1 = no 0.19 [0.07, 0.43], que estima la tasa de error de los 50; no o dudoso 0.44 [0.23, 0.67]. P2: sí 11, no 3, mixto 2.
+  - **Con la exclusión de los PNJ con P1 = «no»** (G1 4, G2 3):
+    - condicional, pares completos: 8 pares, HL +0.050 [−0.079, 0.177], p = 0.55;
+    - incondicional, 27 pares: HL +0.015 [−0.008, 0.034], p = 0.26. **Deja de excluir el cero** (sin exclusión, p = 0.034);
+    - premisas de muerte: 4 pares, HL +0.035 [−0.138, 0.299], p = 0.88.
+  - **Sensibilidad que también excluye los «dudoso»** (G1 11, G2 7): queda 1 par completo en la condicional y ninguno en el subconjunto de muerte, sin contraste posible; incondicional, HL −0.005 [−0.010, 0.011], p = 0.17. **La dirección se invierte.**
+  - **Advertencia:** en G1 se auditaron los 16 PNJ; en G2, 16 de 50. La exclusión es completa en G1 e incompleta en G2, así que el contraste con exclusión es asimétrico y favorece a G1.
+  - **Notas de los anotadores** (post hoc; expresiones regulares declaradas en el script; PNJ con al menos una nota que coincide):
+    - homónimo o nombre genérico: G1 1, G2 10;
+    - atribución errónea: G1 3, G2 1;
+    - cualquiera de las dos: G1 4, G2 11.
+  - **Estatus:** exploratorio.
+
+- **Resultados de D41 (30/11/2026, 11:35 Lima)** (mismo script). Sensibilidad; las decisiones registradas se tomaron con la referencia original y ninguna cambia.
+  - **I4 en el lote D, condicionado a q1 = Sí** («No se puede saber» excluido):
+    - original: precisión 31/33 = 0.94 [0.80, 0.98]; falsa omisión 26/28 = 0.93 [0.77, 0.98];
+    - v2: precisión 28/30 = 0.93 [0.79, 0.98]; falsa omisión 24/26 = 0.92 [0.76, 0.98].
+  - **κ(q2) frente a los autores**, igual con las dos referencias porque D41 no cambia ningún q2:
+    - Gemini (D35): 0.757 [0.568, 0.895], cumple;
+    - local (D39): 0.075 [−0.041, 0.195], no cumple;
+    - Claude (D40): 0.643 [0.438, 0.802], cumple.
+  - **Estatus:** sensibilidad.
+
+
+- **Manifiesto rotado (30/11/2026):** el manifiesto vigente (SHA-256 `0df227286f902a92c6e76c7e78a2283caba6e1697a289129367bdfe8cdfab87a`) y su sello se archivan como `MANIFIESTO_v5_2026-11-30_1117.sha256` (+ `.ots`). Motivo: resultados de la auditoria de D39 y de D41. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.

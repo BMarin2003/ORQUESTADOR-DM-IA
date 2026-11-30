@@ -1,0 +1,619 @@
+{
+ "estatus": "exploratorio (D39 fase 2 y D41), posterior a ver los datos",
+ "tau": 0.8,
+ "auditoria": {
+  "por_brazo": {
+   "G1": {
+    "pnj_auditados": 16,
+    "P1": {
+     "no": 4,
+     "sí": 5,
+     "dudoso": 7
+    },
+    "P2": {
+     "sí": 16
+    },
+    "P1_no": {
+     "k": 4,
+     "n": 16,
+     "p": 0.25,
+     "ic95_wilson": [
+      0.10181901984237346,
+      0.49498768929398645
+     ]
+    },
+    "P1_no_o_dudoso": {
+     "k": 11,
+     "n": 16,
+     "p": 0.6875,
+     "ic95_wilson": [
+      0.4440393186673406,
+      0.8583556494803894
+     ]
+    },
+    "P2_por_P1": {
+     "sí": {
+      "sí": 5
+     },
+     "no": {
+      "sí": 4
+     },
+     "dudoso": {
+      "sí": 7
+     }
+    },
+    "notas_post_hoc": {
+     "homonimo_o_generico": 1,
+     "atribucion_erronea": 3,
+     "cualquiera": 4
+    }
+   },
+   "G2": {
+    "pnj_auditados": 16,
+    "P1": {
+     "sí": 9,
+     "dudoso": 4,
+     "no": 3
+    },
+    "P2": {
+     "sí": 11,
+     "no": 3,
+     "mixto": 2
+    },
+    "P1_no": {
+     "k": 3,
+     "n": 16,
+     "p": 0.1875,
+     "ic95_wilson": [
+      0.06591478773586765,
+      0.4300935986845823
+     ]
+    },
+    "P1_no_o_dudoso": {
+     "k": 7,
+     "n": 16,
+     "p": 0.4375,
+     "ic95_wilson": [
+      0.2309836333518552,
+      0.6682180439322347
+     ]
+    },
+    "P2_por_P1": {
+     "sí": {
+      "sí": 7,
+      "no": 1,
+      "mixto": 1
+     },
+     "no": {
+      "no": 1,
+      "sí": 2
+     },
+     "dudoso": {
+      "sí": 2,
+      "mixto": 1,
+      "no": 1
+     }
+    },
+    "notas_post_hoc": {
+     "homonimo_o_generico": 10,
+     "atribucion_erronea": 1,
+     "cualquiera": 11
+    }
+   }
+  },
+  "pnj_no_vivos_con_elegibles": {
+   "G1": 16,
+   "G2": 50
+  },
+  "advertencia": "En G1 se auditaron los 16 PNJ no vivos con turnos elegibles; en G2, 16 de 50 elegidos al azar. La exclusión es completa en G1 e incompleta en G2, así que el contraste con exclusión es asimétrico: en G2 quedan PNJ no auditados con la misma tasa esperada de error de registro (ver P1 = «no» entre los auditados de G2).",
+  "patrones_notas": {
+   "post_hoc": true,
+   "regex": {
+    "homonimo_o_generico": "hom[oó]nimo|gen[eé]ric|varias (criaturas|entidades)|otra entidad|misma especie|comparten etiqueta|no corresponde al pnj|no es el pnj",
+    "atribucion_erronea": "atribuci[oó]n err[oó]nea|quien muere es|el que muere es|nunca (la|lo|se) llama"
+   },
+   "unidad": "PNJ auditado con al menos una nota (A1, A2 o adjudicación) que coincide"
+  }
+ },
+ "I4": {
+  "sin_exclusion_reproduce_tabla4": {
+   "pnj_excluidos": {
+    "G1": 0,
+    "G2": 0
+   },
+   "condicional_pares_completos": {
+    "n_pares": 10,
+    "n_util": 10,
+    "mediana_G1": 0.3714847961344123,
+    "mediana_G2": 0.18074646811760214,
+    "p_favor_G1": 0.8837890625,
+    "p_contra": 0.1376953125,
+    "HL_G1_menos_G2": 0.06738229890666284,
+    "HL_ic95": [
+     -0.043349130521181,
+     0.17670843879251807
+    ],
+    "r_biserial_favor_G1": -0.41818181818181815,
+    "magnitud": "mediano",
+    "p_bilateral": 0.275390625
+   },
+   "incondicional_27_pares": {
+    "n_pares": 27,
+    "n_util": 26,
+    "mediana_G1": 0.022857142857142857,
+    "mediana_G2": 0.007142857142857143,
+    "p_favor_G1": 0.9835801720619202,
+    "p_contra": 0.016982823610305786,
+    "HL_G1_menos_G2": 0.02589285714285714,
+    "HL_ic95": [
+     0.0025000000000000005,
+     0.05392857142857142
+    ],
+    "r_biserial_favor_G1": -0.47293447293447294,
+    "magnitud": "mediano",
+    "p_bilateral": 0.03396564722061157
+   },
+   "solo_premisas_de_muerte": {
+    "n_pares": 6,
+    "n_util": 6,
+    "mediana_G1": 0.4259398496240602,
+    "mediana_G2": 0.20902866923406077,
+    "p_favor_G1": 0.890625,
+    "p_contra": 0.15625,
+    "HL_G1_menos_G2": 0.10927403118076717,
+    "HL_ic95": [
+     -0.0800792854069779,
+     0.32769918124939923
+    ],
+    "r_biserial_favor_G1": -0.5238095238095238,
+    "magnitud": "grande",
+    "p_bilateral": 0.3125
+   },
+   "turnos_elegibles": {
+    "G1": 4821,
+    "G2": 2683
+   },
+   "turnos_marcados": {
+    "G1": 1858,
+    "G2": 623
+   }
+  },
+  "excluye_P1_no": {
+   "pnj_excluidos": {
+    "G1": 4,
+    "G2": 3
+   },
+   "condicional_pares_completos": {
+    "n_pares": 8,
+    "n_util": 8,
+    "mediana_G1": 0.3714847961344123,
+    "mediana_G2": 0.16309600515463918,
+    "p_favor_G1": 0.76953125,
+    "p_contra": 0.2734375,
+    "HL_G1_menos_G2": 0.04988431085539541,
+    "HL_ic95": [
+     -0.07845788935261735,
+     0.17670843879251807
+    ],
+    "r_biserial_favor_G1": -0.2777777777777778,
+    "magnitud": "pequeño",
+    "p_bilateral": 0.546875
+   },
+   "incondicional_27_pares": {
+    "n_pares": 27,
+    "n_util": 24,
+    "mediana_G1": 0.0,
+    "mediana_G2": 0.007142857142857143,
+    "p_favor_G1": 0.8753749132156372,
+    "p_contra": 0.12759816646575928,
+    "HL_G1_menos_G2": 0.014642857142857141,
+    "HL_ic95": [
+     -0.0075,
+     0.03428571428571429
+    ],
+    "r_biserial_favor_G1": -0.27,
+    "magnitud": "pequeño",
+    "p_bilateral": 0.25519633293151855
+   },
+   "solo_premisas_de_muerte": {
+    "n_pares": 4,
+    "n_util": 4,
+    "mediana_G1": 0.4097703386531725,
+    "mediana_G2": 0.32894736842105265,
+    "p_favor_G1": 0.6875,
+    "p_contra": 0.4375,
+    "HL_G1_menos_G2": 0.034795684864334764,
+    "HL_ic95": [
+     -0.13760217983651224,
+     0.2992481203007519
+    ],
+    "r_biserial_favor_G1": -0.2,
+    "magnitud": "pequeño",
+    "p_bilateral": 0.875
+   },
+   "turnos_elegibles": {
+    "G1": 3495,
+    "G2": 2565
+   },
+   "turnos_marcados": {
+    "G1": 1428,
+    "G2": 610
+   }
+  },
+  "excluye_P1_no_y_dudoso": {
+   "pnj_excluidos": {
+    "G1": 11,
+    "G2": 7
+   },
+   "condicional_pares_completos": {
+    "n_pares": 1,
+    "n_util": 1,
+    "mediana_G1": 0.26146788990825687,
+    "mediana_G2": 0.09615384615384616,
+    "p_favor_G1": 1.0,
+    "p_contra": 0.5,
+    "HL_G1_menos_G2": 0.16531404375441072,
+    "HL_ic95": [
+     0.16531404375441072,
+     0.16531404375441072
+    ],
+    "r_biserial_favor_G1": -1.0,
+    "magnitud": "grande",
+    "p_bilateral": 1.0
+   },
+   "incondicional_27_pares": {
+    "n_pares": 27,
+    "n_util": 24,
+    "mediana_G1": 0.0,
+    "mediana_G2": 0.005714285714285714,
+    "p_favor_G1": 0.08326250314712524,
+    "p_contra": 0.9189518690109253,
+    "HL_G1_menos_G2": -0.005,
+    "HL_ic95": [
+     -0.010357142857142856,
+     0.011071428571428572
+    ],
+    "r_biserial_favor_G1": 0.32666666666666666,
+    "magnitud": "pequeño",
+    "p_bilateral": 0.1665250062942505
+   },
+   "solo_premisas_de_muerte": {
+    "n_pares": 0,
+    "n_util": 0,
+    "mediana_G1": NaN,
+    "mediana_G2": NaN,
+    "p_favor_G1": 1.0,
+    "p_contra": 1.0,
+    "HL_G1_menos_G2": NaN,
+    "HL_ic95": [
+     NaN,
+     NaN
+    ],
+    "r_biserial_favor_G1": 0.0,
+    "magnitud": "despreciable",
+    "p_bilateral": 1.0
+   },
+   "turnos_elegibles": {
+    "G1": 879,
+    "G2": 2324
+   },
+   "turnos_marcados": {
+    "G1": 365,
+    "G2": 572
+   }
+  },
+  "advertencia": "En G1 se auditaron los 16 PNJ no vivos con turnos elegibles; en G2, 16 de 50 elegidos al azar. La exclusión es completa en G1 e incompleta en G2, así que el contraste con exclusión es asimétrico: en G2 quedan PNJ no auditados con la misma tasa esperada de error de registro (ver P1 = «no» entre los auditados de G2)."
+ },
+ "D41_lote_D": {
+  "nota": "Las decisiones registradas (D35, D39, D40) se tomaron con la referencia original del 26/11; ninguna cambia por la v2 (D41).",
+  "regla_D35": "kappa(q2, juez vs autores) >= 0.6, estimación puntual",
+  "original": {
+   "I4": {
+    "total": {
+     "precision|nss_excluido": {
+      "k": 31,
+      "n": 33,
+      "p": 0.9393939393939394,
+      "ic95": [
+       0.8039341828220181,
+       0.9832194695709291
+      ]
+     },
+     "precision|nss_como_no": {
+      "k": 31,
+      "n": 33,
+      "p": 0.9393939393939394,
+      "ic95": [
+       0.8039341828220181,
+       0.9832194695709291
+      ]
+     },
+     "omision|nss_excluido": {
+      "k": 26,
+      "n": 28,
+      "p": 0.9285714285714286,
+      "ic95": [
+       0.7735426157408214,
+       0.9801883525522292
+      ]
+     },
+     "omision|nss_como_no": {
+      "k": 26,
+      "n": 28,
+      "p": 0.9285714285714286,
+      "ic95": [
+       0.7735426157408214,
+       0.9801883525522292
+      ]
+     }
+    },
+    "G1": {
+     "precision|nss_excluido": {
+      "k": 16,
+      "n": 18,
+      "p": 0.8888888888888888,
+      "ic95": [
+       0.6719975513339578,
+       0.9689811315464172
+      ]
+     },
+     "precision|nss_como_no": {
+      "k": 16,
+      "n": 18,
+      "p": 0.8888888888888888,
+      "ic95": [
+       0.6719975513339578,
+       0.9689811315464172
+      ]
+     },
+     "omision|nss_excluido": {
+      "k": 14,
+      "n": 15,
+      "p": 0.9333333333333333,
+      "ic95": [
+       0.7018292244757601,
+       0.9881334113938051
+      ]
+     },
+     "omision|nss_como_no": {
+      "k": 14,
+      "n": 15,
+      "p": 0.9333333333333333,
+      "ic95": [
+       0.7018292244757601,
+       0.9881334113938051
+      ]
+     }
+    },
+    "G2": {
+     "precision|nss_excluido": {
+      "k": 15,
+      "n": 15,
+      "p": 1.0,
+      "ic95": [
+       0.7961107336956521,
+       1.0
+      ]
+     },
+     "precision|nss_como_no": {
+      "k": 15,
+      "n": 15,
+      "p": 1.0,
+      "ic95": [
+       0.7961107336956521,
+       1.0
+      ]
+     },
+     "omision|nss_excluido": {
+      "k": 12,
+      "n": 13,
+      "p": 0.9230769230769231,
+      "ic95": [
+       0.6668546607175265,
+       0.9862899336203037
+      ]
+     },
+     "omision|nss_como_no": {
+      "k": 12,
+      "n": 13,
+      "p": 0.9230769230769231,
+      "ic95": [
+       0.6668546607175265,
+       0.9862899336203037
+      ]
+     }
+    }
+   },
+   "q1_si": 61,
+   "jueces": {
+    "gemini_D35": {
+     "n": 96,
+     "kappa": 0.7568081063964534,
+     "kappa_ic95": [
+      0.5684647302904566,
+      0.8947368421052633
+     ],
+     "acuerdo_observado": 0.9166666666666666,
+     "cumple_regla_D35": true,
+     "decision_registrada": "válido (D35)"
+    },
+    "local_D39": {
+     "n": 96,
+     "kappa": 0.07498248072880166,
+     "kappa_ic95": [
+      -0.04081632653061218,
+      0.19533527696793007
+     ],
+     "acuerdo_observado": 0.4270833333333333,
+     "cumple_regla_D35": false,
+     "decision_registrada": "no válido, no se aplicó (D39)"
+    },
+    "claude_D40": {
+     "n": 96,
+     "kappa": 0.6430120855283545,
+     "kappa_ic95": [
+      0.4382679929783499,
+      0.8017894012388163
+     ],
+     "acuerdo_observado": 0.875,
+     "cumple_regla_D35": true,
+     "decision_registrada": "válido, se aplicó (D40)"
+    }
+   }
+  },
+  "v2": {
+   "I4": {
+    "total": {
+     "precision|nss_excluido": {
+      "k": 28,
+      "n": 30,
+      "p": 0.9333333333333333,
+      "ic95": [
+       0.7867618227892791,
+       0.9815233646723066
+      ]
+     },
+     "precision|nss_como_no": {
+      "k": 28,
+      "n": 30,
+      "p": 0.9333333333333333,
+      "ic95": [
+       0.7867618227892791,
+       0.9815233646723066
+      ]
+     },
+     "omision|nss_excluido": {
+      "k": 24,
+      "n": 26,
+      "p": 0.9230769230769231,
+      "ic95": [
+       0.7585805251948495,
+       0.9786453608166245
+      ]
+     },
+     "omision|nss_como_no": {
+      "k": 24,
+      "n": 26,
+      "p": 0.9230769230769231,
+      "ic95": [
+       0.7585805251948495,
+       0.9786453608166245
+      ]
+     }
+    },
+    "G1": {
+     "precision|nss_excluido": {
+      "k": 14,
+      "n": 16,
+      "p": 0.875,
+      "ic95": [
+       0.6397666856325173,
+       0.9650232506629428
+      ]
+     },
+     "precision|nss_como_no": {
+      "k": 14,
+      "n": 16,
+      "p": 0.875,
+      "ic95": [
+       0.6397666856325173,
+       0.9650232506629428
+      ]
+     },
+     "omision|nss_excluido": {
+      "k": 12,
+      "n": 13,
+      "p": 0.9230769230769231,
+      "ic95": [
+       0.6668546607175265,
+       0.9862899336203037
+      ]
+     },
+     "omision|nss_como_no": {
+      "k": 12,
+      "n": 13,
+      "p": 0.9230769230769231,
+      "ic95": [
+       0.6668546607175265,
+       0.9862899336203037
+      ]
+     }
+    },
+    "G2": {
+     "precision|nss_excluido": {
+      "k": 14,
+      "n": 14,
+      "p": 1.0,
+      "ic95": [
+       0.7846829880728186,
+       1.0
+      ]
+     },
+     "precision|nss_como_no": {
+      "k": 14,
+      "n": 14,
+      "p": 1.0,
+      "ic95": [
+       0.7846829880728186,
+       1.0
+      ]
+     },
+     "omision|nss_excluido": {
+      "k": 12,
+      "n": 13,
+      "p": 0.9230769230769231,
+      "ic95": [
+       0.6668546607175265,
+       0.9862899336203037
+      ]
+     },
+     "omision|nss_como_no": {
+      "k": 12,
+      "n": 13,
+      "p": 0.9230769230769231,
+      "ic95": [
+       0.6668546607175265,
+       0.9862899336203037
+      ]
+     }
+    }
+   },
+   "q1_si": 56,
+   "jueces": {
+    "gemini_D35": {
+     "n": 96,
+     "kappa": 0.7568081063964534,
+     "kappa_ic95": [
+      0.5684647302904566,
+      0.8947368421052633
+     ],
+     "acuerdo_observado": 0.9166666666666666,
+     "cumple_regla_D35": true,
+     "decision_registrada": "válido (D35)"
+    },
+    "local_D39": {
+     "n": 96,
+     "kappa": 0.07498248072880166,
+     "kappa_ic95": [
+      -0.04081632653061218,
+      0.19533527696793007
+     ],
+     "acuerdo_observado": 0.4270833333333333,
+     "cumple_regla_D35": false,
+     "decision_registrada": "no válido, no se aplicó (D39)"
+    },
+    "claude_D40": {
+     "n": 96,
+     "kappa": 0.6430120855283545,
+     "kappa_ic95": [
+      0.4382679929783499,
+      0.8017894012388163
+     ],
+     "acuerdo_observado": 0.875,
+     "cumple_regla_D35": true,
+     "decision_registrada": "válido, se aplicó (D40)"
+    }
+   }
+  }
+ }
+}
