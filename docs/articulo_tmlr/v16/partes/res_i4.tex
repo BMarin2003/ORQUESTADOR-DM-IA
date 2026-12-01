@@ -1,0 +1,36 @@
+\rqbox{With model and memory mechanism held constant, does G1 contradict the recorded world state less, and is its prose more varied?}{Contradiction rate of the recorded state; lexical variety}{Contradiction flag (I4; confirmatory) and an LLM judge (exploratory); MTLD (I5) and distinct-2 (I7)}{G1 did not contradict less: medians higher in G1, no significant frozen contrast. The flag does not discriminate; the judge finds most mentions contradictory in both arms. Lexical differences are practically zero}
+
+\begin{table}[t]\centering\small
+\caption{Paired G1$-$G2 contrasts: median per arm and Hodges--Lehmann (HL) estimate with exact 95\% interval. $p$ is two-sided; for I5 and I7, Holm-adjusted over the two lexical instruments. Only the rows marked ``frozen'' are confirmatory. Residual medians are omitted because they are centered by construction. $\downarrow$: lower is better; $\uparrow$: higher is better.}\label{tab:main}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Instr. & Specification & Pairs & Med.\ G1 & Med.\ G2 & HL G1$-$G2 [95\% CI] & $p$ \\\midrule
+\multirow{4}{*}{I4 $\downarrow$} & Frozen: share of eligible turns & 10 & 0.371 & 0.181 & $+0.067$ [$-0.043$, $0.177$] & $0.28$\\
+ & Share of all valid turns & 27 & 0.023 & 0.007 & $+0.026$ [$0.003$, $0.054$] & $0.034$\\
+ & First 100 words of each turn & 10 & 0.347 & 0.166 & $+0.094$ [$0.026$, $0.183$] & $0.020$\\
+ & Pooled length residuals & 10 & -- & -- & $-0.057$ [$-0.177$, $0.058$] & $0.38$\\\midrule
+\multirow{2}{*}{I5 $\uparrow$} & Frozen & 27 & 108.84 & 108.87 & $+0.18$ [$-1.44$, $1.84$] & $0.88$\\
+ & Pooled length residuals & 27 & -- & -- & $-0.69$ [$-2.34$, $0.93$] & $0.75$\\\midrule
+\multirow{2}{*}{I7 $\uparrow$} & Frozen (first 100 words) & 27 & 0.9861 & 0.9846 & $+0.0014$ [$0.0010$, $0.0019$] & $<0.001$\\
+ & Pooled length residuals & 27 & -- & -- & $-0.0001$ [$-0.0005$, $0.0003$] & $0.75$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The frozen contrast.} On the 10 pairs with eligible turns in both arms, G1 did not have fewer contradictions: it had the higher flagged share in 7 of them, without a significant paired difference (Table~\ref{tab:main}). Over all valid turns of the 27 pairs, an exploratory estimand, the share was also higher in G1.
+
+\paragraph{The frozen instrument does not discriminate.} Among eligible sentences whose source passage shows the recorded state, the authors' reference finds a real contradiction in 0.94 of flagged sentences and in 0.93 of unflagged ones (Appendix~\ref{app:validation}). Within the sentences it checks, the flag is therefore uninformative, and its count follows how often each design narrates an NPC recorded as not alive. G1 had the higher median of eligible turns per valid turn, without a significant paired difference ($p=0.18$).
+
+\begin{table}[t]\centering\small
+\caption{Exploratory estimates of real contradiction. Judge: agreement with the authors' adjudicated reference on lot D ($\kappa$, 96 items; identical with the post hoc revised reference, which changes no contradiction label), and its verdicts on up to 30 eligible sentences of each of the 66 NPCs recorded as not alive (1\,365 sentences), taking the recorded state as true. Per mention: weighted by each NPC's eligible sentences, 95\% pair-bootstrap interval. Per valid turn: contradicting sentence--NPC pairs per valid turn, paired HL over 27 pairs. Audit: 16 of 16 NPCs in G1 and 16 of 50 in G2, two authors, Wilson intervals.}\label{tab:judges}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccccc@{}}\toprule
+ & $\kappa$ [95\% CI] & Per mention G1 & Per mention G2 & Per valid turn, HL [95\% CI] & $p$\\\midrule
+Claude Sonnet 5.5 & 0.64 [0.44, 0.80] & 0.79 [0.56, 0.93] & 0.67 [0.47, 0.83] & $+0.058$ [$0.000$, $0.123$] & 0.046\\
+\midrule
+ & & G1 & G2 & & \\
+Audit: record wrong & & 0.25 [0.10, 0.49] & 0.19 [0.07, 0.43] & & \\
+Audit: record doubtful & & 0.44 & 0.25 & & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Real contradictions (exploratory).} An LLM judge that passed the acceptance rule estimates real contradictions over all eligible sentences (Table~\ref{tab:judges}). Taking the recorded state as true, it finds that most mentions of an NPC recorded as not alive contradict that record, in both arms. The difference between arms per mention is not separated from zero; per valid turn it is larger in G1, with an interval that reaches zero. Mentions are not the whole error: in a partly blind audit of the recorded statuses, the record was wrong for 4 of 16 NPCs in G1 and 3 of 16 in G2, and excluding them the flagged share over all valid turns no longer differs between arms ($+0.015$ [$-0.007$, $0.034$], $p=0.26$). The exclusion is complete in G1 but covers only the audited sample in G2, so it favors G1. On lot D, separating the two sources of error, the recorded state was wrong in 0.25 of G1's eligible sentences and 0.48 of G2's, and given a correct state the narrator contradicted it in 0.93 and 0.88 (Appendix~\ref{app:d42}). In the 21 pairs with complete logs, the recorded state was in the GM's context for every eligible mention in G1 and for 94\% in G2.
+
+\paragraph{Lexical diversity.} MTLD did not differ, and distinct-2 on the first 100 words was higher in G1 (Table~\ref{tab:main}). Expectation-adjusted distinct on full turns and MATTR favored G2 (Appendix~\ref{app:masi4}). With margins declared after the fact ($\pm1\%$ of G2's median for distinct-2 and MATTR, $\pm5\%$ for expectation-adjusted distinct), these differences are practically equivalent to zero, except expectation-adjusted distinct over whole campaigns, which favors G2.
