@@ -1193,3 +1193,33 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (01/12/2026):** el manifiesto vigente (SHA-256 `7f177944c43be3943c1e4285bf9565a63967fd0a5003fed2a4e8c5e0ee29ea6d`) y su sello se archivan como `MANIFIESTO_v5_2026-12-01_1026.sha256` (+ `.ots`). Motivo: D42. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Resultados de D42, análisis locales (01/12/2026, 11:15 Lima)** (`d42_analisis_v5a.py` → `d42_analisis.json`).
+  - **(2) Con y sin D41:** κ(q2) Gemini 0.757 [0.568, 0.895], local 0.075 [−0.041, 0.195] y Claude 0.643 [0.438, 0.802], iguales con las dos referencias. Precisión de I4: 0.94 → 0.93; falsa omisión: 0.93 → 0.92.
+  - **(3) IC de κ:** todos los del artículo son bootstrap por ítem (2000 réplicas, semilla 20261124). Fleiss del lote C, con el mismo método: C1 (q2) 0.29 [0.14, 0.44]; C3 (q2) 0.69 [0.50, 0.84].
+  - **(4) Unidad.** Leave-one-pair-out:
+    - congelado: HL entre 0.049 y 0.092, ninguna p < 0.05. Sin los pares 11 y 13, +0.121 [0.028, 0.221], p = 0.023;
+    - incondicional: HL entre 0.023 y 0.029, 17 de 27 con p < 0.05. Sin 11 y 13, +0.018 [−0.003, 0.038], p = 0.10;
+    - Claude por turno válido: 12 de 27 con p < 0.05. Sin 11 y 13, +0.050 [−0.016, 0.112], p = 0.11.
+  - **(5) Extractor y narrador** (lote D, referencia original):
+    - estado erróneo: G1 0.25, G2 0.48;
+    - indeterminado: 0.04 y 0.07;
+    - contradicción dado un estado correcto: 0.93 y 0.88;
+    - tasa corregida: G1 entre 0.65 y 0.70; G2 entre 0.40 y 0.47.
+    - Con la v2, en G1 cada celda queda en una sola clase, así que la cota peor (0.69) no tiene variación bootstrap.
+  - **(6) Pratt:** incondicional p 0.034 → 0.041; sin los P1 = no, 0.26 → 0.37; Claude por turno 0.046 → 0.053.
+  - **(8) Persistencia:** mediana G1 0.33 (antes 0.36), G2 0.031 (antes 0.033).
+- **Juez Gemini de D42 (1): incompleto.**
+  - El servicio de Google devolvió 503 («alta demanda») en unas 2 de cada 3 llamadas desde las 10:40.
+  - Correcciones solo de transporte, sin tocar prompt, modelo ni parámetros:
+    - reintentos más largos y luego de 10 s ante 503;
+    - un intento con el modo por lotes de Google, que respondió 400 (FAILED_PRECONDITION) con esta clave y no se usó;
+    - ejecución en 4 y luego 10 hilos, con un candado para que cada ítem se pida una sola vez.
+  - A las 11:13 había 120 de 1 365 respuestas.
+  - Costo proyectado con las primeras 21: unos 1 066 tokens de entrada y 21 de salida por ítem, sin tokens de razonamiento, ≈ USD 0.41 en total al precio pagado (tope USD 2). La clave es del nivel gratuito.
+  - **Decisión de los autores (B. Marin, 01/12/2026):** la v16 se cierra con Claude como único juez aplicado. Gemini sigue corriendo y sus resultados se agregan en un commit aparte, con una nota a esta entrada.
+- **Estatus:** exploratorio.
+
+
+- **Manifiesto rotado (01/12/2026):** el manifiesto vigente (SHA-256 `22ff1e4ccb314377815b136ff2fc53f73bbfffe0ca46bae77835d8c1e0b08ec7`) y su sello se archivan como `MANIFIESTO_v5_2026-12-01_1114.sha256` (+ `.ots`). Motivo: resultados de D42 y v16. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
