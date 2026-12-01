@@ -1160,3 +1160,36 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (30/11/2026):** el manifiesto vigente (SHA-256 `0df227286f902a92c6e76c7e78a2283caba6e1697a289129367bdfe8cdfab87a`) y su sello se archivan como `MANIFIESTO_v5_2026-11-30_1117.sha256` (+ `.ots`). Motivo: resultados de la auditoria de D39 y de D41. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D42 (01/12/2026, 10:30 Lima): análisis exploratorios por las preguntas de la revisión simulada de la v15
+
+- **Motivo.** Preguntas de la revisión simulada de la v15 (TMLR, *Leaning Reject*, cambios críticos C3 a C5 y menores del §6), recogidas en el triage del 30/11 junto con la asesoría del 30/11 y la revisión del coautor. **Todos los análisis de esta entrada se definen después de ver los datos y son exploratorios.** Ninguno cambia el primario, una regla congelada ni el estatus de las hipótesis. En el artículo van al apéndice, y al cuerpo solo sube lo que cambie una conclusión.
+- **Fijado antes de correr.** Scripts `experimento/scripts/reporte_v2/d42_juez_gemini.py` (1) y `d42_analisis_v5a.py` (2–8) → `datos/datos_v2/articulo_v5a/d42_juez_gemini.json` y `d42_analisis.json`.
+- **(1) Juez Gemini sobre los mismos 66 PNJ.**
+  - Modelo: `gemini-3.1-flash-lite`, el juez de D35 que pasó su regla (κ = 0.76). Prompt de D35 sin cambios (`juez_llm_I4.prompt` con `regla_texto()`).
+  - Parámetros: los de D35 sin cambios (`temperature: 0`, `responseMimeType: application/json`, sin `thinkingConfig`, es decir, con el razonamiento por defecto del modelo, como en D35). Se guardan `modelVersion` y `usageMetadata`, incluidos los tokens de razonamiento (`thoughtsTokenCount`), para declararlo.
+  - La clave va en el encabezado `x-goog-api-key` y no en la URL, para que no pueda quedar escrita en un mensaje de error (ver la nota a D35 del 26/11). Es un cambio de transporte; el cuerpo de la petición es el de D35.
+  - Muestra: las mismas 1 365 oraciones de D40 (semilla `1897d017`), con el mismo contexto. Pausa de 5 s entre llamadas, como en D35; reanudable; respuestas crudas en `articulo_v5a/d42_juez_gemini/aplicacion_raw.jsonl`.
+  - Estimandos: los tres de D40, con el mismo código: por mención (ponderada, IC bootstrap por par), por PNJ (descriptivo) y por turno válido por par (Wilcoxon y HL en 27 pares).
+  - Acuerdo Gemini–Claude en las 1 365 oraciones: κ de Cohen con las tres categorías y con «No se puede saber» como No, con IC bootstrap por ítem (2000 réplicas, semilla 20261124), y la tabla cruzada.
+  - **Gasto:** tope de USD 2. Antes de la corrida completa se cuentan los tokens de entrada (`countTokens`, sin costo) de 100 prompts, y la salida y el razonamiento se miden en las primeras 20 respuestas. Se proyecta con el precio pagado de la documentación de Google (USD 0.25 por MTok de entrada y 1.50 de salida, razonamiento incluido; consultada el 01/12/2026). Si la proyección supera USD 2, se detiene y se pregunta.
+  - **Configuración de los dos jueces, declarada:** Claude (D40): `claude-sonnet-5-5`, sin temperatura (el modelo no la admite), `thinking: between_tools` (sin razonamiento) y esfuerzo `low`. Gemini (D35 y D42): temperatura 0 y razonamiento por defecto del modelo.
+- **(2) Con y sin D41.** κ(q2) de cada juez (Gemini, local y Claude) y precisión y falsa omisión de I4 en el lote D con la referencia original y con la v2. Ya calculados en `d39_d41_auditoria.json`; se reportan juntos.
+- **(3) Método de los IC de κ.** Todos los κ con IC del artículo salen de `analizar_lote_D.boot`: bootstrap por ítem, 2000 réplicas, semilla 20261124, percentiles 2.5 y 97.5. Los κ de Fleiss del lote C (0.29 y 0.69) no tenían IC; se les calcula con el mismo método (ítems remuestreados, semilla 20261124).
+- **(4) Unidad de análisis.**
+  - El contraste por turno válido (D40, estimando 3) ya agrega por campaña antes del Wilcoxon pareado; se verifica en el código y se declara.
+  - Leave-one-pair-out completo para el contraste congelado (10 pares completos), la tasa incondicional (27 pares) y la tasa por turno válido de Claude (27 pares): HL, IC 95 % y p bilateral al quitar cada par. Aparte, sin los pares 11 y 13 juntos.
+  - El Mann–Whitney por PNJ de D40 pasa a ser solo descriptivo, porque los PNJ de una misma campaña no son independientes.
+- **(5) Error del extractor separado del error del narrador.**
+  - Lote D, con la referencia de los autores (original y v2) y la ponderación por celda de D37 (estado × marca en la partición de prueba). Tres tasas por brazo: estado registrado erróneo P(q1 = No); contradicción del narrador dado un estado correcto P(q2 = Sí | q1 = Sí); e indeterminado P(q1 = NSS, o q1 = Sí y q2 = NSS). IC bootstrap por ítem dentro de cada celda (2000 réplicas, semilla 20261124).
+  - Cotas de la tasa de contradicción corregida por el error del estado, P(estado correcto y contradicción): mejor caso = P(q1 = Sí y q2 = Sí), con los indeterminados como no contradicción; peor caso = mejor caso + P(indeterminado).
+  - Auditoría de D39, a nivel de PNJ y por brazo: P1 = no (erróneo), P1 = dudoso (indeterminado) y P2 = sí entre los P1 = sí.
+- **(6) Pratt.** Wilcoxon con la regla de Pratt para los ceros (`scipy.stats.wilcoxon`, `zero_method="pratt"`, bilateral) como sensibilidad de los contrastes que descartan ceros: tasa incondicional (27 pares), tasa por turno válido de Claude y de Gemini, y la incondicional con las exclusiones de la auditoría.
+- **(7) Holm por separado.** El contraste congelado se queda en la familia confirmatoria del plan, con su corrección de Holm. La tasa incondicional (exploratoria) deja de compartir corrección con él y se reporta sin ajustar, rotulada como exploratoria. No hay cálculo nuevo, solo cambia cómo se reporta.
+- **(8) Mediana de persistencia.** `d36_pnj_no_vivos_v5a.py` toma `sorted(x)[n // 2]`, que con n par es el valor central superior y no la mediana. Se recalcula con la mediana usual (media de los dos centrales) en los dos brazos. La definición de persistencia no cambia: turnos elegibles del PNJ sobre los turnos que quedan desde su primer registro no vivo.
+- **Estatus:** exploratorio.
+- **Aprobación:** B. Marin, 01/12/2026, al lanzar el prompt de la v16.
+
+
+- **Manifiesto rotado (01/12/2026):** el manifiesto vigente (SHA-256 `7f177944c43be3943c1e4285bf9565a63967fd0a5003fed2a4e8c5e0ee29ea6d`) y su sello se archivan como `MANIFIESTO_v5_2026-12-01_1026.sha256` (+ `.ots`). Motivo: D42. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
