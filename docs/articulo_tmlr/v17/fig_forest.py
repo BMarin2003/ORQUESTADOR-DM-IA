@@ -31,7 +31,7 @@ A = [
     fila("Share of eligible sentences", dens["I4_por_oracion_elegible"]["original"]),
     fila("Without G1's pressure section", sinp["condicionado"]["G1_sin_presion"]),
     fila("Dead NPCs only (6 pairs)", d31["I4_por_tipo"]["dead"]["pareado"]),
-    fila("Pairs with >= 30 eligible turns (6 pairs)", d32["I4_ponderado"]["pareado_min30"]),
+    fila("Pairs with ≥ 30 eligible turns (6 pairs)", d32["I4_ponderado"]["pareado_min30"]),
     fila("First 100 words of each turn", mlon["truncamiento"]["longitudinal"]["instrumentos"]["I4"], conf=True),
     fila("Threshold 0.5", rob["I4"]["I4__mdeberta_t0.5"]),
     fila("Threshold 0.9", rob["I4"]["I4__mdeberta_t0.9"]),
@@ -55,7 +55,7 @@ for ax, (tit, filas) in zip(axs, [("Contradiction measure (I4): G1 minus G2", A)
     ax.tick_params(axis="y", length=0)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-axs[1].set_xlabel("difference in flagged proportion, G1 - G2 (right of 0: more contradictions in G1)")
+axs[1].set_xlabel("difference in flagged proportion, G1 − G2\n(right of 0: more contradictions in G1)")
 fig.tight_layout(h_pad=0.5)
 fig.savefig(sys.argv[2])
 for f in A + B:
