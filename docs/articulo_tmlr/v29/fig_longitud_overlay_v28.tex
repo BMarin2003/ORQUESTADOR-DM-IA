@@ -1,0 +1,20 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage{helvet}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp]
+\node[anchor=south west,inner sep=0] at (0,0) {\includegraphics{orig.pdf}};
+\def\H{194.4}
+% G2 (monolithic) -> SC (single call)
+\fill[white] (245.8,\H-38.2) rectangle (314.5,\H-27.9);
+\node[anchor=base west,inner sep=0,font=\fontsize{8}{9}\selectfont] at (246.3,\H-35.6) {SC (single call)};
+% G1 (multi-agent) -> MA (multi-agent)
+\fill[white] (245.8,\H-50.2) rectangle (314.5,\H-39.9);
+\node[anchor=base west,inner sep=0,font=\fontsize{8}{9}\selectfont] at (246.3,\H-47.6) {MA (multi-agent)};
+% panel (b) labels
+\fill[white] (329.8,\H-64.9) rectangle (343.7,\H-53.4);
+\node[anchor=base west,inner sep=0,font=\fontsize{9}{10}\selectfont] at (330.3,\H-62.0) {MA};
+\fill[white] (329.8,\H-125.4) rectangle (343.7,\H-113.9);
+\node[anchor=base west,inner sep=0,font=\fontsize{9}{10}\selectfont] at (330.3,\H-122.5) {SC};
+\end{tikzpicture}
+\end{document}
