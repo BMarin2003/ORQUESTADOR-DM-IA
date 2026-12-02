@@ -1,17 +1,37 @@
-"""Quién está «presente» en la escena: la lista que reciben el contexto de escena (G1 y G2) y el router de G1.
+"""Quién está «presente» en la escena y qué llega del estado de un PNJ al prompt (D45, D46).
 
 Extraído de vertical_slice_g1.py y vertical_slice.py (bloque idéntico en los dos brazos) para poder probarlo
 (motor/orquestador/test_entrega_contexto.py).
-Corrección D45 (02/12/2026): la lista anterior y el respaldo se vuelven a filtrar por estado en cada turno. El corpus se
-generó con la versión del commit 34e5c90, que arrastraba la lista anterior sin mirar el estado.
+
+Dos interruptores independientes, apagados por omisión (conducta con la que se generó el corpus):
+  DMIA_ESTADO_EN_CONTEXTO=1  el estado registrado del PNJ llega al contexto de escena (SC y narrador de MA)
+                             y a la ficha del actor de MA (db.contexto_escena*, vertical_slice_g1.ficha_pnj_actor);
+  DMIA_FILTRAR_PRESENTES=1   la lista de presentes se vuelve a filtrar por estado en cada turno (también la lista
+                             arrastrada y el respaldo), así que el router de MA no manda responder a un PNJ no vivo.
+Condiciones del replay: (a) ninguno; (b) solo DMIA_ESTADO_EN_CONTEXTO; (c) los dos.
 """
+import os
 
 ESTADO_ES = {"alive": "vivo", "dead": "muerto", "missing": "desaparecido", "captured": "capturado o prisionero"}
+ESTADO_EN_CONTEXTO = os.environ.get("DMIA_ESTADO_EN_CONTEXTO", "0") == "1"
+FILTRAR_PRESENTES = os.environ.get("DMIA_FILTRAR_PRESENTES", "0") == "1"
 
 
-def detectar_presentes(ents, escena, estado_pnj, previos, nombres_pj):
-    """PNJ nombrados en la escena anterior con status «alive»; si no hay ninguno, los de la lista anterior que siguen
-    vivos; si tampoco hay, el primer PNJ sembrado que esté vivo. `estado_pnj(nombre)` devuelve la fila de estado o None."""
+def con_estado(valor=None):
+    """Valor efectivo del interruptor (a): el argumento si se pasa, si no el de la variable de entorno."""
+    return ESTADO_EN_CONTEXTO if valor is None else valor
+
+
+def linea_estado(status, sangria="    "):
+    return f"{sangria}estado registrado: {ESTADO_ES.get(status, status)}"
+
+
+def detectar_presentes(ents, escena, estado_pnj, previos, nombres_pj, filtrar=None):
+    """PNJ nombrados en la escena anterior con status «alive».
+    Si no hay ninguno: sin filtrar (corpus), se conserva la lista anterior tal cual y, si tampoco hay, el primer PNJ
+    sembrado; con filtrar (interruptor b), solo los de la lista anterior que siguen vivos y, si no hay, el primer PNJ
+    vivo. `estado_pnj(nombre)` devuelve la fila de estado o None."""
+    filtrar = FILTRAR_PRESENTES if filtrar is None else filtrar
     vivo = lambda n: (estado_pnj(n) or {}).get("status") == "alive"  # noqa: E731
     detectados = []
     for e in ents:
@@ -22,6 +42,10 @@ def detectar_presentes(ents, escena, estado_pnj, previos, nombres_pj):
             detectados.append(e["nombre"])
     if detectados:
         return detectados
+    if not filtrar:
+        if previos:
+            return list(previos)
+        return [e["nombre"] for e in ents if e["tipo"] == "npc"][:1]
     previos = [n for n in (previos or []) if vivo(n)]
     if previos:
         return previos

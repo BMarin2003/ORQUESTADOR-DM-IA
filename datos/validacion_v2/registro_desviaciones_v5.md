@@ -1395,3 +1395,50 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
   - el árbitro y el agente de mundo de MA no reciben el contexto de escena, solo la escena anterior, así que no hay estado que comprobar;
   - el extractor recibe `entidades()`, que no lleva status por diseño;
   - las instantáneas son el estado final de la base, no el estado en cada turno: la base guarda los `state_deltas`, pero no fotos por turno.
+
+
+## D46 (02/12/2026, 15:57 Lima): estado por turno, prompts registrados, interruptores de la corrección, etiqueta del código y datasheet
+
+- **Motivo.** Preguntas sobre el punto 15 del cierre de la v31, para el texto del artículo y para la Fase 3. Origen: revisión simulada. **Estatus:** descriptivo. No cambia el corpus, ningún resultado ni ninguna regla congelada.
+- **(1) Estado por turno: sí se puede reconstruir.**
+  - Todo cambio de status pasa por `apply_delta` y deja una fila en `state_deltas` con `turn_id` NOT NULL, `old_value` y `new_value` (`motor/migrations/001_schema.sql`: tabla en la línea 692, escritura en 1108). La creación de entidades deja un `_created` con su turno (línea 1497). El `id` es bigserial, así que el orden dentro de un turno es exacto.
+  - `motor/orquestador/estado_por_turno.py` reconstruye el estado de cada PNJ en el turno t.
+  - En los pares 07–27 coincide con los **58 390** estados que la bitácora imprimió al abrir cada turno, **sin ninguna discrepancia**.
+  - El test `test_estado_por_turno.py` usa 3 turnos conocidos en que el estado de entonces difiere del estado final.
+  - El artículo puede decir «per-turn world state (status) reconstructable from changes logged by turn». La base no guarda instantáneas.
+- **(2) Prompts: no se guardaron.**
+  - Las bitácoras completas de los pares 07–27 guardan las salidas de cada agente (las líneas del actor recortadas a 80 caracteres), la latencia de cada llamada, la decisión del router, las tiradas, el estado del primer presente y, en SC, el largo del contexto en caracteres. No guardan el texto enviado al modelo.
+  - Para el replay, la condición (a) se reconstruye. Se pueden reconstruir exactamente:
+    - la lista de presentes, simulando la regla del corpus desde el turno 1 sobre las narraciones de `turn_log` (verificable contra el primer presente registrado);
+    - los estados y las disposiciones (deltas);
+    - el conocimiento (`learned_at_turn`) y los secretos (`revealed_at_turn`);
+    - las entidades (`created_at_turn` y `_created`) y los compromisos (deltas `promise_made`);
+    - el día de juego (sale del turno);
+    - la narración previa y la acción con sus tiradas (`turn_log`).
+  - No se pueden reconstruir exactamente:
+    - los relojes que dispararon más de una vez (`faction_clocks.fired_at_turn` guarda solo el último);
+    - la descripción canónica de un lugar (`observed_at_turn` guarda solo la última);
+    - `factions.knows_about_party` si cambió sin delta;
+    - el texto completo de cada línea del actor en MA, aunque está citado en la narración final en el 82 % de los turnos elegibles (D43).
+  - Con el largo del contexto que registra SC se puede comprobar la reconstrucción por turno.
+- **(3) La corrección de D45 queda en dos interruptores independientes**, apagados por omisión, que es la conducta del corpus:
+  - `DMIA_ESTADO_EN_CONTEXTO`: el estado llega al contexto de escena de SC, al del narrador de MA y a la ficha del actor de MA;
+  - `DMIA_FILTRAR_PRESENTES`: los presentes se filtran por estado en cada turno, y con ellos el router de MA.
+  - Las condiciones del replay son (a) ninguno, (b) solo el estado y (c) los dos.
+  - Tests `test_entrega_contexto.py`, 18 en total:
+    - el corpus con los dos apagados;
+    - (b) por separado, incluido el router;
+    - (a) por agente, más el caso de (a) encendido y (b) apagado;
+    - la variable de entorno.
+  - Pasan los 18, más los 3 de reconstrucción.
+- **(4) Etiqueta `corpus-generacion` (local, sin push)** en `0dac2dc`.
+  - El corpus se generó entre el 10 y el 20/09/2026, según `turn_log`.
+  - Ningún commit coincide con el código de ese momento: `ec4cbb6` (14/09) no tiene el output check del par 18 en adelante; `0dac2dc` (12/10) es el primer commit posterior y el primero que lo tiene. No se pueden descartar cambios entre el 20/09 y el 12/10. Después solo hubo docstrings (`a2e7fb9`) y el traslado a `motor/` (`e8cb207`).
+- **(5) Datasheet: qué trae por turno el corpus liberado** (`supplement_anon.zip`):
+  - Transcripciones por campaña (`datos/transcripciones`), con cabecera de lore y, por turno, la intervención y la acción del jugador, la habilidad declarada entre llaves (`{Percepción}`) y la narración final. No traen el resultado de las tiradas ni la sección de mecánica del narrador de MA.
+  - Las bitácoras completas de los pares 07–27 (`datos/logs.tar.xz`) traen:
+    - las tiradas resueltas (habilidad, dado, modificador y total);
+    - la decisión del router, el veredicto del árbitro y las líneas del actor recortadas;
+    - el estado del primer PNJ presente y la latencia de cada llamada.
+  - **El estado del mundo por turno no se libera:** no hay copia de la base ni de `state_deltas`. Solo lo trae indirectamente el corpus de StatusNLI (`nli_v5/corpus`: la premisa de estado de cada oración elegible) y la nueva columna `d44_pnj_no_vivo_presente.csv`.
+  - `datos_v2/campana/*.json` trae valores agregados por campaña de instrumentos previos, no turnos.

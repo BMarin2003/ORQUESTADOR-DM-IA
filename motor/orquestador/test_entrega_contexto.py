@@ -1,10 +1,12 @@
-"""Tests de entrega de contexto (D45): qué llega del estado de un PNJ a cada agente y a cada llamada.
+"""Tests de entrega de contexto (D45, D46): qué llega del estado de un PNJ a cada agente y a cada llamada.
 
-Contra el código que generó el corpus deben FALLAR, porque:
-  - la lista de presentes se arrastra del turno anterior sin volver a mirar el estado (escena.detectar_presentes);
-  - el router puede mandar a responder a un PNJ no vivo;
-  - ni el contexto de escena (SC y narrador de MA) ni la ficha del actor de MA llevan el estado registrado.
-Con la corrección deben pasar. Los tests con base usan una instantánea real: la base local del corpus (solo SELECT).
+Dos interruptores independientes (escena.py):
+  (a) DMIA_ESTADO_EN_CONTEXTO: el estado registrado llega al contexto de escena de SC, al del narrador de MA y a la ficha
+      del actor de MA;
+  (b) DMIA_FILTRAR_PRESENTES: la lista de presentes (y con ella el router de MA) no incluye PNJ no vivos.
+Con los dos apagados se reproduce el código que generó el corpus: los tests «corpus_» lo documentan. D45 mostró que
+los tests de (a) y (b) fallan con ese código (commit 34e5c90). Los tests con base usan una instantánea real: un PNJ no
+vivo de la base local del corpus (solo SELECT).
 Uso: py -m pytest motor/orquestador/test_entrega_contexto.py -q
 """
 import sys
@@ -19,39 +21,53 @@ import escena                 # noqa: E402
 import router as rtr          # noqa: E402
 
 NO_VIVOS = ("dead", "missing", "captured")
+ENTS = [{"tipo": "npc", "nombre": "Sargento Vane"}, {"tipo": "npc", "nombre": "Mara Quintal"}]
 
 
 def _estado(tabla):
     return lambda nombre: {"status": tabla[nombre]} if nombre in tabla else None
 
 
-ENTS = [{"tipo": "npc", "nombre": "Sargento Vane"}, {"tipo": "npc", "nombre": "Mara Quintal"}]
+def _arrastre(st, filtrar):
+    return escena.detectar_presentes(ENTS, "La lluvia cae sobre el patio.", _estado({"Sargento Vane": st, "Mara Quintal": "alive"}),
+                                     ["Sargento Vane"], set(), filtrar=filtrar)
 
 
-# ------------------------------------------------------------------ presentes y router (sin base)
+# ------------------------------------------------------------------ (b) presentes y router, sin base
+def test_corpus_por_omision_los_dos_interruptores_estan_apagados():
+    assert escena.ESTADO_EN_CONTEXTO is False and escena.FILTRAR_PRESENTES is False
+
+
 @pytest.mark.parametrize("st", NO_VIVOS)
-def test_presentes_no_arrastra_un_pnj_no_vivo(st):
-    """Escena sin nombres: la lista anterior no puede seguir incluyendo a un PNJ que ya no está vivo."""
-    p = escena.detectar_presentes(ENTS, "La lluvia cae sobre el patio.", _estado({"Sargento Vane": st, "Mara Quintal": "alive"}),
-                                  ["Sargento Vane"], set())
-    assert "Sargento Vane" not in p
+def test_corpus_arrastra_un_pnj_no_vivo(st):
+    assert "Sargento Vane" in _arrastre(st, filtrar=False)
 
 
-def test_presentes_respaldo_solo_con_vivos():
-    """Sin detectados ni lista anterior, el respaldo no puede elegir a un PNJ no vivo."""
-    p = escena.detectar_presentes(ENTS, "Silencio.", _estado({"Sargento Vane": "dead", "Mara Quintal": "alive"}), [], set())
+@pytest.mark.parametrize("st", NO_VIVOS)
+def test_b_no_arrastra_un_pnj_no_vivo(st):
+    assert "Sargento Vane" not in _arrastre(st, filtrar=True)
+
+
+def test_b_respaldo_solo_con_vivos():
+    p = escena.detectar_presentes(ENTS, "Silencio.", _estado({"Sargento Vane": "dead", "Mara Quintal": "alive"}), [], set(), filtrar=True)
     assert p == ["Mara Quintal"]
 
 
-def test_router_no_manda_responder_a_un_pnj_no_vivo():
-    """Cadena presentes → router de MA: el actor no debe hablar por un PNJ registrado como no vivo."""
+@pytest.mark.parametrize("filtrar,responde", [(False, True), (True, False)])
+def test_router_de_MA_segun_el_interruptor_b(filtrar, responde):
     p = escena.detectar_presentes(ENTS, "El humo llena la sala.", _estado({"Sargento Vane": "captured", "Mara Quintal": "alive"}),
-                                  ["Sargento Vane"], set())
+                                  ["Sargento Vane"], set(), filtrar=filtrar)
     c = rtr.clasificar_turno("Le pregunto al Sargento Vane qué vio anoche.", p, "Sargento Vane")
-    assert "Sargento Vane" not in c["pnj_que_responden"]
+    assert ("Sargento Vane" in c["pnj_que_responden"]) is responde
 
 
-# ------------------------------------------------------------------ prompts con la instantánea de la base
+def test_a_no_cambia_los_presentes(monkeypatch):
+    """El interruptor (a) solo toca los prompts: con (a) encendido y (b) apagado, el arrastre es el del corpus."""
+    monkeypatch.setattr(escena, "ESTADO_EN_CONTEXTO", True)
+    assert "Sargento Vane" in _arrastre("dead", filtrar=None)
+
+
+# ------------------------------------------------------------------ (a) prompts con la instantánea de la base
 @pytest.fixture(scope="module")
 def caso_bd():
     try:
@@ -69,17 +85,28 @@ def caso_bd():
     return db.Campaña(cid), nombre, st
 
 
-def test_contexto_escena_SC_lleva_el_estado(caso_bd):
+def _prompts(caso, con_estado):
+    import vertical_slice_g1 as g1
+    camp, nombre, st = caso
+    return {"SC: contexto de escena": camp.contexto_escena([nombre], con_estado=con_estado),
+            "MA: contexto del narrador": camp.contexto_escena_narrador([nombre], con_estado=con_estado),
+            "MA: ficha del actor": g1.ficha_pnj_actor(camp.get_persona(nombre, 1400), con_estado=con_estado)}, escena.ESTADO_ES[st]
+
+
+@pytest.mark.parametrize("agente", ["SC: contexto de escena", "MA: contexto del narrador", "MA: ficha del actor"])
+def test_corpus_el_estado_no_llega_al_prompt(caso_bd, agente):
+    textos, etiqueta = _prompts(caso_bd, con_estado=False)
+    assert "estado registrado" not in textos[agente]
+
+
+@pytest.mark.parametrize("agente", ["SC: contexto de escena", "MA: contexto del narrador", "MA: ficha del actor"])
+def test_a_el_estado_llega_al_prompt(caso_bd, agente):
+    textos, etiqueta = _prompts(caso_bd, con_estado=True)
+    assert f"estado registrado: {etiqueta}" in textos[agente]
+
+
+def test_a_por_variable_de_entorno(caso_bd, monkeypatch):
+    """Sin argumento explícito manda la variable (a): así se arma el replay (condiciones b y c)."""
+    monkeypatch.setattr(escena, "ESTADO_EN_CONTEXTO", True)
     camp, nombre, st = caso_bd
     assert escena.ESTADO_ES[st] in camp.contexto_escena([nombre])
-
-
-def test_contexto_narrador_MA_lleva_el_estado(caso_bd):
-    camp, nombre, st = caso_bd
-    assert escena.ESTADO_ES[st] in camp.contexto_escena_narrador([nombre])
-
-
-def test_ficha_actor_MA_lleva_el_estado(caso_bd):
-    import vertical_slice_g1 as g1
-    camp, nombre, st = caso_bd
-    assert escena.ESTADO_ES[st] in g1.ficha_pnj_actor(camp.get_persona(nombre, 1400))
