@@ -1345,3 +1345,29 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Nota a D44 (02/12/2026, 15:33 Lima): script fijado antes de correr.** `experimento/scripts/reporte_v2/d44_cierre_v5a.py`, SHA-256 `ce50bed2fb33979f963174719634bc5b59b3be3f7f36b2e951289cb24241f1cc` (`datos/validacion_v2/d44_congelado.sha256`). Solo se comprobó que importa.
+
+
+- **Resultados de D44 (02/12/2026, 15:37 Lima)** (`d44_cierre_v5a.py` → `d44_cierre.json`; artefactos con `d44_artefactos_v5a.py` y `fig_longitud_v5a.py`; reporte en `d44_reporte.md`).
+  - **(1)** Turno válido: narración de 20 caracteres o más y acción del jugador no vacía (`evaluar_persona2.py:102–104`). Son válidos los 37 800 turnos de cada brazo.
+  - **(3)** 2.86 es la mediana del total de llamadas por turno del lado del GM, y coincide con la suma de medianas por componente. Segundos del sistema completo: la mediana del total da una razón de 1.82; la suma de medianas daría 1.96.
+  - **(4)** Potencia: d_z = 0.95 con la prueba unilateral del plan y 1.00 con la bilateral al 5 % (semilla S5, 400 réplicas).
+  - **(5)** f con IC bootstrap por pares: MA 0.273 [0.231, 0.348]; SC 0.232 [0.158, 0.304].
+  - **(10)** Reversiones desde un estado no vivo: MA 16 (11 a vivo); SC 77 (13 a vivo). Por bloque, en el JSON.
+  - **(11)** Lote D, AC1 de Gwet: autores 0.70 [0.54, 0.82]; Gemini 0.87; Claude 0.84; juez local −0.15. PABAK: 0.58, 0.83, 0.79 y −0.15.
+  - **(12)** MA sin la sección de presión:
+    - palabras por turno: 126 frente a 117, con las 27 campañas dentro del rango de SC;
+    - MTLD: HL +2.69 [1.31, 4.14], p = 0.001, a favor de MA;
+    - EAD por campaña: −0.047 [−0.054, −0.041];
+    - MATTR: −0.010 [−0.014, −0.007].
+  - **(13)** Solo PNJ muertos:
+    - contraste pareado: 6 pares, +0.109 [−0.080, 0.328], p = 0.31; sin los pares 11 y 13, +0.167 [−0.023, 0.356], p = 0.13;
+    - bootstrap por PNJ: todos los estados +0.136 [0.048, 0.216]; solo muertos +0.160 [0.037, 0.271].
+  - **(14)** Distinct-2 con los mismos turnos: en las primeras 100 palabras, +0.001 [0.001, 0.002]; en el turno completo, −0.010 [−0.011, −0.009]. Cambiar solo el tramo invierte el diseño favorecido. Con unidad de turno, EAD coincide con distinct-2.
+  - **(17)** Figura de longitud en vector, con las etiquetas SC y MA.
+  - **(18)** Columna `pnj_no_vivo_presente`: 4 847 turnos con 1 en MA y 8 096 en SC; los pares 01–06 quedan como NA. Turnos con contenido fuerte: 410 (raíces fijadas en el script). «QuestMasters» solo aparece en `motor/migrations/001_schema.sql:2`.
+  - **(15)** Pendiente. **(16)** La corrida de D42 continúa en la capa gratuita.
+  - **Hashes SHA-256:**
+    - `d44_artefactos_v5a.py`: `adcda66c…b7d8`;
+    - `fig_longitud_v5a.py`: `434de91c…c069c65`.
+  - El manifiesto se rota cuando la corrida de Gemini del día se detenga.
+- **Estatus:** exploratorio o descriptivo. No cambia el primario, ninguna regla congelada ni el estatus de las hipótesis.
