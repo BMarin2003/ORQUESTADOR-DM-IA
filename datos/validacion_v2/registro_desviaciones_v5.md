@@ -1267,3 +1267,35 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Nota a D43 (02/12/2026, 11:22 Lima): script fijado antes de correr.** `experimento/scripts/reporte_v2/d43_diagnosticos_v5a.py`, SHA-256 `bab73f8288ae86c74d648024ce3f2c2053a4634673cf6ca4a957d70b8b84f206` (`datos/validacion_v2/d43_congelado.sha256`). Solo se comprobó que importa; no se corrió ningún análisis.
+
+
+- **Resultados de D43 (02/12/2026, 11:25 Lima)** (`d43_diagnosticos_v5a.py` → `d43_diagnosticos.json`; reporte en `d43_resultados.md`).
+  - **(1) Agregación de I4.** El valor congelado por campaña es el cociente agregado: turnos elegibles marcados sobre turnos elegibles (`preparar_valores_v5.py`, líneas 9 y 45–48). La media de bloques solo vale para I5 e I7 (D9), así que el texto del artículo describe mal I4. Con 10 pares:
+    - cociente agregado (congelado): medianas 0.371 y 0.181, HL +0.067 [−0.043, 0.177], p 0.28;
+    - media de los cocientes por bloque: medianas 0.370 y 0.271, HL +0.004 [−0.110, 0.142], p 0.92.
+  - **(2) Escena y router.**
+    - La lista de presentes filtra por `alive` al detectar (`vertical_slice_g1.py:569`). Pero se conserva la lista del turno anterior si no se detecta a nadie (líneas 571–573), y hay un respaldo sin filtro (578–579). El router no filtra por estado (`router.py:66–77`).
+    - En los turnos elegibles de G1 de los pares 07–27 (4 290; 1 681 marcados), el router manda a responder al PNJ no vivo en el 100 %. Su línea del actor aparece citada en la narración en el 82 % (83 % entre los marcados).
+    - En G2, el PNJ no vivo es el primer presente en el 94 % (97 % entre los marcados).
+    - **Hallazgo de código:** el estado registrado no figura en el prompt del GM en ningún brazo: `contexto_escena` y `contexto_escena_narrador` no lo incluyen, y tampoco la ficha del actor. La «presencia en el prompt» de D31 leyó una línea de consola de la bitácora, no el prompt.
+    - **Funcionamiento de G1** (21 campañas):
+      - modo degradado: media 0.140 de los turnos (mediana 0.132), todo por actores sin línea válida;
+      - llamada al modelo del árbitro: media 0.001;
+      - agente de mundo: 2 propuestas aceptadas, ninguna de estado, y 2 745 rechazadas (1 815 por entidad inexistente, 845 por la base, 85 mal formadas).
+  - **(3) Output check** (pares 18–27):
+    - G1: 0 regeneraciones; G2: 23 regeneraciones en 23 turnos, ninguno con los dos intentos.
+    - Hay un solo motivo, comentarios entre corchetes (`dados.META_OOC`). Hablar de reglas y narrar una pifia como éxito son banderas de la verificación posterior, sin regeneración.
+    - Las regeneraciones no cuentan en las llamadas por turno de la Sección 6.3.
+  - **(4) Lote D** (referencia original):
+    - precisión 0.94 sin ponderar y 0.93 [0.84, 1.00] ponderada;
+    - falsa omisión 0.93 sin ponderar y 0.92 [0.80, 1.00] ponderada;
+    - por estado: muerto 1.00 y 0.88; desaparecido o capturado 0.87 y 0.93.
+    - Turnos elegibles desaparecidos o capturados: G1 0.73, G2 0.41.
+    - Solo muertos: 6 pares, HL +0.109 [−0.080, 0.328], p 0.31; igual a la fila de la Figura 2.
+  - **(5)** Criterio de mención en `premisas_v5.py:49–74`. Los diez DOI y el arXiv resuelven al trabajo correcto.
+- **Estatus:** exploratorio. No cambia el primario, ninguna regla congelada ni el estatus de las hipótesis.
+
+- **Manifiesto rotado (02/12/2026):** el manifiesto vigente (SHA-256 `2c17dba68f7f191ce239ed9f0afca1be54ed136550779c1dc7f088b0189d89de`) y su sello se archivan como `MANIFIESTO_v5_2026-12-02_1125.sha256` (+ `.ots`). Motivo: D43 (diagnósticos por la revisión simulada de la v18) y sus resultados. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+- **Manifiesto rotado (02/12/2026):** el manifiesto vigente (SHA-256 `7206531f97f5079dec5b5e67af0cd8d0a364b7b9195ae7ede4be402939038bb6`) y su sello se archivan como `MANIFIESTO_v5_2026-12-02_1128.sha256` (+ `.ots`). Motivo: el manifiesto de las 11:25 selló el registro sin salto de línea final y la verificación por prefijo no lo puede leer; no cambió nada sellado. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
