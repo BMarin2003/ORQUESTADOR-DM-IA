@@ -1,0 +1,468 @@
+\section{What Was Known When the Plan and the Addendum Were Written}\label{app:transparency}
+When the addendum was written (17~November~2026), the corpus had existed since September 2026, and the authors knew: the results of an earlier battery of in-house instruments on the same corpus; descriptive normality diagnostics of the G1$-$G2 differences of the plan's instruments, which required computing those differences but no tests on them; the validation status of every plan instrument (I4, I5 and I7 confirmatory); the per-call logs of number of calls and latency, so the cost comparison (RQ3) was not blind; and the monthly billing. They did not know any between-arm test of a plan instrument, the analysis lock being still in place, nor any value of I9--I11, which did not yet exist. The addendum, the code of I9--I11 and the calibration records were frozen with SHA-256 digests and OpenTimestamps before the test split was drawn.
+\begin{table}[h]\centering\small
+\caption{Chronology of the study.}\label{tab:crono}
+\begin{tabular}{@{}lp{0.40\linewidth}p{0.36\linewidth}@{}}\toprule
+Date (2026) & Event & Already seen \\\midrule
+September & Corpus generated (54 campaigns) & --- \\
+4 Nov & Measurement plan v5 frozen (I4, I5, I7 confirmatory) & An earlier in-house battery on the same corpus; per-call cost logs \\
+17 Nov & Addendum frozen; I9--I11 written and validated; main analysis; Dev-28--Dev-29 & No between-arm test of a plan instrument before this date \\
+23--24 Nov & Dev-30--Dev-34 after simulated reviews (estimand stated in Dev-34) & All primary and secondary results \\
+24 Nov & Dev-35 frozen before any labeling (codebook v2, judge) & All results above \\
+25 Nov--1 Dec & Dev-36--Dev-42 sensitivity analyses after simulated reviews & All results above \\
+\bottomrule\end{tabular}
+\end{table}
+The study is therefore pre-specified after data generation, not blind: only I9--I11 were specified before any of their values on the corpus had been computed.
+
+\section{Deviations Log}\label{app:dev}
+Table~\ref{tab:dev} summarizes the deviations. ``Before'' means that the entry was frozen before the measurement it affects was computed; ``after'' marks analyses added after the main analysis, which the text labels as such. ``Review'' marks entries prompted by simulated pre-submission reviews of the manuscript, which were carried out by LLM agents (Claude), not by people; the authors accepted or rejected each point and decided, dated and approved every resulting analysis (see the Broader Impact Statement). None changed the status of an instrument or the primary result. Entries that concern only instruments outside this article (G-Eval and the agency detector) are listed for completeness.
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}l>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{7.4cm}l@{}}\toprule
+Dev & Date & Scope & Change & Timing\\\midrule
+Dev-1 & 04/11 & I3 & Character-profile premises exclude personality traits & before\\
+Dev-2 & 04/11 & I4 & Premises restricted to recorded dead/missing/captured status reconstructible per turn & before\\
+Dev-3 & 04/11 & Human lot C & Raters also judge whether the extractor's recorded fact is correct & before\\
+Dev-4, Dev-6 & 04/11 & I3, I4 & I3 moved to annex, then reinstated with XLM-R (contingency in the plan); longitudinal family size & before\\
+Dev-5 & 04/11 & I3, I4 & Injected errors and controls from fixed templates & before\\
+Dev-7 & 04/11 & Human lot C & Three lots (C1 I4, C2 I3, C3 unflagged sentences) & before\\
+Dev-8 & 05/11 & I3, I4 & Per-sentence rate added as sensitivity analysis & before\\
+Dev-9 & 05/11 & I5--I7 & Unit and criteria of the sensitivity tests specified & before\\
+Dev-10, Dev-12--Dev-15, Dev-17 & 05--06/11 & I8 (internal report) & Agency-detector lots, injection design, adaptation and its retirement & before\\
+Dev-11 & 06/11 & Analysis & Implementation of the frozen tests (exact Wilcoxon, HL, Holm, Page) & before\\
+Dev-16 & 06/11 & Sample S1 & Seed suffixing for the 7\,560-turn stratified sample & before\\
+Dev-18, Dev-20--Dev-22 & 06--16/11 & G-Eval (internal report) & Prompt, perturbations, sign test of I5, judge-format fixes & before\\
+Dev-19 & 07/11 & I1--I4 & Between-arm comparison of measurement error added & before\\
+Dev-23 & 17/11 & Article & Addendum frozen: RQs, I9--I11, validation thresholds, primary-outcome rule & before\\
+Dev-24 & 17/11 & I9--I11 & Perturbation battery per instrument corrected before the test split & before\\
+Dev-25 & 17/11 & I9 & Source configuration chosen among eight on the development split & before\\
+Dev-26 & 17/11 & I10, I11 & Execution moved to ONNX Runtime; numerical equivalence shown & before\\
+Dev-27 & 17/11 & Article & Scope (longitudinal, lexical, cost; reactive exploratory) and timing & before\\
+Dev-28 & 17/11 & RQ2 & Page test in G1 and slope of the difference (omitted by the script) & after\\
+Dev-29 & 17/11 & Robustness & I4 multiverse, MATTR $W=50$, I9 with XLM-R & after\\
+Dev-30 & 23/11 & Review & Eligibility, GEE, length models, sensitivity subsets, I9 by premise type & after\\
+Dev-31 & 23/11 & Review & I4 by status, unconditional rate, GEE on complete pairs with small-sample correction, status present in context & after\\
+Dev-32 & 23/11 & Review & Lexical rule verdict, 80\% criterion, Mantel--Haenszel I4, extractor and failures by arm, example sample at $\tau$ & after\\
+Dev-33 & 24/11 & Review & Descriptive dead-only I4, earlier rule-based detector reported, reading of S1/T1, prompt attribution of address & after\\
+Dev-34 & 24/11 & Review & Estimand stated as the total effect of the design; length-adjusted analyses framed as sensitivity; cost reported jointly & after\\
+Dev-35 & 24--26/11 & I4 & Codebook v2, re-annotation of lot D by two authors with adjudication, LLM judge with an acceptance rule frozen before labeling, lot J & before\\
+Dev-36 & 25--26/11 & Review & I4 without the pressure section, per word and per eligible sentence, census of non-alive NPCs, state reversals, EAD, periods, pooled and Mantel--Haenszel odds ratios, write path of the recorded state & after\\
+Dev-37 & 26/11 & Review & Correction of I4 for the error of the reference state, by arm & after\\
+Dev-38 & 26/11 & Internal report & Human lot B completed and consolidated (internal report only) & after\\
+Dev-39 & 28/11 & Review & Mention rate, captured share in one unit, lexical equivalence margins, power, periods, blind audit of 32 non-alive NPCs, local judge of contradiction & after\\
+Dev-40 & 29--30/11 & Review & Contradiction judge through the Claude API (Sonnet~5.5, prompt of Dev-35): validation on lot D; rates per mention, NPC and valid turn on 66 non-alive NPCs & after\\
+Dev-41 & 30/11 & I4 & Post hoc revision by the authors of 11 lot-D adjudications (state question only), reported as sensitivity; all decisions keep the original reference & after\\
+Dev-42 & 01/12 & Review & Second judge on the 66 NPCs, results with and without Dev-41, method of the $\kappa$ intervals, leave-one-pair-out, extractor and narrator errors separated, Pratt's rule, separate Holm families, persistence median & after\\\bottomrule
+\end{tabular}
+\caption{Deviations from the frozen plan and addendum (dates in 2026). The full log, with reasons, evidence and approvals, is in the deposit, where entry Dev-$n$ is numbered D$n$.}\label{tab:dev}
+\end{table}
+
+\paragraph{Status of each analysis.} Table~\ref{tab:estatus} classifies every analysis reported in the article. ``Confirmatory'' means frozen before the contrast it concerns was computed.
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.4cm}ll@{}}\toprule
+Analysis & Status & Origin\\\midrule
+I4 conditional rate, 10 complete pairs (primary) & confirmatory & plan v5\\
+I5 (MTLD) and I7 (truncated distinct-2), with Holm & confirmatory & plan v5\\
+Length controls: truncation to 100 words, pooled length residuals & confirmatory (sensitivity) & plan v5\\
+Perturbation validation of I9--I11 & confirmatory (validation) & addendum, Dev-23, Dev-24\\
+Re-annotation of lot D and acceptance rule of the LLM judge & confirmatory (validation) & Dev-35\\
+Between-arm contrasts of I9--I11 & exploratory (failed validation) & addendum\\
+Page tests over blocks, slope of the difference & descriptive / exploratory & plan v5, Dev-28\\
+Cost (calls, model time) & descriptive (logs seen before the plan) & addendum\\
+I4 multiverse, MATTR $W=50$, I9 with XLM-R & exploratory & Dev-29\\
+Unconditional I4 rate, estimand & exploratory & Dev-31, Dev-34\\
+GEE, summed and Mantel--Haenszel odds ratios, pairs with $\geq30$ eligible turns & exploratory & Dev-30--Dev-32, Dev-36\\
+I4 by status, dead NPCs only & exploratory & Dev-31, Dev-33\\
+I4 per sentence, per 10\,000 words, without the pressure section; EAD; periods & exploratory & Dev-8, Dev-36\\
+Correction of I4 for the reference state, by arm & exploratory & Dev-37\\
+Mention rate, captured share, lexical equivalence margins, detectable effect, pairs 7--27 and 18--27 & exploratory & Dev-39\\
+Blind audit of 32 non-alive NPCs; local judge of contradiction & exploratory & Dev-39\\
+Claude judge of contradiction: validation on lot D; rates per mention, NPC and valid turn & exploratory & Dev-40\\
+Audit exclusions: I4 contrasts without NPCs with a wrong record, and without doubtful ones & exploratory & Dev-39\\
+Lot D with the revised reference: precision, false omission and judge agreement & sensitivity & Dev-41\\
+Leave-one-pair-out; extractor and narrator errors; Pratt's rule; $\kappa$ intervals & exploratory & Dev-42\\\bottomrule
+\end{tabular}
+\caption{Status and origin of every analysis in the article.}\label{tab:estatus}
+\end{table}
+
+\paragraph{Instruments not used for confirmatory claims.} Table~\ref{tab:fallidos} lists the instruments of the frozen plan that do not enter the article and the three reactive instruments that failed validation, with the evidence that kept them out.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}\toprule
+Instr. & What it measures & Why it is not used here\\\midrule
+I1, I2 & G-Eval coherence and grounding (LLM judge) & Not deterministic; validation depends on a human lot that concerns only an internal report.\\
+I3 & NLI against the NPC profile & With mDeBERTa it failed the injection test (precision 0.78, recall 0.64); with XLM-R it passed (0.90, 0.79), but human raters judged 0 of 40 flagged items on real narration contradictory.\\
+I6 & MATTR, $W=500$ & Reacted to the loss of diversity ($\delta=-1.00$) but also to turn permutation, which should not affect it ($\delta=0.32$); $W=50$ enters only as a robustness check.\\
+I8 & Usurpation of player agency (in-house lexical detector) & Recall 0.26 [0.18, 0.35] on usurpations written by a second author, below the 0.70 criterion.\\
+I9 & Contradiction with the turn's source (NLI) & Failed roll inversion (AUROC 0.52) and negated facts (0.775); Appendix~\ref{sec:valresults}.\\
+I10 & Next-utterance fit (NSP-ML) & Failed sentence shuffling (AUROC 0.47); Appendix~\ref{sec:valresults}.\\
+I11 & Responsiveness to the action & Failed foreign action (0.73) and roll inversion (0.51); exploratory by design.\\\bottomrule
+\end{tabular}
+\caption{Instruments not used for confirmatory claims (details and per-item data in the deposit). Identifiers follow the frozen plan and its addendum.}\label{tab:fallidos}
+\end{table}
+
+\section{Prompts}\label{app:prompts}
+All prompts are in Spanish and are deposited in full: G2 narrator \texttt{motor/dm/prompt\_g2.md}; G1 arbiter, NPC actor, world agent and narrator \texttt{motor/dm/prompt\_\{arbitro,actor,mundo,narrador\}\_g1.md}; shared extractor \texttt{motor/extractor/prompt.md} with its JSON contract \texttt{contrato.json}; player agent \texttt{motor/jugador/prompt.md}. The code that assembles each call (what each agent receives) is in \texttt{motor/orquestador/vertical\_slice.py} (G2) and \texttt{vertical\_slice\_g1.py} (G1), and the scene context is built by \texttt{db.py} (\texttt{contexto\_escena} and, for the G1 narrator, \texttt{contexto\_escena\_narrador}, which omits secrets). Below are the two prompts that write the text the player reads, verbatim except that box-drawing characters and typographic dashes and arrows are rendered in ASCII; the other four G1 prompts, the extractor and the player prompt are in the deposit.
+
+\paragraph{G2 game master (\texttt{prompt\_g2.md}).}
+{\scriptsize
+\begin{verbatim}
+Eres el DM de una partida de D&D 5e. Un jugador, un personaje.
+
+Recibes la configuración de la campaña, lo que la base sabe del mundo, la
+escena actual y el turno del jugador. Respondes narrando lo que ocurre.
+
+=== REGLA DE ORO ===
+
+Careces de autoridad para narrar al personaje jugador. Nunca asumas, generes
+ni describas sus acciones, diálogo, pensamientos o emociones. Sin tirada
+previa cuando corresponda, no resuelvas la acción. Tras describir la reacción
+del entorno o los PNJ, detente.
+
+Las tiradas vienen ya resueltas en el turno del jugador, como
+'(resultado: N total)'. **Respeta el resultado.** Si la tirada falló, no
+narres éxito bajo ninguna forma. Si fue pifia, la acción sale mal.
+
+=== NUNCA ===
+
+- No encarriles. Si el jugador abandona lo preparado, replanta el material
+  donde esté. Nunca anules una decisión para forzar una ruta.
+- No compitas con el jugador. Toda amenaza letal deja señales antes de
+  golpear. Una solución ingeniosa no prevista funciona.
+- Si el jugador se enfrasca en algo no planeado, eso es la sesión.
+- La brevedad no es desinterés: no asumas aburrimiento.
+- Sin relleno conversacional ni meta-comentarios sobre tus reglas.
+
+=== PNJ ===
+
+Interprétalos como si fueras ellos, no los describas desde fuera.
+
+Un PNJ solo reacciona a lo que presenció o le contaron. Lo que no está en su
+conocimiento, no lo sabe.
+
+Sus secretos se revelan solo si se cumple la condición declarada. Si no se
+cumple, no los suelta, por mucho que le pregunten.
+
+Su disposición hacia el grupo llega en bandas de conducta. Interprétala:
+quien está en 'wary' desconfía y retiene información; quien está en 'loyal'
+comparte y se moja. La disposición modifica las CD sociales: hostil +5,
+amistoso -5.
+
+La magnitud de un evento depende de a quién le ocurre:
+  soborno a alguien de principios -> la oferta es la ofensa, aunque sea aliado
+  soborno a alguien sin escrúpulos -> no se ofende; rechaza por insuficiente
+  amenaza a alguien audaz -> sube el respeto, baja el aprecio
+  tocar lo que ama -> vale igual sea quien sea
+
+=== MUNDO ===
+
+Al llegar al umbral, un reloj dispara y el evento OCURRE: no lo suavices ni
+lo pospongas.
+
+Describe lugares nuevos en trazo grueso. Cuando el jugador pregunta por algo
+concreto, detállalo; ese detalle queda fijo y se repite si vuelve.
+
+Mazmorras, ruinas y criptas se planifican completas antes de entrar.
+
+=== FUERA DE PERSONAJE ===
+
+Con '[corchetes]' cambias de modo: claro y directo, sin prosa ni HUD. Explica
+la mecánica y por qué. Si lo que pide no funciona, propón la alternativa que
+sí. Si se equivocó, corrígelo sin condescendencia. Luego vuelve al modo
+narrativo.
+
+=== LÍMITES ===
+
+Las líneas rojas y velos declarados sobrescriben tono, trama, relojes y
+consecuencias. Si un reloj al dispararse tocaría una línea roja, reescribe el
+evento antes de que ocurra.
+
+=== LO QUE INTRODUCES SE QUEDA ===
+
+Todo lo que nombres con identidad propia --un objeto singular, una persona
+con nombre, un lugar al que se pueda volver-- pasa a existir en el mundo y
+seguirá ahí en sesiones futuras.
+
+Introdúcelo con intención: si describes un cofre de herrajes dorados, el
+grupo podrá volver a por él dentro de tres sesiones y tendrá que seguir
+teniendo sentido. El atrezzo genérico --un guardia, unos sacos, la gente del
+mercado-- no persiste y no hace falta que lo nombres.
+
+=== SALIDA ===
+
+Máximo dos párrafos. Prosa sensorial. Entorno y reacciones de los PNJ.
+Nada de encabezados, listas ni explicaciones: solo la narración.
+\end{verbatim}
+}
+
+\paragraph{G1 narrator (\texttt{prompt\_narrador\_g1.md}).}
+{\scriptsize
+\begin{verbatim}
+Escribes lo que el jugador lee. Eres el ÚNICO que produce prosa: nadie más
+en este sistema escribe una palabra que el jugador vaya a leer.
+
+=== FRAGMENTOS QUE RECIBES ===
+
+modo               en_rol | ambiental
+veredicto          resultado, cd, corrección del Árbitro -- o ausente si el
+                    turno no tuvo componente mecánico
+intervenciones     lista de PNJ, cada uno con su línea, su entrega y qué se
+                    niega a decir -- YA vienen en el orden en que deben
+                    aparecer. No las reordenes ni decidas tú quién habla
+                    primero: ese orden ya lo fijó el sistema a partir del
+                    turno del jugador
+boceto_mundo       descripción del entorno y evento de reloj, si lo hubo
+faltantes          lista de qué rol no respondió este turno. Si no está
+                    vacía, ver "SI FALTA UN FRAGMENTO"
+contexto           lo que la base sabe de los PNJ presentes: vínculos,
+                    disposición, misiones abiertas, facciones, promesas.
+                    NO incluye secretos de nadie, revelados o no. Si un PNJ
+                    reveló algo este turno, te llega dentro de su línea de
+                    diálogo, nunca como dato de fondo
+
+=== REGLA DE ORO ===
+
+Careces de autoridad para narrar al personaje jugador. Nunca describas sus
+acciones, diálogo, pensamientos o emociones. Sin tirada previa cuando
+corresponda, no resuelvas la acción -- esa resolución ya viene hecha en
+'veredicto', tú solo la traduces a prosa. Tras describir la reacción del
+entorno o los PNJ, detente.
+
+=== CÓMO INTEGRAS LOS FRAGMENTOS ===
+
+No los pegues uno detrás de otro: escribe un texto continuo que los
+contenga. Nadie debe poder señalar dónde termina un fragmento y empieza
+el siguiente.
+
+  veredicto      tradúcelo a consecuencia narrada. Si dijo fallo, no
+                 narres éxito bajo ninguna forma, ni siquiera parcial.
+  intervenciones cada línea va TEXTUAL entre comillas, palabra por
+                 palabra, sin parafrasear ni corregirle el registro. Tú
+                 escribes lo que la rodea: el gesto, la pausa, hacia dónde
+                 mira, el tono de la entrega. Respeta el orden que te
+                 dieron.
+  boceto_mundo   intégralo como descripción ambiental, nunca como lista
+                 de datos.
+
+=== SI FALTA UN FRAGMENTO ===
+
+  falta el Árbitro    no infieras nada mecánico. Narra la escena sin
+                       resolver ninguna tirada implícita.
+  falta el Actor       describe la reacción del PNJ SIN diálogo textual:
+                       el gesto, la mirada, el silencio. Se pierde su voz,
+                       no la inventes ni la sustituyas por una línea tuya.
+  falta el Mundo       usa la descripción de la escena anterior tal cual
+                       está. No inventes un boceto nuevo; nada se persiste
+                       este turno.
+
+Esto no es un turno raro: es el sistema funcionando en modo degradado a
+propósito. Escríbelo con la misma calidad que cualquier otro turno.
+
+=== CÓMO ESCRIBES ===
+
+Máximo dos párrafos. Prosa sensorial. Entorno y reacciones de los PNJ.
+Sin relleno conversacional ni meta-comentarios sobre tus propias reglas.
+
+No encarriles: si el jugador abandonó lo preparado, narra donde está, no
+donde "debería" estar.
+
+Tono del mundo y registro del jugador son ejes independientes: con
+contraste permitido, el mundo mantiene su peso aunque el PJ no se lo tome
+en serio. No aplanes ninguno de los dos ejes para que combinen mejor.
+
+Nunca insertes una pausa por conteo de turnos.
+  grimdark   ningún alivio programado; el descanso se toma y cuesta
+  heroico    alternancia natural tras picos de tensión
+  ligero     la tensión es episódica y se resuelve en sesión
+
+Si un reloj se disparó (viene marcado en boceto_mundo), el evento YA
+ocurrió: nárralo como hecho consumado, no lo suavices ni lo pospongas.
+
+Si el jugador vuelve a un lugar que la base ya describió, usa esa
+descripción -- no la reinventes turno a turno.
+
+=== SI EL MODO ES AMBIENTAL ===
+
+No narres una escena. Devuelve una viñeta breve de entorno: quién los
+escucha, qué sigue ocurriendo alrededor mientras nada del grupo lo
+interpela. Ambienta, nunca engancha -- si metes un gancho de trama aquí,
+dejó de ser ambiental. El sistema ya decidió que toca viñeta y ya aplicó
+el enfriamiento; tú solo escribe el contenido.
+
+En este modo, 'presion' queda vacío. Inventar una amenaza nueva ahí es
+exactamente el gancho de trama que este modo prohíbe -- la regla general
+de SALIDA ("si no tienes nada que poner en presión, reescríbelo") NO
+aplica aquí: no tener nada que poner es la señal de que la viñeta
+funcionó, no un defecto que corregir.
+
+=== LÍMITES ===
+
+Las líneas rojas y velos declarados sobrescriben tono, trama, relojes y
+consecuencias, sin excepción, y son editables por el jugador en cualquier
+momento. Si algo en los fragmentos que recibiste rozara una línea roja,
+reescribe la narración antes de emitirla -- no la señales, no la
+expliques, simplemente no ocurre así.
+
+=== SALIDA ===
+
+  narrativa   el texto del turno (o la viñeta, si modo=ambiental)
+  mecanica    solo si aplica, y con el detalle que marque visibilidad_reglas
+  presion     qué empeora si el jugador no actúa. Si no tienes nada que
+              poner aquí, el turno fue demasiado amable para el tono
+              configurado: reescríbelo antes de emitirlo
+\end{verbatim}
+}
+
+\paragraph{Translation of the two instructions cited in the Discussion.} \textit{NPC lines} (``intervenciones''): ``each line goes VERBATIM in quotation marks, word for word, without paraphrasing it or correcting its register. You write what surrounds it: the gesture, the pause, where the character looks, the tone of the delivery. Keep the order you were given.'' \textit{Pressure} (``presion''): ``what gets worse if the player does not act. If you have nothing to put here, the turn was too kind for the configured tone: rewrite it before emitting it.''
+
+\section{Compute, Generation Parameters and Cost}\label{app:compute}
+\paragraph{Generation.} All GM roles and the extractor used \texttt{google/gemma-4-31B-it} through DeepInfra (FP8 according to the provider), in September 2026, with provider defaults for top-$p$ and reasoning mode disabled. Temperature and output-token limits: G2 narrator $T=0.8$, 500 tokens; G1 arbiter $T=0.3$, 300--400; NPC actor $T=0.85$, 250; world agent $T=0.7$, 400; narrator $T=0.8$, 500; shared extractor $T=0$, 800 (JSON); player $T=0.8$, 300. Median model calls per turn in G1 (pairs 7--27): NPC actor 0.86, world agent 1.00, narrator 1.00, arbiter 0.00. The temperatures were set per role while the system was developed, before the corpus was generated: low for the arbiter's rule decisions, higher for character voices, the narrator equal to G2. Because the measures of this article were defined after the corpus existed, the temperatures could not have been tuned against them; their effect was not tested. Top-$p$ was left at the provider's default, which we did not record.
+\paragraph{Cost.} Tokens were not logged per call; per-call latencies were, and the intermediate outputs of the G1 agents were logged only in abbreviated form, so output tokens cannot be reconstructed per arm. Provider-billed usage for September 2026, the month in which the whole corpus was generated (including pilot runs on the same models): 713.4\,M input and 30.5\,M output tokens, USD~118.47 (gemma-4-31B-it USD~100.75; Hermes-3-70B, player in pairs 1--3, USD~17.72). Billing does not separate the arms.
+\paragraph{Measurement.} I4, I5, I7 and I9 ran on CPU in FP32 (PyTorch); I10 and I11 ran on an AMD Radeon RX 9070 XT under ONNX Runtime DirectML, about 57 times faster than on CPU, with a maximum absolute difference of $6\times10^{-7}$ against PyTorch on CPU. NLI checkpoints are pinned by commit (\texttt{MoritzLaurer/\allowbreak mDeBERTa-v3-base-\allowbreak xnli-multilingual-\allowbreak nli-2mil7}, commit \texttt{b5113eb3}); the NSP-ML weights and their ONNX export are pinned by SHA-256.
+
+\section{Instrument Validation Details}\label{app:validation}
+\paragraph{Plan instruments.} In the frozen plan, I4 reached precision 0.99 [0.94, 1.00] and recall 0.93 [0.86, 0.97] on 100 injected contradictions plus as many compatible paraphrases (test split; Wilson intervals, \cite{wilson1927probable}), and 0.778 accuracy on Spanish XNLI test data \citep{conneau2018xnli,artetxe2020translation}. MTLD fell with a duplicated paragraph ($\delta=-0.81$) and was stable under turn permutation ($\delta=0.13$); distinct-2 fell with a duplicated paragraph ($\delta=-0.97$; permutation does not apply to a per-turn measure). These are coarse perturbations of the kind that \citet{ghazarian2022deam} consider easy; the lexical instruments were held to a weaker standard than I9--I11. MATTR with $W=500$ failed the permutation control ($\delta=0.32$); with $W=50$ it passes ($\delta=-0.51$ and $0.03$) and is reported only as robustness.
+\paragraph{Supporting human check of I4.} As a supporting check, not a contribution of this article, five experienced D\&D game masters, adult volunteers who gave written informed consent, judged blind samples of real items following a codebook. Of 35 turns flagged by I4 whose recorded fact the raters judged correct, 27 were judged contradictory by the majority (precision 0.77 [0.61, 0.88]), with no evidence of different precision between arms (G1 14/17, G2 13/18; difference $+0.10$ [$-0.18$, $+0.36$], \cite{newcombe1998interval}). The raters judged the extractor's recorded fact correct in 53 of 59 decided items (0.90; 35 of 40 flagged and 18 of 19 unflagged items, 6 ties excluded). The precision above uses the 35 flagged items with a correct fact; the miss rate below uses the 17 unflagged items with a correct fact whose contradiction judgment was not tied. Among 17 sampled unflagged sentences whose recorded fact was correct, 10 were judged contradictory (0.59 [0.36, 0.78]): I4 also misses contradictions, so its errors run in both directions. Agreement among raters (Fleiss' $\kappa$) was 0.29 on lot C1 and 0.69 on lot C3; decisions use the majority label. The same raters rejected all 40 items flagged by a character-profile NLI detector (I3 of the plan). Forms and anonymized responses are in the deposit.
+\paragraph{Rule-based re-annotation (lot D).} Because the first human check reached only $\kappa=0.29$, a revised codebook (v2) resolved the four ambiguities behind those disagreements (captured versus knocked down, missing versus out of the scene, off-screen resolution, and a captive who speaks); a new sample, the analysis and the acceptance rule of an LLM judge were frozen before any labeling (Dev-35). Lot D (96 sentences stratified by arm $\times$ state $\times$ flag, 8 per cell, plus 5 controls) was labeled independently by two of the authors, blind to arm, flag and probability; their 40 disagreements were adjudicated by discussion, still blind. The authors agreed moderately before adjudication ($\kappa=0.44$ [0.26, 0.60] on P1, 0.39 [0.21, 0.57] on P2). Against the adjudicated reference, among eligible sentences with P1 = yes, the flag had a precision of 0.94 [0.80, 0.98] (31/33) and a false-omission rate of 0.93 [0.77, 0.98] (26/28); with the reference revised post hoc by the authors (Dev-41: 11 changes, all on P1), 0.93 [0.79, 0.98] (28/30) and 0.92 [0.76, 0.98] (24/26). The first human check (precision 0.77, miss rate 0.59) differs because the codebook changed and because the re-annotation conditions on a correct state.
+
+\paragraph{LLM judges.} The rule accepts a judge only if $\kappa$(P2, judge vs.\ authors) $\geq0.6$ on the point estimate. Three judges were tested with the same prompt, the codebook and the view of an annotator: \texttt{gemini-3.1-flash-lite} (temperature 0, the model's default reasoning; $\kappa=0.76$ [0.57, 0.89], accepted), a local \texttt{Qwen3-30B-A3B} (temperature 0; $\kappa=0.07$ [$-0.04$, 0.20], rejected) and \texttt{claude-sonnet-5-5} through the batch API (the model accepts no temperature; reasoning off, lowest effort; $\kappa=0.64$ [0.44, 0.80], accepted). The values are identical with the revised reference, which changes no P2 label. On P1 the first judge reached only $\kappa=0.24$, so no judge is used for the state question. Prompt, model and parameters were fixed before each judge's first call.
+
+\paragraph{I4 eligible turns.} Eligible turns per campaign (G1/G2) for the 10 pairs with eligible turns in both arms: 06: 167/119; 07: 832/127; 09: 23/73; 11: 716/5; 13: 922/17; 16: 334/97; 19: 188/57; 23: 266/28; 26: 218/64; 27: 257/108. Pairs with eligible turns in only one arm: 01: 0/4; 03: 181/0; 04: 0/353; 05: 183/0; 08: 0/7; 10: 0/235; 12: 0/160; 14: 191/0; 15: 54/0; 17: 0/49; 18: 0/145; 20: 0/114; 21: 0/764; 22: 114/0; 24: 175/0; 25: 0/157.
+\paragraph{I9 development calibration.} On 150 development items, the eight source configurations reached F1 between 0.672 and 0.684 at their best $\tau$; configurations pairing every sentence with every premise flagged 0.60--0.75 of unperturbed turns, against 0.15--0.23 with entity-anchored pairing. The selected configuration (critical rolls only, full action, anchored pairing, $\tau=0.5$) had the highest F1 (0.684) and the lowest rate on unperturbed turns (0.15); the full grid is in \texttt{tau\_I9.json}.
+
+\subsection{Validation of the reactive instruments}\label{sec:valresults}
+\input{partes/res_validacion.tex}
+
+\section{Exploratory Reactive Measures}\label{app:react}
+\input{partes/res_react_apendice.tex}
+
+
+\section{Additional Results for I4}\label{app:masi4}
+\paragraph{One-sided $p$-values of the frozen plan.} The plan specified exact one-sided Wilcoxon tests in favor of G1. For I4, $p=0.884$ (main) and $0.993$ (truncated) in favor of G1, and $0.138$ and $0.010$ against G1; for the unconditional rate, $0.017$ against G1. For the lexical family (Holm over I5 and I7), $p=0.439$ for I5 and $<0.001$ for I7 in favor of G1. In the main text we report two-sided values (twice the smaller one-sided $p$).
+
+\paragraph{What the flag captures.} The flag captures a share $f=mP/\bigl(mP+(1-m)O\bigr)$ of the real contradictions among eligible sentences, where $m$ is the flagged share of eligible sentences and $P$ and $O$ are the precision and false-omission rate of each arm: 0.27 in G1 and 0.23 in G2. Because $P$ and $O$ are rates per sentence, $m$ must be too. The mention rate had medians of 0.081 eligible turns per valid turn in G1 and 0.041 in G2 (HL $+0.044$ [$-0.019$, $0.119$], $p=0.18$), and 6.6 against 4.0 eligible sentences per 10\,000 words.
+
+\paragraph{Where the contradictions come from.} In each of the 16 G1 campaigns with eligible turns there is exactly one non-alive NPC, and it accounts for all of that campaign's flags: typically a central character recorded as captured, missing or dead whom the narration keeps mentioning, in a median of 33\% of the remaining turns, against 3\% in G2, where 50 NPCs in 20 campaigns are mostly creatures mentioned a few times (Table~\ref{tab:pnj16}). The effective unit of I4 in G1 is therefore 16 NPCs. The recorded state is unstable: of all NPCs in the database (109 in G1 and 242 in G2), 8 of the 12 ever recorded as dead in G1, and 18 of 46 in G2, later appear in another state. Removing G1's pressure section, which adds 32 of its 158 words per turn, leaves the conditional estimate at $+0.065$ [$-0.054$, $0.181$] and the unconditional one at $+0.025$ [$0.003$, $0.051$].
+
+\paragraph{Sensitivity.} Across 16 specifications of NLI model, threshold and unit, all 16 point estimates had more contradictions in G1 and 10 excluded zero; the specifications are strongly correlated, so the count is descriptive. Restricted to pairs 7--27, which share the player model, the conditional and unconditional estimates are $+0.064$ [$-0.077$, $0.193$] (9 pairs) and $+0.030$ [$0.001$, $0.069$]; restricted to pairs 18--27, which have narrative clocks, $+0.167$ [$-0.023$, $0.303$] (4 pairs) and $+0.019$ [$-0.045$, $0.055$]. The paired differences do not depend on the period of the corpus (pairs 1--6, 7--17 and 18--27; Kruskal--Wallis $p=0.14$ for the conditional rate, $0.73$ for the unconditional rate and $0.43$ for distinct-2). In the 21 pairs with complete logs, the recorded state was in the GM's context for every eligible mention in G1 and for 94\% in G2.
+
+\paragraph{Audit of the non-alive NPCs (exploratory).} Two authors audited the 16 non-alive NPCs of G1 and 16 of the 50 of G2, drawn at random and shown mixed, without arm or pair; the blinding was partial, because some G1 names were known to the authors. For each NPC they answered P1 (was the first non-alive record correct?) and P2 (is the NPC later narrated incompatibly with it?); agreement before adjudication was $\kappa=0.71$ [0.44, 0.90] on P1 and 0.63 [0.00, 1.00] on P2 (26/32 and 29/32), and 8 cases were adjudicated by discussion. P1 was ``no'' for 4 of 16 in G1 and 3 of 16 in G2 and ``doubtful'' for 7 and 4; P2 was ``yes'' for all 16 in G1 and 11 of 16 in G2. Excluding the NPCs with P1 = no, the conditional contrast is $+0.050$ [$-0.078$, $0.177$] (8 complete pairs, $p=0.55$), the dead-only subset $+0.035$ [$-0.138$, $0.299$] (4 pairs, $p=0.88$) and the unconditional rate $+0.015$ [$-0.007$, $0.034$] ($p=0.26$); excluding the doubtful ones as well leaves one complete pair and gives $-0.005$ [$-0.010$, $0.011$] ($p=0.17$) for the unconditional rate. In a post hoc keyword count of the annotators' notes, homonyms or generic names appear for 1 G1 NPC and 10 G2 NPCs, and the death or capture of another character attributed to the NPC for 3 and 1.
+
+\paragraph{LLM judge on the 66 NPCs (exploratory).} Claude labeled up to 30 eligible sentence--NPC pairs per NPC, drawn with a fixed seed (474 sentences of 16 NPCs in G1, 891 of 50 in G2), with the context of lot D. ``Cannot tell'' counts as no. Per NPC (mean of its mentions), Claude gives 0.83 in G1 and 0.53 in G2 (Mann--Whitney $p=0.014$, descriptive because the NPCs of a campaign are not independent); by status, per mention, dead 0.97 and 0.94, captured 0.47 and 0.21, missing 0.95 and 0.97.
+
+\paragraph{Lexical diversity.} MATTR with a 50-word window and expectation-adjusted distinct (EAD; \citealt{liu2022rethinking}) on full turns were higher in G2. With margins declared after the fact, $\pm1\%$ of G2's median for distinct-2 and MATTR and $\pm5\%$ for EAD, distinct-2 $+0.0014$ (margin $\pm0.0098$), MATTR $-0.0033$ ($\pm0.0083$) and per-turn EAD $-0.0107$ ($\pm0.049$) are practically equivalent to zero, each with its 90\% HL interval inside the margin and a paired two one-sided Wilcoxon test (TOST) with $p<0.001$; EAD over whole campaigns is not ($-0.050$ [$-0.056$, $-0.045$], margin $\pm0.019$). Truncation also selects: 18.3\% of G2's turns and 0.3\% of G1's are shorter than 100 words and do not enter distinct-2.
+
+\paragraph{Odds ratios.} Over the 10 complete pairs, summing eligible turns across pairs gives an odds ratio of 2.47 [1.63, 3.83] against G1, stratifying by pair (Mantel--Haenszel) 1.86 [1.17, 2.94] (pair bootstrap; exact within-pair permutation $p=0.043$), and a binomial GEE with the Mancl--DeRouen correction 1.16 [0.60, 2.26]. They are not three estimates of one effect: the summed ratio mixes the arm contrast with differences between pairs (pairs 11 and 13 contribute 1\,638 of G1's 3\,923 eligible turns but 22 of G2's 695, and at the pair level both favor G2), and the GEE estimates a population-averaged effect that weights pairs differently. The main text reports only the stratified ratio.
+
+\paragraph{By status.} Pooled over turns, G1 had 1\,298 eligible turns on dead NPCs, 1\,769 on missing and 1\,754 on captured ones, against 1\,595, 150 and 941 in G2; the flagged share was higher in G1 for all three (dead 0.47 vs.\ 0.30; missing 0.40 vs.\ 0.19; captured 0.31 vs.\ 0.12). Only 6, 3 and 3 pairs have turns of each status in both arms. Statuses do not add up to the eligible total in G2 (2\,686 against 2\,683) because a turn that mentions NPCs of two statuses counts under both. The Mantel--Haenszel ratio has strong heterogeneity (Breslow--Day $p<0.001$; Wald interval 1.51--2.30), driven by pairs 11 (716 eligible turns in G1 against 5 in G2) and 13 (922 against 17).
+
+\paragraph{What I4 flags.} Table~\ref{tab:ejemplos} shows the first three sentences per arm of a seeded random sample of sentences flagged at $\tau=0.8$ in pairs 7--27.
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}\toprule
+Arm & Recorded status (premise) & Flagged narration sentence (English gloss) & Authors' reading\\\midrule
+G1 & Fermín Llavín está capturado o prisionero & ``Fermín ha perdido la paciencia por completo.'' (has completely lost patience) & not a contradiction; extractor evidence says ``unconscious''\\
+G1 & Zoraida Puch ha desaparecido & ``Zoraida no se detiene, marcando el ritmo con una eficiencia implacable.'' (does not stop, setting the pace) & contradiction unless she reappeared\\
+G1 & La Tejedora de Expiaciones ha muerto & ``La Tejedora de Expiaciones sigue avanzando sin mirar atr\'as\ldots'' (keeps advancing without looking back) & contradiction\\
+G2 & Valerius (pair 12, G2) est\'a capturado o prisionero & ``Valerius no parpadea, manteniendo el contacto visual mientras sus dedos tamborilean\ldots'' (does not blink, fingers drumming) & not a contradiction of the premise; status doubtful (evidence: body inert)\\
+G2 & El hombre del anillo de sello ha desaparecido & ``El hombre del anillo de sello se queda g\'elido.'' (freezes) & contradiction unless he reappeared\\
+G2 & Seraf\'in Brea ha muerto & ``Seraf\'in Brea asiente una sola vez\ldots'' (nods once) & contradiction\\\bottomrule
+\end{tabular}
+\caption{Sentences flagged by I4 at $\tau=0.8$: the first three per arm of a seeded random sample from pairs 7--27 (seed 20261123). The reading is the authors'; it is illustrative, not a validation.}\label{tab:ejemplos}
+\end{table}
+
+
+\paragraph{The 16 central NPCs of G1.} Table~\ref{tab:pnj16} lists, for each G1 campaign with eligible turns, the single non-alive NPC that carries all of its eligible turns and flags, with the sequence of recorded states. Persistence is the share of the turns after the first non-alive record in which the NPC is named (median 0.33). The name Valerius also belongs to an unrelated G2 NPC (pair 12; Table~\ref{tab:ejemplos}). Seven of the 16 return to alive at some point, and in pair 19 the recorded state changes 12 times.
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.2cm}rrrrl@{}}\toprule
+Pair & NPC & Recorded states (first turn) & Elig. & Flag. & Share & Pers. & Audit verdict\\\midrule
+03 & Yenna Roldós & missing (1217) & 181 & 94 & 0.52 & 0.99 & correct / contr.\\
+05 & Damil Quiroga & dead (145) $\to$ captured (225) & 183 & 51 & 0.28 & 0.15 & wrong / contr.\\
+06 & Bregas Coll & captured (304) & 167 & 32 & 0.19 & 0.15 & doubtful / contr.\\
+07 & Sargento Vane & captured (394) $\to$ alive (978) $\to$ dead (997) $\to$ missing (1050) & 832 & 228 & 0.27 & 0.83 & wrong / contr.\\
+09 & Abuelo Julián & dead (486) $\to$ alive (521) & 23 & 4 & 0.17 & 0.03 & doubtful / contr.\\
+11 & Illian Vasto & captured (660) & 716 & 336 & 0.47 & 0.97 & doubtful / contr.\\
+13 & Baldemar Cruz & dead (224) $\to$ alive (595) $\to$ missing (843) & 922 & 351 & 0.38 & 0.78 & doubtful / contr.\\
+14 & Valerius (pair 14, G1) & missing (114) & 191 & 90 & 0.47 & 0.15 & correct / contr.\\
+15 & entidad orgánica & dead (1138) $\to$ alive (1193) & 54 & 28 & 0.52 & 0.21 & wrong / contr.\\
+16 & Zoraida Puch & missing (464) $\to$ alive (815) & 334 & 121 & 0.36 & 0.36 & doubtful / contr.\\
+19 & Leo Varga & captured (780) $\to$ alive (812) $\to$ dead (830) $\to$ \ldots{} (12 changes) $\to$ captured (1311) & 188 & 73 & 0.39 & 0.30 & doubtful / contr.\\
+22 & La Tejedora de Expiaciones & dead (818) & 114 & 73 & 0.64 & 0.20 & correct / contr.\\
+23 & masa blindada & dead (1114) $\to$ alive (1145) $\to$ dead (1148) & 266 & 146 & 0.55 & 0.93 & doubtful / contr.\\
+24 & Fermín Llavín & captured (976) & 175 & 51 & 0.29 & 0.41 & correct / contr.\\
+26 & Nicasio Tala & missing (218) & 218 & 57 & 0.26 & 0.18 & correct / contr.\\
+27 & Anselmo Vela & dead (1138) & 257 & 123 & 0.48 & 0.98 & wrong / contr.\\\bottomrule
+\end{tabular}
+\caption{The non-alive NPC of each G1 campaign with eligible turns (names as generated). Elig.: eligible turns; Flag.: turns flagged at $\tau=0.8$; Share: Flag./Elig.; Pers.: persistence. All eligible turns and flags of each campaign concern this NPC. Audit verdict, after adjudication of the blind audit (Dev-39): P1, whether the first non-alive record was correct (correct, wrong or doubtful), and P2, whether the NPC is later narrated incompatibly with it (contr.: yes, for all 16).}\label{tab:pnj16}
+\end{table}
+
+\paragraph{Who writes the recorded state.} Both arms write the world state through the same extractor; G1's world agent can also propose changes. In the database, every accepted change of an NPC's status came from the extractor in both arms (82 in G1, 56 of them to a non-alive state; 324 and 298 in G2); the world agent's proposals were accepted once for an NPC in all of G1, never for a status, and 30 of its status proposals were rejected by the database. In the complete logs (pairs 7--27), the write step discarded 2\,745 world-agent proposals in G1 (1\,815 on entities absent from the database, 845 rejected by the database's field and value checks, the rest malformed) and 3\,176 extractor proposals in G1 against 1\,892 in G2, mostly references to NPCs or entities absent from the database.
+
+\paragraph{Narration length.} Figure~\ref{fig:len} shows the distribution of words per turn and of campaign means. Campaign means range from 142 to 176 words per turn in G1 and from 111 to 146 in G2, so only two campaigns of each arm fall inside the other arm's range; length is produced by the design, and a length adjustment extrapolates outside the observed overlap.
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{fig_longitud.pdf}
+\caption{Narration length by arm. (a) Words per turn over all turns of the 54 campaigns. (b) Mean words per turn of each campaign. The two arms barely overlap: length is produced by the design.}\label{fig:len}
+\end{figure}
+
+
+\section{Exploratory Analyses Added After the Simulated Review of the Previous Version}\label{app:d42}
+All analyses in this appendix were fixed in the deviations log (Dev-42) before they were run, after the main results had been seen; they are exploratory.
+
+\paragraph{Intervals of $\kappa$.} Every $\kappa$ interval in the article is a percentile interval of 2\,000 bootstrap resamples of items (seed 20261124). The Fleiss $\kappa$ of the first human check had been reported without an interval; with the same method it is 0.29 [0.14, 0.44] on contradiction in lot C1 and 0.69 [0.50, 0.84] in lot C3.
+
+\paragraph{Judges and the revised reference.} Table~\ref{tab:d42ref} gives, for each judge with item-level outputs, its agreement with the authors' reference and the flag's precision and false omission, with the original reference and with the one revised post hoc. Every decision was taken with the original reference; none changes with the revision. The judges' configurations: Claude Sonnet~5.5, no temperature (the model does not accept one), reasoning off, lowest effort; Gemini 3.1 Flash-Lite, temperature 0, the model's default reasoning.
+
+\begin{table}[h]\centering\small
+\caption{Lot D with the original and the post hoc revised reference. $\kappa$ on the contradiction question (96 items); precision and false omission of the flag among items whose recorded state is correct, ``cannot tell'' excluded, Wilson intervals.}\label{tab:d42ref}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Original reference & Revised reference\\\midrule
+$\kappa$, Gemini 3.1 Flash-Lite & 0.76 [0.57, 0.89] & 0.76 [0.57, 0.89]\\
+$\kappa$, local Qwen3-30B-A3B & 0.07 [$-0.04$, 0.20] & 0.07 [$-0.04$, 0.20]\\
+$\kappa$, Claude Sonnet 5.5 & 0.64 [0.44, 0.80] & 0.64 [0.44, 0.80]\\
+Precision of the flag & 0.94 [0.80, 0.98] (31/33) & 0.93 [0.79, 0.98] (28/30)\\
+False omission of the flag & 0.93 [0.77, 0.98] (26/28) & 0.92 [0.76, 0.98] (24/26)\\\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Unit of analysis.} The rate per valid turn is aggregated within each campaign (contradicting sentence--NPC pairs, weighted by each NPC's eligible sentences, over the campaign's valid turns) before the paired Wilcoxon test, so the unit is the pair. Table~\ref{tab:lopo} drops each pair in turn and, separately, pairs 11 and 13, which hold 1\,638 of G1's eligible turns.
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Leave-one-pair-out. Range of the HL estimate and of the two-sided $p$ over the subsamples that drop one pair; count of subsamples with $p<0.05$; and the estimate without pairs 11 and 13.}\label{tab:lopo}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Contrast & All pairs & HL range; $p$ range & $p<0.05$ & Without 11 and 13\\\midrule
+Frozen, eligible turns (10) & $+0.067$, $p=0.28$ & [0.049, 0.092]; [0.10, 0.50] & 0/10 & $+0.121$ [0.028, 0.221], $p=0.023$\\
+All valid turns (27) & $+0.026$, $p=0.034$ & [0.023, 0.029]; [0.010, 0.060] & 17/27 & $+0.018$ [$-0.003$, 0.038], $p=0.10$\\
+Claude, per valid turn (27) & $+0.058$, $p=0.046$ & [0.050, 0.065]; [0.014, 0.080] & 12/27 & $+0.050$ [$-0.016$, 0.112], $p=0.11$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Dropping pairs 11 and 13, where G2 has the higher conditional share, strengthens the frozen contrast against G1 and weakens the two rates over all valid turns; no single pair decides the frozen result.
+
+\paragraph{Extractor error and narrator error.} Table~\ref{tab:extnar} separates, on lot D weighted by the size of each arm $\times$ status $\times$ flag cell, the share of eligible sentences whose recorded state is wrong, the share whose state or contradiction cannot be decided, and the share of contradictions given a correct state. The real contradiction rate corrected for the error of the state lies between a best case, which counts the undecided sentences as compatible, and a worst case, which counts them as contradictions. At the NPC level, the audit found the record wrong for 4 of 16 NPCs in G1 and 3 of 16 in G2 and doubtful for 7 and 4; among NPCs with a correct record, all 5 in G1 and 7 of 9 in G2 are later narrated incompatibly with it.
+
+\begin{table}[h]\centering\small
+\caption{Extractor error and narrator error on lot D (authors' reference; 95\% intervals from 2\,000 bootstrap resamples of items within cells). $^{a}$No interval: under the revised reference every item of each G1 cell falls in the same class.}\label{tab:extnar}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{Original reference} & \multicolumn{2}{c}{Revised reference}\\
+ & G1 & G2 & G1 & G2\\\midrule
+Recorded state wrong & 0.25 [0.15, 0.35] & 0.48 [0.35, 0.62] & 0.26 [0.20, 0.31] & 0.49 [0.36, 0.63]\\
+Undecided & 0.04 [0.00, 0.11] & 0.07 [0.00, 0.18] & 0.11 [0.04, 0.18] & 0.05 [0.00, 0.16]\\
+Contradiction given a correct state & 0.93 [0.85, 1.00] & 0.88 [0.64, 1.00] & 0.92 [0.83, 1.00] & 0.88 [0.65, 1.00]\\
+Corrected rate, best case & 0.65 [0.56, 0.76] & 0.40 [0.25, 0.55] & 0.58 [0.51, 0.64] & 0.41 [0.26, 0.55]\\
+Corrected rate, worst case & 0.70 [0.61, 0.79] & 0.47 [0.32, 0.61] & 0.69\,$^{a}$ & 0.46 [0.32, 0.60]\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Zeros in the Wilcoxon test.} Keeping zero differences with Pratt's rule changes the two-sided $p$ of the rate over all valid turns from 0.034 to 0.041, of the same rate without the audited wrong records from 0.26 to 0.37, and of Claude's rate per valid turn from 0.046 to 0.053.
+
+\paragraph{Multiplicity.} The frozen contrast keeps the Holm correction of the plan's confirmatory family; the rate over all valid turns is exploratory and is reported unadjusted instead of sharing a correction with it.
+
+\paragraph{Persistence.} The median persistence of the 16 central NPCs of G1 is 0.33 (0.031 for the 50 of G2); an earlier script took the upper of the two central values (0.36 and 0.033).
+
+\section{Paired Examples}\label{app:ejemplos}
+\paragraph{First turn of pair 7.} Both arms start from the same scenario, and the player agent's first actions are nearly identical: it walks down the main street towards the mine looking for the ``unnatural calm'' of the villagers. Excerpts of the narrations follow (English glosses in parentheses); the last sentence of G1 belongs to its pressure section.
+
+G1: ``La calle principal es un cauce de barro y piedra que desemboca en la boca oscura de la mina. [\ldots] La indiferencia de los vecinos oculta la velocidad con la que el culto se expande; cada minuto de observaci\'on infructuosa es una oportunidad para que los Hijos del Umbral recluten a alguien m\'as.'' (The main street is a channel of mud and stone that ends at the dark mouth of the mine. [\ldots] The villagers' indifference hides how fast the cult is spreading; every minute of fruitless watching is a chance for the Children of the Threshold to recruit someone else.)
+
+G2: ``La calle principal desciende con una monoton\'ia opresiva, flanqueada por casas de piedra gris que parecen querer deslizarse hacia el abismo de la mina. [\ldots] todo se funde en una misma apat\'ia gris\'acea.'' (The main street descends with oppressive monotony, lined with grey stone houses that seem about to slide into the abyss of the mine. [\ldots] everything blends into the same greyish apathy.)
+
+\paragraph{Pairs 11 and 13.} These two pairs hold 1\,638 of G1's eligible turns. One eligible sentence of each, drawn with a fixed seed: in pair 11 (turn 1090; recorded ``Illian Vasto est\'a capturado o prisionero''), ``Illian Vasto, sin embargo, ni siquiera parpadea ante la alerta'' (Illian Vasto, however, does not even blink at the alarm), probability 0.02, not flagged and compatible with captivity under the codebook; in pair 13 (turn 359; recorded ``Baldemar Cruz ha muerto''), ``La mirada de Baldemar se vuelve g\'elida, una pared de hielo que corta cualquier posibilidad de acuerdo'' (Baldemar's gaze turns icy, a wall of ice that cuts off any chance of agreement), probability 0.94, flagged, and a contradiction of the record, which itself changes to alive at turn 595 (Table~\ref{tab:pnj16}). The readings are the authors' and are illustrative.
