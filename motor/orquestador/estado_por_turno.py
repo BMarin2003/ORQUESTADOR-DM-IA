@@ -29,6 +29,27 @@ def linea_de_tiempo(conn, campaign_id):
     return pnj, creados, cambios
 
 
+def linea_de_tiempo_desde_csv(carpeta, par, brazo):
+    """Lo mismo que linea_de_tiempo(), pero desde la exportación del depósito (D47), sin la base:
+    <carpeta>/cambios.csv y <carpeta>/pnj.csv (experimento/scripts/reporte_v2/d47_exportar_estado_v5a.py)."""
+    import csv
+    import json
+    from pathlib import Path
+    carpeta = Path(carpeta)
+    pnj = {r["npc_id"]: (r["nombre"], r["status_final"])
+           for r in csv.DictReader(open(carpeta / "pnj.csv", encoding="utf-8")) if r["par"] == par and r["brazo"] == brazo}
+    filas = [r for r in csv.DictReader(open(carpeta / "cambios.csv", encoding="utf-8"))
+             if r["par"] == par and r["brazo"] == brazo and r["entity_type"] == "npc"]
+    filas.sort(key=lambda r: (int(r["turn_id"]), int(r["orden"])))
+    creados = {}
+    for r in filas:
+        if r["field_name"] == "_created":
+            creados.setdefault(r["entity_id"], int(r["turn_id"]))
+    cambios = [(r["entity_id"], int(r["turn_id"]), json.loads(r["old_value"]) if r["old_value"] else None, json.loads(r["new_value"]))
+               for r in filas if r["field_name"] == "status"]
+    return pnj, creados, cambios
+
+
 def estados_desde(linea, t):
     pnj, creados, cambios = linea
     inicial = {}

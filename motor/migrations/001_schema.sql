@@ -1,5 +1,5 @@
 -- ============================================================================
--- QuestMasters / DM-IA  —  Esquema canónico
+-- DM-IA  —  Esquema canónico
 -- PostgreSQL 16 + pgvector
 --
 -- Principios de diseño:
