@@ -1299,3 +1299,49 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (02/12/2026):** el manifiesto vigente (SHA-256 `7206531f97f5079dec5b5e67af0cd8d0a364b7b9195ae7ede4be402939038bb6`) y su sello se archivan como `MANIFIESTO_v5_2026-12-02_1128.sha256` (+ `.ots`). Motivo: el manifiesto de las 11:25 selló el registro sin salto de línea final y la verificación por prefijo no lo puede leer; no cambió nada sellado. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D44 (02/12/2026, Lima): verificaciones y análisis sobre datos existentes para cerrar el artículo (v30 → v31)
+
+- **Motivo.** Pedidos de la revisión simulada recogidos en `prompt_claude_code_cierre_v31.md` (fases 1 y 2). Origen: revisión simulada.
+- **Momento.** Todos se definen después de ver los resultados principales.
+- **Estatus.** Exploratorios (3, 5, 11, 12, 13 y 14) o descriptivos (1, 4, 10). No cambian el primario, ninguna regla congelada ni el estatus de las hipótesis.
+- **Fijado antes de correr.** El script `experimento/scripts/reporte_v2/d44_cierre_v5a.py` escribe `datos/datos_v2/articulo_v5a/d44_cierre.json`. Solo lee datos guardados y hace SELECT en la base local; no llama a ninguna API. Su SHA-256 se anota en una nota a esta entrada antes de correrlo.
+- **(1) Turno válido, descriptivo.** Criterio en el código y conteo por brazo.
+- **(3) Llamadas y segundos por turno, descriptivo.** Pares 7–27, de las bitácoras, como en `costo_arquitectura.py`:
+  - mediana entre campañas del total por turno, frente a la suma de las medianas por componente (actor, mundo, narrador, árbitro, DM; jugador y extractor);
+  - para el lado del GM y para el sistema completo, en llamadas y en segundos.
+- **(4) Potencia, descriptivo.**
+  - Se reporta el método de `analisis_articulo_v5a.py:93–100`.
+  - Con la misma simulación (semilla S5, 400 réplicas), el d_z mínimo detectable para la prueba bilateral al 5 % (unilateral al 2.5 %) con 10 pares.
+- **(5) P, O y f por brazo, con IC bootstrap por pares.**
+  - Definiciones de M3 (D39):
+    - m = fracción marcada de los pares oración–PNJ elegibles de la partición de prueba;
+    - P y O = contradicción entre los ítems marcados y no marcados del lote D con q1 = Sí («No se puede saber» = No), referencia original;
+    - f = mP / (mP + (1 − m)O).
+  - Remuestreo de los 27 pares con reemplazo (m del corpus y P y O del lote D del mismo par), 2000 réplicas, semilla 20261124.
+- **(10) Reversiones de estado por bloque de 200 turnos y por brazo, descriptivo.** Eventos `state_deltas` de status de PNJ en que un PNJ registrado como no vivo pasa a otro estado. Tabla de 7 bloques × 2 brazos, con el desglose a vivo y a otro no vivo.
+- **(11) Acuerdo robusto a la prevalencia en el lote D** (96 ítems, pregunta de contradicción):
+  - pares: autor A frente a autor B, y cada juez (Gemini D35, local D39, Claude D40) frente a la referencia original;
+  - medidas: acuerdo bruto, PABAK, AC1 de Gwet, acuerdo positivo y negativo (Sí frente a No y «No se puede saber») y la matriz de confusión completa de 3 × 3;
+  - IC bootstrap por ítem, 2000 réplicas, semilla 20261124.
+- **(12) MA sin la sección de presión.** Con el mismo corte que D36 (`tramos_g1`):
+  - palabras por turno por campaña y solapamiento de su rango con SC;
+  - MTLD por bloque, distinct-2 en las primeras 100 palabras por bloque, EAD de bigramas por campaña y MATTR (ventana 500) por campaña;
+  - contraste pareado con SC (Wilcoxon exacto bilateral y HL).
+- **(13) StatusNLI solo con PNJ muertos y remuestreo por PNJ.**
+  - Contraste pareado solo con muertos, y sin los pares 11 y 13.
+  - Bootstrap por PNJ: la unidad es el PNJ no vivo con turnos elegibles (16 en MA). Diferencia MA − SC de la media de la fracción marcada por PNJ, para todos los estados y solo muertos, con y sin los pares 11 y 13. 2000 réplicas, semilla 20261124.
+- **(14) La misma métrica en dos tramos de texto.** distinct-2 y EAD, cada una en las primeras 100 palabras y en el turno completo, con la misma unidad (media por turno en la campaña). Se reporta qué combinaciones se pueden calcular y el contraste pareado de cada una.
+- **Artefactos sin análisis nuevo** (puntos 17 y 18):
+  - figura de longitud en vector con las etiquetas «SC (single call)» y «MA (multi-agent)»;
+  - columna `pnj_no_vivo_presente` por turno, para los pares con bitácora;
+  - lista de los turnos con contenido fuerte, por palabras clave fijadas en el script y sin borrar nada;
+  - «QuestMasters» se quita de la copia liberada.
+- **Juez Gemini (punto 16).**
+  - Continúa la corrida de D42 con su script, su prompt y sus parámetros, uno por oración y en la capa gratuita.
+  - Juntar unas 10 oraciones por llamada exigiría cambiar el prompt congelado de D35, así que no se hace.
+- **Aprobación:** B. Marin, 02/12/2026, al lanzar el prompt de cierre de la v31.
+
+
+- **Nota a D44 (02/12/2026, 15:33 Lima): script fijado antes de correr.** `experimento/scripts/reporte_v2/d44_cierre_v5a.py`, SHA-256 `ce50bed2fb33979f963174719634bc5b59b3be3f7f36b2e951289cb24241f1cc` (`datos/validacion_v2/d44_congelado.sha256`). Solo se comprobó que importa.
