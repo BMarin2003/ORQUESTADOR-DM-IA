@@ -1442,3 +1442,6 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
     - el estado del primer PNJ presente y la latencia de cada llamada.
   - **El estado del mundo por turno no se libera:** no hay copia de la base ni de `state_deltas`. Solo lo trae indirectamente el corpus de StatusNLI (`nli_v5/corpus`: la premisa de estado de cada oración elegible) y la nueva columna `d44_pnj_no_vivo_presente.csv`.
   - `datos_v2/campana/*.json` trae valores agregados por campaña de instrumentos previos, no turnos.
+
+
+- **Manifiesto rotado (02/12/2026):** el manifiesto vigente (SHA-256 `ebf6aa7f8416e218ebebcf2669c5269023e955d08bc840f7a46fb8e91a947d7a`) y su sello se archivan como `MANIFIESTO_v5_2026-12-02_1605.sha256` (+ `.ots`). Motivo: D44 a D46 y la corrida de Gemini del 02/12 (821 de 1 365, detenida por la cuota diaria del nivel gratuito). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
