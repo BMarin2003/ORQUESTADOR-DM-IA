@@ -1445,3 +1445,26 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (02/12/2026):** el manifiesto vigente (SHA-256 `ebf6aa7f8416e218ebebcf2669c5269023e955d08bc840f7a46fb8e91a947d7a`) y su sello se archivan como `MANIFIESTO_v5_2026-12-02_1605.sha256` (+ `.ots`). Motivo: D44 a D46 y la corrida de Gemini del 02/12 (821 de 1 365, detenida por la cuota diaria del nivel gratuito). Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D47 (02/12/2026, 16:09 Lima): exportación del estado del mundo para el depósito y salvedad del código de generación
+
+- **Motivo.** Para el depósito de la v31: que cualquiera pueda reconstruir el estado de cada PNJ en cada turno, y declarar con qué código se generó el corpus. Origen: revisión simulada. **Estatus:** descriptivo. No cambia el corpus, ningún resultado ni ninguna regla congelada.
+- **(1) Exportación** (`experimento/scripts/reporte_v2/d47_exportar_estado_v5a.py`, solo SELECT) en `datos/deposito/estado_por_turno/`:
+  - `cambios.csv`: los 17 455 cambios de las 54 campañas, con las altas `_created`, en orden exacto dentro del turno;
+  - `pnj.csv`: los 351 PNJ.
+  - Solo campos del juego. Quedan fuera `tenant_id`, `campaign_id`, `session_id`, `source`, `evidence`, `visibility` y `created_at`.
+- **Verificación sin la base.** Con el contenedor de la base detenido:
+  - `estado_por_turno.linea_de_tiempo_desde_csv` y `verificar_contra_bitacora.py` dan **58 390 de 58 390** coincidencias con la bitácora;
+  - el test `motor/orquestador/test_estado_desde_archivos.py` pasa los 3 casos.
+- **«QuestMasters»** se quitó del comentario de cabecera de `motor/migrations/001_schema.sql` (línea 2), que va al suplemento. No cambia el SQL.
+- **(2) README del depósito** (`datos/deposito/README.md`), con:
+  - la salvedad de `corpus-generacion`: `0dac2dc` es el primer commit posterior a la generación, que fue del 10 al 20/09, y no se pueden descartar cambios entre el 20/09 y el 12/10;
+  - las diferencias funcionales entre `ec4cbb6` y `0dac2dc`:
+    - output check;
+    - modelo del jugador por omisión;
+    - tiradas con la ficha de cada personaje y prompt del jugador con ataque e iniciativa;
+    - reloj del mundo determinista;
+    - sin escena ni PNJ por defecto;
+    - robustez ante salidas mal formadas;
+    - reintentos HTTP y de conexión.
