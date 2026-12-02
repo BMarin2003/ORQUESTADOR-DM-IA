@@ -1371,3 +1371,27 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
     - `fig_longitud_v5a.py`: `434de91c…c069c65`.
   - El manifiesto se rota cuando la corrida de Gemini del día se detenga.
 - **Estatus:** exploratorio o descriptivo. No cambia el primario, ninguna regla congelada ni el estatus de las hipótesis.
+
+
+## D45 (02/12/2026, 15:50 Lima): tests de entrega de contexto y corrección del motor (punto 15 del cierre de la v31)
+
+- **Motivo.** La revisión simulada pide declarar en §5 qué llega del estado a cada agente. D43 encontró que el estado registrado del PNJ no llegaba al prompt de ningún brazo y que la lista de presentes arrastraba PNJ no vivos. Origen: revisión simulada. **Estatus:** descriptivo.
+- **Alcance.** No cambia el corpus, ningún resultado ni ninguna regla congelada. El corpus se generó con la conducta anterior, que se conserva en el commit 34e5c90. La corrección sirve para el replay de la Fase 3, que todavía no se corre.
+- **Paso 1** (commit 34e5c90, sin cambio de conducta):
+  - el bloque idéntico de los dos brazos que decide quién está presente pasa a `motor/orquestador/escena.py` (`detectar_presentes`);
+  - se agregan los tests `motor/orquestador/test_entrega_contexto.py`;
+  - **con el código del corpus fallan los 8**, todos por aserción (`d45_tests_codigo_corpus.txt`).
+- **Tests:**
+  - (a) la lista anterior no arrastra un PNJ muerto, desaparecido o capturado;
+  - (b) el respaldo no elige un PNJ no vivo;
+  - (c) el router de MA no manda responder a un PNJ no vivo;
+  - (d) el contexto de escena de SC (`contexto_escena`), el contexto del narrador de MA (`contexto_escena_narrador`) y la ficha del actor de MA (`ficha_pnj_actor`) llevan el estado registrado. Se comprueba con un PNJ no vivo real de la base local, solo con SELECT.
+- **Paso 2** (corrección):
+  - `detectar_presentes` vuelve a filtrar por estado la lista anterior y el respaldo en cada turno;
+  - `contexto_escena` y `contexto_escena_narrador` agregan «estado registrado: …» por cada PNJ presente;
+  - `ficha_pnj_actor` agrega el estado.
+  - **Con la corrección pasan los 8** (`d45_tests_codigo_corregido.txt`).
+- **No cubierto:**
+  - el árbitro y el agente de mundo de MA no reciben el contexto de escena, solo la escena anterior, así que no hay estado que comprobar;
+  - el extractor recibe `entidades()`, que no lleva status por diseño;
+  - las instantáneas son el estado final de la base, no el estado en cada turno: la base guarda los `state_deltas`, pero no fotos por turno.

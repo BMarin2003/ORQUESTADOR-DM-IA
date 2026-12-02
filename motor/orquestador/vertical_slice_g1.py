@@ -354,7 +354,9 @@ def ficha_pnj_actor(persona):
     t = [f"TU FICHA — {n['name']} ({n.get('species') or 'sin especie declarada'}"
          f", {n.get('social_role') or 'sin rol social declarado'})",
          f"  ejes: warmth={n['warmth']} candor={n['candor']} "
-         f"principle={n['principle']} boldness={n['boldness']}"]
+         f"principle={n['principle']} boldness={n['boldness']}",
+         # D45: el actor conoce el estado registrado del PNJ por el que habla.
+         f"  estado registrado: {escena_mod.ESTADO_ES.get(n.get('status'), n.get('status'))}"]
     if n.get("traits"):
         t.append(f"  rasgos: {', '.join(n['traits'])}")
     if n.get("internal_contradiction"):

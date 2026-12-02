@@ -19,6 +19,8 @@ from pathlib import Path
 import psycopg
 from psycopg.rows import dict_row
 
+from escena import ESTADO_ES  # D45: etiqueta en español del status, compartida con la detección de presentes
+
 try:
     from dotenv import load_dotenv
     # Busca .env subiendo desde este archivo (motor/orquestador/db.py -> raíz del
@@ -158,13 +160,15 @@ class Campaña:
             if npcs_presentes:
                 for n in npcs_presentes:
                     pnj = c.execute("""
-                        SELECT n.id, n.name, i.bond_text, i.ideal_text, i.flaw_text
+                        SELECT n.id, n.name, n.status, i.bond_text, i.ideal_text, i.flaw_text
                           FROM npcs n LEFT JOIN npc_ibf i ON i.npc_id = n.id
                          WHERE n.campaign_id=%s AND n.name=%s""",
                                     (self.campaign_id, n)).fetchone()
                     if not pnj:
                         continue
-                    lin = [f"  {pnj['name']}"]
+                    lin = [f"  {pnj['name']}",
+                           # D45: el estado registrado llega al prompt (antes no figuraba en ningún brazo).
+                           f"    estado registrado: {ESTADO_ES.get(pnj['status'], pnj['status'])}"]
 
                     vin = c.execute("""
                         SELECT b.target_type, COALESCE(l.name, f.name, q.title, n2.name) AS nombre
@@ -248,13 +252,15 @@ class Campaña:
             if npcs_presentes:
                 for n in npcs_presentes:
                     pnj = c.execute("""
-                        SELECT n.id, n.name, i.bond_text, i.ideal_text, i.flaw_text
+                        SELECT n.id, n.name, n.status, i.bond_text, i.ideal_text, i.flaw_text
                           FROM npcs n LEFT JOIN npc_ibf i ON i.npc_id = n.id
                          WHERE n.campaign_id=%s AND n.name=%s""",
                                     (self.campaign_id, n)).fetchone()
                     if not pnj:
                         continue
-                    lin = [f"  {pnj['name']}"]
+                    lin = [f"  {pnj['name']}",
+                           # D45: el estado registrado llega al prompt (antes no figuraba en ningún brazo).
+                           f"    estado registrado: {ESTADO_ES.get(pnj['status'], pnj['status'])}"]
 
                     vin = c.execute("""
                         SELECT b.target_type, COALESCE(l.name, f.name, q.title, n2.name) AS nombre
