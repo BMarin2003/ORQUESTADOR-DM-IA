@@ -1,0 +1,23 @@
+The recorded status of the characters reached neither GM. This section describes that defect and its size, then what the contradiction measures can and cannot say, and then the lexical results.
+
+\paragraph{What reached the prompt.} A code audit shows that neither GM saw the recorded status: the scene context omits it, and NPCs recorded as not alive stayed in the list of present NPCs (first listed in 0.94 of G2's eligible turns). In G1 that list is carried over from the previous turn without filtering by status, so in every eligible turn of pairs 7--27 the router sent the NPC actor to speak for the non-alive NPC, and its line was quoted in 0.82 of the narrations, as G1's narrator prompt requires each actor line verbatim (Appendix~\ref{app:prompts}). In all, the actor was called for a non-alive NPC in at least 4\,290 of the 29\,400 G1 turns of pairs 7--27 (0.15), and G1's non-alive NPC is named in a median of 0.33 of the turns after its first non-alive record, against 0.03 in G2 (Appendix~\ref{app:masi4}); NPCs recorded as not alive are mentioned 6.6 times per 10\,000 words in G1 and 4.0 in G2. Figure~\ref{fig:flujo} shows where the status was lost. Pair 2 has no eligible turns in either arm. Because the extractor reads each GM's prose, the record is part of the system and not ground truth: a partly blind audit found it wrong for 4 of 16 audited NPCs in G1 and 3 of 16 in G2.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.82\linewidth]{fig_flujo.pdf}
+\caption{Where the recorded status was lost. Both arms store each NPC's status, but the scene-context builder passes personas and the list of present NPCs without it; in G1 the router carries the list over between turns without filtering it, so the NPC actor speaks for NPCs recorded as not alive and the narrator quotes the line. Both arms' narration then goes to the shared extractor, which updates the database.}\label{fig:flujo}
+\end{figure}
+
+\paragraph{What the contradiction measures can say.} Among eligible sentences whose source passage shows the recorded state, the authors' reference finds a real contradiction in 0.94 of flagged sentences and in 0.93 of unflagged ones (0.93 and 0.92 weighted by cell size; Appendix~\ref{app:validation}). The pre-specified contradiction flag is therefore uninformative on real narration: it captures an estimated 0.27 of the real contradictions in G1 and 0.23 in G2, against a recall of 0.93 on injected errors, and its count follows how often each design narrates an NPC recorded as not alive. Every contradiction contrast between arms, pre-specified or exploratory, and an exploratory LLM judge, which finds that most mentions of an NPC recorded as not alive contradict the record in both arms, measure the defect and the reference rather than the architecture. They are reported in Appendix~\ref{app:masi4}, labeled as affected by the defect, and the body uses them only to show how measurement choices move an estimate (Section~\ref{sec:rq4}).
+
+\begin{table}[t]\centering\small
+\caption{Paired G1$-$G2 lexical contrasts: median per arm (Med.) and Hodges--Lehmann (HL) estimate with exact 95\% CI; HL estimates the pseudomedian of the paired differences, not the difference of the medians. Instr.: instrument (I5: MTLD; I7: distinct-2). $p$ is two-sided and Holm-adjusted over the two instruments. ``Frozen'': pre-specified contrast; pooled length residuals: the plan's sensitivity analysis, which does not decide. Residual medians are omitted because they are centered by construction. $\uparrow$: higher is better.}\label{tab:main}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Instr. & Specification & Pairs & Med.\ G1 & Med.\ G2 & HL G1$-$G2 [95\% CI] & $p$ \\\midrule
+\multirow{2}{*}{I5 $\uparrow$} & Frozen & 27 & 108.84 & 108.87 & $+0.18$ [$-1.44$, $1.84$] & $0.88$\\
+ & Pooled length residuals & 27 & -- & -- & $-0.69$ [$-2.34$, $0.93$] & $0.75$\\\midrule
+\multirow{2}{*}{I7 $\uparrow$} & Frozen (first 100 words) & 27 & 0.9861 & 0.9846 & $+0.0014$ [$0.0010$, $0.0019$] & $<0.001$\\
+ & Pooled length residuals & 27 & -- & -- & $-0.0001$ [$-0.0005$, $0.0003$] & $0.75$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lexical diversity.} MTLD did not differ, and distinct-2 on the first 100 words was higher in G1 (Table~\ref{tab:main}). Expectation-adjusted distinct on full turns and MATTR favored G2 (Appendix~\ref{app:masi4}). These differences are small, within 1\% of G2's median, except expectation-adjusted distinct over whole campaigns, which favors G2 (Appendix~\ref{app:masi4}).
