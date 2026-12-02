@@ -40,6 +40,9 @@ def post(ruta, body, key):
             continue
         if r.status_code == 200:
             return r.json()
+        if r.status_code == 429 and "per day" in r.text:
+            # nivel gratuito: 500 peticiones por día; se reanuda al día siguiente (se reinicia ~03:00 Lima)
+            raise SystemExit("cuota diaria del nivel gratuito agotada: reanudar mañana")
         if r.status_code in (429, 500, 503):
             time.sleep(10 if r.status_code == 503 else 60)   # 503 intermitente: reintento corto
             continue
