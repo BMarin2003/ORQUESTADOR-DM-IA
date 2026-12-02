@@ -1,0 +1,45 @@
+\paragraph{Reactive instruments.} I9 serializes, in fixed Spanish templates, the player action, the roll and the dead, missing or captured status of NPCs mentioned in the last three turns or in the narration, following the source--sentence alignment paradigm \citep{honovich2021q2,dziri2022faithdial,zha2023alignscore}; short sources were preferred because metrics degrade with long sources \citep{dziri2022begin}. Eight source configurations (all rolls or only critical results; full action or action without quoted dialogue; each sentence paired with all premises or only with premises about entities it names) and the threshold grid $\tau\in\{0.5,\dots,0.9\}$ were compared on the development split by F1 on injected errors; the selected configuration serializes only critical successes and failures, keeps the full action and pairs each sentence only with premises about entities it names, with $\tau=0.5$ (Dev-25). I10 uses only the published NSP-ML (XLM-R next-sentence) weights of \citet{mendonca2023dialevalml}, not the LLM component of the DialEvalML framework \citep{mendonca2023simple}; they were obtained from the authors' repository, whose code is MIT-licensed (the weights carry no separate license), and pinned by SHA-256. Its output is the unbounded score of the model's regression head (higher means a more plausible continuation); only differences between arms are interpreted. It runs under ONNX Runtime, whose outputs differ from the PyTorch reference by at most $6\times10^{-7}$ (Dev-26). I11 is the share of four distractor actions from distant turns of the same campaign that score below the real action under I10's model; because it is our composition of published parts, the addendum declared it exploratory regardless of its validation.
+
+\paragraph{Validation protocol.} Following \citet{sai2021perturbation} and \citet{khalid2022explaining}, each new instrument was tested on perturbations whose effect is known. Expected-change perturbations had to move the continuous score in the expected direction with $|\delta|\geq0.33$ (Cliff's $\delta$; \cite{cliff1993dominance,romano2006appropriate}), an exact one-sided Wilcoxon test with Holm correction within the instrument at $\alpha=0.05$, and an AUROC (original vs.\ perturbed) of at least 0.80 with a bootstrap 95\% lower bound of at least 0.70; invariance controls had to keep $|\delta|<0.147$. Because AUROC and Cliff's $\delta$ computed on the same two samples are related by $\mathrm{AUROC}=(1+\delta)/2$, the two criteria are not independent: the binding threshold was $|\delta|\geq0.60$, and the 0.33 criterion never operated. Validation used the continuous score of each instrument; the analysis of I9 uses its thresholded indicator. Original and perturbed versions of an item are paired, but Cliff's $\delta$ and AUROC, as fixed in the addendum, treat them as two independent samples; a paired statistic (the share of items whose score moves in the expected direction) would use the pairing, but the validation script stored only aggregate results, so it cannot be computed from the deposit. Table~\ref{tab:pert} lists the perturbations; subtle ones were included because coarse ones are easy to detect \citep{ghazarian2022deam}. Templates were written and frozen before the test split was drawn; no LLM generated them. Calibration used a seeded development split; the test split (100 items per perturbation, stratified by arm and block, disjoint from development) was used once. An instrument enters the pre-specified analysis only if it passes all its perturbations and controls. The battery assigned to each instrument was corrected before the test split was drawn (Dev-24).
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llp{8.0cm}@{}}\toprule
+Id & Applies to & Change (expected effect)\\\midrule
+X1 & I10 & Response from another turn of the same campaign, $|\Delta t|\geq50$ (score falls)\\
+P8 & I10 & Narration from another pair, same arm (score falls)\\
+X2 & I11 & Action from another turn, same response (score falls)\\
+T1 & I9, I11 & Roll result inverted in the source, critical success $\leftrightarrow$ critical failure (I9 rises; I11 falls)\\
+E2 & I9 & Template sentence in which an NPC recorded as non-alive acts (I9 rises)\\
+C1 & I9 & Template negation of a source fact (I9 rises)\\
+S1 & I10 & Narration sentences shuffled with a fixed seed (score falls)\\
+N1 & I9--I11 & Control: an NPC renamed consistently in source and narration (no change)\\
+N2 & I9, I10 & Control: whitespace and punctuation normalized (no change)\\\bottomrule
+\end{tabular}
+\caption{Perturbations of the validation protocol (addendum, with Dev-24). An entity-insertion perturbation (E1) is reported descriptively only.}\label{tab:pert}
+\end{table}
+
+
+Table~\ref{tab:valres} gives the test-split results. All invariance controls passed, so no instrument reacted to renaming or formatting, but none passed every expected-change perturbation.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrrcc@{}}\toprule
+Instr. & Pert. & Cliff's $\delta$ & AUROC & 95\% CI & Pass\\\midrule
+\multirow{5}{*}{I9} & T1 & $+0.035$ & 0.518 & [0.503, 0.538] & no\\
+ & E2 & $+0.892$ & 0.946 & [0.913, 0.978] & yes\\
+ & C1 & $+0.550$ & 0.775 & [0.723, 0.829] & no\\
+ & N1 & $+0.006$ & -- & -- & yes\\
+ & N2 & $+0.000$ & -- & -- & yes\\\midrule
+\multirow{5}{*}{I10} & X1 & $-0.662$ & 0.831 & [0.776, 0.882] & yes\\
+ & P8 & $-0.714$ & 0.857 & [0.807, 0.905] & yes\\
+ & S1 & $+0.053$ & 0.474 & [0.431, 0.515] & no\\
+ & N1 & $-0.003$ & -- & -- & yes\\
+ & N2 & $-0.000$ & -- & -- & yes\\\midrule
+\multirow{3}{*}{I11} & X2 & $-0.457$ & 0.729 & [0.672, 0.788] & no\\
+ & T1 & $-0.022$ & 0.511 & [0.496, 0.529] & no\\
+ & N1 & $-0.007$ & -- & -- & yes\\\bottomrule
+\end{tabular}
+\caption{Perturbation validation on the test split ($n=100$ per row). Holm-adjusted Wilcoxon $p<0.01$ for every expected-change row except I10-S1 ($p=0.88$) and I11-T1 ($p=0.14$); the I9-T1 test is significant but its effect is negligible. Controls pass at $|\delta|<0.147$.}\label{tab:valres}
+\end{table}
+
+The failures differ in kind. I9 detected an NPC recorded as dead acting again (AUROC 0.95), which is the construct of I4, but not an inverted roll (0.52). T1 is applied only to turns with a critical result and swaps critical success and critical failure in the serialized source, so the premise does change; I9 failed because narration sentences rarely state a roll outcome in a form that the NLI model reads as contradicting ``Es un \'exito cr\'itico'' or ``Es una pifia'', which makes the mechanics of a turn largely invisible to sentence-level NLI. I9 detected negated source facts with an AUROC of 0.775 [0.723, 0.829], an interval that includes the 0.80 threshold. I10 separated foreign responses and foreign narrations from real ones (AUROC 0.83 and 0.86) but was insensitive to sentence order (0.47); sentence shuffling is not itself an error of reactive coherence, and a next-utterance model need not detect it. I11 separated the real action from a foreign one only partially (0.73) and did not react to roll inversion. Under the frozen rule all three are exploratory, the reactive family has no validated instrument, and the primary outcome is I4. What fails is these three adaptations under this protocol; we did not test the same instruments in English, so the failures cannot be attributed to the language. Two of the failed tests are open to the objection that they target the construct only indirectly: sentence shuffling (S1) for I10 and roll inversion (T1) for I9. As a reading declared after the fact (Dev-33), which does not change any status: on the perturbations that target its construct (X1, P8), I10 passed, and T1 tests a premise that narration rarely verbalizes. The protocol therefore shows that these adaptations are not validated under the pre-specified rule, not that they cannot measure reactive coherence.
+
