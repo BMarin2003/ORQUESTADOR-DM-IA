@@ -1,0 +1,109 @@
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\input{math_commands.tex}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{enumitem}
+\newcommand{\rqbox}[4]{\par\smallskip\noindent{\small\begin{tabular}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{0.80\linewidth}@{}}\toprule Question & #1\\ Indicator & #2\\ Instrument & #3\\ Result & #4\\\bottomrule\end{tabular}}\par\smallskip}
+
+\title{What Reaches the Prompt: Measurement Pitfalls in a Matched Comparison of LLM Game-Master Architectures in Spanish \textit{Dungeons \& Dragons}}
+
+\author{\name Anonymous authors \\ \addr Paper under double-blind review}
+
+\def\month{MM}
+\def\year{YYYY}
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-agent game masters for role-playing run by large language models (LLMs) assume that narrower roles keep the story world coherent, but this is rarely tested with memory held constant. We compare a multi-agent game master (G1) with a single-call one (G2) that share the model, a world-state database, a state extractor, the dice and the scenario, over 27 matched pairs of 1\,400-turn Spanish \textit{Dungeons \& Dragons} campaigns. A code audit found that the recorded status of the characters reached neither game master's prompt and that G1 had its character actor speak for characters recorded as dead or captured, so the comparison cannot say which design is more consistent with the world state. What it does show is how known measurement problems change such a comparison: a contradiction detector with a recall of 0.93 on injected errors captured about a quarter of the real contradictions and did not discriminate on real narration; eligibility that depends on the treatment left 10 comparable pairs; length adjustments extrapolated beyond the observed lengths; and length-sensitive lexical metrics changed which design looked more diverse, while length-robust ones found differences near zero. As built, defect included, G1 made 2.86 times as many game-master model calls (1.62 times for the whole system). We release the corpus with per-turn world state, the prompts and the deviations log.\footnote{The authors used an AI assistant (Claude) for code, analysis scripts, editing and simulated pre-submission reviews, which were run by LLM agents, not by people; the deviations they prompted are marked ``Sim.\ review'' in Table~\ref{tab:dev} and treated as exploratory. All analytic decisions and claims are the authors' own. The same assistant is one of the LLM judges of Section~\ref{sec:resI4}.}
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+A large language model (LLM) acting as the game master (GM) of a tabletop role-playing game must answer each player action, keep track of which characters are alive and where they are over hundreds of turns, and keep the prose varied. \textit{Dungeons \& Dragons} (D\&D) has become a reference domain for these problems \citep{callisonburch2022dnd,zhu2023fireball,zhu2023calypso}. A frequent design splits the GM into specialized agents, on the premise that narrower roles make fewer errors \citep{park2023generative,wang2024storyverse,xia2025storywriter,jorgensen2025static,ho2026magnet}. Five gaps limit what the evidence for that premise shows:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Memory is not held constant.} In the closest comparisons of GM and story architectures, only the multi-agent system has a structured memory of the world \citep{jorgensen2025static,ho2026magnet}, so architecture and memory change together.
+\item \textbf{Long horizons with a persistent state are untested.} Loss of coherence has been measured over tens of turns \citep{ma2026ncpbench} and in long contexts \citep{liu2024lost,gallotta2024llms}, not over campaigns of more than a thousand turns in which the GM reads a stored world state.
+\item \textbf{Computation is not counted.} Single-agent systems match or exceed multi-agent ones when computation is matched \citep{tran2026single}, automatically generated multi-agent systems underperform cheaper baselines \citep{jwalapuram2026illusion}, and evaluations that ignore cost misattribute gains \citep{kapoor2025agents}.
+\item \textbf{Metrics are not validated for this text.} Coherence and consistency metrics were built for expository English text such as books, news and summaries \citep{barzilay2008modeling,laban2022summac,li2026constory}, not for second-person interactive narration in Spanish, and are seldom tested against the errors they target before ranking systems \citep{sai2021perturbation,gehrmann2023repairing}.
+\item \textbf{Length is not controlled.} When the compared systems write texts of different length, length biases lexical metrics and LLM judges \citep{liu2022rethinking,dubois2024length}.
+\end{enumerate}
+We compare one multi-agent GM (G1) with one single-call GM (G2) that share the model, the world-state database, the state extractor, the dice and the scenario, over 27 matched pairs of 1\,400-turn Spanish campaigns. The GMs differ in more than the number of agents (Section~\ref{sec:design}), so the treatment is the design as a whole. Each research question answers one or more of the gaps:
+\begin{itemize}
+\item \textbf{RQ1} (gap a). With the model and the memory mechanism held constant, does the multi-agent GM produce fewer contradictions of the recorded world state and more varied prose than the single-call GM?
+\item \textbf{RQ2} (gap b). Does the narration of either design degrade over a 1\,400-turn campaign, in contradictions or in lexical diversity?
+\item \textbf{RQ3} (gap c). How many more model calls and how much more time does the multi-agent GM use?
+\item \textbf{RQ4} (gaps d, e). How much do the answers to RQ1 depend on known measurement problems?
+\end{itemize}
+A code audit (Section~\ref{sec:resI4}) shows that this corpus cannot answer the consistency part of RQ1; how it fails is part of RQ4. The contributions follow the same order:
+\begin{enumerate}
+\item \textbf{A comparison with the memory mechanism held constant, and an audit of what reached each model} (gaps a, b): both GMs read and write the same world-state database through the same extractor over 1\,400 turns, but the recorded status of the characters reached neither prompt and G1 voiced non-alive characters (Sections~\ref{sec:design} and~\ref{sec:resI4}); the cost and lexical results describe the systems as built, defect included, and the comparison says nothing about consistency.
+\item \textbf{A cost account} of the same comparison, in calls and time per turn (gap c; Section~\ref{sec:cost}).
+\item \textbf{An empirical demonstration, on one controlled case, of how five known measurement problems affect the comparison} (gaps d, e; Section~\ref{sec:rq4}): (i) post-treatment eligibility \citep{montgomery2018conditioning}, (ii) adjustment for a mediator \citep{rosenbaum1984consequences}, (iii) length-sensitive metrics \citep{liu2022rethinking,dubois2024length}, (iv) the coverage of sentence-level natural language inference (NLI) \citep{laban2022summac} and (v) synthetic validation that does not transfer to real text \citep{sai2021perturbation,ghazarian2022deam}. Each changed the significance or the size of an estimate; the sign change under length adjustment is between two intervals that include zero.
+\item \textbf{A measurement protocol for Spanish interactive narration whose primary instrument failed on real narration}, with the lessons it gives and an anonymized corpus of 54 campaigns (75\,600 turns) with per-turn world state (gap d).
+\end{enumerate}
+
+% ===========================================================================
+\section{Related Work}\label{sec:related}
+\input{partes/related.tex}
+
+% ===========================================================================
+\section{Study Design}\label{sec:design}
+\input{partes/arch.tex}
+\input{partes/corpus.tex}
+
+% ===========================================================================
+\section{Measurement}\label{sec:measurement}
+\input{partes/measurement.tex}
+
+% ===========================================================================
+\section{Analysis}\label{sec:analysis}
+\input{partes/analysis.tex}
+
+% ===========================================================================
+\section{Results}\label{sec:results}
+\subsection{World-state contradictions and lexical diversity (RQ1)}\label{sec:resI4}
+\input{partes/res_i4.tex}
+
+\subsection{Change over the campaign (RQ2)}\label{sec:rq2}
+\rqbox{Does each design degrade over 1\,400 turns?}{Monotone trend over seven 200-turn blocks}{Page test on I5 and I7; I4 per block}{Lexical diversity: no degradation in G2, a small decline of MTLD in G1. Contradictions: cannot be tested}
+Neither lexical measure degraded in G2 (Page test, \citealp{page1963ordered}; MTLD $p=0.47$, distinct-2 $p=0.22$); in G1 MTLD fell by about 1\% (block medians 109.7 to 108.5; $p=0.017$, exploratory), a negligible change, and per-pair MTLD slopes were positive in 14 pairs and negative in 13. Contradictions could not be tested, because no G1 campaign has eligible turns in all seven blocks, and the GM's context does not grow with the campaign; only the database does.
+
+\subsection{Cost (RQ3)}\label{sec:cost}
+\input{partes/res_cost.tex}
+
+\subsection{How measurement choices change the comparison (RQ4)}\label{sec:rq4}
+\input{partes/res_rq4.tex}
+
+% ===========================================================================
+\section{Discussion}\label{sec:discussion}
+\input{partes/discussion.tex}
+
+\section{Threats to Validity}\label{sec:limitations}
+\input{partes/limitations.tex}
+
+\section{Conclusions}\label{sec:conclusions}
+\input{partes/conclusions.tex}
+
+% ===========================================================================
+\section*{Broader Impact Statement}
+\input{partes/impact.tex}
+
+\bibliography{refs}
+\bibliographystyle{tmlr}
+
+\appendix
+\input{partes/apendices.tex}
+
+\end{document}
