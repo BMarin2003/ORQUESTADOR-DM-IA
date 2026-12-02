@@ -1223,3 +1223,47 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
 
 - **Manifiesto rotado (01/12/2026):** el manifiesto vigente (SHA-256 `22ff1e4ccb314377815b136ff2fc53f73bbfffe0ca46bae77835d8c1e0b08ec7`) y su sello se archivan como `MANIFIESTO_v5_2026-12-01_1114.sha256` (+ `.ots`). Motivo: resultados de D42 y v16. Se generó un manifiesto nuevo y se selló en 4 calendarios. Los dos sellos se anclan en Bitcoin con `actualizar_ots.py`.
+
+
+## D43 (02/12/2026, 11:20 Lima): cuatro diagnósticos exploratorios por preguntas directas de la revisión simulada de la v18
+
+- **Motivo.** Preguntas directas de la revisión simulada de la v18 (TMLR, *Leaning Reject*; C5.1, C3, C4, C1 y F4). Los autores deciden responderla sobre todo reduciendo afirmaciones; solo entran estos cuatro diagnósticos.
+- **Momento.** Se definen después de ver los resultados principales. Son exploratorios. No cambian el primario, ninguna regla congelada ni el estatus de las hipótesis.
+- **Fijado antes de correr.** El script `experimento/scripts/reporte_v2/d43_diagnosticos_v5a.py` escribe `datos/datos_v2/articulo_v5a/d43_diagnosticos.json`. Solo lee datos ya guardados: los valores de v5, el corpus de I4, el lote D y las bitácoras completas de los pares 07–27. No llama a ninguna API. Su SHA-256 se anota en una nota a esta entrada antes de correrlo.
+- **(1) C5.1. Agregación de I4 por campaña.**
+  - Se lee en el código congelado cómo se calcula el valor por campaña de I4.
+  - Para los 10 pares completos se calculan dos versiones: el cociente agregado (turnos elegibles marcados / turnos elegibles de la campaña) y la media de los cocientes por bloque de 200 turnos, con los bloques que tienen turnos elegibles.
+  - De cada versión se reportan medianas por brazo, HL [IC 95 %] y p bilateral (Wilcoxon exacto, como el primario).
+  - El resultado congelado no cambia.
+- **(2) C3. ¿El actor de G1 habla por PNJ no vivos?**
+  - Lectura de código: si la escena o el router filtran por estado, y cómo se decide quién está presente y quién responde.
+  - En los turnos elegibles de G1 de los pares 07–27, y aparte en los marcados por I4, la proporción en que el PNJ no vivo:
+    - (a) está entre los que el router manda a responder (hubo llamada del actor para él);
+    - (b) tiene una línea del actor que aparece citada en la narración final.
+  - En G2, la proporción de turnos elegibles en que el PNJ no vivo figura como primer PNJ presente de la escena. Es lo único que la bitácora registra de la lista de presentes.
+  - Funcionamiento de G1 por campaña, con media y mediana entre campañas:
+    - turnos en modo degradado («faltantes»);
+    - fallos de salida por agente;
+    - proporción de turnos con llamada al modelo del árbitro;
+    - propuestas del agente de mundo aceptadas y rechazadas, por tipo.
+- **(3) C4. Regeneraciones del output check** en los pares 18–27, por brazo:
+  - número de regeneraciones y turnos con regeneración;
+  - turnos que usaron los dos intentos;
+  - motivo, según lo que el código detecta;
+  - si las regeneraciones entran en las llamadas por turno de la Sección 6.3.
+- **(4) C1 y F4. Validez de I4 por estado.**
+  - Lote D, referencia original adjudicada. Precisión y falsa omisión de I4 entre los ítems con estado correcto (q1 = Sí; q2 = «No se puede saber» excluido, como en el artículo).
+  - Se reportan sin ponderar y ponderadas por el tamaño de cada celda brazo × estado × marca en la partición de prueba del corpus, como en D37 y D42 (5).
+  - IC por bootstrap estratificado por celda (2000 réplicas, semilla 20261124).
+  - Además, por estado: muerto frente a desaparecido o capturado.
+  - Composición de los turnos elegibles por estado y brazo.
+  - I4 solo con PNJ muertos (HL [IC 95 %], p bilateral, número de pares) y su comparación con la fila «Dead NPCs only (6 pairs)» de la Figura 2.
+- **(5) Sin análisis nuevo.**
+  - Descripción del criterio de mención de I4, con archivo y línea.
+  - Verificación de diez referencias nuevas (DOI en Crossref; arXiv para Zheng et al.).
+- **Entrega.** `validacion_v2/_trabajo/dev43/` (resultados en Markdown y JSON).
+- **Estatus:** exploratorio. Después de ver los resultados principales.
+- **Aprobación:** B. Marin, 02/12/2026, al lanzar el prompt de Dev-43.
+
+
+- **Nota a D43 (02/12/2026, 11:22 Lima): script fijado antes de correr.** `experimento/scripts/reporte_v2/d43_diagnosticos_v5a.py`, SHA-256 `bab73f8288ae86c74d648024ce3f2c2053a4634673cf6ca4a957d70b8b84f206` (`datos/validacion_v2/d43_congelado.sha256`). Solo se comprobó que importa; no se corrió ningún análisis.
