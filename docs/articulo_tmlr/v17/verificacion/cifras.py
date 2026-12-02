@@ -1,6 +1,6 @@
 """Preflight v17: cada cifra del cuerpo del artículo contra su fuente congelada y contra la tesis.
 Uso (desde la raíz del repo; necesita python-docx):
-  uv run --no-project --with python-docx python docs/articulo_tmlr/v17/verificacion/cifras.py <tesis.docx> [salida.md]
+  uv run --no-project --with python-docx python docs/articulo_tmlr/v17/verificacion/cifras.py <tesis.docx> [salida.md] [carpeta del artículo, por omisión v17]
 Fuente de verdad: JSON de resultados de v5 (datos/datos_v2/v5_resultados, articulo_v5a, nli_v5) y el registro.
 Estado: OK si la fuente redondeada al número de decimales del artículo da la cifra del artículo y la cifra aparece en
 la tesis; «discrepa» si la fuente no da la cifra; «falta en tesis» si la tesis no la contiene (búsqueda textual).
@@ -12,6 +12,7 @@ from docx.oxml.ns import qn
 
 R = Path(".")
 D2 = R / "datos/datos_v2"
+ART = Path(sys.argv[3]) if len(sys.argv) > 3 else R / "docs/articulo_tmlr/v17"
 _cache = {}
 
 
@@ -65,7 +66,7 @@ def costo():
 
 
 def forest():
-    filas = [re.findall(r"([+-]\d\.\d+)", l) for l in (R / "docs/articulo_tmlr/v17/forest_valores.txt").read_text().splitlines()]
+    filas = [re.findall(r"([+-]\d\.\d+)", l) for l in (ART / "forest_valores.txt").read_text(encoding="utf-8").splitlines()]
     filas = [list(map(float, f)) for f in filas if len(f) == 3]
     return len(filas), sum(f[0] > 0 for f in filas), sum(f[1] > 0 or f[2] < 0 for f in filas)
 
@@ -185,8 +186,8 @@ CLAIMS = [
     ("Q4.n12", "RQ4: apuntan a más en G1", "12", FO[1], "idem", None),
     ("Q4.n5", "RQ4: excluyen cero", "5", FO[2], "idem", None),
     ("Q4.ead", "Tabla pitfalls (c): EAD por campaña HL", "-0.050", J("articulo_v5a/d36_ead.json", "original/EAD2_por_campana/HL_G1_menos_G2"), "d36_ead", "0.050|0.05\\b"),
-    ("Q4.eadlo", "Tabla pitfalls (c): EAD IC 95%", "-0.056", J("articulo_v5a/d36_ead.json", "original/EAD2_por_campana/HL_ic95/0"), "d36_ead HL_ic95", "0.056|0.057"),
-    ("Q4.eadhi", "Tabla pitfalls (c): EAD IC 95%", "-0.045", J("articulo_v5a/d36_ead.json", "original/EAD2_por_campana/HL_ic95/1"), "d36_ead HL_ic95", "0.045|0.044"),
+    ("Q4.eadlo", "Tabla pitfalls (c): EAD IC 95%", "-0.057", J("articulo_v5a/d36_ead.json", "original/EAD2_por_campana/HL_ic95/0"), "d36_ead HL_ic95", "0.056|0.057"),
+    ("Q4.eadhi", "Tabla pitfalls (c): EAD IC 95%", "-0.044", J("articulo_v5a/d36_ead.json", "original/EAD2_por_campana/HL_ic95/1"), "d36_ead HL_ic95", "0.045|0.044"),
     ("Q4.g1", "Tabla pitfalls (d): marcadas dado par G1", "0.30", 409 / 1377, "registro D?: 409/1377 (i9_por_tipo)", "0.30|0.3\\b"),
     ("Q4.g2", "Tabla pitfalls (d): marcadas dado par G2", "0.27", 858 / 3208, "registro: 858/3208", "0.27"),
     ("Q4.i9", "Tabla pitfalls (d): I9 HL", "-0.096", J(RA, "exploratorio/I9/HL_G1_menos_G2"), "resultados_articulo I9", "0.096"),
@@ -209,7 +210,7 @@ def tesis_texto(p):
 
 
 def main():
-    tex = "\n".join(f.read_text(encoding="utf-8") for f in [R / "docs/articulo_tmlr/v17/main_v17.tex"] + sorted((R / "docs/articulo_tmlr/v17/partes").glob("*.tex")))
+    tex = "\n".join(f.read_text(encoding="utf-8") for f in sorted(ART.glob("main_v*.tex")) + sorted((ART / "partes").glob("*.tex")))
     tesis = tesis_texto(sys.argv[1])
     filas = []
     for cid, sec, art, fuente, cual, pat in CLAIMS:
