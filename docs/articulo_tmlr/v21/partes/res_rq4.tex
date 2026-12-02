@@ -1,0 +1,19 @@
+\rqbox{How much do the answers to RQ1 depend on known measurement problems?}{Sign, size and interval of the G1$-$G2 difference under each specification}{The specifications of Table~\ref{tab:pitfalls} and Figure~\ref{fig:forest}}{Significance and size change; the direction of the contradiction contrast reverses only under length adjustment; which design looks more lexically diverse depends on the metric}
+Figure~\ref{fig:forest} shows the contradiction contrast under every specification, in absolute units. The specifications are correlated and differ in base rate and in the number of pairs, so the figure is descriptive and is not read as a count of votes; only the length-residual adjustment, which extrapolates beyond the observed lengths, points to fewer contradictions in G1. Table~\ref{tab:pitfalls} isolates the effect of each of the five measurement problems against a reference specification.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_forest.pdf}
+\caption{Contradiction contrast under each specification: paired Hodges--Lehmann estimate of the difference in flagged proportion, G1$-$G2, with its 95\% interval (right of zero: more contradictions in G1). Filled markers: frozen plan (the pre-specified contrast and its sensitivity analyses); hollow: exploratory. The length-residual row is shown apart, in gray, because it is a non-identified adjustment that extrapolates beyond the observed lengths.}\label{fig:forest}
+\end{figure}
+
+\begin{table}[!b]\centering\scriptsize
+\caption{Effect of five known measurement problems on the comparison. Each row contrasts a reference specification with the alternative that the problem produces; values are paired HL estimates G1$-$G2 with 95\% intervals unless stated. Row (d) is illustrated with an exploratory instrument.}\label{tab:pitfalls}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}\toprule
+Problem (source) & Reference & Alternative & Effect\\\midrule
+(a) Post-treatment eligibility \citep{montgomery2018conditioning} & All valid turns, 27 pairs: $+0.026$ [$0.003$, $0.054$] & Eligible turns only, 10 pairs: $+0.067$ [$-0.043$, $0.177$] & larger estimate, interval includes 0\\
+(b) Adjusting for a mediator \citep{rosenbaum1984consequences} & Eligible turns, 10 pairs: $+0.067$ [$-0.043$, $0.177$] & Length residuals: $-0.057$ [$-0.177$, $0.058$] & sign reverses (extrapolation)\\
+(c) Length-sensitive metrics \citep{liu2022rethinking,dubois2024length} & Distinct-2, first 100 words: $+0.0014$ [$0.0010$, $0.0019$] & Expectation-adjusted distinct per campaign: $-0.050$ [$-0.057$, $-0.044$] & the favored design changes\\
+(d) Coverage of sentence-level NLI \citep{laban2022summac} & Grounding instrument (I9), given a pairing: 0.30 (G1) vs.\ 0.27 (G2) flagged & Over all sampled turns: $-0.096$ [$-0.129$, $-0.064$] & a difference produced by which sentences can be paired\\
+(e) Synthetic validation \citep{sai2021perturbation} & Injected errors: recall 0.93 & Real sentences: share of real contradictions flagged 0.27 (G1), 0.23 (G2) & recall falls to about a quarter\\\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,30 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=13, nodesep=0.3, ranksep=0.28, newrank=true, pad=0.1];
+  node  [shape=box, style="rounded,filled", fillcolor=white, fontname="Helvetica", fontsize=11, margin="0.12,0.05"];
+  edge  [arrowsize=0.7, color="#333333", fontname="Helvetica", fontsize=10];
+  db   [shape=cylinder, style=filled, fillcolor=white, label="World-state database (PostgreSQL)\nNPC status, affinity, knowledge and secrets;\nplaces, faction clocks, quests, change history"];
+  ctx  [label="Scene context (code)\nNPC personas, no status + previous narration"];
+  pl   [fillcolor="#cccccc", label="Player agent\ngemma-4-31B-it, T = 0.8*\ndeclares the player character's action"];
+  dice [label="Dice (code)\nd20 + sheet modifier"];
+  subgraph cluster_g1 {
+    label="Multi-agent GM (G1)"; labeljust=l; style="rounded"; penwidth=1.5; fontsize=13;
+    r   [label="Router (code)\nclassifies the turn"];
+    arb [label="Rules arbiter (code;\ngemma-4-31B-it, T = 0.3,\nonly in edge cases)"];
+    act [fillcolor="#cccccc", label="NPC actor\ngemma-4-31B-it, T = 0.85\none call per NPC,\nwith its persona and secrets"];
+    wld [fillcolor="#cccccc", label="World agent\ncode + gemma-4-31B-it, T = 0.7\nenvironment changes"];
+    nar [fillcolor="#cccccc", label="Narrator\ngemma-4-31B-it, T = 0.8\nno access to secrets;\nwrites the only prose"];
+  }
+  subgraph cluster_g2 {
+    label="Single-call GM (G2)"; labeljust=l; style="rounded"; penwidth=1.5; fontsize=13;
+    gm [fillcolor="#cccccc", label="Single-call GM\ngemma-4-31B-it, T = 0.8\none call with the full context,\nsecrets included: rules, NPCs,\nworld and prose"];
+  }
+  chk [label="Output check (code, from pair 18)\nregenerates bracketed comments"];
+  ext [fillcolor="#cccccc", label="Extractor\ngemma-4-31B-it, T = 0\nclosed list of state changes,\neach with a literal quote"];
+  db -> ctx -> pl -> dice;
+  dice -> r; dice -> gm;
+  r -> arb; r -> act; act -> wld; arb -> nar; wld -> nar;
+  nar -> chk; gm -> chk; chk -> ext;
+  ext -> db [style=dashed, constraint=false, label="  writes"];
+  {rank=same; r; gm}
+  {rank=same; arb; act}
+}
