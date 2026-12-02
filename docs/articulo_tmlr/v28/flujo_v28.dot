@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR; nodesep=0.2; ranksep=0.3;
+  node [shape=box, style="rounded", fontname="Helvetica", fontsize=10, margin="0.06,0.03"];
+  edge [fontname="Helvetica", fontsize=9];
+  db  [label="World-state database\n(NPC status: alive, dead,\nmissing, captured)"];
+  ctx [label="Scene-context\nbuilder"];
+  g2  [label="SC (single call)"];
+  rt  [label="MA router\n(presence list carried\nover, not filtered)"];
+  nar [label="MA actor speaks for\nthe non-alive NPC;\nnarrator quotes it"];
+  ext [label="Shared extractor"];
+  db -> ctx [label="personas,\npresence"];
+  ctx -> g2 [label="STATUS\nDROPPED", style=dashed, penwidth=1.6, color="firebrick", fontcolor="firebrick"];
+  ctx -> rt [label="STATUS\nDROPPED", style=dashed, penwidth=1.6, color="firebrick", fontcolor="firebrick"];
+  rt -> nar;
+  g2 -> ext [label="narration"];
+  nar -> ext [label="narration"];
+  ext -> db [label="status updates", style=dotted, constraint=false];
+}
