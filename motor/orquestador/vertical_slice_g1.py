@@ -75,6 +75,7 @@ import db as bd        # noqa: E402
 import router as rtr    # noqa: E402
 import arbitro as arb   # noqa: E402
 import mundo as mun     # noqa: E402
+import escena as escena_mod  # noqa: E402
 
 BASE = "https://api.deepinfra.com/v1/openai"
 MODELO_DM = os.environ.get("DMIA_MODELO", "google/gemma-4-31B-it")
@@ -559,24 +560,8 @@ def _cuerpo_principal(args, camp, cab, pj, nombres_pj_conocidos,
         escena = ultimo["dm_output"]
         location_id_actual = ultimo["location_id"]
 
-        detectados = []
-        for e in ents:
-            if e["tipo"] != "npc" or e["nombre"] in nombres_pj_conocidos:
-                continue
-            tokens = [e["nombre"]] + [p for p in e["nombre"].split() if len(p) >= 3]
-            if any(t in escena for t in tokens):
-                estado = camp.estado_pnj(e["nombre"])
-                if estado and estado["status"] == "alive":
-                    detectados.append(e["nombre"])
-        if detectados:
-            presentes = detectados
-        elif not presentes:
-            # Fallback campaña-agnóstico: cualquier PNJ vivo ya sembrado
-            # en ESTA campaña, en vez de un nombre hardcodeado de otro
-            # escenario. Puede seguir vacío (campaña sin PNJ vivo
-            # detectable todavía) -- se maneja abajo sin reventar.
-            npcs_conocidos = [e["nombre"] for e in ents if e["tipo"] == "npc"]
-            presentes = npcs_conocidos[:1]
+        # Quién está presente: ver motor/orquestador/escena.py (mismo bloque que G2).
+        presentes = escena_mod.detectar_presentes(ents, escena, camp.estado_pnj, presentes, nombres_pj_conocidos)
 
         antes = camp.estado_pnj(presentes[0]) if presentes else None
         if antes:
