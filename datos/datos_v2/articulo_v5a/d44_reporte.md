@@ -25,7 +25,7 @@ En el artículo, MA es G1 y SC es G2 del código. StatusNLI es I4, MTLD es I5 y 
 | 12 | **MA sin la sección de presión.** Las longitudes pasan a solaparse: 126 frente a 117 palabras por turno, y **las 27 campañas de MA caen dentro del rango de SC**. Con presión solo caían 2. Ver la tabla de abajo. | `d44_cierre.json` → `12_MA_sin_presion` | Sí: fila (ii) de la Tabla 6 y Amenazas |
 | 13 | **StatusNLI solo con PNJ muertos:** 6 pares, HL +0.109 [−0.080, 0.328], p = 0.31. Sin los pares 11 y 13: 5 pares, +0.167 [−0.023, 0.356], p = 0.13. **Bootstrap por PNJ** (PNJ × estado), diferencia MA − SC en la media de la fracción marcada:<br>• todos: 21 frente a 64, **+0.136 [0.048, 0.216]**<br>• solo muertos: 9 frente a 33, +0.160 [0.037, 0.271]<br>• todos sin 11 y 13: +0.154 [0.061, 0.237]<br>• muertos sin 11 y 13: +0.188 [0.063, 0.306]<br>Los PNJ de una misma campaña no son independientes. | `d44_cierre.json` → `13_muertos_y_PNJ` | Sí: §6.1 y Apéndice H, como análisis exploratorio |
 | 14 | **Misma métrica, dos tramos de texto, misma unidad y mismos turnos** (los de 100 palabras o más; media por turno de la campaña). Distinct-2 en las primeras 100 palabras: HL **+0.001** [0.001, 0.002], favorece a MA. Distinct-2 en el turno completo: HL **−0.010** [−0.011, −0.009], favorece a SC. Ambas con p < 0.001. **Cambiar solo el tramo invierte el diseño favorecido.**<br>Con unidad de turno, EAD da lo mismo que distinct-2: el vocabulario de bigramas del corpus es tan grande que la corrección no cambia nada. Por eso la combinación útil es distinct-2 con los dos tramos. El EAD por campaña completa sí difiere (−0.050 [−0.057, −0.044]). | `d44_cierre.json` → `14_dos_tramos` | Sí: la fila (iii) de la Tabla 6 pasa a «distinct-2, primeras 100 palabras frente a turno completo» |
-| 15 | **Tests de entrega de contexto:** pendiente (ver abajo). | — | Bloqueante para la declaración de §5 |
+| 15 | **Tests de entrega de contexto: hechos (D45).** Son 8 tests:<br>• presentes arrastrados;<br>• respaldo;<br>• router de MA;<br>• contexto de escena de SC, contexto del narrador de MA y ficha del actor de MA, con un PNJ no vivo real de la base.<br>Con el código del corpus fallan los 8 (commit 34e5c90) y con la corrección pasan los 8 (db83a5a). No cubren el árbitro ni el mundo, que no reciben contexto de escena, ni el extractor. | `motor/orquestador/test_entrega_contexto.py`; `escena.py`; `db.py` (`contexto_escena*`); `vertical_slice_g1.py` (`ficha_pnj_actor`) | Sí: declaración de §5 (ver abajo) |
 | 16 | **Juez Gemini:** en curso con el script, el prompt y los parámetros de D42/D35, una oración por llamada y en la capa gratuita. Juntar 10 oraciones por llamada exige cambiar el prompt congelado, así que no se hizo. | `experimento/scripts/reporte_v2/d42_juez_gemini.py` | Cuando termine |
 | 17 | **Figura de longitud en vector,** con «SC (single call)» y «MA (multi-agent)» en la leyenda y en el panel (b). Mismos datos y mismo trazado que `fig_len.py`. Reemplaza el parche `fig_longitud_overlay_v28.tex`. | `experimento/scripts/reporte_v2/fig_longitud_v5a.py` → `docs/articulo_tmlr/v31_insumos/fig_longitud.pdf` | Sí: usar este PDF en el Apéndice H |
 | 18 | **Corpus.** Columna por turno `pnj_no_vivo_presente`: 1 si el primer PNJ presente tenía estado no vivo; NA en los pares 1–6, que no tienen bitácora. Da 4 847 turnos con 1 en MA y 8 096 en SC. **Contenido fuerte:** 410 turnos (252 MA, 158 SC), por raíces fijadas en el script («entrañas» 140, «suicid» 80, «vísceras» 53, «violaci» 48, «decapit» 34…); no se borró nada. **«QuestMasters»:** solo aparece en `motor/migrations/001_schema.sql:2`; hay que quitarlo al regenerar el suplemento. | `d44_pnj_no_vivo_presente.csv`, `d44_contenido_fuerte.csv` (`experimento/scripts/reporte_v2/d44_artefactos_v5a.py`) | Apéndice K: aviso con la lista |
@@ -104,6 +104,8 @@ Contrastes pareados bilaterales, 27 pares.
 - **§6.2 (RQ2).** Agregar la tabla de reversiones por bloque.
 - **§3 y Amenazas.** Agregar el detalle de los turnos jugados con Hermes, cómo se generaron los personajes (semilla 20260901) y que τ se fijó en la partición de desarrollo.
 
+- **§5, declaración de verificación (nueva).** «In the code that generated the corpus, the recorded status of an NPC reached no agent's prompt, and NPCs recorded as not alive could remain in the list of present NPCs; tests deposited with the code (\texttt{motor/orquestador/test\_entrega\_contexto.py}) fail on that code and pass on the corrected version used for the replay.»
+
 ## Entradas nuevas del registro
 
 - **D44** (02/12/2026): verificaciones y análisis para cerrar el artículo. Origen: revisión simulada. Estado: exploratorio o descriptivo. Script congelado antes de correrlo.
@@ -124,11 +126,6 @@ adcda66c4ef030668999430ee36cc27f6c2d128a55bc249d9bcedff354b7b7d8  experimento/sc
 
 ## Pendiente
 
-- **15. Tests de entrega de contexto.** La base no guarda instantáneas por turno, solo el estado final y los `state_deltas`. Un test que reconstruya el prompt de cada agente en el turno t necesita reconstruir antes el estado en t a partir de los deltas. La propuesta:
-  1. **Reconstrucción:** escribir `estado_en(turno)` a partir de los deltas.
-  2. **Tests:** un test por agente que arme el prompt con `contexto_escena`, `contexto_escena_narrador` y `ficha_pnj_actor`, y compruebe que trae el `status` de cada PNJ presente y que no hay presentes no vivos.
-  3. **Corrección:** con el código actual los tests fallan. La corrección agrega el estado a los tres constructores, vuelve a filtrar `presentes` por estado en cada turno (`vertical_slice*.py:562–579`) y hace que el router no mande a responder a PNJ no vivos.
-
-  Toca el código del motor, así que conviene hacerlo en una tarea propia, antes de la Fase 3, que lo necesita.
 - **16. Gemini:** sigue corriendo en la capa gratuita y se integra cuando termine (D42).
-- **Fase 3:** espera el visto bueno de Walter.
+- **Manifiesto:** se rota cuando la corrida de Gemini del día se detenga.
+- **Fase 3:** espera el visto bueno de Walter. Ya puede usar la corrección de D45.
