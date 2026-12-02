@@ -343,7 +343,7 @@ ASÍ JUEGAS TÚ
     return t
 
 
-def ficha_pnj_actor(persona):
+def ficha_pnj_actor(persona, con_estado=None):
     """Texto de la ficha completa que recibe el Actor (motor/dm/prompt_actor_g1.md)
     -- traduce lo que devuelve db.get_persona() a la forma que el prompt
     describe: los 4 ejes, los rasgos ricos, IBF, conocimiento hasta este
@@ -354,9 +354,9 @@ def ficha_pnj_actor(persona):
     t = [f"TU FICHA — {n['name']} ({n.get('species') or 'sin especie declarada'}"
          f", {n.get('social_role') or 'sin rol social declarado'})",
          f"  ejes: warmth={n['warmth']} candor={n['candor']} "
-         f"principle={n['principle']} boldness={n['boldness']}",
-         # D45: el actor conoce el estado registrado del PNJ por el que habla.
-         f"  estado registrado: {escena_mod.ESTADO_ES.get(n.get('status'), n.get('status'))}"]
+         f"principle={n['principle']} boldness={n['boldness']}"]
+    if escena_mod.con_estado(con_estado):  # interruptor (a), D46: el actor conoce el estado registrado
+        t.append(escena_mod.linea_estado(n.get("status"), "  "))
     if n.get("traits"):
         t.append(f"  rasgos: {', '.join(n['traits'])}")
     if n.get("internal_contradiction"):
