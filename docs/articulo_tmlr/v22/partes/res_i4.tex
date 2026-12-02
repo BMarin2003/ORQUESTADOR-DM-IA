@@ -1,0 +1,33 @@
+\rqbox{With model and memory mechanism held constant, does G1 contradict the recorded world state less, and is its prose more varied?}{Contradiction rate of the recorded state; lexical variety}{Contradiction flag (I4; pre-specified) and an LLM judge (exploratory); MTLD (I5) and distinct-2 (I7)}{Consistency cannot be compared (status in neither prompt; G1 voiced non-alive NPCs; the flag does not discriminate). Lexical differences are practically zero}
+
+\begin{table}[t]\centering\small
+\caption{Paired G1$-$G2 contrasts: median per arm (Med.) and Hodges--Lehmann (HL) estimate with exact 95\% CI; HL estimates the median of the paired differences, not the difference of the medians. Instr.: instrument. $p$ is two-sided; for I5 and I7, Holm-adjusted over the two lexical instruments. ``Frozen'': pre-specified contrast; first 100 words and pooled length residuals: the plan's sensitivity analyses, which do not decide; all valid turns: exploratory. Residual medians are omitted because they are centered by construction. $\downarrow$: lower is better; $\uparrow$: higher is better.}\label{tab:main}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Instr. & Specification & Pairs & Med.\ G1 & Med.\ G2 & HL G1$-$G2 [95\% CI] & $p$ \\\midrule
+\multirow{4}{*}{I4 $\downarrow$} & Frozen: share of eligible turns & 10 & 0.371 & 0.181 & $+0.067$ [$-0.043$, $0.177$] & $0.28$\\
+ & Share of all valid turns & 27 & 0.023 & 0.007 & $+0.026$ [$0.003$, $0.054$] & $0.034$\\
+ & First 100 words of each turn & 10 & 0.347 & 0.166 & $+0.094$ [$0.026$, $0.183$] & $0.020$\\
+ & Pooled length residuals & 10 & -- & -- & $-0.057$ [$-0.177$, $0.058$] & $0.38$\\\midrule
+\multirow{2}{*}{I5 $\uparrow$} & Frozen & 27 & 108.84 & 108.87 & $+0.18$ [$-1.44$, $1.84$] & $0.88$\\
+ & Pooled length residuals & 27 & -- & -- & $-0.69$ [$-2.34$, $0.93$] & $0.75$\\\midrule
+\multirow{2}{*}{I7 $\uparrow$} & Frozen (first 100 words) & 27 & 0.9861 & 0.9846 & $+0.0014$ [$0.0010$, $0.0019$] & $<0.001$\\
+ & Pooled length residuals & 27 & -- & -- & $-0.0001$ [$-0.0005$, $0.0003$] & $0.75$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The frozen contrast.} On the 10 pairs with eligible turns in both arms, G1 did not have a lower flagged share: it had the higher one in 7 of them, without a significant paired difference (Table~\ref{tab:main}). Over all valid turns of the 27 pairs, an exploratory estimand, the share was also higher in G1. The arms check different mixes (missing or captured NPCs: 0.73 of G1's eligible turns, 0.41 of G2's); dead NPCs alone are in Figure~\ref{fig:forest}.
+
+\paragraph{The frozen instrument does not discriminate.} Among eligible sentences whose source passage shows the recorded state, the authors' reference finds a real contradiction in 0.94 of flagged sentences and in 0.93 of unflagged ones (0.93 and 0.92 weighted by cell size; Appendix~\ref{app:validation}). Within the sentences it checks, the flag is therefore uninformative: it captures an estimated 0.27 of the real contradictions in G1 and 0.23 in G2 (Appendix~\ref{app:masi4}), against a recall of 0.93 on injected errors, and its count follows how often each design narrates an NPC recorded as not alive. The frozen contrast therefore cannot answer RQ1. G1 had the higher median of eligible turns per valid turn, without a significant paired difference ($p=0.18$).
+
+\begin{table}[t]\centering\small
+\caption{Agreement with the recorded state (exploratory). Judge: agreement with the authors' adjudicated reference on lot D ($\kappa$, 96 items), and its verdicts, taking the recorded state as true, on up to 30 eligible sentences of each of the 66 NPCs recorded as not alive (1\,365 sentences). Per mention: weighted by each NPC's eligible sentences, 95\% pair-bootstrap interval. Per valid turn: contradicting sentence--NPC pairs per valid turn, paired HL over 27 pairs.}\label{tab:judges}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccccc@{}}\toprule
+ & $\kappa$ [95\% CI] & Per mention G1 & Per mention G2 & Per valid turn, HL [95\% CI] & $p$\\\midrule
+Claude Sonnet 5.5 & 0.64 [0.44, 0.80] & 0.79 [0.56, 0.93] & 0.67 [0.47, 0.83] & $+0.058$ [$0.000$, $0.123$] & 0.046\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Agreement with the recorded state (exploratory).} An LLM judge that passed the acceptance rule on its point estimate checks every eligible sentence against the recorded state, taken as true, whether or not that state is right for the story (Table~\ref{tab:judges}). It finds that most mentions of an NPC recorded as not alive contradict that record, in both arms. The difference between arms per mention is not separated from zero; per valid turn it is larger in G1, with an interval that reaches zero ($p=0.046$; 0.053 with Pratt's rule). Mentions are not the whole error: per NPC, a partly blind audit of the recorded statuses found the record wrong for 4 of 16 NPCs in G1 (0.25 [0.10, 0.49]) and 3 of 16 in G2 (0.19 [0.07, 0.43]), and doubtful for 7 and 4; and excluding them the flagged share over all valid turns no longer differs between arms ($+0.015$ [$-0.007$, $0.034$], $p=0.26$). Per sentence, on lot D, the recorded state was wrong in 0.25 of G1's eligible sentences and 0.48 of G2's (an NPC with a wrong record can account for many sentences, so the two units differ), and given a correct state the narrator contradicted it in 0.93 and 0.88 (Appendix~\ref{app:d42}). A code audit shows that neither GM saw that state: the scene context omits the recorded status, and NPCs recorded as not alive stayed in the list of present NPCs (first listed in 0.94 of G2's eligible turns). In G1 that list is carried over from the previous turn without filtering by status, so in every eligible turn of pairs 7--27 the router sent the NPC actor to speak for the non-alive NPC, and its line was quoted in 0.82 of the narrations, as G1's narrator prompt requires each actor line verbatim (Appendix~\ref{app:prompts}). Because the flag's precision and false omission are almost equal, its flagged share tracks the mention rate, the informative quantity: 6.6 against 4.0 eligible sentences per 10\,000 words in G1 and G2 (Appendix~\ref{app:masi4}). Pair 2 has no eligible turns in either arm. Since the extractor reads each GM's prose, the comparison is of the whole system, GM and extractor, not of the GM alone.
+
+\paragraph{Lexical diversity.} MTLD did not differ, and distinct-2 on the first 100 words was higher in G1 (Table~\ref{tab:main}). Expectation-adjusted distinct on full turns and MATTR favored G2 (Appendix~\ref{app:masi4}). These differences are practically zero, except expectation-adjusted distinct over whole campaigns, which favors G2 (equivalence margins in Appendix~\ref{app:masi4}).
