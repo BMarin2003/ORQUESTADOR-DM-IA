@@ -58,19 +58,22 @@ The API names are Spanish (`arrancar` = start, `verificar` = check, `afirmar` = 
 Each result is classified as:
 - **delivered**;
 - **conditionally delivered by design**: a documented activation rule left it out, such as top-k similarity or a keyword trigger;
-- **lost by default**: with default settings and documented use, the state did not arrive and the user saw no error or warning.
+- **lost by defect**: with default settings and documented use, the state did not arrive and the user saw no error or warning.
 
-| Framework | Cases | Delivered | Conditional by design | Lost by default | Injected defect detected |
+| Framework | Cases | Delivered | Conditional by design | Lost by defect | Injected defect detected |
 |---|---|---|---|---|---|
 | CrewAI | 8 | 5 | 2 | 1 | yes |
 | Agent Framework | 6 | 4 | 2 | 0 | yes |
 | SillyTavern | 9 | 3 | 4 | 2 (one cause) | yes |
+| **Total** | **23** | **12** | **8** | **3** (two causes) | **3 of 3** |
 
-The two causes of loss are:
-- **CrewAI:** when memory recall raises, the agent runs without memory and nothing is printed or logged (`agent/core.py:972-985`).
-- **SillyTavern:** a tab keeps using its cached World Info after the lorebook is edited elsewhere (`public/scripts/world-info.js:2036-2042`).
+**CrewAI.** Unified `Memory` reaches every agent of the crew, and `Memory.update()` replaces the old value. Recall is top-5 by similarity to the task description: with ten unrelated records, an NPC the task does not name drops out, by design. If recall fails (for example, the embedding provider is down), the agent runs without memory and nothing is printed or logged (`agent/core.py:972-985`).
 
-Per-case evidence, with the JSONL line of each request, is in `resultados/`, with SHA-256 hashes in `resultados/hashes.sha256`.
+**Microsoft Agent Framework.** A `ContextProvider` injects the state on every run, whether or not the NPC is named, and picks up changes between turns. Providers belong to one agent: in a sequential workflow, the next agent gets the conversation but not the first agent's provider context, by design. No losses.
+
+**SillyTavern.** A lorebook entry arrives when its key appears within the scan depth, or always if the entry is constant. An alias, a pronoun, or a name older than the scan depth does not trigger it, by design: in that last case the prompt carries the name in the history but not the state. If the lorebook is changed in another tab or on disk, an open chat keeps sending its cached copy until the page is reloaded (`public/scripts/world-info.js:2036-2042`).
+
+`resultados/tabla_por_caso.md` has a legend of the cases and one row per case, agent and turn, with the JSONL line of each request. SHA-256 hashes are in `resultados/hashes.sha256`.
 
 ## Notebook
 
