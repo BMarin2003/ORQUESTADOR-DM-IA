@@ -2022,3 +2022,8 @@ En el borrador:
 - **SHA-256 (LF):**
   - análisis `b9954695eba0854e37ad3ade4eebe3535e52f20a4e18870c1cb93ebf1e4f8784`;
   - runner `81985265327165b2d0a1bd929a40547ef0c123b36b2754c19feb239f6a24f77c`.
+
+- **Nota a D52 (03/12/2026, 20:15 Lima): texto del preregistro.** A pedido de Bryan, antes de congelar:
+  - En la sección 3 del borrador, los puntos «Batched judging» y «Fallback» quedan en uno solo con el resultado de D52: el juez por lotes de 10 pasó la regla fijada antes (κ = 0,72 [0,54, 0,87] frente a la referencia de autores, con 96 ítems, y 101 de 101 respuestas válidas), y el replay usa ese juez.
+  - Se borra del texto la alternativa de 1 800 oraciones y su semilla (849441897). No aparece en ninguna otra parte.
+  - Solo cambia el texto. Los 5 adjuntos y sus SHA-256 no cambian.
