@@ -1878,3 +1878,27 @@ Son descriptivos y sin datos nuevos.
   - la regeneración meta-OOC de los pares 18+ (hasta 2, como en el corpus) sí rehace una generación por su contenido: se declara en la sección 10.
 - **Se comprueba sin cambiar:** reintentos y reanudación; B = 0 sin oración que nombre al PNJ; TOST de ±5 pp en B, en los 2 contrastes y los 2 brazos; ninguna medida calculada sobre las pruebas en seco.
 - Después: `--simular` con casos de turnos incompletos, hashes (LF) nuevos en el borrador y en la nota de resultado.
+
+### D54, resultado (02/12/2026, 23:45 Lima)
+
+- **Análisis** (`d53_analisis_replay.py`):
+  - `completos()`: un turno con menos de 3 generaciones válidas (A y B no vacías) en alguna condición sale de todas las condiciones. Se reporta en `turnos_eliminados` (y `control_turnos_eliminados`), por brazo y con la lista de turnos.
+  - `tasas()` reemplaza a `manipulacion()`. Los chequeos de manipulación se calculan sobre todas las unidades; las secundarias (fuga literal del actor, StatusNLI, palabras, respuestas inválidas del juez), sobre los turnos completos.
+  - Modo nuevo `--generador2 DIR`: A, B y secundarias por condición, sin eliminar turnos (k = 1).
+  - `--simular` agrega dos turnos incompletos: a uno le falta una generación de (b) y otro tiene B vacía en (c). Ambos salen de las 3 condiciones, también en el control, y las 8 pruebas siguen dando lo esperado.
+- **Runner** (`d51_replay_fase3.py`): el orden de las unidades usa `SEMILLAS["muestra"] + 1` = 1712500667, como fijó D53. No cambia nada más. La prueba en seco en curso empezó con la versión anterior.
+- **Se comprobó sin cambiar:**
+  - Reintentos: hasta 12, con espera exponencial ante 429 y 5xx. La cuota diaria agotada detiene la corrida y se reanuda por `uid`.
+  - B vale 0 cuando ninguna oración nombra al PNJ (`medir`, `if vs else 0`).
+  - El TOST de ±5 pp corre en las 8 primarias, incluidas las 4 de B.
+  - No hay `medidas.csv` en `seco/` ni en `seco_d51_muestra_anterior/`, y `--seco` solo llama a `correr`.
+- **Texto del borrador:**
+  - se quitó el modelo mixto (8.5);
+  - la deriva queda en A y StatusNLI;
+  - se declaró la regeneración meta-OOC de los pares 18+;
+  - se definió qué es una generación válida;
+  - se actualizaron la semilla del orden y los hashes.
+- **Pendiente, si D52 no pasa:** el plan B (1 800 oraciones, B a nivel de oración) no está implementado ni en el runner ni en el análisis. Habría que hacerlo, con una entrada nueva, antes de congelar.
+- **SHA-256 (LF):**
+  - análisis `131e1f64d9e88b8aae3d4001d15a25c76b8b4f64981f733d8e62065742974ac5`;
+  - runner `ce112314ec5220c3bf739e00d45ec805104462ccaf3f44386aa1aab5c4cc9a55`.

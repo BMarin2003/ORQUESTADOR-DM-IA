@@ -453,7 +453,7 @@ def correr(turnos, k, sal, conds=CONDS, prov=None, control=False):
         sys.exit(f"Falta {nombre_key} en .env")
     sal.mkdir(parents=True, exist_ok=True)
     unidades = [(x["par"], x["brazo"], int(x["turn_id"]), c, j) for x in turnos for c in conds for j in range(1, k + 1)]
-    random.Random(SEMILLA + 1).shuffle(unidades)
+    random.Random(SEMILLAS["muestra"] + 1).shuffle(unidades)   # D53/D54: semilla de la muestra + 1
     up = sal / "unidades.jsonl"
     hechas = {j["uid"] for j in map(json.loads, open(up, encoding="utf-8"))} if up.exists() else set()
     llm, sist, el = prov(key, sal, P0.tokenizador()), P0.prompts_sistema(), D43.elegibles()
