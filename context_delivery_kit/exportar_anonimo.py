@@ -1,19 +1,21 @@
 """Exporta la versión anónima del kit, lista para subirla a un repo nuevo y anonimizarla con anonymous.4open.science.
 
 Copia:
-- el kit, sin el venv, el código de terceros, los informes internos en español ni los borradores de issue;
+- el kit, sin el venv, el código de terceros, las cachés (`__pycache__`, `.pytest_cache`), la salida de la demo (`demo_out`),
+  los informes internos en español ni los borradores de issue;
 - los 7 archivos del motor que usa el adaptador;
 - la licencia MIT con «Anonymous Authors».
 
 En las copias reemplaza la sigla del proyecto por «proyecto» y «la tesis» por «el estudio»; solo aparecen en comentarios. Después escanea todo lo
-exportado en busca de nombres, siglas, rutas personales y correos, y se detiene si encuentra algo. Escribe
-MANIFEST.sha256 y un zip.
-Uso: python context_delivery_kit/exportar_anonimo.py <carpeta_destino>
+exportado en busca de nombres, siglas, rutas personales y correos, y se detiene si encuentra algo. Arma el árbol en una
+carpeta temporal y escribe solo el zip (con MANIFEST.sha256 dentro) y una copia del manifiesto al lado del zip.
+Uso: python context_delivery_kit/exportar_anonimo.py <ruta.zip>
 """
 import hashlib
 import re
 import shutil
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -22,17 +24,21 @@ KIT = RAIZ / "context_delivery_kit"
 MOTOR = ["motor/orquestador/db.py", "motor/orquestador/escena.py", "motor/orquestador/router.py",
          "motor/orquestador/vertical_slice_g1.py", "motor/orquestador/arbitro.py", "motor/orquestador/mundo.py",
          "motor/jugador/dados.py"]
-FUERA_DEL_KIT = re.compile(r"(^|/)(\.venv|terceros|__pycache__|issues|[^/]*\.egg-info)(/|$)|^paso\d|servidor\.log$|"
+FUERA_DEL_KIT = re.compile(r"(^|/)(\.venv|terceros|__pycache__|\.pytest_cache|demo_out|issues|[^/]*\.egg-info)(/|$)|^paso\d|"
+                           r"servidor\.log$|"
                            r"_preparacion\.jsonl$|^exportar_anonimo\.py$")
 PROHIBIDO = re.compile(r"QuestMasters|\bQM\b|Bryan|Mar[ií]n\b|BMARIN|Mostacero|Cueva|UPAO|Walter|CorAll|"
                        r"[A-Za-z]:\\\\|\\Users\\|/Users/|/home/\w|@gmail|@hotmail|tesis|asesor", re.I)
 TEXTO = {".py", ".md", ".toml", ".txt", ".csv", ".json", ".jsonl", ".ipynb", ".in", ".sha256", ".gitignore", ""}
 
 
-def main(destino):
-    destino = Path(destino)
-    if destino.exists():
-        sys.exit(f"{destino} ya existe: elige una carpeta nueva")
+def main(zp):
+    zp = Path(zp).resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        exportar(Path(tmp) / zp.stem, zp)
+
+
+def exportar(destino, zp):
     for f in sorted(KIT.rglob("*")):
         rel = f.relative_to(KIT).as_posix()
         if f.is_file() and not FUERA_DEL_KIT.search(rel):
@@ -62,12 +68,12 @@ def main(destino):
     (destino / "MANIFEST.sha256").write_text("".join(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(destino).as_posix()}\n" for p in archivos),
         encoding="utf-8")
-    zp = destino.with_suffix(".zip")
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(destino.rglob("*")):
             if p.is_file():
                 z.write(p, p.relative_to(destino.parent).as_posix())
-    print(f"{len(archivos) + 1} archivos, sin cadenas identificables -> {destino} y {zp}")
+    (zp.parent / f"{zp.stem}.MANIFEST.sha256").write_bytes((destino / "MANIFEST.sha256").read_bytes())
+    print(f"{len(archivos) + 1} archivos, sin cadenas identificables -> {zp} y {zp.stem}.MANIFEST.sha256")
 
 
 if __name__ == "__main__":

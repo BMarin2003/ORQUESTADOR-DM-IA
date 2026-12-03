@@ -1552,3 +1552,29 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
   - Exportador anónimo que escanea su propia salida.
 - **Versión anónima:** `validacion_v2/_trabajo/cdk_anonimo/` y su zip, con SHA-256 `97fcf24d…1390`; el manifiesto va dentro. En las copias de 7 archivos del motor se reemplazaron la sigla del proyecto y «la tesis», solo en comentarios.
 - **Cambios en el stub después de D49:** docstrings en inglés y el texto del error 500. No cambia lo capturado.
+
+### D50, nota (02/12/2026, noche Lima): ajustes antes de cerrar el kit
+
+- **Estatus:** solo artefacto. Ningún resultado cambia de categoría: **23 casos, 12 entregados, 8 condicionales por diseño y 3 perdidos por defecto (2 causas); el defecto inyectado se detecta en 3 de 3.** Los 26 JSONL de D49 no se tocaron, y `resultados/hashes.sha256` sale igual.
+- **Tabla pública:** `resultados/tabla_por_caso.md` pasa al inglés, generada por `adaptadores/resumir.py`.
+  - Columnas nuevas: categoría (*delivered*, *conditional by design*, *lost by defect*; los controles van aparte).
+  - Nombres descriptivos con leyenda, por ejemplo `positivo_N` → `npc_named` y `fallo_recuperacion` → `recall_failure`.
+  - Los JSONL conservan su nombre.
+  - El README trae un resumen de 2 o 3 líneas por framework y cambia «lost by default» por «lost by defect».
+- **Exportador anónimo:**
+  - Ahora excluye `.pytest_cache`, `__pycache__` y `demo_out`.
+  - Arma el árbol en una carpeta temporal y escribe solo el zip, con el manifiesto dentro y una copia al lado (`cdk_anonimo.MANIFEST.sha256`).
+  - El zip nuevo tiene 91 archivos y SHA-256 `06790c0b…4c2d`; reemplaza al de D50 (`97fcf24d…1390`).
+  - La carpeta `_trabajo/cdk_anonimo/` del D50 queda desactualizada y hay que borrarla a mano.
+  - Verificado: el manifiesto coincide, y la copia extraída corre la demo del motor (falla el defecto, pasa la corrección).
+- **Issues, antes de publicar:**
+  1. **Búsqueda con `gh api search/issues`:**
+     - CrewAI: 11 consultas, sin issue equivalente. #8556/#8557 confirman que degradar a «sin memoria» es por diseño; el borrador solo pide que sea visible.
+     - SillyTavern: 6 consultas. Lo más cercano es #5864 (abierto, «Confirmed»): pérdida de *escrituras* con dos ventanas. Nuestro caso es el lado de *lectura* y ocurre también sin segunda ventana. El borrador va como issue nuevo que cita #5864.
+  2. **Reproducción sin stub y sin LLM (USD 0):**
+     - CrewAI: un `BaseLLM` propio registra los prompts, y un embedder propio deja de responder después de sembrar. Con el proveedor caído la memoria no llega al prompt, el evento `MemoryRetrievalFailedEvent` se emite y la consola no dice nada del recall. `event_listener.py` no tiene manejador para ese evento, a diferencia de los fallos de herramientas MCP.
+     - SillyTavern: navegador real que escribe en la caja del chat. La fuente Custom apunta a un puerto cerrado, y el servidor imprime el request antes de fallar. La pestaña A sigue mandando «alive» después de la edición en la pestaña B y después de editar el archivo en disco; tras recargar, manda el valor nuevo.
+     - Los scripts están en `context_delivery_kit/issues/repro_*.py`.
+  3. **Documentación de SillyTavern:** la página de World Info y las 107 páginas del sitemap no describen la caché ni el uso con varias pestañas. **No está documentado como caché esperada**, así que sigue en *lost by defect*.
+  4. **Ambos defectos siguen en upstream:** CrewAI `main@ae7e4dc` y SillyTavern `staging@c96a1d0`.
+  5. **Los borradores se reescribieron:** solo la versión exacta, la reproducción mínima, lo observado y una propuesta de fix. No mencionan el artículo, la tesis ni el kit (verificado con grep). Las notas internas van en `issues/LEEME.md`.
