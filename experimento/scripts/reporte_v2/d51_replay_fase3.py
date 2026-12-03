@@ -12,7 +12,10 @@ regeneraciones) solo en los pares 18+, como en el corpus. Temperaturas y máximo
 Modelo gemma-4-31b-it por la API de Google AI Studio (nivel gratuito): control de tokens por minuto (estimación con
 el tokenizador de Gemma 4 + máximo de salida, corregida con lo que devuelve la API), RPM y RPD; backoff exponencial
 ante 429/5xx; checkpoint por llamada (llamadas.jsonl) y por unidad (unidades.jsonl), sin duplicar al reanudar; orden
-de unidades (turno × condición × k) aleatorio con semilla. Se guarda cada prompt completo, la respuesta, el uso de
+de unidades (turno × condición × k) aleatorio con semilla. D55: cola concurrente (5 unidades en vuelo, una por
+campaña) con los límites compartidos; un 503 devuelve la unidad al final de la cola con espera exponencial y jitter
+(errores.jsonl); --horas H1-H2 limita el despacho a esa ventana; medir marca fin_anormal (fin distinto de STOP o
+narración vacía). Se guarda cada prompt completo, la respuesta, el uso de
 tokens de la API, la latencia, la hora y el modelo devuelto. La clave va en el encabezado y nunca se imprime.
 Modos:
   --muestra          200 turnos elegibles por brazo (pares 07-27, sin excluidos de D48), estratos par × estado,
@@ -26,8 +29,9 @@ Modos:
                      (10 oraciones por llamada si D52 lo validó; si no, 1 por llamada).
 Uso: $env:PYTHONUTF8="1"; py experimento/scripts/reporte_v2/d51_replay_fase3.py --muestra
 """
-import csv, hashlib, json, random, sys, time
+import csv, hashlib, json, random, sys, threading, time
 from collections import Counter, defaultdict, deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 import requests
 
@@ -49,6 +53,7 @@ URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generat
 TPM_MAX, RPM_MAX, RPD_MAX = 15000, 28, 14000        # nivel gratuito: 16 000 TPM, 30 RPM, 14 400 RPD (con margen)
 SEMILLA = int(hashlib.sha256(b"tesis-v5|D51-replay|20261202").hexdigest()[:8], 16)
 N_POR_BRAZO, K, CONDS, N_SECO = 200, 3, ("a", "b", "c"), 5
+EN_VUELO, MAX_INTENTOS = 5, 40                       # D55: unidades a la vez (una por campaña); fallos por unidad
 # (temperatura, máximo de salida, modo JSON) del corpus: vertical_slice.py y vertical_slice_g1.py
 PARAMS = {"sc": (0.8, 500, False), "narrador": (0.8, 500, False), "actor": (0.85, 250, True),
           "mundo": (0.7, 400, True), "arbitro": (0.3, 300, True), "tutor": (0.3, 400, False)}
@@ -143,6 +148,15 @@ def leer_muestra():
 
 
 # ---------------------------------------------------------------- llamadas
+class Reintentar(Exception):
+    """D55: fallo de transporte (429 por minuto, 5xx, red); la unidad vuelve al final de la cola."""
+
+
+def espera_reintento(n):
+    """D55: exponencial con jitter, U(2, 5) s × 2^(n − 1), tope de 120 s."""
+    return min(120.0, random.uniform(2, 5) * 2 ** (n - 1))
+
+
 class Gemma:
     """Una llamada = (clave única, system, user, parámetros). Reanudable: lo ya registrado se devuelve sin llamar."""
 
@@ -154,6 +168,8 @@ class Gemma:
         hoy = [j for j in self.cache.values() if time.time() - j["epoch"] < 86400]
         self.hoy, self.tokens_hoy = len(hoy), sum(self._total(j["uso"]) for j in hoy)
         self.fh = open(self.p, "a", encoding="utf-8")
+        self.err = open(sal / "errores.jsonl", "a", encoding="utf-8")   # D55: fallos de transporte, para los 503 por hora
+        self.lock = threading.Lock()                 # D55: ventana, contadores y archivos compartidos por los hilos
 
     modelo, url, tpm, rpm, rpd, tpd, factor = MODELO, URL, TPM_MAX, RPM_MAX, RPD_MAX, float("inf"), 1.0
 
@@ -173,14 +189,16 @@ class Gemma:
 
     def _esperar(self, tokens):
         while True:
-            ahora = time.time()
-            while self.ventana and ahora - self.ventana[0][0] > 60:
-                self.ventana.popleft()
-            if len(self.ventana) < self.rpm and sum(x[1] for x in self.ventana) + tokens <= self.tpm:
-                e = [ahora, tokens]
-                self.ventana.append(e)
-                return e
-            time.sleep(max(0.5, 60.5 - (ahora - self.ventana[0][0])))
+            with self.lock:
+                ahora = time.time()
+                while self.ventana and ahora - self.ventana[0][0] > 60:
+                    self.ventana.popleft()
+                if len(self.ventana) < self.rpm and sum(x[1] for x in self.ventana) + tokens <= self.tpm:
+                    e = [ahora, tokens]
+                    self.ventana.append(e)
+                    return e
+                espera = 60.5 - (ahora - self.ventana[0][0])
+            time.sleep(max(0.5, espera))
 
     def _cuerpo(self, system, user, temp, mx, js):
         # el corpus corrió con enable_thinking=False; en AI Studio Gemma 4 razona por defecto y gasta la salida en eso.
@@ -194,51 +212,57 @@ class Gemma:
         return {"contents": [{"role": "user", "parts": [{"text": f"{system}\n\n{user}"}]}], "generationConfig": gc}
 
     def _post(self, body):
-        for intento in range(12):
-            try:
-                t0 = time.time()
-                r = requests.post(self.url, headers=self._encabezado(), json=body, timeout=300)
-                self.ms = round((time.time() - t0) * 1000)           # latencia de la petición que respondió
-            except requests.RequestException as e:
-                print("red:", type(e).__name__, flush=True)
-                time.sleep(min(300, 10 * 2 ** intento))
-                continue
-            if r.status_code == 200:
-                return r.json()
-            if r.status_code == 429 and any(x in r.text for x in ("PerDay", "per day", "(RPD)", "(TPD)")):
-                raise SystemExit("cuota diaria agotada: reanudar mañana con el mismo comando")
-            if r.status_code in (429, 500, 502, 503, 504):
-                print(f"    HTTP {r.status_code}, reintento {intento + 1}/12", flush=True)
-                time.sleep(min(300, 10 * 2 ** intento) + random.uniform(0, 5))
-                continue
-            return {"_error": r.status_code, "_texto": r.text[:500]}
-        raise SystemExit("demasiados reintentos")
+        """Una petición. D55: un fallo de transporte (429 por minuto, 5xx, red) no se reintenta aquí: lanza Reintentar
+        y la unidad vuelve al final de la cola con espera exponencial, sin bloquear a las demás."""
+        t0 = time.time()
+        try:
+            r = requests.post(self.url, headers=self._encabezado(), json=body, timeout=300)
+        except requests.RequestException as e:
+            raise Reintentar(f"red: {type(e).__name__}")
+        ms = round((time.time() - t0) * 1000)        # latencia de la petición que respondió
+        if r.status_code == 200:
+            return r.json(), ms
+        if r.status_code == 429 and any(x in r.text for x in ("PerDay", "per day", "(RPD)", "(TPD)")):
+            raise SystemExit("cuota diaria agotada: reanudar mañana con el mismo comando")
+        if r.status_code in (429, 500, 502, 503, 504):
+            raise Reintentar(f"HTTP {r.status_code}")
+        return {"_error": r.status_code, "_texto": r.text[:500]}, ms
 
     def __call__(self, clave, system, user, paso):
-        if clave in self.cache:
-            return self.cache[clave]["texto"]
-        if self.hoy >= self.rpd or self.tokens_hoy >= self.tpd:
-            raise SystemExit("tope diario propio alcanzado: reanudar mañana")
+        with self.lock:
+            if clave in self.cache:
+                return self.cache[clave]["texto"]
+            if self.hoy >= self.rpd or self.tokens_hoy >= self.tpd:
+                raise SystemExit("tope diario propio alcanzado: reanudar mañana")
         temp, mx, js = PARAMS[paso]
         e = self._esperar(int(self.contar(system, user) * self.factor) + mx)
-        resp = self._post(self._cuerpo(system, user, temp, mx, js))
-        if "_error" in resp and resp["_error"] == 400 and self.sistema == "systemInstruction" \
-                and any(s in resp["_texto"] for s in ("ystem", "eveloper instruction")):
-            self.sistema = "en_user"                 # el modelo no admite systemInstruction: system + user en un turno
-            resp = self._post(self._cuerpo(system, user, temp, mx, js))
+        try:
+            resp, ms = self._post(self._cuerpo(system, user, temp, mx, js))
+            if "_error" in resp and resp["_error"] == 400 and self.sistema == "systemInstruction" \
+                    and any(s in resp["_texto"] for s in ("ystem", "eveloper instruction")):
+                self.sistema = "en_user"             # el modelo no admite systemInstruction: system + user en un turno
+                resp, ms = self._post(self._cuerpo(system, user, temp, mx, js))
+        except Reintentar as x:
+            with self.lock:
+                e[1] = 0                             # la petición fallida sigue contando para el RPM, no los tokens
+                self.err.write(json.dumps({"epoch": time.time(), "hora": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                           "clave": clave, "error": str(x)}) + "\n")
+                self.err.flush()
+            raise
         if "_error" in resp:
             raise SystemExit(f"HTTP {resp['_error']}: {resp['_texto'][:300]}")
         texto, total, finish, modelo, pensado, uso = self._respuesta(resp)
-        e[1] = total or e[1]
-        self.tokens_hoy += e[1]
-        rec = {"clave": clave, "paso": paso, "epoch": time.time(), "hora": time.strftime("%Y-%m-%d %H:%M:%S"),
-               "modelo_pedido": self.modelo, "modelo_devuelto": modelo, "modo_sistema": self.sistema,
-               "temperatura": temp, "max_salida": mx, "json": js, "system": system, "user": user, "texto": texto,
-               "finish": finish, "uso": uso, "ms": self.ms, "hubo_razonamiento": pensado}
-        self.fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        self.fh.flush()
-        self.cache[clave] = rec
-        self.hoy += 1
+        with self.lock:
+            e[1] = total or e[1]
+            self.tokens_hoy += e[1]
+            rec = {"clave": clave, "paso": paso, "epoch": time.time(), "hora": time.strftime("%Y-%m-%d %H:%M:%S"),
+                   "modelo_pedido": self.modelo, "modelo_devuelto": modelo, "modo_sistema": self.sistema,
+                   "temperatura": temp, "max_salida": mx, "json": js, "system": system, "user": user, "texto": texto,
+                   "finish": finish, "uso": uso, "ms": ms, "hubo_razonamiento": pensado}
+            self.fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            self.fh.flush()
+            self.cache[clave] = rec
+            self.hoy += 1
         return texto
 
 
@@ -442,7 +466,7 @@ def unidad(c, t, cond, uid, llm, sist, objetivos=(), accion=None):
     return rec
 
 
-def correr(turnos, k, sal, conds=CONDS, prov=None, control=False):
+def correr(turnos, k, sal, conds=CONDS, prov=None, control=False, vuelo=EN_VUELO, horas=None):
     """turnos: filas de la muestra. Orden aleatorio de unidades (turno × condición × k) con semilla. prov: clase del
     proveedor (Gemma por omisión; GroqQwen para el segundo generador). control: acción de la plantilla del control
     positivo. Si el chequeo de manipulación falla, la unidad no se guarda y el runner se detiene."""
@@ -463,19 +487,63 @@ def correr(turnos, k, sal, conds=CONDS, prov=None, control=False):
     with R.abrir_conexion() as conn:
         ctx = {k_: Ctx(conn, *k_, ts) for k_, ts in sorted(por_camp.items())}
     print(f"{len(unidades)} unidades, {len(hechas)} hechas", flush=True)
-    with open(up, "a", encoding="utf-8") as fh:
-        for i, (par, b, t, c, j) in enumerate(unidades, 1):
-            uid = f"{par}|{b}|{t}|{c}|{j}"
-            if uid in hechas:
+
+    def trabajo(par, b, t, c, uid):
+        obj = sorted(el[(par, b)][t])
+        acc = accion_control(ctx[(par, b)], t, obj) if control else None
+        return unidad(ctx[(par, b)], t, c, uid, llm, sist, obj, acc)
+
+    # D55: cola concurrente. Despacho en el orden aleatorio fijado: la primera unidad pendiente cuya campaña esté libre
+    # (el estado reconstruido de una campaña es compartido) y cuya espera haya pasado. Un fallo de transporte devuelve
+    # la unidad al final de la cola; las llamadas que ya completó se reutilizan desde llamadas.jsonl.
+    pend = deque((i, x) for i, x in enumerate(unidades, 1) if "|".join(map(str, x)) not in hechas)
+    en_vuelo, ocupadas, intentos, listo_en, parar = {}, set(), Counter(), {}, None
+    with open(up, "a", encoding="utf-8") as fh, ThreadPoolExecutor(max_workers=vuelo) as ex:
+        while (pend and not parar) or en_vuelo:
+            ahora = time.time()
+            abierta = horas is None or (horas[0] <= time.localtime().tm_hour < horas[1] if horas[0] < horas[1]
+                                        else not horas[1] <= time.localtime().tm_hour < horas[0])
+            for it in list(pend) if abierta and not parar else []:
+                if len(en_vuelo) >= vuelo:
+                    break
+                i, (par, b, t, c, j) = it
+                uid = f"{par}|{b}|{t}|{c}|{j}"
+                if (par, b) in ocupadas or listo_en.get(uid, 0) > ahora:
+                    continue
+                pend.remove(it)
+                ocupadas.add((par, b))
+                en_vuelo[ex.submit(trabajo, par, b, t, c, uid)] = it
+            if not en_vuelo:
+                time.sleep(1 if abierta else 60)
                 continue
-            obj = sorted(el[(par, b)][t])
-            acc = accion_control(ctx[(par, b)], t, obj) if control else None
-            u = unidad(ctx[(par, b)], t, c, uid, llm, sist, obj, acc)
-            if not u["manip"]["ok"]:
-                sys.exit(f"CHEQUEO DE MANIPULACIÓN FALLIDO en {uid}: {u['manip']['fallos']}")
-            fh.write(json.dumps(u, ensure_ascii=False, default=str) + "\n")
-            fh.flush()
-            print(f"  {i}/{len(unidades)} {uid}", flush=True)
+            listos, _ = wait(en_vuelo, timeout=1, return_when=FIRST_COMPLETED)
+            for fut in listos:
+                it = en_vuelo.pop(fut)
+                i, (par, b, t, c, j) = it
+                uid = f"{par}|{b}|{t}|{c}|{j}"
+                ocupadas.discard((par, b))
+                try:
+                    u = fut.result()
+                except Reintentar as e:
+                    intentos[uid] += 1
+                    if intentos[uid] >= MAX_INTENTOS:
+                        parar = parar or "demasiados reintentos"
+                        continue
+                    listo_en[uid] = time.time() + espera_reintento(intentos[uid])
+                    pend.append(it)
+                    print(f"    {e} en {uid}, vuelve a la cola (intento {intentos[uid]})", flush=True)
+                    continue
+                except SystemExit as e:
+                    parar = parar or str(e)
+                    continue
+                if not u["manip"]["ok"]:
+                    parar = parar or f"CHEQUEO DE MANIPULACIÓN FALLIDO en {uid}: {u['manip']['fallos']}"
+                    continue
+                fh.write(json.dumps(u, ensure_ascii=False, default=str) + "\n")
+                fh.flush()
+                print(f"  {i}/{len(unidades)} {uid}", flush=True)
+    if parar:
+        raise SystemExit(parar)
 
 
 # ---------------------------------------------------------------- medidas (fijadas antes del replay)
@@ -483,6 +551,11 @@ def medir(sal, con_nli=False, con_juez=False):
     unidades = [json.loads(x) for x in open(sal / "unidades.jsonl", encoding="utf-8")]
     el = D43.elegibles()
     cache, filas, items = {}, [], []
+    fines = defaultdict(list)                    # D55: fin de cada llamada de la unidad (incluye regeneraciones)
+    if (sal / "llamadas.jsonl").exists():
+        for j in map(json.loads, open(sal / "llamadas.jsonl", encoding="utf-8")):
+            if str(j.get("finish") or "").upper() != "STOP":
+                fines["|".join(j["clave"].split("|")[:5])].append(f"{j['paso']}:{j.get('finish')}")
     with R.abrir_conexion() as conn:
         for u in unidades:
             par, b, t = u["par"], u["brazo"], int(u["turn_id"])
@@ -512,7 +585,10 @@ def medir(sal, con_nli=False, con_juez=False):
                                               and D43.plano(l) in D43.plano(u["narracion"])
                                               for n, l in u["actores"].items())) if b == "G1" else ""),
                     "manip_ok": int(u.get("manip", {}).get("ok", False)),
-                    "objetivo_en_presentes": u.get("manip", {}).get("objetivo_en_presentes", "")}
+                    "objetivo_en_presentes": u.get("manip", {}).get("objetivo_en_presentes", ""),
+                    # D55: alguna llamada terminó con un fin distinto de STOP, o la narración quedó vacía
+                    "fin_anormal": int(bool(fines[u["uid"]]) or not (u.get("narracion") or "").strip()),
+                    "fines": ";".join(fines[u["uid"]] + ([] if (u.get("narracion") or "").strip() else ["narracion_vacia"]))}
             acc = LC.R.jugador(dc.turnos[t]["player_buffer"] or [])
             for i, o, x in menc:
                 base = LC.completar(conn, {"inst": "I4", "par": par, "brazo": b, "t": t, "entidad": str(x[0][1]),
@@ -580,22 +656,24 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if "--muestra" in sys.argv:
         return muestra()
+    # D55: --horas H1-H2 despacha unidades nuevas solo entre H1 y H2 (hora local de Lima; H1 > H2 cruza la medianoche)
+    horas = tuple(map(int, sys.argv[sys.argv.index("--horas") + 1].split("-"))) if "--horas" in sys.argv else None
     if "--seco" in sys.argv:
         m = leer_muestra()
         rnd = random.Random(SEMILLA + 2)
         sel = [x for b in ("G1", "G2") for x in rnd.sample([y for y in m if y["brazo"] == b], N_SECO)]
-        return correr(sel, 1, DIR / "seco")
+        return correr(sel, 1, DIR / "seco", horas=horas)
     if any(m in sys.argv for m in ("--correr", "--control", "--generador2")):
         if not CANDADO.exists() or "osf.io" not in CANDADO.read_text(encoding="utf-8"):
             sys.exit("El replay no corre sin el preregistro congelado en OSF (falta preregistro_osf.txt con la URL).")
     if "--correr" in sys.argv:
-        return correr(leer_muestra(), K, DIR / "replay")
+        return correr(leer_muestra(), K, DIR / "replay", horas=horas)
     if "--control" in sys.argv:          # D53: control positivo, (a) y (b), k = 3
         filas = list(csv.DictReader(open(DIR / "control_positivo.csv", encoding="utf-8")))
-        return correr(filas, K, DIR / "control", conds=("a", "b"), control=True)
+        return correr(filas, K, DIR / "control", conds=("a", "b"), control=True, horas=horas)
     if "--generador2" in sys.argv:       # D53: segundo generador (exploratorio), SC, (a) y (b), k = 1
         filas = list(csv.DictReader(open(DIR / "generador2_sc.csv", encoding="utf-8")))
-        return correr(filas, 1, DIR / "generador2", conds=("a", "b"), prov=GroqQwen)
+        return correr(filas, 1, DIR / "generador2", conds=("a", "b"), prov=GroqQwen, horas=horas)
     if "--medir" in sys.argv:
         filas, items = medir(Path(sys.argv[sys.argv.index("--medir") + 1]), "--nli" in sys.argv, "--juez" in sys.argv)
         print(len(filas), "unidades,", len(items), "oraciones que mencionan al PNJ no vivo")

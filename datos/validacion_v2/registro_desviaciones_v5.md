@@ -1978,3 +1978,47 @@ Nota de resultado con:
 En el borrador:
 - secciones 8, 10 y 14;
 - los 5 adjuntos con LF en `_trabajo/osf_adjuntos/`.
+
+### D55, resultado (03/12/2026, 19:30 Lima)
+
+- **Análisis** (`d53_analisis_replay.py`):
+  - `sin_fin_anormal()` repite las 8 primarias (Holm y TOST de ±5 pp) y la interacción c − a sin las generaciones con `fin_anormal` = 1. Aplica después la regla de turnos incompletos.
+  - Reporta la tasa de `fin_anormal` por brazo y condición, sobre todas las unidades. Sale en `analisis.json`, en `sensibilidad_sin_fin_anormal`.
+  - Con datos viejos, sin la columna, devuelve `null`.
+  - `--simular`: una generación de (c) del turno MA 09|3 con fin anormal y texto vacío.
+    - El principal la conserva y elimina solo los 2 turnos de D54.
+    - La sensibilidad la quita y elimina además 09|G1|3.
+    - La tasa da 1/n en MA|c y 0 en SC|c.
+    - Las primarias siguen dando lo esperado.
+- **Runner** (`d51_replay_fase3.py`):
+  - `medir` agrega `fin_anormal` y `fines`.
+  - La cola es concurrente, con 5 unidades en vuelo y nunca dos de la misma campaña. El despacho sigue el orden aleatorio fijado.
+  - La ventana de 60 s (28 RPM, 15 000 TPM) y los contadores diarios tienen candado, así que son compartidos por todos los hilos.
+  - Ante un 429 por minuto, un 5xx o un error de red: `Reintentar`. La unidad vuelve al final de la cola tras U(2, 5) s × 2^(n − 1), con tope de 120 s. El fallo queda en `errores.jsonl`.
+  - Con 40 fallos en una misma unidad, con la cuota diaria agotada o con el chequeo de manipulación fallido, el runner deja terminar lo que está en vuelo y se detiene.
+  - Opción `--horas H1-H2`.
+  - No cambiaron el modelo, el endpoint, los prompts, las temperaturas, los máximos de salida ni la semilla del orden.
+- **Prueba con un servidor falso** (se reemplazó `requests.post`; sin API), sobre 18 unidades de 6 campañas:
+  - en la corrida concurrente hubo hasta 5 unidades en vuelo, con 15 respuestas 503 y errores de red simulados;
+  - los prompts son idénticos, clave por clave, a los de una corrida en serie;
+  - no hubo unidades duplicadas y, con RPM 10, ninguna ventana de 59 s pasó de 10 llamadas;
+  - tras una parada por cuota diaria a mitad de corrida (5 unidades hechas), la reanudación completó las 18 sin repetir ninguna llamada;
+  - `fin_anormal` coincide con las llamadas MAX_TOKENS simuladas.
+  - La prueba de D53 con LLM falso también pasa.
+- **503 por hora (prueba en seco).** Faltan datos:
+  - el conteo directo de 503 solo existe para la corrida nocturna del 02/12, con una tasa de 0,73 a las 22 h, 0,81 a las 23 h y 0,77 a las 00 h;
+  - de las corridas del 03/12 no quedaron las líneas de 503, así que se usa el tiempo muerto entre llamadas exitosas: 58 a 99 % en todas las horas medidas (22 a 00 h y 08 a 16 h);
+  - no aparece ninguna franja claramente mejor, así que no se fija ventana por omisión;
+  - `errores.jsonl` registrará cada fallo con su hora durante la corrida real.
+  - La latencia de las peticiones que respondieron tiene mediana de 32,8 s y p90 de 62,2 s.
+- **Tiempo estimado del replay más el control positivo** (3 960 unidades), con los datos de la prueba en seco:
+  - son unas 7 920 llamadas: SC hace 1 por unidad y MA 3;
+  - suman unos 16,0 millones de tokens (2 024 por llamada);
+  - con 15 000 TPM, la cota es de unas 18 h de corrida continua;
+  - con 5 en vuelo y 33 s de latencia (9 llamadas por minuto), las 7 920 llamadas tomarían 14 h, así que manda el TPM;
+  - con 503 en 3 de cada 4 intentos (la tasa nocturna), el RPM pasa a ser el límite: unas 19 h. Si los 503 cuentan para las 14 000 peticiones diarias, el replay se reparte en unos 2,3 días.
+  - **Estimación: 18 a 20 h de corrida, entre 1 y 3 días de calendario.** En serie, la prueba en seco tomó unos 21 minutos por unidad, lo que daría unos 59 días.
+  - El juez (Flash-Lite, en lotes de 10) va después, con su propia cuota.
+- **SHA-256 (LF):**
+  - análisis `b9954695eba0854e37ad3ade4eebe3535e52f20a4e18870c1cb93ebf1e4f8784`;
+  - runner `81985265327165b2d0a1bd929a40547ef0c123b36b2754c19feb239f6a24f77c`.

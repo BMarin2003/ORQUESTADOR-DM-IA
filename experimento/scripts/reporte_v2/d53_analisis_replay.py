@@ -10,6 +10,8 @@ Pruebas primarias (8): brazo {MA=G1, SC=G2} × contraste {b−a, c−b} × medid
   sensibilidad (registro auditado, solo muertos, sin pares 11 y 13) y leave-one-campaign-out.
 D54: un turno con menos de 3 generaciones válidas (A y B no vacías) en alguna condición sale de todas y se cuenta;
   tasas de las secundarias por brazo y condición; modo descriptivo del segundo generador.
+D55: las generaciones con fin distinto de STOP o texto vacío (fin_anormal = 1, de --medir) se conservan en el principal;
+  sensibilidad preregistrada: el mismo análisis sin ellas, con su tasa por brazo y condición.
 Modos:
   --mde N_MA N_SC          d_z mínimo con potencia 0,80 (α = 0,05 y α de Holm 0,05/8), Wilcoxon exacto unilateral.
   --analizar DIR [--control DIR2]   -> DIR/analisis.json
@@ -221,6 +223,16 @@ def sensibilidad(filas, auditados, estado):
     return out
 
 
+def sin_fin_anormal(todas):
+    """D55 (sección 8): el mismo análisis sin las generaciones con fin distinto de STOP o texto vacío (fin_anormal = 1);
+    la regla de turnos incompletos se aplica después de quitarlas. Tasa de fin_anormal sobre todas las unidades."""
+    if not todas or "fin_anormal" not in todas[0]:
+        return None
+    filas, elim = completos([f for f in todas if str(f["fin_anormal"]) != "1"])
+    return {"tasa_fin_anormal": tasas(todas, ("fin_anormal",))["fin_anormal"], "turnos_eliminados": elim,
+            "primarias": primarias(filas), "interaccion_c_menos_a": {m: interaccion(filas, m) for m in MEDIDAS}}
+
+
 def leer(p):
     return list(csv.DictReader(open(p, encoding="utf-8")))
 
@@ -228,9 +240,10 @@ def leer(p):
 def analizar(dirp, dir_control=None, originales=None, auditados=frozenset(), estado=None):
     todas = leer(Path(dirp) / "medidas.csv")
     filas, elim = completos(todas)
-    res = {"estatus": "análisis preregistrado (D53, D54)", "turnos_eliminados": elim, "primarias": primarias(filas),
+    res = {"estatus": "análisis preregistrado (D53, D54, D55)", "turnos_eliminados": elim, "primarias": primarias(filas),
            "interaccion_c_menos_a": {m: interaccion(filas, m) for m in MEDIDAS}, "manipulacion": tasas(todas, MANIP),
-           "secundarias": tasas(filas, SECUNDARIAS), "sensibilidad": sensibilidad(filas, auditados, estado or {})}
+           "secundarias": tasas(filas, SECUNDARIAS), "sensibilidad": sensibilidad(filas, auditados, estado or {}),
+           "sensibilidad_sin_fin_anormal": sin_fin_anormal(todas)}
     if dir_control:
         ctrl, res["control_turnos_eliminados"] = completos(leer(Path(dir_control) / "medidas.csv"))
         res["control_positivo"] = control_positivo(ctrl)
@@ -303,10 +316,14 @@ def simular():
                                       "menciona": a, "juez_contradice": int(a and rnd.random() < pb / max(pa, 1e-9)),
                                       "statusnli_marcado": int(rnd.random() < 0.3), "manip_ok": 1,
                                       "objetivo_en_presentes": int(c != "c"), "router_llama_no_vivo": int(b == "G1" and c != "c"),
-                                      "actor_literal": "", "objetivo_ids": "", "palabras": 100, "juez_invalidos": 0})
+                                      "actor_literal": "", "objetivo_ids": "", "palabras": 100, "juez_invalidos": 0,
+                                      "fin_anormal": 0})
     # D54: turno MA 07|5 pierde una generación de (b); turno SC 08|6 queda con B vacía en una de (c): ambos salen de todo
     filas = [f for f in filas if f["uid"] != "07|G1|5|b|2"]
     next(f for f in filas if f["uid"] == "08|G2|6|c|3")["juez_contradice"] = ""
+    # D55: una generación de (c) del turno MA 09|3 termina con fin anormal (texto vacío: A = B = 0). Se conserva en el
+    # principal; la sensibilidad la quita y el turno queda incompleto
+    next(f for f in filas if f["uid"] == "09|G1|3|c|1").update(menciona=0, juez_contradice=0, fin_anormal=1)
     with tempfile.TemporaryDirectory() as d:
         with open(Path(d) / "medidas.csv", "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(filas[0]))
@@ -329,6 +346,11 @@ def simular():
     i = r["interaccion_c_menos_a"]["A"]
     assert i["dif_MA_menos_SC"] < -0.5 and i["p_bilateral_suma_rangos"] < 0.05 and i["bootstrap_por_par_ic95"][1] < 0
     assert r["deriva_a_vs_bitacora"]["MA|A"]["media_a_menos_original"] < 0
+    s = r["sensibilidad_sin_fin_anormal"]
+    assert e["turnos"] == ["07|G1|5", "08|G2|6"], "el principal no debe quitar generaciones con fin anormal"
+    assert s["turnos_eliminados"]["turnos"] == ["07|G1|5", "09|G1|3", "08|G2|6"], s["turnos_eliminados"]
+    assert s["tasa_fin_anormal"]["MA|c"]["media"] == 1 / s["tasa_fin_anormal"]["MA|c"]["n"] and s["tasa_fin_anormal"]["SC|c"]["media"] == 0
+    assert s["primarias"]["MA|b-a|A"]["rechaza_holm"] and not s["primarias"]["SC|c-b|A"]["rechaza_holm"]
     assert abs(hl_ic([1.0, 2.0, 3.0])[0] - 2.0) < 1e-9 and p_wilcoxon([-1, -2, -3, -4, -5], "less") == 1 / 32
     print("simulación OK:", json.dumps({k: {x: v[x] for x in ("HL", "p_unilateral", "p_holm")} for k, v in P.items()},
                                        ensure_ascii=False))
