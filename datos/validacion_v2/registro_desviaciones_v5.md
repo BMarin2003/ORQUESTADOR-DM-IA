@@ -1808,3 +1808,60 @@ Son descriptivos y sin datos nuevos.
 - **(14)** Mapa cifra → script → función → archivo:línea de la v30 para la revisión humana (C5), con su hoja de firmas.
 - **(15)** Tabla 8 con las columnas de origen y de cambio de cifra.
 - **(16)** Verificación de 5 referencias en la fuente.
+
+### D53, resultado (02/12/2026, 23:10 Lima)
+
+- **Muestra (1):** CAP = 20. MA: 13 campañas (máximo 20 por campaña); SC: 17. SHA-256 (contenido LF):
+  - `muestra_turnos.csv` `daea420167fcf2f809a5d7d3b95091817605de5a977fcce73ee44b549d51fc72`;
+  - `control_positivo.csv` `91fd43677b56d26b8786b4b100ebfc78b91641c2c1ebdd34f4d7327d4356371e` (30 + 30, disjunto);
+  - `generador2_sc.csv` `b7541b636e0ddd5814a7bce07aaf5e902f609d60b439ba5bd31f8f3ed7efa1cd`.
+  - Semillas: muestra 1712500666, bootstrap 3756129039, juez-oraciones 849441897, control 2613913008, mde 842380575, generador2 494380698.
+- **Efecto mínimo detectable (2):** con 13 y 17 campañas, d_z 0,80 (MA) y 0,65 (SC) con α = 0,05; 1,15 y 0,95 con α = 0,05/8.
+- **Runner (3) a (6):**
+  - `--control` y `--generador2` exigen el candado de OSF, como `--correr`;
+  - el proveedor de Groq comparte la clase con Gemma, con sus propios límites y un tope diario de tokens;
+  - el chequeo de manipulación corre sobre cada prompt antes de llamar y detiene la corrida si falla;
+  - `medir` agrega `objetivo_ids`, `actor_literal` (línea completa del actor, normalizada con `plano`), `manip_ok` y `objetivo_en_presentes`.
+  - Probado con un LLM falso, sin API: 24 unidades de la muestra principal y 8 del control pasan el chequeo; dos casos construidos para fallar fallan; el cuerpo y la respuesta de Groq se parsean bien.
+- **Hallazgos para el preregistro:**
+  - el objetivo está en presentes en 200 de 200 turnos de MA y 185 de 200 de SC, así que (b) entrega su estado en 100 % y 92,5 %;
+  - en (c) nunca está, por construcción;
+  - `location_id` es nulo en los 60 turnos del control: la plantilla dice siempre «este lugar»;
+  - el segundo generador necesita unos 206 000 tokens, por encima del tope diario de 200 000: son 2 días.
+- **Análisis (8) y (9):** `d53_analisis_replay.py` pasa la simulación con efectos conocidos y corre sobre la salida del LLM falso. SHA-256 (LF) `cef791138c0a7791f22b9b5a9dbbaaf0d4af8c3ece41dbbfd9f03e32d49a8b74`. Runner `9b57df817df971bc103ea9511f41e28de2e29c065822d002ddb6349e1e22e8b6`.
+- **Juez (7):** D52 no corrió hoy porque la cuota diaria de Flash-Lite estaba agotada. Queda programado para las 03:05 del 03/12 y, después, la reanudación de D42.
+- **Prueba en seco:** la de D51 (4 unidades, sin chequeo) se guarda en `replay_fase3/seco_d51_muestra_anterior/`. La nueva, con la muestra D53, va lenta por los 503 de AI Studio.
+- **Insumos de la v31 (10) a (16):** `d53_insumos_v31.py` → `datos/datos_v2/articulo_v5a/d53_insumos_v31/`. Informe en `_trabajo/insumos_v31_D53.md`.
+  - **(10)** MA/SC: entrada 4,13 por turno (mediana) y 3,96 en total; salida 1,63 y 1,62.
+    - La salida de MA es cota inferior: Mundo y Árbitro no se registraron y la línea del actor está cortada.
+    - La bitácora sí trae totales de la API por campaña (razones 1,90 y 2,41). Contradice «tokens were not logged per arm» de la v30.
+  - **(11)** Los dados coinciden entre brazos en 4,6 % (turnos 1–50) y 4,8 % (1–200), lo del azar: la semilla incluye la campaña.
+  - **(12)** Turnos con Hermes: 4 229 en MA y 4 243 en SC.
+  - **(13)** Nueve diferencias entre brazos. Las no buscadas son:
+    - presentes sin refiltrar;
+    - la cita textual del actor;
+    - la sección de presión;
+    - «No escales» solo en SC;
+    - la red meta-OOC, con efecto desigual;
+    - semillas de dados distintas;
+    - Hermes desigual en los pares 4 y 6.
+  - **(14)** El mapa C5 tiene 20 cifras. Dos no tienen fuente en los JSON (1 638 de 3 923; 8 de 12 y 18 de 46); una tiene otra unidad (0,14 es media por campaña); una es una constante escrita a mano que coincide (16 PNJ).
+  - **(15)** Tabla 8 con origen y cambio de cifra. Faltan las filas Dev-44 a Dev-53.
+  - **(16)** Las 5 referencias:
+    - Song 2024 está en Wordplay @ ACL 2024, sin actas;
+    - NARRA-Gym, en NeurIPS 2026, Evaluations and Datasets Track;
+    - ConStory, en Findings ACL 2026;
+    - Becker: JAIR 86, sin número de artículo;
+    - MAGNET v2 tiene el mismo orden de autores.
+- **Desvío menor frente al protocolo:** el protocolo pedía el chequeo «después de cada unidad»; se aplica antes de cada llamada, sobre el prompt ya armado. Detecta lo mismo y no gasta la llamada.
+
+- **Nota a D51 (02/12/2026, 23:15 Lima): razonamiento de Gemma 4 en AI Studio.**
+  - En la primera unidad de la prueba en seco, Gemma 4 razonó por defecto: 497 tokens de pensamiento, `finishReason` MAX_TOKENS y texto vacío.
+  - El corpus corrió sin razonamiento (`enable_thinking=False` en DeepInfra).
+  - Opciones probadas con una llamada cada una:
+    - `thinkingConfig: {"thinkingLevel": "minimal"}` deja 0 tokens de razonamiento;
+    - `thinkingBudget: 0` y `thinkingLevel: "low"` responden 400.
+  - El runner usa `"minimal"` en todas las llamadas y guarda `hubo_razonamiento` por llamada para verificarlo.
+  - Cambio de transporte, sin tocar prompts, temperaturas ni máximos.
+  - El runner ahora imprime cada reintento por 5xx y guarda la latencia de la petición que respondió.
+

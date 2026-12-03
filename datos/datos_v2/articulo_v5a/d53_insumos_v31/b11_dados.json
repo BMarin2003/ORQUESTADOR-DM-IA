@@ -1,0 +1,21 @@
+{
+ "primeros_50": {
+  "turnos_par": 1050,
+  "ambos_tiran": 1044,
+  "mismo_primer_dado": 48,
+  "proporcion_mismo_primer_dado": 0.046,
+  "misma_secuencia": 48,
+  "proporcion_misma_secuencia": 0.046,
+  "esperado_al_azar_un_d20": 0.05
+ },
+ "primeros_200": {
+  "turnos_par": 4200,
+  "ambos_tiran": 4166,
+  "mismo_primer_dado": 199,
+  "proporcion_mismo_primer_dado": 0.0478,
+  "misma_secuencia": 199,
+  "proporcion_misma_secuencia": 0.0478,
+  "esperado_al_azar_un_d20": 0.05
+ },
+ "nota": "semilla de cada tirada = SHA-256(campaña|turno|etiqueta|intento) (motor/jugador/dados.py:73-76): como la campaña de MA y la de SC son distintas, los brazos no comparten tiradas; la coincidencia es la del azar. Pares sin turnos en la base se omiten."
+}
