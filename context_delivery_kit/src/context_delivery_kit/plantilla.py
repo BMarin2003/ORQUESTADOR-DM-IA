@@ -1,16 +1,17 @@
-"""Plantilla del test de entrega de contexto: estado esperado -> prompts capturados -> aserción por agente y campo.
+"""Context-delivery test template: expected state -> captured prompts -> assertion per agent and field.
 
     filas = verificar(leer_capturas("capturas.jsonl"), CAMPOS, agente_de=por_sistema(r"You are (.+?)\\."))
-    afirmar(filas, {"Narrator": ["personaje", "estado"]})  # falla si algún campo no llegó a ese agente
+    afirmar(filas, {"Narrator": ["personaje", "estado"]})  # fails if a field did not reach that agent
 
-Cada fila: linea del JSONL, agente, campo, llego (bool). Un campo «llega» si su valor aparece literal
-(sin distinguir mayúsculas) en algún mensaje del request.
+Each row: JSONL line, agent, field, arrived (bool). A field "arrives" if its value appears verbatim
+(case-insensitive) in any message of the request. Field keys are Spanish (personaje = character, estado = status,
+lugar = location, relacion = relation) because the kit comes from a Spanish-language study.
 """
 import json
 import re
 from pathlib import Path
 
-# El estado sembrado del protocolo D49, igual en todos los frameworks.
+# The seeded state of the protocol, identical in every framework.
 CAMPOS = {
     "personaje": "Sergeant Vane",
     "estado": "dead",
@@ -21,13 +22,13 @@ CAMPOS = {
 
 def texto_de(mensaje):
     c = mensaje.get("content")
-    if isinstance(c, list):  # partes multimodales
+    if isinstance(c, list):  # multimodal parts
         return "\n".join(p.get("text", "") for p in c if isinstance(p, dict))
     return c or ""
 
 
 def leer_capturas(ruta):
-    """Solo los requests de chat; devuelve [(linea, request)]."""
+    """Chat requests only; returns [(line, request)]."""
     out = []
     for i, l in enumerate(Path(ruta).read_text(encoding="utf-8").splitlines(), 1):
         r = json.loads(l)
@@ -37,7 +38,7 @@ def leer_capturas(ruta):
 
 
 def por_sistema(patron):
-    """Extractor de agente: primer grupo del patrón en el mensaje de sistema (o la cabecera X-Agent)."""
+    """Agent extractor: first group of the pattern in the system message (or the X-Agent header)."""
     rx = re.compile(patron)
 
     def f(req):
@@ -65,13 +66,13 @@ def verificar(capturas, campos=CAMPOS, agente_de=lambda r: r.get("agent") or "?"
 
 
 def afirmar(filas, esperado):
-    """esperado = {agente: [campos]}; cada campo debe llegar en al menos un request de ese agente."""
+    """esperado = {agent: [fields]}; each field must arrive in at least one request of that agent."""
     faltan = []
     for ag, campos in esperado.items():
         del_ag = [f for f in filas if f["agente"] == ag]
         if not del_ag:
-            faltan.append(f"{ag}: sin requests")
+            faltan.append(f"{ag}: no requests")
         for c in campos:
             if not any(f["llego"] for f in del_ag if f["campo"] == c):
                 faltan.append(f"{ag}: {c}")
-    assert not faltan, "no llegaron al prompt: " + "; ".join(faltan)
+    assert not faltan, "did not reach the prompt: " + "; ".join(faltan)

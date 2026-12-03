@@ -1539,3 +1539,16 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
      - `actualizado_desde_otra_pestana` en SillyTavern, para reproducir el hallazgo de la edición en el servidor con un uso normal.
   4. El navegador fue Edge del sistema y no el Chromium de Playwright, que no estaba instalado.
 - **Textos de issue:** están en `context_delivery_kit/issues/`. No se publicó nada.
+
+## D50 (02/12/2026, noche Lima): kit de entrega de contexto, paquete, notebook y versión anónima (Paso 3 de P2)
+
+- **Motivo.** Empaquetar el test de D45/D46 y D49 para que cualquiera lo use. **Estatus:** solo artefacto. No hay análisis nuevo ni cambia ningún resultado. El detalle está en `context_delivery_kit/paso3_paquete.md`.
+- **Qué contiene:**
+  - `pyproject.toml`, instalable con `pip install -e context_delivery_kit`. El núcleo solo usa la biblioteca estándar; los extras fijan las versiones de D49.
+  - Adaptador del motor sin la base (`adaptadores/motor_casos.py`). Usa las funciones reales que arman los prompts, con una conexión falsa que devuelve un PNJ con status `dead`. Con los interruptores de D46 apagados fallan los tests (a) y (b); encendidos, pasan.
+  - Ejemplo de plantilla con LangGraph, que no cuenta en la tabla.
+  - README en inglés con el checklist.
+  - Notebook para Colab: corre en 6 s en un venv limpio con solo `[maf]`; la instalación en Colab no está medida.
+  - Exportador anónimo que escanea su propia salida.
+- **Versión anónima:** `validacion_v2/_trabajo/cdk_anonimo/` y su zip, con SHA-256 `97fcf24d…1390`; el manifiesto va dentro. En las copias de 7 archivos del motor se reemplazaron la sigla del proyecto y «la tesis», solo en comentarios.
+- **Cambios en el stub después de D49:** docstrings en inglés y el texto del error 500. No cambia lo capturado.

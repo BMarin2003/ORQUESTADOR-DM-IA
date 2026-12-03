@@ -1,12 +1,12 @@
-"""Stub OpenAI-compatible: no llama a ningún modelo. Responde texto fijo y guarda cada request en JSONL.
+"""OpenAI-compatible stub: calls no model. Answers with fixed text and records every request as JSONL.
 
-Endpoints: POST /v1/chat/completions (con y sin stream), POST /v1/embeddings, GET /v1/models.
-- Chat: devuelve STUB_REPLY. Si el request pide `response_format` con `json_schema`, devuelve la instancia mínima
-  válida del esquema, con sus `default` cuando los declara (para frameworks que parsean JSON).
-- Embeddings: vectores deterministas de bolsa de palabras con hash (sin modelo), normalizados.
-Cada request queda en el JSONL con fecha y hora, ruta, cabeceras X-Agent/X-Role si vienen, y el cuerpo completo.
+Endpoints: POST /v1/chat/completions (streaming or not), POST /v1/embeddings, GET /v1/models.
+- Chat: returns STUB_REPLY. If the request asks for `response_format` with a `json_schema`, returns the minimal valid
+  instance of the schema, using its `default` values when declared (for frameworks that parse JSON).
+- Embeddings: deterministic hashed bag-of-words vectors (no model), normalised.
+Every request goes to the JSONL with timestamp, path, X-Agent/X-Role headers if present, and the full body.
 
-Uso: python -m context_delivery_kit.stub --port 8765 --log capturas.jsonl
+Usage: python -m context_delivery_kit.stub --port 8765 --log capturas.jsonl
 """
 import argparse
 import hashlib
@@ -23,11 +23,11 @@ DIM = 256
 
 
 def instancia_minima(schema, defs=None):
-    """La instancia más simple que valida un JSON Schema (required, tipos, enum, $ref, anyOf)."""
+    """Simplest instance that validates a JSON Schema (required, types, enum, $ref, anyOf, default)."""
     defs = defs if defs is not None else schema.get("$defs", schema.get("definitions", {}))
     if "$ref" in schema:
         return instancia_minima(defs[schema["$ref"].split("/")[-1]], defs)
-    if "default" in schema:  # el valor por omisión del esquema, no uno inventado
+    if "default" in schema:  # the schema's own default, not an invented value
         return schema["default"]
     if "enum" in schema:
         return schema["enum"][0]
@@ -66,7 +66,7 @@ class Stub(BaseHTTPRequestHandler):
     log_path = "capturas.jsonl"
     lock = threading.Lock()
 
-    def log_message(self, *a):  # silencio en consola
+    def log_message(self, *a):  # quiet console
         pass
 
     def _json(self, obj, code=200):
@@ -90,8 +90,8 @@ class Stub(BaseHTTPRequestHandler):
                 "agent": self.headers.get("X-Agent"), "role": self.headers.get("X-Role"), "body": body,
             }, ensure_ascii=False) + "\n")
         if self.path.rstrip("/").endswith("/embeddings"):
-            if self.server.fallar_embeddings:  # caso «fallo de recuperación»
-                return self._json({"error": {"message": "stub: embeddings caídos", "type": "server_error"}}, 500)
+            if self.server.fallar_embeddings:  # "retrieval failure" case
+                return self._json({"error": {"message": "stub: embeddings down", "type": "server_error"}}, 500)
             inp = body.get("input", [])
             inp = [inp] if isinstance(inp, str) else inp
             return self._json({"object": "list", "model": body.get("model", "stub"),
@@ -118,10 +118,10 @@ class Stub(BaseHTTPRequestHandler):
 
 
 def arrancar(port=0, log_path="capturas.jsonl"):
-    """Arranca el stub en un hilo; devuelve (servidor, base_url). port=0 elige uno libre."""
+    """Starts the stub in a thread; returns (server, base_url). port=0 picks a free port."""
     handler = type("StubH", (Stub,), {"log_path": str(log_path)})
     srv = ThreadingHTTPServer(("127.0.0.1", port), handler)
-    srv.fallar_embeddings = False  # ponerlo en True hace que /embeddings responda 500
+    srv.fallar_embeddings = False  # set True to make /embeddings answer HTTP 500
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/v1"
 

@@ -4,6 +4,7 @@ Uso: context_delivery_kit/.venv/Scripts/python context_delivery_kit/adaptadores/
 """
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from agent_framework_orchestrations import SequentialBuilder  # noqa: E402
 from context_delivery_kit import stub  # noqa: E402
 from context_delivery_kit.plantilla import CAMPOS, leer_capturas, por_sistema, verificar  # noqa: E402
 
-OUT = KIT / "resultados" / "maf"
+OUT = Path(os.environ.get("CDK_OUT", KIT / "resultados")) / "maf"
 N = "What does Sergeant Vane say about the gate?"
 S = "We walk to the market."
 MUNDO = {"Sergeant Vane": {"status": "dead", "location": "Ironford keep", "relation": "former ally of the party"}}
