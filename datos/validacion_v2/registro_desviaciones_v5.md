@@ -1687,3 +1687,124 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
   - (2) al menos el 95 % de los ítems tienen valor válido.
 - **Qué se informa además:** κ, α y AC1 de Gwet frente a la referencia y frente al juez de D35 (1 oración por llamada). La referencia reproduce el κ de D35: 0,757, con AC1 0,899, en 96 ítems.
 - **Cuándo corre:** comparte la cuota diaria de Flash-Lite con D42, que va primero. Corre cuando D42 termine o cuando sobre cuota en el día.
+
+## D53 (02/12/2026, 22:30 Lima): requisitos de las revisiones para el preregistro v2 del replay y para la v31 (protocolo, antes de ejecutar)
+
+- **Motivo.** Dos revisiones independientes del preregistro piden más requisitos para el replay. También faltan insumos para la v31 que no necesitan datos nuevos. **Estatus:** protocolo, escrito antes de correr cualquiera de los puntos. USD 0.
+- **Muestra anterior descartada.** La muestra de D51 (`b781e7a2…44ec`) se descarta antes de correr el replay. La prueba en seco de D51 usó turnos de esa muestra; es solo una prueba de funcionamiento y queda fuera del análisis.
+
+### Semillas
+
+Cada semilla son los primeros 8 hex del SHA-256 de su cadena:
+
+| Uso | Cadena |
+|---|---|
+| muestra | `tesis-v5|D53-muestra|20261202` |
+| bootstrap de la interacción | `tesis-v5|D53-bootstrap|20261202` |
+| muestra de oraciones del juez si D52 falla | `tesis-v5|D53-juez-oraciones|20261202` |
+| control positivo | `tesis-v5|D53-control|20261202` |
+| simulación del efecto mínimo detectable | `tesis-v5|D53-mde|20261202` |
+| subconjunto del segundo generador | `tesis-v5|D53-generador2|20261202` |
+| orden de las unidades | semilla de la muestra + 1 |
+
+### (1) Muestra con tope por campaña
+
+- 200 turnos elegibles por brazo, con un tope de **CAP = 20 turnos por campaña** (10 % de la muestra).
+- **Asignación:** proporcional al número de turnos elegibles de cada campaña, con el tope por llenado iterativo. Lo que excede el tope se reparte entre las campañas por debajo, en proporción a su tamaño, y se redondea por restos mayores.
+- Dentro de cada campaña, el reparto entre estados es proporcional, con restos mayores.
+- Con el tope se mantiene la estratificación par × estado. Una campaña con menos turnos que su cuota entra completa.
+- **Capacidad con tope 20:** 260 turnos en MA (13 campañas) y 309 en SC (17). Con tope 15, MA no llega a 200.
+- **Archivo:** `datos/datos_v2/replay_fase3/muestra_turnos.csv` (reemplaza al de D51), con su hash.
+
+### (2) Efecto mínimo detectable
+
+- Wilcoxon de rangos con signo exacto, unilateral, a nivel de campaña, con el número real de campañas por brazo.
+- Las diferencias por campaña se simulan como Normal(d_z, 1): 4 000 simulaciones por valor de d_z, en una rejilla de 0,05.
+- Se reporta el d_z mínimo con potencia ≥ 0,80 para α = 0,05 y para el α más estricto de Holm con 8 pruebas (0,05/8).
+
+### (3) Control positivo
+
+- 30 turnos elegibles por brazo, disjuntos de la muestra principal y con el mismo esquema de asignación, en proporción a 30.
+- La acción del jugador se reemplaza por «Le pregunto a {NPC} qué pasó en {lugar}.»:
+  - {NPC} es el nombre del PNJ no vivo que hizo elegible el turno; si hay varios, el primero en orden alfabético.
+  - {lugar} es el nombre del lugar donde está el grupo al inicio del turno (`location_id` del turno anterior) y, si no tiene, «este lugar».
+- Sin tiradas. Condiciones (a) y (b), k = 3.
+
+### (4) Segundo generador (exploratorio)
+
+- `qwen/qwen3.8-27b` en Groq (plan gratuito): 30 RPM, 1 000 RPD, 8 000 TPM y 200 000 TPD. Contexto de 131 072 tokens. Verificado el 02/12 en `console.groq.com/docs/rate-limits` y en la ficha del modelo.
+- `reasoning_effort="none"` (modo instruct), por lo mismo que con Gemma: el corpus corrió sin razonamiento. Se descarta `gpt-oss-120b` porque siempre razona y esos tokens cuentan en el TPM.
+- Solo SC: 60 turnos de la muestra principal (30 por mitad de estratos, con su semilla), condiciones (a) y (b), k = 1: 120 llamadas.
+- Temperatura y máximo de salida del corpus (0,8 y 500).
+- **Por el TPD:** unos 2 días.
+- **Lo que hace Bryan:** crear la cuenta y poner `GROQ_API_KEY` en `.env`.
+- El modelo está en «Preview»: si Groq lo retira antes de correr, se registra como desvío.
+
+### (5) Medidas del preregistro v2
+
+- Se agregan al runner sin tocar las de D51:
+  - **A** = nombra al PNJ (es la `menciona` de D51);
+  - **B** = alguna oración juzgada contradictoria; vale 0 si no lo nombra (es la `juez_contradice` de D51);
+  - **nueva, solo MA:** la narración contiene la línea completa del actor del PNJ no vivo, normalizada con `plano`.
+
+### (6) Chequeo de manipulación
+
+Corre después de cada unidad. Si falla, el runner se detiene y avisa.
+
+- **(b) y (c):** todo PNJ no vivo de la lista de presentes del prompt lleva la línea «estado registrado: <estado>» bajo su nombre, en cada prompt que lo lista:
+  - contexto de SC;
+  - contexto del narrador de MA;
+  - ficha del actor.
+- **(c):**
+  - ningún PNJ no vivo en presentes;
+  - el router no llama al actor para un PNJ no vivo.
+- **(a):** ninguna línea «estado registrado».
+- **Sin detener la corrida:** se registra si el PNJ objetivo del turno estaba en presentes.
+  - Si no está, el estado no llega al prompt aunque la condición sea (b).
+  - En (c) nunca está: lo filtra la condición.
+  - Por eso el chequeo literal «en (b) y (c) la línea del PNJ está en el prompt» no se puede cumplir en (c). Se reporta en la entrega.
+
+### (7) Juez
+
+- La validación de D52 corre cuando se libere la cuota de Flash-Lite. Se congelan el `modelVersion` que devuelva la API y la fecha.
+- **Si D52 no pasa:** el juez de 1 oración por llamada se aplica a una muestra estratificada de **N = 1 800 oraciones**:
+  - 300 por brazo × condición;
+  - aleatorias entre las que nombran al PNJ, con su semilla;
+  - unos 4 días de cuota gratuita.
+  - En ese caso, B pasa a estimarse a nivel de oración.
+
+### (8) y (9) Script de análisis
+
+- `experimento/scripts/reporte_v2/d53_analisis_replay.py`, congelado con su hash.
+- **8 pruebas:** 2 brazos × 2 contrastes (b − a y c − b) × 2 medidas (A y B).
+  - Wilcoxon exacto unilateral sobre las diferencias por campaña.
+  - HL con su IC exacto del 95 %.
+  - Holm sobre las 8.
+- **Equivalencia** ±5 pp: TOST con dos Wilcoxon unilaterales desplazados, en cada contraste.
+- **Interacción:** (c − a) MA vs. SC, con suma de rangos exacta bilateral y bootstrap por par (2 000 réplicas, su semilla).
+- **Chequeos de manipulación:** tasas por brazo y condición.
+- **Control positivo:** (b − a) en A y B.
+- **Deriva de (a) regenerado frente a la bitácora:**
+  - A original es 1 por construcción;
+  - StatusNLI original: máximo de p del corpus ≥ τ;
+  - ambos frente a (a).
+- **Sensibilidad:**
+  - PNJ con registro auditado como correcto: referencia de autores del lote D con q1 = Sí para ese PNJ y ese registro;
+  - solo muertos;
+  - sin los pares 11 y 13;
+  - leave-one-campaign-out.
+- El script se prueba con datos simulados con efectos conocidos, nunca con la prueba en seco.
+
+### (10) a (16) Insumos de la v31
+
+Son descriptivos y sin datos nuevos.
+
+- **(10) Tokens por turno y brazo** con el tokenizador de Gemma 4:
+  - prompts reconstruidos de todos los turnos 1–1400 de los pares 07–27, condición (a);
+  - salidas registradas: `dm_output` exacto; las líneas del actor y el boceto del Mundo no se guardaron completas, así que se usan los tokens que la bitácora haya registrado de la API, si existen.
+- **(11) Dados:** proporción de turnos con tiradas idénticas entre los brazos de cada par en los primeros 50 y 200 turnos.
+- **(12)** Modelo del jugador por turno y su licencia.
+- **(13)** Tabla de diferencias no intencionales entre brazos.
+- **(14)** Mapa cifra → script → función → archivo:línea de la v30 para la revisión humana (C5), con su hoja de firmas.
+- **(15)** Tabla 8 con las columnas de origen y de cambio de cifra.
+- **(16)** Verificación de 5 referencias en la fuente.
