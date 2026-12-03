@@ -1913,3 +1913,14 @@ Son descriptivos y sin datos nuevos.
 - **Regla:** se cumplen las dos condiciones (κ ≥ 0,6 y al menos 95 % válidos), así que `valido_para_replay = true`. El replay usa el juez de 10 oraciones por llamada, y el respaldo de 1 800 oraciones ([N], [SEED3]) no se activa.
 - **Modelo:** `gemini-3.1-flash-lite`. El `modelVersion` que devolvió la API en las 11 llamadas es `gemini-3.1-flash-lite`, sin sufijo de fecha.
 - **Uso:** 53 921 tokens de entrada y 3 374 de salida, sin razonamiento. USD 0, en el nivel gratuito.
+
+- **Nota a D53 (03/12/2026, 16:40 Lima): terminó la prueba en seco con la muestra D53.**
+  - Corrió en `datos/datos_v2/replay_fase3/seco/`, interrumpida por dos apagados de la PC y por tandas de 503 de AI Studio, y se reanudó por `uid`. Las primeras unidades usaron el runner anterior a D54, que solo difiere en la semilla del orden.
+  - **Chequeo de manipulación:** 30 de 30 unidades lo pasan, 5 por brazo y condición.
+  - **Modelo y razonamiento:** las 60 llamadas devolvieron `gemma-4-31b-it`, con 0 tokens de razonamiento. Hay 3,8 caracteres por token (mediana), así que no hay razonamiento escondido en la salida.
+    - `hubo_razonamiento` vale `True` en 59 llamadas porque la respuesta trae una parte marcada `thought`. Esa parte no tiene tokens y no entra en el texto.
+  - **Cortes anormales:** 5 de 60 llamadas no terminaron en STOP.
+    - Cuatro llegaron al tope de salida dentro de un bucle de repetición. Tres son del contexto de escena de SC (`10|G2|697|b`, `10|G2|697|c`, `10|G2|999|c`) y una del narrador de MA (`16|G1|565|c`).
+    - Una devolvió texto vacío con `finishReason` RECITATION (`10|G2|697|a`, contexto de SC).
+    - Con las reglas actuales, esas generaciones son válidas y se miden como salen; una narración vacía da A = 0 y B = 0. Queda anotado para decidir antes de congelar.
+  - No se calculó ninguna medida. Las unidades quedan fuera de todo análisis.
