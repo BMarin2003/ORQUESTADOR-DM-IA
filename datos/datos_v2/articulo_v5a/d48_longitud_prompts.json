@@ -1,0 +1,277 @@
+{
+ "estatus": "descriptivo (D48, Paso 0 del plan de impacto)",
+ "umbral_tokens": 14000,
+ "turnos_elegibles": {
+  "G1": 4290,
+  "G2": 2207
+ },
+ "excluidos_por_umbral": [],
+ "proporcion_excluida": {
+  "G1": 0.0,
+  "G2": 0.0
+ },
+ "calibracion_sc_contexto_caracteres": {
+  "coincide": 2207,
+  "no_coincide": 0,
+  "proporcion": 1.0
+ },
+ "router_g1_coincide_con_bitacora": {
+  "si": 4290,
+  "no": 0,
+  "proporcion": 1.0
+ },
+ "llamadas_llm_g1_coinciden_con_bitacora": {
+  "arbitro_llm|False": 1,
+  "arbitro_llm|True": 4289,
+  "mundo_llm|True": 4290
+ },
+ "primer_presente_coincide_con_bitacora": {
+  "G1|False": 1,
+  "G1|True": 29196,
+  "G2|False": 633,
+  "G2|True": 28560
+ },
+ "tokens_por_brazo_condicion_agente": {
+  "G1|a|actor": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 1862.0,
+    "p95": 2362,
+    "max": 2506,
+    "media": 2016.3
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 1862.0,
+    "p95": 2362,
+    "max": 2506,
+    "media": 2016.3
+   }
+  },
+  "G1|a|arbitro": {
+   "reconstruido": {
+    "n": 5,
+    "mediana": 1607,
+    "p95": 1665,
+    "max": 1665,
+    "media": 1623.6
+   },
+   "cota": {
+    "n": 5,
+    "mediana": 1607,
+    "p95": 1665,
+    "max": 1665,
+    "media": 1623.6
+   }
+  },
+  "G1|a|mundo": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 1869.0,
+    "p95": 1939,
+    "max": 2044,
+    "media": 1872.8
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 1869.0,
+    "p95": 1939,
+    "max": 2044,
+    "media": 1872.8
+   }
+  },
+  "G1|a|narrador_ma": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 2044.0,
+    "p95": 2125,
+    "max": 2225,
+    "media": 2046.7
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 2677.0,
+    "p95": 2757,
+    "max": 2915,
+    "media": 2680.7
+   }
+  },
+  "G1|b|actor": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 1871.5,
+    "p95": 2371,
+    "max": 2517,
+    "media": 2024.0
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 1871.5,
+    "p95": 2371,
+    "max": 2517,
+    "media": 2024.0
+   }
+  },
+  "G1|b|arbitro": {
+   "reconstruido": {
+    "n": 5,
+    "mediana": 1607,
+    "p95": 1665,
+    "max": 1665,
+    "media": 1623.6
+   },
+   "cota": {
+    "n": 5,
+    "mediana": 1607,
+    "p95": 1665,
+    "max": 1665,
+    "media": 1623.6
+   }
+  },
+  "G1|b|mundo": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 1869.0,
+    "p95": 1939,
+    "max": 2044,
+    "media": 1872.8
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 1869.0,
+    "p95": 1939,
+    "max": 2044,
+    "media": 1872.8
+   }
+  },
+  "G1|b|narrador_ma": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 2051.0,
+    "p95": 2133,
+    "max": 2231,
+    "media": 2054.4
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 2684.0,
+    "p95": 2765,
+    "max": 2921,
+    "media": 2688.4
+   }
+  },
+  "G1|c|actor": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 1815.0,
+    "p95": 2298,
+    "max": 2382,
+    "media": 1981.6
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 1815.0,
+    "p95": 2298,
+    "max": 2382,
+    "media": 1981.6
+   }
+  },
+  "G1|c|arbitro": {
+   "reconstruido": {
+    "n": 5,
+    "mediana": 1607,
+    "p95": 1665,
+    "max": 1665,
+    "media": 1623.6
+   },
+   "cota": {
+    "n": 5,
+    "mediana": 1607,
+    "p95": 1665,
+    "max": 1665,
+    "media": 1623.6
+   }
+  },
+  "G1|c|mundo": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 1869.0,
+    "p95": 1939,
+    "max": 2044,
+    "media": 1872.8
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 1869.0,
+    "p95": 1939,
+    "max": 2044,
+    "media": 1872.8
+   }
+  },
+  "G1|c|narrador_ma": {
+   "reconstruido": {
+    "n": 4290,
+    "mediana": 2037.0,
+    "p95": 2104,
+    "max": 2194,
+    "media": 2038.4
+   },
+   "cota": {
+    "n": 4290,
+    "mediana": 2688.0,
+    "p95": 2755,
+    "max": 2926,
+    "media": 2689.8
+   }
+  },
+  "G2|a|narrador_sc": {
+   "reconstruido": {
+    "n": 2207,
+    "mediana": 1467,
+    "p95": 1592,
+    "max": 1684,
+    "media": 1482.4
+   },
+   "cota": {
+    "n": 2207,
+    "mediana": 1467,
+    "p95": 1592,
+    "max": 1684,
+    "media": 1482.4
+   }
+  },
+  "G2|b|narrador_sc": {
+   "reconstruido": {
+    "n": 2207,
+    "mediana": 1475,
+    "p95": 1598,
+    "max": 1690,
+    "media": 1489.6
+   },
+   "cota": {
+    "n": 2207,
+    "mediana": 1475,
+    "p95": 1598,
+    "max": 1690,
+    "media": 1489.6
+   }
+  },
+  "G2|c|narrador_sc": {
+   "reconstruido": {
+    "n": 2207,
+    "mediana": 1523,
+    "p95": 1594,
+    "max": 1698,
+    "media": 1514.6
+   },
+   "cota": {
+    "n": 2207,
+    "mediana": 1523,
+    "p95": 1594,
+    "max": 1698,
+    "media": 1514.6
+   }
+  }
+ },
+ "tokenizador": "google/gemma-4-31b-it tokenizer.json + chat_template.jinja (system + user + inicio de respuesta)"
+}

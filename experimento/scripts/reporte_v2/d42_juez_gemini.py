@@ -8,7 +8,7 @@ Modos (reanudables; cada respuesta cruda en d42_juez_gemini/aplicacion_raw.jsonl
   --resumir   -> datos/datos_v2/articulo_v5a/d42_juez_gemini.json (estimandos de D40 y acuerdo con Claude).
 Uso: $env:PYTHONUTF8="1"; py experimento/scripts/reporte_v2/d42_juez_gemini.py --estimar
 """
-import json, random, sys, time
+import json, random, sys, threading, time
 from collections import Counter
 from pathlib import Path
 import requests
@@ -23,6 +23,19 @@ GSAL = M.D / "articulo_v5a" / "d42_juez_gemini"
 RAW = GSAL / "aplicacion_raw.jsonl"
 PRECIO = {"entrada": 0.25, "salida": 1.50}   # USD por MTok, nivel pagado; la salida incluye el razonamiento
 TOPE_USD, PAUSA_S, PILOTO = 2.0, 5.0, 20
+RPM_MAX = 14                                     # límite del nivel gratuito: 15 RPM (02/12 marcó 25/15 con --paralelo)
+_ritmo = {"proxima": 0.0, "candado": threading.Lock()}
+
+
+def esperar_turno():
+    """Espacia el inicio de TODAS las peticiones (todos los hilos, reintentos incluidos) a 60/RPM_MAX s.
+    ponytail: un candado global; con un solo proceso alcanza, dos procesos a la vez sí pasarían el límite."""
+    with _ritmo["candado"]:
+        ahora = time.monotonic()
+        espera = _ritmo["proxima"] - ahora
+        _ritmo["proxima"] = max(ahora, _ritmo["proxima"]) + 60.0 / RPM_MAX
+    if espera > 0:
+        time.sleep(espera)
 
 
 def cuerpo(it):
@@ -31,7 +44,8 @@ def cuerpo(it):
 
 
 def post(ruta, body, key):
-    for intento in range(120):                   # 503 «alta demanda» del servicio (01/12): reintentos largos, solo transporte
+    for intento in range(120):
+        esperar_turno()                          # 503 «alta demanda» del servicio (01/12): reintentos largos, solo transporte
         try:
             r = requests.post(f"{URL}:{ruta}", headers={"x-goog-api-key": key}, json=body, timeout=180)
         except requests.RequestException as e:
