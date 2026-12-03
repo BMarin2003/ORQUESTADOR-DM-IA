@@ -2027,3 +2027,5 @@ En el borrador:
   - En la sección 3 del borrador, los puntos «Batched judging» y «Fallback» quedan en uno solo con el resultado de D52: el juez por lotes de 10 pasó la regla fijada antes (κ = 0,72 [0,54, 0,87] frente a la referencia de autores, con 96 ítems, y 101 de 101 respuestas válidas), y el replay usa ese juez.
   - Se borra del texto la alternativa de 1 800 oraciones y su semilla (849441897). No aparece en ninguna otra parte.
   - Solo cambia el texto. Los 5 adjuntos y sus SHA-256 no cambian.
+
+- **Nota a D52 (03/12/2026, 20:40 Lima): aclaración en el preregistro.** La sección 3 explica por qué hay 101 respuestas para 96 ítems con referencia: los 101 ítems juzgados son los 96 del lote D más 5 controles, y los controles no tienen referencia de autores. Se comprobó con `clave_D.csv`: los 96 que no son controles tienen todos referencia. Solo cambia el texto; los adjuntos no cambian.
