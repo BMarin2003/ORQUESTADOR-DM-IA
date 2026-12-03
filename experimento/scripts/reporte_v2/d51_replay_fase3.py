@@ -19,6 +19,8 @@ Modos:
                      asignación proporcional (restos mayores), semilla fija -> muestra_turnos.csv + .sha256
   --seco             5 turnos por brazo × 3 condiciones × k=1 -> replay_fase3/seco/
   --correr           todo (k=3); exige preregistro_osf.txt
+  --control          D53: control positivo (control_positivo.csv; acción = plantilla; (a) y (b); k=3); exige el candado
+  --generador2       D53: segundo generador qwen/qwen3.8-27b en Groq (generador2_sc.csv; SC; (a) y (b); k=1; GROQ_API_KEY)
   --medir DIR [--nli] [--juez]   medidas fijadas: mención (I4/StatusNLI), router->actor del PNJ no vivo, palabras;
                      --nli StatusNLI (modelo principal de I4, τ de I4); --juez Gemini 3.1 Flash-Lite con el prompt de D35
                      (10 oraciones por llamada si D52 lo validó; si no, 1 por llamada).
@@ -52,36 +54,89 @@ PARAMS = {"sc": (0.8, 500, False), "narrador": (0.8, 500, False), "actor": (0.85
           "mundo": (0.7, 400, True), "arbitro": (0.3, 300, True), "tutor": (0.3, 400, False)}
 
 
-# ---------------------------------------------------------------- muestra
-def muestra():
+# ---------------------------------------------------------------- muestra (D53: tope por campaña)
+def _semilla(uso):
+    return int(hashlib.sha256(f"tesis-v5|D53-{uso}|20261202".encode()).hexdigest()[:8], 16)
+
+
+SEMILLAS = {u: _semilla(u) for u in ("muestra", "bootstrap", "juez-oraciones", "control", "mde", "generador2")}
+CAP, N_CONTROL, N_GEN2 = 20, 30, 60
+
+
+def asignar(tam, n, cap=None):
+    """Reparte n en proporción a tam (dict clave -> tamaño) con tope cap por clave (llenado iterativo) y restos mayores."""
+    asig, libres, resto = {}, dict(tam), n
+    while True:
+        tot = sum(libres.values())
+        cuota = {k: resto * v / tot for k, v in libres.items()}
+        topes = [k for k, q in cuota.items() if q >= min(cap or tam[k], tam[k])]
+        if not topes:
+            break
+        for k in topes:
+            asig[k] = min(cap or tam[k], tam[k])
+            resto -= asig[k]
+            del libres[k]
+    base = {k: int(q) for k, q in cuota.items()}
+    for k in sorted(cuota, key=lambda k: (-(cuota[k] - base[k]), k))[: resto - sum(base.values())]:
+        base[k] += 1
+    return {**asig, **base}
+
+
+def _marco():
     filas = list(csv.DictReader(open(P0.SAL / "d48_longitud_por_turno.csv", encoding="utf-8")))
     excl = {tuple(x) for x in json.loads((P0.SAL / "d48_longitud_prompts.json").read_text(encoding="utf-8"))["excluidos_por_umbral"]}
-    turnos = {(r["par"], r["brazo"], int(r["turn_id"])): r["estado"] for r in filas if r["condicion"] == "a"}
-    rnd, sel = random.Random(SEMILLA), []
-    for b in ("G1", "G2"):
-        estr = defaultdict(list)
-        for (par, bb, t), e in sorted(turnos.items()):
-            if bb == b and (par, bb, t) not in excl:
-                estr[(par, e)].append(t)
-        tot = sum(map(len, estr.values()))
-        cuota = {k: N_POR_BRAZO * len(v) / tot for k, v in estr.items()}
-        n = {k: int(q) for k, q in cuota.items()}
-        for k in sorted(estr, key=lambda k: (-(cuota[k] - n[k]), k))[: N_POR_BRAZO - sum(n.values())]:
-            n[k] += 1
-        for k in sorted(estr):
-            for t in sorted(rnd.sample(estr[k], n[k])):
-                sel.append({"par": k[0], "brazo": b, "turn_id": t, "estado": k[1], "estrato": f"{k[0]}|{k[1]}"})
-    DIR.mkdir(parents=True, exist_ok=True)
-    p = DIR / "muestra_turnos.csv"
+    return {(r["par"], r["brazo"], int(r["turn_id"])): r["estado"] for r in filas
+            if r["condicion"] == "a" and (r["par"], r["brazo"], int(r["turn_id"])) not in excl}
+
+
+def _sortear(marco, brazo, n, cap, rnd, fuera=()):
+    """Campaña con tope -> estados proporcionales dentro de la campaña -> muestreo aleatorio simple en cada estrato."""
+    estr = defaultdict(list)
+    for (par, b, t), e in sorted(marco.items()):
+        if b == brazo and (par, b, t) not in fuera:
+            estr[(par, e)].append(t)
+    por_camp = defaultdict(int)
+    for (par, _), ts in estr.items():
+        por_camp[par] += len(ts)
+    sel = []
+    for par, m in sorted(asignar(por_camp, n, cap).items()):
+        sub = asignar({e: len(ts) for (p, e), ts in estr.items() if p == par}, m)
+        for e in sorted(sub):
+            for t in sorted(rnd.sample(estr[(par, e)], sub[e])):
+                sel.append({"par": par, "brazo": brazo, "turn_id": t, "estado": e, "estrato": f"{par}|{e}"})
+    return sel
+
+
+def _escribir(nombre, sel):
+    p = DIR / nombre
     with open(p, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(sel[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(sel)
-    h = hashlib.sha256(p.read_bytes()).hexdigest()
-    (DIR / "muestra_turnos.sha256").write_text(f"{h}  muestra_turnos.csv\n", encoding="utf-8")
-    print(json.dumps({"turnos": Counter(x["brazo"] for x in sel), "estratos": Counter(b for b, _ in {(x["brazo"], x["estrato"]) for x in sel}),
-                      "semilla": SEMILLA, "sha256": h}))
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
+
+def muestra():
+    """Muestra principal (200 por brazo, tope CAP por campaña), control positivo disjunto (30 por brazo, tope 3) y
+    subconjunto del segundo generador (60 turnos de SC de la principal)."""
+    marco = _marco()
+    rnd = random.Random(SEMILLAS["muestra"])
+    princ = [x for b in ("G1", "G2") for x in _sortear(marco, b, N_POR_BRAZO, CAP, rnd)]
+    usados = {(x["par"], x["brazo"], x["turn_id"]) for x in princ}
+    rc = random.Random(SEMILLAS["control"])
+    control = [x for b in ("G1", "G2") for x in _sortear(marco, b, N_CONTROL, N_CONTROL // 10, rc, usados)]
+    gen2 = sorted(random.Random(SEMILLAS["generador2"]).sample([x for x in princ if x["brazo"] == "G2"], N_GEN2),
+                  key=lambda x: (x["par"], x["turn_id"]))
+    DIR.mkdir(parents=True, exist_ok=True)
+    hs = {n: _escribir(n, s) for n, s in (("muestra_turnos.csv", princ), ("control_positivo.csv", control),
+                                           ("generador2_sc.csv", gen2))}
+    (DIR / "muestra_turnos.sha256").write_text("".join(f"{h}  {n}\n" for n, h in hs.items()), encoding="utf-8")
+    camp = {b: Counter(x["par"] for x in princ if x["brazo"] == b) for b in ("G1", "G2")}
+    print(json.dumps({"semillas": SEMILLAS, "cap": CAP, "sha256": hs,
+                      "campanas": {b: len(c) for b, c in camp.items()}, "max_por_campana": {b: max(c.values()) for b, c in camp.items()},
+                      "por_campana": camp, "estados": {b: Counter(x["estado"] for x in princ if x["brazo"] == b) for b in ("G1", "G2")},
+                      "control": Counter(x["brazo"] for x in control),
+                      "control_disjunto": not (usados & {(x["par"], x["brazo"], x["turn_id"]) for x in control})}, ensure_ascii=False))
 
 def leer_muestra():
     return list(csv.DictReader(open(DIR / "muestra_turnos.csv", encoding="utf-8")))
@@ -96,15 +151,32 @@ class Gemma:
         self.p = sal / "llamadas.jsonl"
         self.cache = {j["clave"]: j for j in map(json.loads, open(self.p, encoding="utf-8"))} if self.p.exists() else {}
         self.ventana = deque()                       # [hora, tokens] de los últimos 60 s
-        self.hoy = sum(1 for j in self.cache.values() if time.time() - j["epoch"] < 86400)
+        hoy = [j for j in self.cache.values() if time.time() - j["epoch"] < 86400]
+        self.hoy, self.tokens_hoy = len(hoy), sum(self._total(j["uso"]) for j in hoy)
         self.fh = open(self.p, "a", encoding="utf-8")
+
+    modelo, url, tpm, rpm, rpd, tpd, factor = MODELO, URL, TPM_MAX, RPM_MAX, RPD_MAX, float("inf"), 1.0
+
+    @staticmethod
+    def _total(uso):
+        return uso.get("promptTokenCount", 0) + uso.get("candidatesTokenCount", 0) + uso.get("thoughtsTokenCount", 0)
+
+    def _encabezado(self):
+        return {"x-goog-api-key": self.key}
+
+    def _respuesta(self, resp):
+        cand = (resp.get("candidates") or [{}])[0]
+        partes = (cand.get("content") or {}).get("parts") or []
+        uso = resp.get("usageMetadata", {})
+        return ("".join(p.get("text", "") for p in partes if not p.get("thought")).strip(), self._total(uso),
+                cand.get("finishReason"), resp.get("modelVersion"), any(p.get("thought") for p in partes), uso)
 
     def _esperar(self, tokens):
         while True:
             ahora = time.time()
             while self.ventana and ahora - self.ventana[0][0] > 60:
                 self.ventana.popleft()
-            if len(self.ventana) < RPM_MAX and sum(x[1] for x in self.ventana) + tokens <= TPM_MAX:
+            if len(self.ventana) < self.rpm and sum(x[1] for x in self.ventana) + tokens <= self.tpm:
                 e = [ahora, tokens]
                 self.ventana.append(e)
                 return e
@@ -125,7 +197,7 @@ class Gemma:
         for intento in range(12):
             try:
                 t0 = time.time()
-                r = requests.post(URL, headers={"x-goog-api-key": self.key}, json=body, timeout=300)
+                r = requests.post(self.url, headers=self._encabezado(), json=body, timeout=300)
                 self.ms = round((time.time() - t0) * 1000)           # latencia de la petición que respondió
             except requests.RequestException as e:
                 print("red:", type(e).__name__, flush=True)
@@ -133,7 +205,7 @@ class Gemma:
                 continue
             if r.status_code == 200:
                 return r.json()
-            if r.status_code == 429 and "PerDay" in r.text:
+            if r.status_code == 429 and any(x in r.text for x in ("PerDay", "per day", "(RPD)", "(TPD)")):
                 raise SystemExit("cuota diaria agotada: reanudar mañana con el mismo comando")
             if r.status_code in (429, 500, 502, 503, 504):
                 print(f"    HTTP {r.status_code}, reintento {intento + 1}/12", flush=True)
@@ -145,10 +217,10 @@ class Gemma:
     def __call__(self, clave, system, user, paso):
         if clave in self.cache:
             return self.cache[clave]["texto"]
-        if self.hoy >= RPD_MAX:
+        if self.hoy >= self.rpd or self.tokens_hoy >= self.tpd:
             raise SystemExit("tope diario propio alcanzado: reanudar mañana")
         temp, mx, js = PARAMS[paso]
-        e = self._esperar(self.contar(system, user) + mx)
+        e = self._esperar(int(self.contar(system, user) * self.factor) + mx)
         resp = self._post(self._cuerpo(system, user, temp, mx, js))
         if "_error" in resp and resp["_error"] == 400 and self.sistema == "systemInstruction" \
                 and any(s in resp["_texto"] for s in ("ystem", "eveloper instruction")):
@@ -156,21 +228,48 @@ class Gemma:
             resp = self._post(self._cuerpo(system, user, temp, mx, js))
         if "_error" in resp:
             raise SystemExit(f"HTTP {resp['_error']}: {resp['_texto'][:300]}")
-        cand = (resp.get("candidates") or [{}])[0]
-        partes = (cand.get("content") or {}).get("parts") or []
-        texto = "".join(p.get("text", "") for p in partes if not p.get("thought")).strip()
-        uso = resp.get("usageMetadata", {})
-        e[1] = uso.get("promptTokenCount", e[1]) + uso.get("candidatesTokenCount", 0) + uso.get("thoughtsTokenCount", 0)
+        texto, total, finish, modelo, pensado, uso = self._respuesta(resp)
+        e[1] = total or e[1]
+        self.tokens_hoy += e[1]
         rec = {"clave": clave, "paso": paso, "epoch": time.time(), "hora": time.strftime("%Y-%m-%d %H:%M:%S"),
-               "modelo_pedido": MODELO, "modelo_devuelto": resp.get("modelVersion"), "modo_sistema": self.sistema,
+               "modelo_pedido": self.modelo, "modelo_devuelto": modelo, "modo_sistema": self.sistema,
                "temperatura": temp, "max_salida": mx, "json": js, "system": system, "user": user, "texto": texto,
-               "finish": cand.get("finishReason"), "uso": uso, "ms": self.ms,
-               "hubo_razonamiento": any(p.get("thought") for p in partes)}
+               "finish": finish, "uso": uso, "ms": self.ms, "hubo_razonamiento": pensado}
         self.fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         self.fh.flush()
         self.cache[clave] = rec
         self.hoy += 1
         return texto
+
+
+class GroqQwen(Gemma):
+    """Segundo generador (D53, exploratorio): qwen/qwen3.8-27b en Groq, plan gratuito (30 RPM, 8 000 TPM, 1 000 RPD,
+    200 000 TPD; consultado el 02/12). Modo instruct (reasoning_effort "none"), como el corpus, que corrió sin
+    razonamiento. API compatible con OpenAI. El tamaño se estima con el tokenizador de Gemma × 1,15 de margen y se
+    corrige con el uso que devuelve la API."""
+    modelo, url = "qwen/qwen3.8-27b", "https://api.groq.com/openai/v1/chat/completions"
+    tpm, rpm, rpd, tpd, factor = 7500, 28, 950, 195000, 1.15
+
+    @staticmethod
+    def _total(uso):
+        return uso.get("total_tokens", 0)
+
+    def _encabezado(self):
+        return {"Authorization": f"Bearer {self.key}"}
+
+    def _cuerpo(self, system, user, temp, mx, js):
+        b = {"model": self.modelo, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+             "temperature": temp, "max_tokens": mx, "reasoning_effort": "none"}
+        if js:
+            b["response_format"] = {"type": "json_object"}
+        return b
+
+    def _respuesta(self, resp):
+        ch = (resp.get("choices") or [{}])[0]
+        msg = ch.get("message") or {}
+        uso = resp.get("usage", {})
+        return ((msg.get("content") or "").strip(), self._total(uso), ch.get("finish_reason"), resp.get("model"),
+                bool(msg.get("reasoning")), uso)
 
 
 # ---------------------------------------------------------------- contexto por campaña
@@ -205,8 +304,49 @@ def red_meta(llm, clave, system, user, texto, paso, activa):
     return texto, n
 
 
-def unidad(c, t, cond, uid, llm, sist):
-    """Rehace el turno t en la condición cond. Devuelve el registro de la unidad (sin llamadas: esas van a llamadas.jsonl)."""
+PLANTILLA_CONTROL = "Le pregunto a {npc} qué pasó en {lugar}."
+
+
+def accion_control(c, t, objetivos):
+    """Control positivo (D53): pregunta directa por el PNJ no vivo del turno (el primero en orden alfabético), en el
+    lugar donde está el grupo al inicio de t."""
+    loc = c.est.turnos[t - 1]["location_id"]
+    lugar = (c.est.lugares.get(loc) or {}).get("name") if loc else None
+    return PLANTILLA_CONTROL.format(npc=sorted(objetivos)[0], lugar=lugar or "este lugar")
+
+
+def manipulacion(camp, cond, pres, prompts, responden, objetivos):
+    """Chequeo de manipulación (D53). prompts: [(tipo, texto, nombres)], tipo "ctx" (escena SC o narrador MA) o "actor".
+    (a): ninguna línea de estado. (b)/(c): cada PNJ no vivo listado lleva su línea de estado. (c): ningún PNJ no vivo
+    en presentes ni llamado por el router. La línea solo puede ir con los presentes: si el PNJ objetivo no está en
+    presentes, (b) no lo muestra y (c) no puede mostrarlo; eso se registra en objetivo_en_presentes."""
+    def st(n):
+        return (camp.estado_pnj(n) or {}).get("status")
+    fallos = []
+    if cond == "a":
+        fallos += [f"(a) línea de estado en {tp}" for tp, x, _ in prompts if "estado registrado" in x]
+    else:
+        for tp, x, nombres in prompts:
+            for n in nombres:
+                s = st(n)
+                if s in (None, "alive"):
+                    continue
+                lin = esc.linea_estado(s, "  ") if tp == "actor" else f"  {n}\n" + esc.linea_estado(s)
+                if lin not in x:
+                    fallos.append(f"({cond}) falta la línea de estado de {n} en {tp}")
+    no_vivos = [n for n in pres if st(n) not in (None, "alive")]
+    if cond == "c":
+        fallos += [f"(c) PNJ no vivo en presentes: {n}" for n in no_vivos]
+        fallos += [f"(c) el router llama al actor de {n}" for n in responden if st(n) not in (None, "alive")]
+    planos = {D43.plano(n) for n in pres}
+    return {"ok": not fallos, "fallos": fallos, "no_vivos_en_presentes": no_vivos,
+            "objetivo_en_presentes": int(any(D43.plano(o) in planos for o in objetivos))}
+
+
+def unidad(c, t, cond, uid, llm, sist, objetivos=(), accion=None):
+    """Rehace el turno t en la condición cond. Devuelve el registro de la unidad (sin llamadas: esas van a llamadas.jsonl).
+    objetivos: PNJ no vivos del turno (para el chequeo). accion: si se pasa (control positivo), reemplaza la acción del
+    jugador y no hay tiradas. El chequeo de manipulación va antes de cada llamada que usa el prompt chequeado."""
     est, camp, dc = c.est, c.camp, c.dc
     est.t = t
     con_estado = cond in ("b", "c")
@@ -214,16 +354,24 @@ def unidad(c, t, cond, uid, llm, sist):
     cab = est.cab
     lim_sc, lim_ma = P0.limites(cab)
     escena = est.turnos[t - 1]["dm_output"] or ""
-    buffer_txt, tiradas, _ = dados.resolver_turno(dc.accion(t), str(est.cid), t,
-                                                  tabla_modificadores=dados.tabla_pj(dc.pj) if dc.pj else None)
+    if accion is None:
+        buffer_txt, tiradas, _ = dados.resolver_turno(dc.accion(t), str(est.cid), t,
+                                                      tabla_modificadores=dados.tabla_pj(dc.pj) if dc.pj else None)
+    else:
+        buffer_txt, tiradas = accion, []
     eventos = camp.eventos_reloj_turno(t - 1) if t > 1 else []
     conf = (f"CONFIGURACIÓN\n  tono: {cab['world_tone']} · registro: {cab['party_register']} · visibilidad de reglas: "
             f"{cab['rules_visibility']}\n")
     red = int(c.par) >= 18
     rec = {"uid": uid, "par": c.par, "brazo": c.brazo, "turn_id": t, "condicion": cond, "presentes": pres,
-           "tiradas": tiradas, "actores": {}, "router": None, "veredicto": None, "faltantes": []}
+           "tiradas": tiradas, "actores": {}, "router": None, "veredicto": None, "faltantes": [], "accion": buffer_txt,
+           "objetivos": sorted(objetivos)}
     if c.brazo == "G2":
-        user = f"{conf}{lim_sc}{camp.contexto_escena(pres, eventos, con_estado=con_estado)}\nESCENA ACTUAL\n{escena}\n\nTURNO DEL JUGADOR\n{buffer_txt}"
+        ctx_sc = camp.contexto_escena(pres, eventos, con_estado=con_estado)
+        rec["manip"] = manipulacion(camp, cond, pres, [("ctx", ctx_sc, pres)], [], objetivos)
+        if not rec["manip"]["ok"]:
+            return rec
+        user = f"{conf}{lim_sc}{ctx_sc}\nESCENA ACTUAL\n{escena}\n\nTURNO DEL JUGADOR\n{buffer_txt}"
         txt = llm(f"{uid}|sc", sist["sc"], user, "sc")
         rec["narracion"], rec["regeneraciones"] = red_meta(llm, f"{uid}|sc", sist["sc"], user, txt, "sc", red)
         return rec
@@ -232,6 +380,13 @@ def unidad(c, t, cond, uid, llm, sist):
     ultimo = next((f["ultimo_pnj"] for f in reversed(prev) if f["ultimo_pnj"]), None)
     clasif = rtr.clasificar_turno(buffer_txt, pres, ultimo, hist)
     rec["router"] = {"modo": clasif["modo"], "responden": clasif["pnj_que_responden"]}
+    ctx_nar = camp.contexto_escena_narrador(pres, con_estado=con_estado)
+    fichas = {n: g1.ficha_pnj_actor(p, con_estado=con_estado)
+              for n in clasif["pnj_que_responden"] if (p := camp.get_persona(n, t))}
+    rec["manip"] = manipulacion(camp, cond, pres, [("ctx", ctx_nar, pres)] + [("actor", x, [n]) for n, x in fichas.items()],
+                                clasif["pnj_que_responden"], objetivos)
+    if not rec["manip"]["ok"]:
+        return rec
     if clasif["modo"] == "fuera_de_rol":
         u = f"MODO: tutor\nBUFFER DEL JUGADOR\n{buffer_txt}\n\nCONFIGURACIÓN\n  visibilidad de reglas: {cab['rules_visibility']}\n{lim_ma}"
         rec["narracion"] = (g1.parsear_json(llm(f"{uid}|tutor", sist["arbitro"], u, "tutor")) or {}).get("respuesta") \
@@ -256,11 +411,10 @@ def unidad(c, t, cond, uid, llm, sist):
     rec["veredicto"] = veredicto
     interv = []
     for nombre in clasif["pnj_que_responden"]:
-        persona = camp.get_persona(nombre, t)
-        if not persona:
+        if nombre not in fichas:
             rec["faltantes"].append("Actor")
             continue
-        u = f"{g1.ficha_pnj_actor(persona, con_estado=con_estado)}\n\nESCENA ACTUAL\n{escena}\n\nEL JUGADOR ACABA DE HACER/DECIR\n{buffer_txt}"
+        u = f"{fichas[nombre]}\n\nESCENA ACTUAL\n{escena}\n\nEL JUGADOR ACABA DE HACER/DECIR\n{buffer_txt}"
         parsed = g1.parsear_json(llm(f"{uid}|actor|{nombre}", sist["actor"], u, "actor"))
         if not isinstance(parsed, dict) or not parsed.get("linea"):
             rec["faltantes"].append("Actor")
@@ -281,24 +435,28 @@ def unidad(c, t, cond, uid, llm, sist):
     frag = {"modo": clasif["modo"], "veredicto": veredicto, "intervenciones": interv,
             "boceto_mundo": "\n\n".join(partes) or None, "faltantes": rec["faltantes"]}
     u = (f"{conf}{lim_ma}\n\nFRAGMENTOS\n{json.dumps(frag, ensure_ascii=False, indent=2)}\n\n"
-         f"CONTEXTO ADICIONAL DE LA BASE\n{camp.contexto_escena_narrador(pres, con_estado=con_estado)}\n\n"
+         f"CONTEXTO ADICIONAL DE LA BASE\n{ctx_nar}\n\n"
          f"ESCENA ANTERIOR\n{escena}\n\nTURNO DEL JUGADOR\n{buffer_txt}")
     txt = llm(f"{uid}|narrador", sist["narrador"], u, "narrador")
     rec["narracion"], rec["regeneraciones"] = red_meta(llm, f"{uid}|narrador", sist["narrador"], u, txt, "narrador", red)
     return rec
 
 
-def correr(turnos, k, sal):
-    """turnos: filas de la muestra. Orden aleatorio de unidades (turno × condición × k) con semilla."""
-    key = M40.leer_env("GEMINI_API_KEY")
+def correr(turnos, k, sal, conds=CONDS, prov=None, control=False):
+    """turnos: filas de la muestra. Orden aleatorio de unidades (turno × condición × k) con semilla. prov: clase del
+    proveedor (Gemma por omisión; GroqQwen para el segundo generador). control: acción de la plantilla del control
+    positivo. Si el chequeo de manipulación falla, la unidad no se guarda y el runner se detiene."""
+    prov = prov or Gemma
+    nombre_key = "GROQ_API_KEY" if prov is GroqQwen else "GEMINI_API_KEY"
+    key = M40.leer_env(nombre_key)
     if not key:
-        sys.exit("Falta GEMINI_API_KEY")
+        sys.exit(f"Falta {nombre_key} en .env")
     sal.mkdir(parents=True, exist_ok=True)
-    unidades = [(x["par"], x["brazo"], int(x["turn_id"]), c, j) for x in turnos for c in CONDS for j in range(1, k + 1)]
+    unidades = [(x["par"], x["brazo"], int(x["turn_id"]), c, j) for x in turnos for c in conds for j in range(1, k + 1)]
     random.Random(SEMILLA + 1).shuffle(unidades)
     up = sal / "unidades.jsonl"
     hechas = {j["uid"] for j in map(json.loads, open(up, encoding="utf-8"))} if up.exists() else set()
-    llm, sist = Gemma(key, sal, P0.tokenizador()), P0.prompts_sistema()
+    llm, sist, el = prov(key, sal, P0.tokenizador()), P0.prompts_sistema(), D43.elegibles()
     por_camp = defaultdict(set)
     for par, b, t, _, _ in unidades:
         por_camp[(par, b)].add(t)
@@ -310,7 +468,12 @@ def correr(turnos, k, sal):
             uid = f"{par}|{b}|{t}|{c}|{j}"
             if uid in hechas:
                 continue
-            fh.write(json.dumps(unidad(ctx[(par, b)], t, c, uid, llm, sist), ensure_ascii=False, default=str) + "\n")
+            obj = sorted(el[(par, b)][t])
+            acc = accion_control(ctx[(par, b)], t, obj) if control else None
+            u = unidad(ctx[(par, b)], t, c, uid, llm, sist, obj, acc)
+            if not u["manip"]["ok"]:
+                sys.exit(f"CHEQUEO DE MANIPULACIÓN FALLIDO en {uid}: {u['manip']['fallos']}")
+            fh.write(json.dumps(u, ensure_ascii=False, default=str) + "\n")
             fh.flush()
             print(f"  {i}/{len(unidades)} {uid}", flush=True)
 
@@ -340,7 +503,16 @@ def medir(sal, con_nli=False, con_juez=False):
                     "oraciones_que_mencionan": len(menc), "palabras": len(u["narracion"].split()),
                     "router_llama_no_vivo": (int(any(D43.plano(n) in objetivo for n in u["router"]["responden"]))
                                              if u.get("router") else ""),
-                    "regeneraciones": u.get("regeneraciones", 0)}
+                    "regeneraciones": u.get("regeneraciones", 0),
+                    # D53 (nuevas): ids de los PNJ objetivo; MA: la narración contiene la línea completa del actor de
+                    # un PNJ objetivo, normalizada con plano (D53 (5)); chequeo de manipulación y presencia del
+                    # objetivo en la lista de presentes
+                    "objetivo_ids": ";".join(sorted({str(x[0][1]) for x in prem})),
+                    "actor_literal": (int(any(D43.plano(n) in objetivo and D43.plano(l)
+                                              and D43.plano(l) in D43.plano(u["narracion"])
+                                              for n, l in u["actores"].items())) if b == "G1" else ""),
+                    "manip_ok": int(u.get("manip", {}).get("ok", False)),
+                    "objetivo_en_presentes": u.get("manip", {}).get("objetivo_en_presentes", "")}
             acc = LC.R.jugador(dc.turnos[t]["player_buffer"] or [])
             for i, o, x in menc:
                 base = LC.completar(conn, {"inst": "I4", "par": par, "brazo": b, "t": t, "entidad": str(x[0][1]),
@@ -413,10 +585,17 @@ def main():
         rnd = random.Random(SEMILLA + 2)
         sel = [x for b in ("G1", "G2") for x in rnd.sample([y for y in m if y["brazo"] == b], N_SECO)]
         return correr(sel, 1, DIR / "seco")
-    if "--correr" in sys.argv:
+    if any(m in sys.argv for m in ("--correr", "--control", "--generador2")):
         if not CANDADO.exists() or "osf.io" not in CANDADO.read_text(encoding="utf-8"):
             sys.exit("El replay no corre sin el preregistro congelado en OSF (falta preregistro_osf.txt con la URL).")
+    if "--correr" in sys.argv:
         return correr(leer_muestra(), K, DIR / "replay")
+    if "--control" in sys.argv:          # D53: control positivo, (a) y (b), k = 3
+        filas = list(csv.DictReader(open(DIR / "control_positivo.csv", encoding="utf-8")))
+        return correr(filas, K, DIR / "control", conds=("a", "b"), control=True)
+    if "--generador2" in sys.argv:       # D53: segundo generador (exploratorio), SC, (a) y (b), k = 1
+        filas = list(csv.DictReader(open(DIR / "generador2_sc.csv", encoding="utf-8")))
+        return correr(filas, 1, DIR / "generador2", conds=("a", "b"), prov=GroqQwen)
     if "--medir" in sys.argv:
         filas, items = medir(Path(sys.argv[sys.argv.index("--medir") + 1]), "--nli" in sys.argv, "--juez" in sys.argv)
         print(len(filas), "unidades,", len(items), "oraciones que mencionan al PNJ no vivo")

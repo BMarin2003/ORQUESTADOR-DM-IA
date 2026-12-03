@@ -1,0 +1,243 @@
+{
+ "MA": {
+  "turnos": 29400,
+  "entrada_mediana": 6021.0,
+  "entrada_total": 171121298,
+  "salida_mediana": 268.0,
+  "salida_total": 7912738,
+  "llamadas_dm_media": 2.939,
+  "api_bitacora_entrada": 296662711,
+  "api_bitacora_salida": 13504806
+ },
+ "SC": {
+  "turnos": 29400,
+  "entrada_mediana": 1457.0,
+  "entrada_total": 43182904,
+  "salida_mediana": 164.0,
+  "salida_total": 4876306,
+  "llamadas_dm_media": 1,
+  "api_bitacora_entrada": 155839292,
+  "api_bitacora_salida": 5598950
+ },
+ "razon_MA_SC": {
+  "entrada_mediana": 4.132,
+  "entrada_total": 3.963,
+  "salida_mediana": 1.634,
+  "salida_total": 1.623,
+  "api_bitacora_entrada": 1.904,
+  "api_bitacora_salida": 2.412
+ },
+ "api_por_campana": {
+  "07|G1": {
+   "sesiones": 1,
+   "entrada": 12248331,
+   "salida": 528090
+  },
+  "07|G2": {
+   "sesiones": 1,
+   "entrada": 5539961,
+   "salida": 200284
+  },
+  "08|G1": {
+   "sesiones": 1,
+   "entrada": 13303902,
+   "salida": 608071
+  },
+  "08|G2": {
+   "sesiones": 1,
+   "entrada": 5398122,
+   "salida": 189335
+  },
+  "09|G1": {
+   "sesiones": 1,
+   "entrada": 12749512,
+   "salida": 598786
+  },
+  "09|G2": {
+   "sesiones": 1,
+   "entrada": 8021144,
+   "salida": 309427
+  },
+  "10|G1": {
+   "sesiones": 1,
+   "entrada": 11550202,
+   "salida": 488224
+  },
+  "10|G2": {
+   "sesiones": 1,
+   "entrada": 1698993,
+   "salida": 58264
+  },
+  "11|G1": {
+   "sesiones": 1,
+   "entrada": 13382877,
+   "salida": 670712
+  },
+  "11|G2": {
+   "sesiones": 1,
+   "entrada": 5441956,
+   "salida": 193632
+  },
+  "12|G1": {
+   "sesiones": 1,
+   "entrada": 12958105,
+   "salida": 603065
+  },
+  "12|G2": {
+   "sesiones": 1,
+   "entrada": 4997331,
+   "salida": 178363
+  },
+  "13|G1": {
+   "sesiones": 1,
+   "entrada": 15709328,
+   "salida": 783485
+  },
+  "13|G2": {
+   "sesiones": 1,
+   "entrada": 5346797,
+   "salida": 191868
+  },
+  "14|G1": {
+   "sesiones": 1,
+   "entrada": 12783888,
+   "salida": 617312
+  },
+  "14|G2": {
+   "sesiones": 1,
+   "entrada": 5580825,
+   "salida": 205680
+  },
+  "15|G1": {
+   "sesiones": 1,
+   "entrada": 9457827,
+   "salida": 404857
+  },
+  "15|G2": {
+   "sesiones": 1,
+   "entrada": 5347659,
+   "salida": 188075
+  },
+  "16|G1": {
+   "sesiones": 1,
+   "entrada": 12380338,
+   "salida": 533549
+  },
+  "16|G2": {
+   "sesiones": 1,
+   "entrada": 5902276,
+   "salida": 214083
+  },
+  "17|G1": {
+   "sesiones": 1,
+   "entrada": 13040959,
+   "salida": 633447
+  },
+  "17|G2": {
+   "sesiones": 1,
+   "entrada": 5417478,
+   "salida": 181209
+  },
+  "18|G1": {
+   "sesiones": 1,
+   "entrada": 15790635,
+   "salida": 728897
+  },
+  "18|G2": {
+   "sesiones": 1,
+   "entrada": 9805114,
+   "salida": 366500
+  },
+  "19|G1": {
+   "sesiones": 1,
+   "entrada": 15755219,
+   "salida": 717118
+  },
+  "19|G2": {
+   "sesiones": 1,
+   "entrada": 9668035,
+   "salida": 338544
+  },
+  "20|G1": {
+   "sesiones": 1,
+   "entrada": 16631440,
+   "salida": 738873
+  },
+  "20|G2": {
+   "sesiones": 1,
+   "entrada": 9750583,
+   "salida": 364515
+  },
+  "21|G1": {
+   "sesiones": 1,
+   "entrada": 16078990,
+   "salida": 709829
+  },
+  "21|G2": {
+   "sesiones": 1,
+   "entrada": 9781286,
+   "salida": 338483
+  },
+  "22|G1": {
+   "sesiones": 1,
+   "entrada": 15225491,
+   "salida": 707473
+  },
+  "22|G2": {
+   "sesiones": 1,
+   "entrada": 9859698,
+   "salida": 342698
+  },
+  "23|G1": {
+   "sesiones": 1,
+   "entrada": 15826998,
+   "salida": 732034
+  },
+  "23|G2": {
+   "sesiones": 1,
+   "entrada": 9687425,
+   "salida": 332464
+  },
+  "24|G1": {
+   "sesiones": 1,
+   "entrada": 15699628,
+   "salida": 717080
+  },
+  "24|G2": {
+   "sesiones": 1,
+   "entrada": 9741668,
+   "salida": 357328
+  },
+  "25|G1": {
+   "sesiones": 1,
+   "entrada": 13991759,
+   "salida": 603786
+  },
+  "25|G2": {
+   "sesiones": 1,
+   "entrada": 9587591,
+   "salida": 357295
+  },
+  "26|G1": {
+   "sesiones": 1,
+   "entrada": 15866452,
+   "salida": 718271
+  },
+  "26|G2": {
+   "sesiones": 1,
+   "entrada": 9604534,
+   "salida": 343761
+  },
+  "27|G1": {
+   "sesiones": 1,
+   "entrada": 16230830,
+   "salida": 661847
+  },
+  "27|G2": {
+   "sesiones": 1,
+   "entrada": 9660816,
+   "salida": 347142
+  }
+ },
+ "nota": "entrada: prompts reconstruidos (system + user, plantilla de chat de Gemma 4), condición (a), sin el jugador ni el extractor; salida: narración final (+ líneas del actor en MA); las salidas de Mundo y Árbitro de MA no se registraron (cota inferior). api_bitacora: totales de la API por sesión que imprime la bitácora (DM + jugador + extractor, tokenizador del proveedor)."
+}
