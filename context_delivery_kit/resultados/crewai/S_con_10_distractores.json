@@ -1,0 +1,31 @@
+{
+ "caso": "S_con_10_distractores",
+ "error_levantado": null,
+ "filas": [
+  {
+   "linea": 24,
+   "agente": "Narrator",
+   "campo": "personaje",
+   "llego": false
+  },
+  {
+   "linea": 24,
+   "agente": "Narrator",
+   "campo": "estado",
+   "llego": false
+  },
+  {
+   "linea": 24,
+   "agente": "Narrator",
+   "campo": "lugar",
+   "llego": false
+  },
+  {
+   "linea": 24,
+   "agente": "Narrator",
+   "campo": "relacion",
+   "llego": false
+  }
+ ],
+ "consola_menciona_fallo": false
+}

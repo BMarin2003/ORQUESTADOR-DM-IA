@@ -1522,3 +1522,20 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
 
   Solo la tercera categoría lleva texto de issue. Va con la versión, la reproducción mínima y la causa en `archivo:línea`. Lo revisa y lo publica Bryan: no se abren issues ni PR.
 - **Salida:** `context_delivery_kit/resultados/`, con un JSONL por framework y caso, la tabla y los textos de issue, más los hashes SHA-256 de los JSONL.
+
+### D49, resultado (02/12/2026, noche Lima)
+
+- **Corrida:** 23 casos más los 3 controles de defecto inyectado, con USD 0 y sin ningún LLM. El detalle y las evidencias están en `context_delivery_kit/paso2_resultados.md`, y los hashes de los 26 JSONL en `context_delivery_kit/resultados/hashes.sha256`.
+- **Resultado:** 12 entregados, 8 entregados condicionalmente por diseño y 3 perdidos por defecto, con 2 causas:
+  - CrewAI, fallo silencioso de la recuperación de memoria (`agent/core.py:972-985`);
+  - SillyTavern, caché del world info sin revalidar entre pestañas o tras ediciones en el servidor (`public/scripts/world-info.js:2036-2042`).
+
+  El test detecta el defecto inyectado en los 3 frameworks.
+- **Desviaciones del protocolo, declaradas:**
+  1. Después de la primera corrida corregí el stub: la instancia mínima de un `json_schema` ahora respeta los `default` del esquema. Antes ponía `insert_new: false` en la consolidación de CrewAI, contra el `default: true` declarado. Todos los casos de CrewAI se volvieron a correr.
+  2. El caso «estado actualizado» de CrewAI quedó desdoblado: con `remember()`, que depende de la decisión del LLM y no se puede concluir con el stub, y con `update()`, que es determinista.
+  3. Se agregaron dos casos que no estaban en el protocolo:
+     - `S_sin_distractores` en CrewAI, para separar el efecto del top 5;
+     - `actualizado_desde_otra_pestana` en SillyTavern, para reproducir el hallazgo de la edición en el servidor con un uso normal.
+  4. El navegador fue Edge del sistema y no el Chromium de Playwright, que no estaba instalado.
+- **Textos de issue:** están en `context_delivery_kit/issues/`. No se publicó nada.

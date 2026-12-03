@@ -1,0 +1,42 @@
+{
+ "caso": "constante_S",
+ "error_levantado": null,
+ "turnos": [
+  {
+   "mensaje": "We walk to the market.",
+   "lineas": [
+    1
+   ]
+  }
+ ],
+ "filas": [
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "personaje",
+   "llego": true,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "estado",
+   "llego": true,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "lugar",
+   "llego": true,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "relacion",
+   "llego": true,
+   "turno": 1
+  }
+ ]
+}

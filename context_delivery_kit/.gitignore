@@ -3,3 +3,5 @@
 terceros/
 __pycache__/
 
+resultados/sillytavern/servidor.log
+resultados/**/_preparacion.jsonl
