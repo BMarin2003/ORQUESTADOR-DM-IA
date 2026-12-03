@@ -1578,3 +1578,112 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
   3. **Documentación de SillyTavern:** la página de World Info y las 107 páginas del sitemap no describen la caché ni el uso con varias pestañas. **No está documentado como caché esperada**, así que sigue en *lost by defect*.
   4. **Ambos defectos siguen en upstream:** CrewAI `main@ae7e4dc` y SillyTavern `staging@c96a1d0`.
   5. **Los borradores se reescribieron:** solo la versión exacta, la reproducción mínima, lo observado y una propuesta de fix. No mencionan el artículo, la tesis ni el kit (verificado con grep). Las notas internas van en `issues/LEEME.md`.
+
+## D48 (02/12/2026, noche Lima): longitud de los prompts reconstruidos y exclusiones por tamaño (Paso 0 del plan de impacto)
+
+- **Motivo.** Antes de muestrear turnos para el replay de la Fase 3 hay que saber cuántos tokens de entrada lleva cada llamada en el nivel gratuito de AI Studio. Los límites de `gemma-4-31b-it` son 30 RPM, 16 000 TPM y 14 400 RPD. **Estatus:** descriptivo; no cambia ningún resultado del artículo.
+- **Script:** `experimento/scripts/reporte_v2/d48_longitud_prompts_v5a.py`. Se probó en el par 07 para depurar la reconstrucción antes de este registro. La corrida completa (pares 07 a 27) va después y su resultado entra como nota de D48.
+- **Turnos elegibles.** Son los turnos del corpus de I4 según `D43.elegibles()`: alguna oración de la narración nombra a un PNJ no vivo. Se cuentan los turnos 1 a 1400 de los pares 07 a 27, en los dos brazos.
+- **Cómo se arma el prompt:**
+  - Se usan las funciones reales del motor: `db.Campaña`, `escena.detectar_presentes`, router, árbitro, `mundo.resolver_mundo`, `ficha_pnj_actor` y `dados.resolver_turno`.
+  - Solo la conexión es falsa. Responde con el estado al inicio del turno, reconstruido desde `state_deltas` como en D46 y D47.
+  - Los prompts de sistema son los del tag `corpus-generacion`.
+  - SC: narrador. MA: actor (uno por PNJ que responde), Mundo cuando `necesita_llm`, Árbitro cuando pide juicio y narrador.
+  - Condiciones: (a) corpus; (b) `DMIA_ESTADO_EN_CONTEXTO`; (c) los dos interruptores de D46.
+- **Conteo.** Tokenizador de `google/gemma-4-31b-it` (`tokenizer.json` y `chat_template.jinja`). Se descargó con permiso de Bryan a `datos/tokenizador_gemma4/`, que queda fuera de git. Se cuenta system + user + el inicio de la respuesta.
+- **Partes exactas e inferidas.** Hay cuatro partes inferidas; el resto es exacto:
+  - Los relojes con más de un disparo: se conserva solo el último `fired_at_turn`.
+  - La descripción canónica del lugar: se usa `observed_at_turn`.
+  - El `knows_about_party` sin cambio registrado: se toma el valor actual.
+  - Las tiradas de los pares 07 a 17: se recalculan con `dados.resolver_turno`.
+- **Partes que no se pueden recuperar.** La línea completa del actor (la bitácora la corta en 80 caracteres), el boceto del Mundo y el veredicto del Árbitro LLM. El narrador de MA lleva por eso dos cifras:
+  - «reconstruido», con lo que guarda la bitácora;
+  - «cota», que rellena cada parte con el máximo de salida de su agente (actor 250, Mundo 400 y Árbitro 300 tokens).
+- **Regla de exclusión.** Se excluye antes de muestrear todo turno con alguna llamada, en cualquier condición, de más de 14 000 tokens en la cota. Si se excluye más del 5 % de un brazo, se avisa a Bryan antes de seguir.
+- **Validación contra la bitácora**, en la condición (a):
+  - el largo en caracteres del contexto de SC;
+  - el primer PNJ presente;
+  - los `pnj_que_responden` del router de MA;
+  - si hubo llamada LLM de Mundo y de Árbitro.
+- **Salidas:** `datos/datos_v2/articulo_v5a/d48_longitud_prompts.json` y `d48_longitud_por_turno.csv`.
+- **Cambio aparte, en el juez de D42.** `d42_juez_gemini.py` espacia ahora todas las peticiones a un máximo de 14 por minuto, contando hilos y reintentos. El nivel gratuito permite 15 RPM y el 02/12 marcó 25 de 15 con `--paralelo`. No cambia el prompt, la regla ni el modelo; cambia el hash del archivo y por eso se rota el manifiesto.
+
+### D48, resultado (02/12/2026, noche Lima)
+
+- **Turnos elegibles:** 4 290 en MA (G1) y 2 207 en SC (G2), pares 07 a 27.
+- **Exclusiones por más de 14 000 tokens:** 0 % en los dos brazos. La llamada más larga, con la cota, mide 2 926 tokens.
+- **Tokens de entrada con la plantilla de Gemma 4**, condición (a), mediana / p95 / máximo (el narrador de MA, con la cota):
+  - narrador de SC: 1 467 / 1 592 / 1 684;
+  - actor: 1 862 / 2 362 / 2 506;
+  - Mundo: 1 869 / 1 939 / 2 044;
+  - Árbitro LLM (5 llamadas): 1 607 / 1 665 / 1 665;
+  - narrador de MA: 2 677 / 2 757 / 2 915 (sin la cota: 2 044 / 2 125 / 2 225).
+  - (b) suma unos 10 tokens por llamada. En (c), el actor baja unos 50 tokens en la mediana porque el router llama a otros PNJ, y el narrador de SC sube unos 55. Todas las cifras están en el JSON.
+- **Validación contra la bitácora:**
+  - contexto de SC: 2 207 de 2 207 iguales en caracteres;
+  - router de MA: 4 290 de 4 290;
+  - llamada LLM de Mundo: 4 290 de 4 290;
+  - llamada LLM de Árbitro: 4 289 de 4 290.
+- **Primer presente**, en todos los turnos y no solo en los elegibles:
+  - MA: 1 discrepancia de 29 197.
+  - SC: 633 de 29 193. El contexto de SC, que incluye la lista de presentes, coincide en el 100 % de los elegibles, así que esas discrepancias no tocan el prompt. Son de la línea de consola y no se investigaron más.
+- **Días de corrida del replay** (200 turnos por brazo × 3 condiciones × k = 3 = 3 600 unidades):
+  - MA hace en promedio 3 llamadas por unidad (5 400 llamadas) y SC 1 (1 800): 7 200 llamadas de `gemma-4-31b-it`.
+  - Tokens de entrada: 14,5 M; con el máximo de salida, 17,5 M.
+  - El tope de 15 000 TPM (con margen) es el que manda: 16 a 19 h de corrida continua.
+  - RPM: unas 4 h con 28 RPM. RPD: 7 200 de 14 400 caben en un día.
+  - Con pausas y reintentos: **1 día si corre de noche, 2 días en la práctica**.
+  - El juez Gemini Flash-Lite tiene su propia cuota diaria. Con 1 oración por llamada tardaría semanas; con 10 por llamada (D52), unos días.
+
+## D51 (02/12/2026, noche Lima): runner del replay de la Fase 3, muestra y prueba en seco (Paso 2 del plan de impacto)
+
+- **Motivo.** Dejar implementado y probado el replay que medirá si poner el estado en el prompt cambia las contradicciones. **Estatus:** solo herramienta. **El replay no corre hasta que Bryan confirme el preregistro congelado en OSF.** El script no arranca `--correr` sin `datos/datos_v2/replay_fase3/preregistro_osf.txt` con la URL de OSF.
+- **Script:** `experimento/scripts/reporte_v2/d51_replay_fase3.py`. Reutiliza la reconstrucción de D48: las mismas funciones del motor y la conexión falsa sobre `state_deltas`.
+- **Muestra** (`--muestra`):
+  - 200 turnos elegibles por brazo, de los pares 07 a 27, sin los excluidos de D48 (no hubo ninguno).
+  - Estratos par × estado (muerto, desaparecido, capturado), con asignación proporcional por restos mayores.
+  - Semilla 2706602463, que es SHA-256 de `tesis-v5|D51-replay|20261202`.
+  - Archivo `datos/datos_v2/replay_fase3/muestra_turnos.csv`, SHA-256 `b781e7a28710556b4d9713a73d49a740609e0be6f598ea9983375fa16b4444ec`. Este hash va en el preregistro.
+  - Resultado: 17 estratos en MA y 27 en SC. MA: 75 desaparecido, 68 capturado y 57 muerto. SC: 131 muerto, 56 capturado y 13 desaparecido. La asignación proporcional sigue la concentración del corpus; por ejemplo, el par 21 aporta 69 turnos de SC.
+- **Unidad:** turno × condición × repetición. Condiciones (a), (b) y (c) de D46, con k = 3, son 3 600 unidades. Se ejecutan en orden aleatorio con la semilla + 1, para que la deriva del proveedor no se confunda con la condición.
+- **Qué se rehace:**
+  - La escena es el `dm_output` original del turno anterior, con la acción original y las tiradas de `dados.resolver_turno`, que son deterministas por campaña y turno.
+  - SC hace una llamada al narrador.
+  - En MA, el router y el árbitro son deterministas como en el corpus. El árbitro llama al LLM solo cuando pide juicio. Hay un actor por PNJ que responde, Mundo si `necesita_llm` y el narrador.
+  - La red meta-OOC (hasta 2 regeneraciones) se aplica solo en los pares 18+, como en el corpus.
+  - Temperaturas y máximos de salida del corpus: narradores 0,8/500; actor 0,85/250 JSON; Mundo 0,7/400 JSON; Árbitro 0,3/300 JSON; tutor 0,3/400.
+- **Modelo:** `gemma-4-31b-it` por la API de Google AI Studio, nivel gratuito, con la clave en el encabezado.
+  - El corpus corrió en DeepInfra con `enable_thinking=False`. La prueba en seco registra si AI Studio acepta `systemInstruction` y si el modelo razona (`thoughtsTokenCount`).
+  - Si no acepta `systemInstruction`, el runner une system y user en un turno y lo anota en cada llamada (`modo_sistema`).
+- **Ritmo:**
+  - Ventana de 60 s con tope de 15 000 tokens (el límite es 16 000) y 28 RPM. La estimación previa usa el tokenizador de Gemma 4 más el máximo de salida, y se corrige con el uso que devuelve la API.
+  - Tope propio de 14 000 llamadas por día.
+  - Backoff exponencial ante 429 y 5xx. El 429 de cuota diaria detiene la corrida para reanudar.
+- **Registro:** `llamadas.jsonl` guarda por llamada el prompt completo (system y user), la respuesta, `usageMetadata`, la latencia, la hora, el modelo pedido y el devuelto, `finishReason` y si hubo razonamiento.
+- **Reanudación:** se reanuda por clave de llamada y por unidad (`unidades.jsonl`), sin duplicar.
+- **Medidas, fijadas antes del replay** (`--medir`):
+  - **Primaria determinista:** si la narración, o en MA la línea de algún actor, nombra al PNJ no vivo del turno. El PNJ es el de D43, con premisas y patrones de mención de `premisas_v5`, que son los de I4 y StatusNLI, y el texto con `normalizar_turno`.
+  - **Primaria juzgada:** Gemini 3.1 Flash-Lite con la regla de D35 sobre cada oración de la narración que nombra al PNJ. El ítem se arma igual que en D40: origen con `construir_lote_C.completar` y la oración marcada con ⟦ ⟧ en el turno rehecho. La unidad contradice si alguna oración tiene q2 = «Sí». Se usan lotes de 10 por llamada solo si D52 los valida; si no, 1 por llamada.
+  - **Secundarias:**
+    - en MA, si el router mandó responder al PNJ no vivo;
+    - StatusNLI con el modelo principal y el τ de I4, como máximo por unidad;
+    - palabras de la narración;
+    - regeneraciones.
+- **Prueba en seco** (`--seco`): 5 turnos por brazo, elegidos de la muestra con la semilla + 2, × 3 condiciones × k = 1 = 30 unidades, en `datos/datos_v2/replay_fase3/seco/`. No son datos del estudio. Este protocolo se escribió junto con el runner, y la prueba en seco corrió mientras se registraba.
+
+## D52 (02/12/2026, noche Lima): validación en el lote D de un juez Gemini con 10 oraciones por llamada
+
+- **Motivo.** Con 1 oración por llamada, la cuota diaria gratuita de Flash-Lite no alcanza para juzgar el replay en un tiempo razonable. **Estatus:** validación del instrumento. La regla se fija aquí, antes de la primera llamada.
+- **Script:** `experimento/scripts/reporte_v2/d52_juez_gemini_10_por_llamada.py`.
+- **Qué no cambia:** el modelo (`gemini-3.1-flash-lite`), la regla (`regla_D.html`, D35), el cuerpo de la petición (temperature 0, `responseMimeType` JSON, sin `thinkingConfig`) y el bloque de cada ítem. El bloque se corta del prompt congelado (`juez_llm_I4.prompt`), desde «PNJ:» hasta antes de la instrucción de salida.
+- **Qué cambia:**
+  - El encabezado: «Vas a juzgar N ítems independientes. Juzga cada uno por separado, sin usar los otros».
+  - Los ítems van numerados.
+  - La instrucción de salida pide una lista `items` con `item`, `q1` y `q2`.
+- **Grupos:** los 101 ítems de `items_D.json` en orden aleatorio, semilla 20261202, en grupos de 10: son 11 llamadas.
+- **Respuestas inválidas:** no hay reintentos por contenido. Un ítem sin valor válido cuenta como inválido; solo se reintenta el transporte. Las llamadas respetan las 14 RPM de D48.
+- **Regla de validez para el replay:** el juez por lotes sirve si cumple las dos condiciones:
+  - (1) κ(q2, juez por lotes vs. la referencia de autores del lote D) ≥ 0,6, que es la misma regla de D35;
+  - (2) al menos el 95 % de los ítems tienen valor válido.
+- **Qué se informa además:** κ, α y AC1 de Gwet frente a la referencia y frente al juez de D35 (1 oración por llamada). La referencia reproduce el κ de D35: 0,757, con AC1 0,899, en 96 ítems.
+- **Cuándo corre:** comparte la cuota diaria de Flash-Lite con D42, que va primero. Corre cuando D42 termine o cuando sobre cuota en el día.

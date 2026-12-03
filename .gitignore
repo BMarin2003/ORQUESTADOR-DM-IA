@@ -25,3 +25,5 @@ __MACOSX/
 # grabaciones de reuniones de tesis (privadas; purgadas del historial el 18/11/2026)
 audio/
 tesis/audio/
+
+datos/tokenizador_gemma4/
