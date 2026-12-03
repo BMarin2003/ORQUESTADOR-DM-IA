@@ -8,9 +8,12 @@ Pruebas primarias (8): brazo {MA=G1, SC=G2} × contraste {b−a, c−b} × medid
   desplazados). Interacción: (c−a) por campaña MA vs SC, suma de rangos exacta bilateral + bootstrap por par
   (2 000 réplicas). Además: chequeos de manipulación, control positivo (b−a), deriva de (a) frente a la bitácora,
   sensibilidad (registro auditado, solo muertos, sin pares 11 y 13) y leave-one-campaign-out.
+D54: un turno con menos de 3 generaciones válidas (A y B no vacías) en alguna condición sale de todas y se cuenta;
+  tasas de las secundarias por brazo y condición; modo descriptivo del segundo generador.
 Modos:
   --mde N_MA N_SC          d_z mínimo con potencia 0,80 (α = 0,05 y α de Holm 0,05/8), Wilcoxon exacto unilateral.
   --analizar DIR [--control DIR2]   -> DIR/analisis.json
+  --generador2 DIR         -> DIR/analisis.json (A, B y secundarias por condición; k = 1)
   --simular                prueba con datos simulados de efecto conocido (asserts); no usa la prueba en seco.
 """
 import csv, hashlib, json, random, sys
@@ -26,7 +29,7 @@ SEM = {u: int(hashlib.sha256(f"tesis-v5|D53-{u}|20261202".encode()).hexdigest()[
 BRAZOS = {"G1": "MA", "G2": "SC"}
 CONTRASTES = (("b", "a"), ("c", "b"))
 MEDIDAS = {"A": "menciona", "B": "juez_contradice"}
-MARGEN, ALFA, NBOOT = 0.05, 0.05, 2000
+MARGEN, ALFA, NBOOT, K_MIN = 0.05, 0.05, 2000, 3
 
 
 # ---------------------------------------------------------------- Wilcoxon exacto (sin empates de |d|)
@@ -144,15 +147,36 @@ def interaccion(filas, medida="A"):
             "bootstrap_por_par_ic95": [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]}
 
 
-def manipulacion(filas):
+def completos(filas, k_min=K_MIN):
+    """D54 (sección 10 del preregistro): un turno con menos de k_min generaciones válidas (A y B no vacías) en alguna
+    condición se elimina de todas las condiciones; se reporta cuántos por brazo."""
+    cols = [c for c in MEDIDAS.values() if c in filas[0]]
+    conds = sorted({f["condicion"] for f in filas})
+    clave = lambda f: (f["brazo"], f["par"], int(f["turn_id"]))  # noqa: E731
+    validas = [f for f in filas if all(f.get(c) not in ("", None) for c in cols)]
+    n = defaultdict(lambda: defaultdict(int))
+    for f in validas:
+        n[clave(f)][f["condicion"]] += 1
+    fuera = sorted({k for k in map(clave, filas) if min(n[k][c] for c in conds) < k_min})
+    rep = {"k_min": k_min, "por_brazo": {nom: sum(k[0] == b for k in fuera) for b, nom in BRAZOS.items()},
+           "turnos": [f"{p}|{b}|{t}" for b, p, t in fuera]}
+    return [f for f in validas if clave(f) not in set(fuera)], rep
+
+
+def tasas(filas, cols):
+    """Media por brazo y condición (chequeos de manipulación, secundarias y segundo generador)."""
     out = defaultdict(dict)
-    for col in ("manip_ok", "objetivo_en_presentes", "router_llama_no_vivo", "actor_literal"):
+    for col in cols:
         for b, nom in BRAZOS.items():
             for c in ("a", "b", "c"):
                 v = [float(f[col]) for f in filas if f["brazo"] == b and f["condicion"] == c and f.get(col) not in ("", None)]
                 if v:
-                    out[col][f"{nom}|{c}"] = {"n": len(v), "tasa": float(np.mean(v))}
+                    out[col][f"{nom}|{c}"] = {"n": len(v), "media": float(np.mean(v))}
     return out
+
+
+MANIP = ("manip_ok", "objetivo_en_presentes", "router_llama_no_vivo")
+SECUNDARIAS = ("actor_literal", "statusnli_marcado", "palabras", "juez_invalidos")
 
 
 def control_positivo(filas):
@@ -202,12 +226,14 @@ def leer(p):
 
 
 def analizar(dirp, dir_control=None, originales=None, auditados=frozenset(), estado=None):
-    filas = leer(Path(dirp) / "medidas.csv")
-    res = {"estatus": "análisis preregistrado (D53)", "primarias": primarias(filas), "interaccion_c_menos_a": {
-        m: interaccion(filas, m) for m in MEDIDAS}, "manipulacion": manipulacion(filas),
-        "sensibilidad": sensibilidad(filas, auditados, estado or {})}
+    todas = leer(Path(dirp) / "medidas.csv")
+    filas, elim = completos(todas)
+    res = {"estatus": "análisis preregistrado (D53, D54)", "turnos_eliminados": elim, "primarias": primarias(filas),
+           "interaccion_c_menos_a": {m: interaccion(filas, m) for m in MEDIDAS}, "manipulacion": tasas(todas, MANIP),
+           "secundarias": tasas(filas, SECUNDARIAS), "sensibilidad": sensibilidad(filas, auditados, estado or {})}
     if dir_control:
-        res["control_positivo"] = control_positivo(leer(Path(dir_control) / "medidas.csv"))
+        ctrl, res["control_turnos_eliminados"] = completos(leer(Path(dir_control) / "medidas.csv"))
+        res["control_positivo"] = control_positivo(ctrl)
     if originales:
         res["deriva_a_vs_bitacora"] = deriva(filas, originales)
     return res
@@ -277,7 +303,10 @@ def simular():
                                       "menciona": a, "juez_contradice": int(a and rnd.random() < pb / max(pa, 1e-9)),
                                       "statusnli_marcado": int(rnd.random() < 0.3), "manip_ok": 1,
                                       "objetivo_en_presentes": int(c != "c"), "router_llama_no_vivo": int(b == "G1" and c != "c"),
-                                      "actor_literal": "", "objetivo_ids": ""})
+                                      "actor_literal": "", "objetivo_ids": "", "palabras": 100, "juez_invalidos": 0})
+    # D54: turno MA 07|5 pierde una generación de (b); turno SC 08|6 queda con B vacía en una de (c): ambos salen de todo
+    filas = [f for f in filas if f["uid"] != "07|G1|5|b|2"]
+    next(f for f in filas if f["uid"] == "08|G2|6|c|3")["juez_contradice"] = ""
     with tempfile.TemporaryDirectory() as d:
         with open(Path(d) / "medidas.csv", "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(filas[0]))
@@ -286,6 +315,12 @@ def simular():
         orig = {(f["brazo"], f["par"], int(f["turn_id"])): {"A": 1.0, "statusnli": 0.0} for f in filas}
         r = analizar(d, dir_control=d, originales=orig)
     P = r["primarias"]
+    e = r["turnos_eliminados"]
+    assert e["por_brazo"] == {"MA": 1, "SC": 1} and e["turnos"] == ["07|G1|5", "08|G2|6"], e
+    dentro, _ = completos([{k: str(v) for k, v in f.items()} for f in filas])
+    assert len(dentro) == len(filas) - 2 * 9 + 1 and not any(f["uid"].startswith(("07|G1|5|", "08|G2|6|")) for f in dentro)
+    assert r["secundarias"]["palabras"]["MA|a"]["media"] == 100 and r["manipulacion"]["manip_ok"]["SC|c"]["media"] == 1
+    assert r["control_turnos_eliminados"]["por_brazo"] == {"MA": 1, "SC": 1}
     assert P["MA|b-a|A"]["rechaza_holm"] and P["MA|c-b|A"]["rechaza_holm"], "no detecta el efecto de MA en A"
     assert not P["SC|b-a|A"]["rechaza_holm"] and not P["SC|c-b|A"]["rechaza_holm"], "inventa un efecto en SC"
     assert P["SC|c-b|A"]["equivalente_5pp"], "no declara equivalencia donde el efecto es 0"
@@ -317,6 +352,13 @@ def main():
         orig, ok, estado = insumos_corpus()
         aud = auditados_por_turno(leer(d / "medidas.csv"), ok)
         res = analizar(d, ctrl, orig, aud, estado)
+        (d / "analisis.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("->", d / "analisis.json")
+        return
+    if "--generador2" in sys.argv:   # D54: exploratorio, k = 1, solo descriptivo (sin eliminación de turnos)
+        d = Path(sys.argv[sys.argv.index("--generador2") + 1])
+        res = {"estatus": "segundo generador, descriptivo (D53 (4), D54)",
+               "descriptivos": tasas(leer(d / "medidas.csv"), tuple(MEDIDAS.values()) + SECUNDARIAS)}
         (d / "analisis.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print("->", d / "analisis.json")
         return
