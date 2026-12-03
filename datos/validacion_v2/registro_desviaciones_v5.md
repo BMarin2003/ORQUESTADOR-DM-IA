@@ -1902,3 +1902,14 @@ Son descriptivos y sin datos nuevos.
 - **SHA-256 (LF):**
   - análisis `131e1f64d9e88b8aae3d4001d15a25c76b8b4f64981f733d8e62065742974ac5`;
   - runner `ce112314ec5220c3bf739e00d45ec805104462ccaf3f44386aa1aab5c4cc9a55`.
+
+### D52, resultado (03/12/2026, 09:00 Lima)
+
+- **Corrida.** Estaba encadenada para las 03:05, pero no llegó a correr porque la PC se apagó a las 00:45. Se relanzó a mano a las 08:49 con la cuota del día ya renovada. Corrió antes de reanudar D42, al revés del orden previsto. No cambia nada, porque son ítems distintos y comparten solo la cuota.
+- **Resultado** (`datos/datos_v2/articulo_v5a/d52_juez_10_por_llamada/resultado.json`):
+  - 101 de 101 ítems con valor válido (100 %).
+  - Frente a la referencia de autores (96 ítems): κ = 0,722 (IC 95 % 0,541 a 0,874), α = 0,724 y AC1 = 0,872. El acuerdo observado es 0,896.
+  - Frente al juez de 1 oración por llamada (D35): κ = 0,707 y AC1 = 0,873. El juez por lotes queda 0,034 de κ por debajo del de D35 (0,757).
+- **Regla:** se cumplen las dos condiciones (κ ≥ 0,6 y al menos 95 % válidos), así que `valido_para_replay = true`. El replay usa el juez de 10 oraciones por llamada, y el respaldo de 1 800 oraciones ([N], [SEED3]) no se activa.
+- **Modelo:** `gemini-3.1-flash-lite`. El `modelVersion` que devolvió la API en las 11 llamadas es `gemini-3.1-flash-lite`, sin sufijo de fecha.
+- **Uso:** 53 921 tokens de entrada y 3 374 de salida, sin razonamiento. USD 0, en el nivel gratuito.
