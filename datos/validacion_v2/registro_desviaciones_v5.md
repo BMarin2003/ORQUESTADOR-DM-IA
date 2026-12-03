@@ -2029,3 +2029,29 @@ En el borrador:
   - Solo cambia el texto. Los 5 adjuntos y sus SHA-256 no cambian.
 
 - **Nota a D52 (03/12/2026, 20:40 Lima): aclaración en el preregistro.** La sección 3 explica por qué hay 101 respuestas para 96 ítems con referencia: los 101 ítems juzgados son los 96 del lote D más 5 controles, y los controles no tienen referencia de autores. Se comprobó con `clave_D.csv`: los 96 que no son controles tienen todos referencia. Solo cambia el texto; los adjuntos no cambian.
+
+## D56 (03/12/2026, 18:45 Lima): preregistro congelado en OSF; arranque del replay (protocolo, antes de correr)
+
+- **Preregistro.** Está congelado en OSF: https://osf.io/cbxt8. Bryan lo registró, embargado, y quedó aprobado el 03/12.
+  - Es el borrador de `_trabajo/` con D52 a D55 y las dos notas a D52 del 03/12.
+  - Lleva los 5 adjuntos con LF y sus SHA-256, sin cambios desde `3ca3441`:
+    - análisis `b9954695…8784`;
+    - runner `81985265…f77c`;
+    - `muestra_turnos.csv` `daea4201…fc72`;
+    - `control_positivo.csv` `91fd4367…371e`;
+    - `generador2_sc.csv` `b7541b63…a1cd`.
+  - La URL queda en `datos/datos_v2/replay_fase3/preregistro_osf.txt`, que es el candado del runner.
+  - El enlace anónimo para el artículo no entra al runner ni a este repositorio.
+- **Orden de la corrida**, con el código congelado y sin cambios:
+  1. replay principal: `--correr`, 3 600 generaciones, en `replay_fase3/replay/`;
+  2. control positivo: `--control`, 360, en `replay_fase3/control/`;
+  3. segundo generador en Groq: `--generador2`, 120, en `replay_fase3/generador2/`.
+  - Cada etapa empieza cuando la anterior termina.
+- **Paradas previstas:**
+  - Cuota diaria agotada: se reanuda a las 03:05 del día siguiente, con el mismo comando.
+  - Tope diario propio del runner o «demasiados reintentos»: se reanuda una hora después.
+  - Un chequeo de manipulación fallido o cualquier otro error: la cadena se detiene y se revisa a mano antes de seguir. Si hay que cambiar algo, va en una entrada nueva.
+- **Cuándo se mide.** No se calcula ninguna medida hasta que terminen las 3 etapas. Después:
+  - `--medir DIR --nli --juez` sobre `replay/`, `control/` y `generador2/`, con el juez por lotes de 10 de D52;
+  - `d53_analisis_replay.py --analizar replay --control control` y `--generador2 generador2`.
+- USD 0, en capas gratuitas (AI Studio y Groq).
