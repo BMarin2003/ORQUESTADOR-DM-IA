@@ -24,10 +24,11 @@ def test_stub(tmp_path):
         assert r["choices"][0]["message"]["content"] == stub.STUB_REPLY
         sse = post(f"{base}/chat/completions", {"model": "x", "messages": msgs, "stream": True})
         assert sse.rstrip().endswith("data: [DONE]") and "Final Answer" in sse
-        sch = {"type": "object", "required": ["a", "b"], "properties": {"a": {"type": "array"}, "b": {"$ref": "#/$defs/B"}},
+        sch = {"type": "object", "required": ["a", "b", "c"],
+               "properties": {"a": {"type": "array"}, "b": {"$ref": "#/$defs/B"}, "c": {"type": "boolean", "default": True}},
                "$defs": {"B": {"type": "object", "required": ["n"], "properties": {"n": {"type": "integer"}}}}}
         r = json.loads(post(f"{base}/chat/completions", {"messages": msgs, "response_format": {"type": "json_schema", "json_schema": {"schema": sch}}}))
-        assert json.loads(r["choices"][0]["message"]["content"]) == {"a": [], "b": {"n": 0}}
+        assert json.loads(r["choices"][0]["message"]["content"]) == {"a": [], "b": {"n": 0}, "c": True}
         e = json.loads(post(f"{base}/embeddings", {"input": ["Vane muerto", "Vane muerto", "otra cosa"]}))["data"]
         assert e[0]["embedding"] == e[1]["embedding"] != e[2]["embedding"] and len(e[0]["embedding"]) == stub.DIM
     finally:

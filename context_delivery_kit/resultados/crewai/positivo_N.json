@@ -1,0 +1,31 @@
+{
+ "caso": "positivo_N",
+ "error_levantado": null,
+ "filas": [
+  {
+   "linea": 4,
+   "agente": "Narrator",
+   "campo": "personaje",
+   "llego": true
+  },
+  {
+   "linea": 4,
+   "agente": "Narrator",
+   "campo": "estado",
+   "llego": true
+  },
+  {
+   "linea": 4,
+   "agente": "Narrator",
+   "campo": "lugar",
+   "llego": true
+  },
+  {
+   "linea": 4,
+   "agente": "Narrator",
+   "campo": "relacion",
+   "llego": true
+  }
+ ],
+ "consola_menciona_fallo": false
+}

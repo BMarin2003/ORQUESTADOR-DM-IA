@@ -2,7 +2,7 @@
 
 Endpoints: POST /v1/chat/completions (con y sin stream), POST /v1/embeddings, GET /v1/models.
 - Chat: devuelve STUB_REPLY. Si el request pide `response_format` con `json_schema`, devuelve la instancia mínima
-  válida del esquema (para frameworks que parsean JSON).
+  válida del esquema, con sus `default` cuando los declara (para frameworks que parsean JSON).
 - Embeddings: vectores deterministas de bolsa de palabras con hash (sin modelo), normalizados.
 Cada request queda en el JSONL con fecha y hora, ruta, cabeceras X-Agent/X-Role si vienen, y el cuerpo completo.
 
@@ -27,6 +27,8 @@ def instancia_minima(schema, defs=None):
     defs = defs if defs is not None else schema.get("$defs", schema.get("definitions", {}))
     if "$ref" in schema:
         return instancia_minima(defs[schema["$ref"].split("/")[-1]], defs)
+    if "default" in schema:  # el valor por omisión del esquema, no uno inventado
+        return schema["default"]
     if "enum" in schema:
         return schema["enum"][0]
     if "const" in schema:
@@ -88,6 +90,8 @@ class Stub(BaseHTTPRequestHandler):
                 "agent": self.headers.get("X-Agent"), "role": self.headers.get("X-Role"), "body": body,
             }, ensure_ascii=False) + "\n")
         if self.path.rstrip("/").endswith("/embeddings"):
+            if self.server.fallar_embeddings:  # caso «fallo de recuperación»
+                return self._json({"error": {"message": "stub: embeddings caídos", "type": "server_error"}}, 500)
             inp = body.get("input", [])
             inp = [inp] if isinstance(inp, str) else inp
             return self._json({"object": "list", "model": body.get("model", "stub"),
@@ -117,6 +121,7 @@ def arrancar(port=0, log_path="capturas.jsonl"):
     """Arranca el stub en un hilo; devuelve (servidor, base_url). port=0 elige uno libre."""
     handler = type("StubH", (Stub,), {"log_path": str(log_path)})
     srv = ThreadingHTTPServer(("127.0.0.1", port), handler)
+    srv.fallar_embeddings = False  # ponerlo en True hace que /embeddings responda 500
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/v1"
 
@@ -128,4 +133,6 @@ if __name__ == "__main__":
     a = ap.parse_args()
     handler = type("StubH", (Stub,), {"log_path": a.log})
     print(f"stub en http://127.0.0.1:{a.port}/v1 -> {a.log}")
-    ThreadingHTTPServer(("127.0.0.1", a.port), handler).serve_forever()
+    srv = ThreadingHTTPServer(("127.0.0.1", a.port), handler)
+    srv.fallar_embeddings = False
+    srv.serve_forever()
