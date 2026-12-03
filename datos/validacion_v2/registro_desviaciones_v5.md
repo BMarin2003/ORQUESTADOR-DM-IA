@@ -1865,3 +1865,16 @@ Son descriptivos y sin datos nuevos.
   - Cambio de transporte, sin tocar prompts, temperaturas ni máximos.
   - El runner ahora imprime cada reintento por 5xx y guarda la latencia de la petición que respondió.
 
+## D54 (02/12/2026, 23:30 Lima): cotejo del borrador del preregistro v2 con el runner y el análisis (protocolo, antes de cambiar código)
+
+- **Motivo.** Antes de congelar en OSF, cada afirmación del borrador (`_trabajo/preregistro_replay_OSF_borrador.md`) se coteja con `d51_replay_fase3.py`, `d53_analisis_replay.py` y lo registrado en D51 a D53. Lo que no coincide se corrige en el código o en el texto, según D53. USD 0, sin llamadas a la API.
+- **No coincide y se corrige en el código:**
+  - **Datos faltantes (sección 10 del borrador).** El análisis no elimina los turnos incompletos. Se agrega: un turno con menos de 3 generaciones válidas en alguna condición se elimina de todas las condiciones y se reporta cuántos, por brazo. Generación válida: fila de `medidas.csv` con A y B no vacías. Se aplica al replay principal y al control positivo (k = 3). No se aplica al segundo generador (k = 1).
+  - **Orden de las llamadas.** D53 fijó «semilla de la muestra + 1». El runner usa la semilla de D51 + 1. El runner pasa a `SEMILLAS["muestra"] + 1` = 1712500667. La prueba en seco en curso ya cargó el código anterior; ninguna de sus unidades entra al análisis.
+  - **Medidas secundarias y segundo generador.** El borrador las reporta, pero el análisis no las resume. Se agregan tasas por brazo y condición (StatusNLI, palabras, fuga literal del actor, respuestas inválidas del juez) y un modo descriptivo para el segundo generador (A y B por condición).
+- **No coincide y se corrige en el texto:**
+  - el modelo logístico mixto (8.5) no está en D53 ni en el script: se quita;
+  - la deriva (sección 7) es A y StatusNLI, como en D53, no la longitud;
+  - la regeneración meta-OOC de los pares 18+ (hasta 2, como en el corpus) sí rehace una generación por su contenido: se declara en la sección 10.
+- **Se comprueba sin cambiar:** reintentos y reanudación; B = 0 sin oración que nombre al PNJ; TOST de ±5 pp en B, en los 2 contrastes y los 2 brazos; ninguna medida calculada sobre las pruebas en seco.
+- Después: `--simular` con casos de turnos incompletos, hashes (LF) nuevos en el borrador y en la nota de resultado.
