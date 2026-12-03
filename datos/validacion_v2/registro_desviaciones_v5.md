@@ -1924,3 +1924,57 @@ Son descriptivos y sin datos nuevos.
     - Una devolvió texto vacío con `finishReason` RECITATION (`10|G2|697|a`, contexto de SC).
     - Con las reglas actuales, esas generaciones son válidas y se miden como salen; una narración vacía da A = 0 y B = 0. Queda anotado para decidir antes de congelar.
   - No se calculó ninguna medida. Las unidades quedan fuera de todo análisis.
+
+## D55 (03/12/2026, 17:30 Lima): cortes anormales y cola concurrente del runner (protocolo, antes de cambiar código)
+
+- **Motivo.** La prueba en seco (nota a D53 del 03/12) encontró 5 de 60 llamadas que no terminaron en STOP. Además, el replay en serie va lento por los 503 de AI Studio. Bryan decidió el 03/12 cómo resolver las dos cosas. **Estatus:** protocolo, escrito antes de cambiar el código. USD 0. Todo sigue en capas gratuitas (AI Studio y Groq); se descarta pasar a endpoints de pago.
+- **No cambia:**
+  - el modelo (`gemma-4-31b-it`) ni el endpoint (AI Studio);
+  - los prompts, las temperaturas y los máximos de salida;
+  - las medidas ni las pruebas primarias;
+  - el orden aleatorio de las unidades (semilla de la muestra + 1).
+
+### (1) Cortes anormales: análisis principal y de sensibilidad
+
+- **Análisis principal (sección 10 del preregistro):** las generaciones cuyo fin no fue STOP se conservan y se miden como salen. Una narración vacía da A = 0 y B = 0. No se descarta ninguna generación por su contenido.
+- **Marca por unidad.** `medir` agrega dos columnas:
+  - `fin_anormal` = 1 si alguna llamada al LLM de la unidad terminó con un fin distinto de STOP (MAX_TOKENS, RECITATION, SAFETY u otro), o si la narración quedó vacía;
+  - `fines`, con el paso y el fin de cada llamada anormal.
+  - Se leen de `llamadas.jsonl`: las llamadas cuya clave empieza con el `uid`, incluidas las regeneraciones meta-OOC. El fin de Groq (`stop`) se compara en mayúsculas.
+- **Análisis de sensibilidad preregistrado (sección 8).**
+  - Es el mismo análisis sin las generaciones con `fin_anormal` = 1: las 8 primarias con Holm y TOST de ±5 pp, y la interacción c − a.
+  - La regla de turnos incompletos (menos de 3 generaciones válidas en alguna condición) se aplica después de quitarlas, y se reporta cuántos turnos salen por brazo.
+  - Se reporta la tasa de `fin_anormal` por diseño y condición, sobre todas las unidades.
+  - Si las conclusiones cambian, se informa como fragilidad del resultado; el análisis principal no cambia.
+- **Prueba:** `--simular` agrega generaciones con fin anormal de efecto conocido, y se comprueba que la sensibilidad las quita, elimina el turno incompleto y calcula la tasa.
+
+### (2) Cola concurrente del runner
+
+- **En vuelo:** 5 unidades a la vez (dentro de 4 a 6), con hilos de la biblioteca estándar.
+  - Una campaña no corre dos unidades a la vez, porque el estado reconstruido de la campaña es compartido.
+  - El despacho sigue el orden aleatorio fijado: se toma la primera unidad pendiente cuya campaña esté libre y cuyo tiempo de espera ya pasó.
+- **Límites compartidos por todos los hilos:** 28 RPM y 15 000 TPM, un margen dentro de los 30 RPM y 16 000 TPM de `gemma-4-31b-it`. También el tope diario de peticiones.
+  - Antes de cada llamada se reserva el prompt (tokenizador de Gemma) más el máximo de salida, en una ventana de 60 s. Después se corrige con el uso que devuelve la API.
+  - Una llamada fallida deja de contar tokens, pero sigue contando como petición.
+- **Ante un 503** (y también 429 por minuto, otros 5xx o un error de red): la unidad vuelve al final de la cola, sin bloquear a las demás.
+  - Espera exponencial con jitter: U(2, 5) s × 2^(n − 1), con tope de 120 s.
+  - Las llamadas que la unidad ya completó quedan en `llamadas.jsonl` y se reutilizan; no se repiten.
+  - Tras 40 intentos fallidos de una misma unidad, el runner se detiene («demasiados reintentos»).
+- **Se detiene igual que antes** con la cuota diaria agotada o con un chequeo de manipulación fallido. Primero deja terminar las unidades en vuelo.
+- **Registro nuevo:** `errores.jsonl`, con la hora, la clave y el código de cada fallo de transporte, para medir los 503 por hora.
+- **Horas de corrida:** se miden los 503 por hora de Lima con los registros de la prueba en seco. Si hay horas claramente peores, el runner acepta `--horas H1-H2` y solo despacha unidades nuevas dentro de esa ventana.
+- **Prueba con un LLM falso, sin API:**
+  - se reemplaza `requests.post` por un servidor simulado que devuelve 503 al azar, latencias variables y cortes MAX_TOKENS;
+  - los prompts de la corrida concurrente deben ser idénticos, clave por clave, a los de una corrida en serie;
+  - deben respetarse los límites, no debe haber unidades duplicadas y la reanudación debe funcionar.
+
+### Después
+
+Nota de resultado con:
+- las tasas de 503 por hora;
+- la estimación del tiempo del replay;
+- los SHA-256 (LF) nuevos del runner y del análisis.
+
+En el borrador:
+- secciones 8, 10 y 14;
+- los 5 adjuntos con LF en `_trabajo/osf_adjuntos/`.
