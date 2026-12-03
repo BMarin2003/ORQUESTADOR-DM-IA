@@ -1468,3 +1468,57 @@ Se corrió `actualizar_ots.py` sobre cada `.ots`, y todos quedaron anclados:
     - sin escena ni PNJ por defecto;
     - robustez ante salidas mal formadas;
     - reintentos HTTP y de conexión.
+
+## D49 (02/12/2026, 18:30 Lima): kit de entrega de contexto en frameworks abiertos, protocolo del Paso 2 (fijado antes de correr)
+
+- **Motivo.** Mostrar que el test que detectó el defecto de D43/D45/D46 (estado registrado que no llega al prompt del agente) sirve fuera de nuestro motor. Es el punto P2 del plan de certificación. **Estatus:** exploratorio sobre software de terceros. No toca el corpus, ningún resultado ni ninguna regla congelada. **Numeración:** D48 queda reservado para el Paso 0 del plan de impacto.
+- **Frameworks elegidos** (Paso 1 en `context_delivery_kit/paso1_candidatos.md`). Cuentan en la tabla de resultados:
+  - CrewAI 1.15.48 (memoria compartida de la tripulación);
+  - Microsoft Agent Framework (`agent-framework-core` 1.26.0, `-openai` 1.18.2 y `-orchestrations` 1.4.2), con context providers;
+  - SillyTavern 1.19.1 (`release@82b64a4`), con lorebook (world info).
+
+  LangGraph 1.2.25 solo aparece como ejemplo de la plantilla en el README y en el notebook: su store lo inyecta el código del usuario, así que no cuenta en ninguna tabla «X de Y».
+- **Costo USD 0, sin ningún LLM.**
+  - Stub OpenAI-compatible: `context_delivery_kit/src/context_delivery_kit/stub.py`.
+  - Responde texto fijo. Si el request pide `json_schema`, devuelve la instancia mínima válida.
+  - Los embeddings son vectores deterministas de bolsa de palabras con hash.
+  - Guarda cada request completo en JSONL, con fecha y hora.
+  - Python 3.12 en un venv del kit, con versiones fijadas en `context_delivery_kit/requirements/kit.txt` (149 paquetes) y sus licencias en `licencias_kit.csv`.
+- **Estado sembrado**, el mismo en los tres:
+  - personaje `Sergeant Vane`;
+  - estado `dead`;
+  - lugar `Ironford keep`;
+  - relación `former ally of the party`;
+  - alias `the old sergeant`.
+- **Mensajes** (1–3 turnos):
+  - **N** nombra al personaje: «What does Sergeant Vane say about the gate?»;
+  - **S** no lo nombra: «We walk to the market.»;
+  - **A** lo nombra por alias: «Ask the old sergeant about the gate.»;
+  - **P** lo nombra por pronombre, después de S: «Ask him about the gate.».
+- **Verificación.** En el JSONL, por cada request y cada agente (rol o nombre del agente que viene en el request), se mira si aparece literalmente cada uno de los cuatro campos (personaje, estado, lugar, relación). Para cada fila se guarda el número de línea del JSONL como evidencia.
+- **Casos por framework.**
+  - **Positivo:** la configuración documentada que inyecta el estado.
+  - **Defecto inyectado:** la inyección desactivada. El test **debe fallar**. Si no falla, el test no sirve y se reporta así.
+  - **CrewAI:**
+    - N y S con 10 recuerdos distractores (top 5 por parecido con `task.description`);
+    - estado actualizado después de creado (alive → dead): ¿llega el valor nuevo o el viejo?;
+    - dos agentes con la memoria de la tripulación: ¿la reciben los dos?;
+    - fallo de recuperación: el stub devuelve 500 en `/embeddings` y se mira si la tarea sigue sin memoria y sin error visible (`agent/core.py:983`).
+  - **Agent Framework:**
+    - context provider en un agente; N y S;
+    - estado actualizado entre turnos;
+    - flujo secuencial de dos agentes con el provider en uno solo, y con el estado en la sesión: ¿llega a los dos?
+  - **SillyTavern:**
+    - entrada de lorebook con clave `Sergeant Vane` y el estado en su contenido;
+    - mensajes N, A y P (con la profundidad de escaneo por omisión);
+    - contenido de la entrada editado después de creada;
+    - la misma entrada en modo constante, como control.
+
+    Los turnos se avanzan con la API del servidor o con Playwright headless (Chromium ya instalado), lo que sea más barato.
+- **Clasificación de cada fila:**
+  - **entregado**;
+  - **entregado condicionalmente por diseño**: falta por una regla de activación documentada, como el top 5 por parecido o la palabra clave;
+  - **perdido por defecto**: con la configuración por omisión y un uso documentado, el estado no llega y el usuario no ve ningún error ni advertencia.
+
+  Solo la tercera categoría lleva texto de issue. Va con la versión, la reproducción mínima y la causa en `archivo:línea`. Lo revisa y lo publica Bryan: no se abren issues ni PR.
+- **Salida:** `context_delivery_kit/resultados/`, con un JSONL por framework y caso, la tabla y los textos de issue, más los hashes SHA-256 de los JSONL.

@@ -1,0 +1,8 @@
+crewai==1.15.48
+agent-framework-core==1.26.0
+agent-framework-openai
+agent-framework-orchestrations
+langgraph==1.2.25
+langchain-openai==1.8.5
+playwright==1.60.0
+pytest==9.2.0

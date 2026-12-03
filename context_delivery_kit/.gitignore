@@ -1,0 +1,5 @@
+# venv y codigo de terceros clonado: no se versionan
+.venv/
+terceros/
+__pycache__/
+
