@@ -34,4 +34,6 @@ Esto completa `validacion_v2/_trabajo/insumos_v31_redaccion.md` (del 03/12), que
 
 - Citas y referencias revisadas contra `v30/refs.bib` y las etiquetas de la v30: no falta ninguna.
 - Llaves y entornos balanceados.
-- No se compiló: `tectonic` no está instalado en esta PC.
+- **Compilado el 04/12** con tectonic 0.17.0 (`C:\Users\bryan\tools\tectonic\tectonic.exe`), dentro de la fuente de la v30 (`_trabajo/v30_fuente.zip`, con el `math_commands.tex` de `v22/`). Las tres secciones quedan en las páginas 10 a 12, sin referencias ni citas indefinidas y sin cajas desbordadas nuevas. La única que aparece ya estaba en `apendices.tex:21`.
+- **Extensión:** unas 2,4 páginas (replay 1,2, kit 0,6 e implicaciones 0,6). Hay que contarlas dentro del tope de 12 páginas del cuerpo.
+- **Las filas de desvíos se pegan en la tabla, no con `\input`:** un `\input` dentro de un `tabular`, seguido de `\bottomrule`, da «Misplaced \noalign».
