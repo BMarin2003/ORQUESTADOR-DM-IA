@@ -1,4 +1,4 @@
-# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 04/12/2026 15:43 (UTC-5) por construir_manifiesto_v5.py.
+# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 04/12/2026 16:07 (UTC-5) por construir_manifiesto_v5.py.
 # 1456 archivos. Formato: <sha256>  <ruta relativa a la raíz del repositorio>.
 10908a5c0f5d7541eaccf07352fb81d9ea66e28c134245f75ea6749bb1b9c726  .gitignore
 7dc14d7c3bfeb6b3203c801085c3315b55dabd9fd15fa839a2566b8949013573  correr_geval.cmd
@@ -949,9 +949,9 @@ b7541b636e0ddd5814a7bce07aaf5e902f609d60b439ba5bd31f8f3ed7efa1cd  datos/datos_v2
 daea420167fcf2f809a5d7d3b95091817605de5a977fcce73ee44b549d51fc72  datos/datos_v2/replay_fase3/muestra_turnos.csv
 3299f795bd482c6a06eb28c64df143da67ba14121a7d066133da7a2fae436ee0  datos/datos_v2/replay_fase3/muestra_turnos.sha256
 a5163f2991bb0529ead20bc95b22d71c2f980636bc5bd0b595b2a86598fcd9c8  datos/datos_v2/replay_fase3/preregistro_osf.txt
-2969404d8125b79341b95d4145c66d8a376ab674582384a3d8e343ba0363905d  datos/datos_v2/replay_fase3/replay/errores.jsonl
-d13cee7af956de15e0ab322136b64462554b9a9d8063cae5742d17388a1de444  datos/datos_v2/replay_fase3/replay/llamadas.jsonl
-5a4db39d70111a7ab5fe1c06a1e13eb0c9847def56ad0c0c1d35d2c4f9e2e26a  datos/datos_v2/replay_fase3/replay/unidades.jsonl
+f7305a5a03b11a74eff0c3b2535851bfb1fbf5abf6d32297143aae2087d41fb7  datos/datos_v2/replay_fase3/replay/errores.jsonl
+25ab52e654d459690bd898c5591f215e88704f749889415c1fd1900733ff334e  datos/datos_v2/replay_fase3/replay/llamadas.jsonl
+4aff6a3d1b9a3ea6802678f67c91ce786eaf24167274c1f88ac096258894b56f  datos/datos_v2/replay_fase3/replay/unidades.jsonl
 9bb31308cad7c8325dffa2597d96a4058261122b9b7fb6113381086205c3c14e  datos/datos_v2/replay_fase3/seco/llamadas.jsonl
 8d07885f72995f0fd3210421e02afcdb1b7829d7ac41b8c398b1c4e69ecfcb29  datos/datos_v2/replay_fase3/seco/unidades.jsonl
 514e3b348c88ba20cb4832ffa4bd332f364047e2b5dc36a843f190b2fb233394  datos/datos_v2/replay_fase3/seco_d51_muestra_anterior/llamadas.jsonl
