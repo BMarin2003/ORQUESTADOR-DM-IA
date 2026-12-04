@@ -2081,3 +2081,26 @@ En el borrador:
   - el cuerpo del 429 queda en `errores.jsonl`;
   - la reanudación funciona sin duplicados.
 - **Después:** nota de resultado con el hash nuevo y la prueba. Relanzar la cadena de D56 y medir el ritmo real a los 30 minutos (unidades por hora y porcentaje de fallos).
+
+### Resultado de D57 (03/12/2026, Lima): runner cambiado y probado sin API
+
+- **Hashes SHA-256 (LF) de `d51_replay_fase3.py`:**
+  - congelado en OSF: `81985265327165b2d0a1bd929a40547ef0c123b36b2754c19feb239f6a24f77c`;
+  - nuevo: `e7a6f2313266d5949c4e7abd422be6e218b88a361cda83c532eeb25310e36c7f`.
+  - `d53_analisis_replay.py` no cambió: sigue en `b9954695eba0854e37ad3ade4eebe3535e52f20a4e18870c1cb93ebf1e4f8784`.
+- **Qué cambió en el código** (solo el transporte de Gemma):
+  - `errores.jsonl` guarda, en cada 429, el cuerpo completo de la respuesta (`cuerpo`) y la pausa aplicada (`pausa_s`).
+  - Un 429 que no es de cuota diaria activa una pausa global hasta el `retryDelay` de `RetryInfo` (60 s si no viene). Después se repite la misma llamada, hasta 20 veces seguidas; luego la unidad vuelve a la cola como en D55.
+  - Los 503, 5xx y errores de red siguen con la espera exponencial por unidad de D55.
+  - Los tokens de una petición fallida ya no se descuentan de la ventana de TPM.
+  - `EN_VUELO` pasa de 5 a 3. `RPM_MAX` queda en 28 hasta tener el diagnóstico.
+- **Prueba con el servidor falso, sin API** (15 % de 429 con `RetryInfo` de 2 s y 10 % de 503, 18 unidades de 6 campañas):
+  - los prompts son idénticos, clave por clave, a los de una corrida en serie;
+  - nunca hubo más de 3 unidades en vuelo;
+  - los 7 429 quedaron en `errores.jsonl` con su cuerpo completo y una pausa de 2 s;
+  - ninguna petición salió durante una pausa;
+  - después de una parada por cuota diaria, la reanudación completó las 18 unidades sin duplicar ninguna llamada.
+  - La prueba del LLM falso de D53 también pasa.
+- **Resultados:** sigue sin medirse ninguno. No hay `medidas.csv` y no se corrió `--medir`.
+- **Unidades ya generadas:** se conservan las 40. La cadena de D56 se relanza y retoma desde la unidad 41 en el orden fijado.
+- **En el artículo:** se declara como desvío del preregistro, con los dos hashes.

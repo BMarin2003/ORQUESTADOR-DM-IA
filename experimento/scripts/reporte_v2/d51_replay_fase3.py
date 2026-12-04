@@ -53,7 +53,8 @@ URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generat
 TPM_MAX, RPM_MAX, RPD_MAX = 15000, 28, 14000        # nivel gratuito: 16 000 TPM, 30 RPM, 14 400 RPD (con margen)
 SEMILLA = int(hashlib.sha256(b"tesis-v5|D51-replay|20261202").hexdigest()[:8], 16)
 N_POR_BRAZO, K, CONDS, N_SECO = 200, 3, ("a", "b", "c"), 5
-EN_VUELO, MAX_INTENTOS = 5, 40                       # D55: unidades a la vez (una por campaña); fallos por unidad
+EN_VUELO, MAX_INTENTOS = 3, 40                       # D55: unidades a la vez (una por campaña); fallos por unidad
+N_429 = 20                                           # D57 (D55 tenía 5 en vuelo): 429 seguidos en una llamada antes de devolver la unidad a la cola
 # (temperatura, máximo de salida, modo JSON) del corpus: vertical_slice.py y vertical_slice_g1.py
 PARAMS = {"sc": (0.8, 500, False), "narrador": (0.8, 500, False), "actor": (0.85, 250, True),
           "mundo": (0.7, 400, True), "arbitro": (0.3, 300, True), "tutor": (0.3, 400, False)}
@@ -149,7 +150,23 @@ def leer_muestra():
 
 # ---------------------------------------------------------------- llamadas
 class Reintentar(Exception):
-    """D55: fallo de transporte (429 por minuto, 5xx, red); la unidad vuelve al final de la cola."""
+    """D55: fallo de transporte (429 por minuto, 5xx, red); la unidad vuelve al final de la cola.
+    D57: con un 429 lleva el cuerpo completo y el retryDelay de RetryInfo (segundos), para la pausa global."""
+
+    def __init__(self, msg, cuerpo=None, espera=None):
+        super().__init__(msg)
+        self.cuerpo, self.espera = cuerpo, espera
+
+
+def retry_delay(texto):
+    """D57: segundos de RetryInfo.retryDelay ("37s", "1.5s") en el cuerpo de error de Google; None si no viene."""
+    try:
+        for d in json.loads(texto).get("error", {}).get("details", []):
+            if str(d.get("@type", "")).endswith("RetryInfo") and str(d.get("retryDelay", "")).endswith("s"):
+                return float(d["retryDelay"][:-1])
+    except (ValueError, AttributeError, TypeError):
+        pass
+    return None
 
 
 def espera_reintento(n):
@@ -170,6 +187,7 @@ class Gemma:
         self.fh = open(self.p, "a", encoding="utf-8")
         self.err = open(sal / "errores.jsonl", "a", encoding="utf-8")   # D55: fallos de transporte, para los 503 por hora
         self.lock = threading.Lock()                 # D55: ventana, contadores y archivos compartidos por los hilos
+        self.pausa_hasta = 0.0                       # D57: pausa global tras un 429 (ninguna llamada sale antes)
 
     modelo, url, tpm, rpm, rpd, tpd, factor = MODELO, URL, TPM_MAX, RPM_MAX, RPD_MAX, float("inf"), 1.0
 
@@ -189,6 +207,16 @@ class Gemma:
 
     def _esperar(self, tokens):
         while True:
+            with self.lock:
+                ahora = time.time()
+                if ahora < self.pausa_hasta:
+                    espera = self.pausa_hasta - ahora
+                    pausa = True
+                else:
+                    pausa = False
+            if pausa:
+                time.sleep(espera)
+                continue
             with self.lock:
                 ahora = time.time()
                 while self.ventana and ahora - self.ventana[0][0] > 60:
@@ -224,7 +252,9 @@ class Gemma:
             return r.json(), ms
         if r.status_code == 429 and any(x in r.text for x in ("PerDay", "per day", "(RPD)", "(TPD)")):
             raise SystemExit("cuota diaria agotada: reanudar mañana con el mismo comando")
-        if r.status_code in (429, 500, 502, 503, 504):
+        if r.status_code == 429:                     # D57: cuerpo completo y retryDelay para la pausa global
+            raise Reintentar("HTTP 429", cuerpo=r.text, espera=retry_delay(r.text))
+        if r.status_code in (500, 502, 503, 504):
             raise Reintentar(f"HTTP {r.status_code}")
         return {"_error": r.status_code, "_texto": r.text[:500]}, ms
 
@@ -235,20 +265,32 @@ class Gemma:
             if self.hoy >= self.rpd or self.tokens_hoy >= self.tpd:
                 raise SystemExit("tope diario propio alcanzado: reanudar mañana")
         temp, mx, js = PARAMS[paso]
-        e = self._esperar(int(self.contar(system, user) * self.factor) + mx)
-        try:
-            resp, ms = self._post(self._cuerpo(system, user, temp, mx, js))
-            if "_error" in resp and resp["_error"] == 400 and self.sistema == "systemInstruction" \
-                    and any(s in resp["_texto"] for s in ("ystem", "eveloper instruction")):
-                self.sistema = "en_user"             # el modelo no admite systemInstruction: system + user en un turno
+        tok = int(self.contar(system, user) * self.factor) + mx
+        for n429 in range(1, N_429 + 1):
+            e = self._esperar(tok)
+            try:
                 resp, ms = self._post(self._cuerpo(system, user, temp, mx, js))
-        except Reintentar as x:
-            with self.lock:
-                e[1] = 0                             # la petición fallida sigue contando para el RPM, no los tokens
-                self.err.write(json.dumps({"epoch": time.time(), "hora": time.strftime("%Y-%m-%d %H:%M:%S"),
-                                           "clave": clave, "error": str(x)}) + "\n")
-                self.err.flush()
-            raise
+                if "_error" in resp and resp["_error"] == 400 and self.sistema == "systemInstruction" \
+                        and any(s in resp["_texto"] for s in ("ystem", "eveloper instruction")):
+                    self.sistema = "en_user"         # el modelo no admite systemInstruction: system + user en un turno
+                    resp, ms = self._post(self._cuerpo(system, user, temp, mx, js))
+                break
+            except Reintentar as x:
+                # D57: la petición fallida sigue contando en la ventana (petición y tokens). Un 429 pausa a todos los
+                # hilos el retryDelay de Google (60 s si no viene) y la llamada se repite en su unidad; tras N_429
+                # seguidos, la unidad vuelve a la cola. 503 y red: la unidad vuelve a la cola (D55).
+                es429 = str(x) == "HTTP 429"
+                with self.lock:
+                    rec = {"epoch": time.time(), "hora": time.strftime("%Y-%m-%d %H:%M:%S"), "clave": clave,
+                           "error": str(x)}
+                    if es429:
+                        pausa = x.espera if x.espera is not None else 60.0
+                        self.pausa_hasta = max(self.pausa_hasta, time.time() + pausa)
+                        rec.update(pausa_s=pausa, cuerpo=x.cuerpo)
+                    self.err.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    self.err.flush()
+                if not es429 or n429 == N_429:
+                    raise
         if "_error" in resp:
             raise SystemExit(f"HTTP {resp['_error']}: {resp['_texto'][:300]}")
         texto, total, finish, modelo, pensado, uso = self._respuesta(resp)
