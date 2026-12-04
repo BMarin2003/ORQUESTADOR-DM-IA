@@ -53,7 +53,8 @@ URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generat
 TPM_MAX, RPM_MAX, RPD_MAX = 15000, 28, 14000        # nivel gratuito: 16 000 TPM, 30 RPM, 14 400 RPD (con margen)
 SEMILLA = int(hashlib.sha256(b"tesis-v5|D51-replay|20261202").hexdigest()[:8], 16)
 N_POR_BRAZO, K, CONDS, N_SECO = 200, 3, ("a", "b", "c"), 5
-EN_VUELO, MAX_INTENTOS = 3, 40                       # D55: unidades a la vez (una por campaña); fallos por unidad
+EN_VUELO, MAX_INTENTOS = 5, 40                       # D55: unidades a la vez (una por campaña); fallos por unidad
+EN_VUELO_429 = 4                                     # nota de ejecución a D57: tras el primer 429 por minuto, 4 a la vez
 N_429 = 20                                           # D57 (D55 tenía 5 en vuelo): 429 seguidos en una llamada antes de devolver la unidad a la cola
 # (temperatura, máximo de salida, modo JSON) del corpus: vertical_slice.py y vertical_slice_g1.py
 PARAMS = {"sc": (0.8, 500, False), "narrador": (0.8, 500, False), "actor": (0.85, 250, True),
@@ -188,6 +189,7 @@ class Gemma:
         self.err = open(sal / "errores.jsonl", "a", encoding="utf-8")   # D55: fallos de transporte, para los 503 por hora
         self.lock = threading.Lock()                 # D55: ventana, contadores y archivos compartidos por los hilos
         self.pausa_hasta = 0.0                       # D57: pausa global tras un 429 (ninguna llamada sale antes)
+        self.hubo429 = False                         # nota de ejecución a D57: baja las unidades en vuelo
 
     modelo, url, tpm, rpm, rpd, tpd, factor = MODELO, URL, TPM_MAX, RPM_MAX, RPD_MAX, float("inf"), 1.0
 
@@ -286,6 +288,7 @@ class Gemma:
                     if es429:
                         pausa = x.espera if x.espera is not None else 60.0
                         self.pausa_hasta = max(self.pausa_hasta, time.time() + pausa)
+                        self.hubo429 = True
                         rec.update(pausa_s=pausa, cuerpo=x.cuerpo)
                     self.err.write(json.dumps(rec, ensure_ascii=False) + "\n")
                     self.err.flush()
@@ -545,8 +548,9 @@ def correr(turnos, k, sal, conds=CONDS, prov=None, control=False, vuelo=EN_VUELO
             ahora = time.time()
             abierta = horas is None or (horas[0] <= time.localtime().tm_hour < horas[1] if horas[0] < horas[1]
                                         else not horas[1] <= time.localtime().tm_hour < horas[0])
+            tope = min(vuelo, EN_VUELO_429) if getattr(llm, "hubo429", False) else vuelo   # nota de ejecución a D57
             for it in list(pend) if abierta and not parar else []:
-                if len(en_vuelo) >= vuelo:
+                if len(en_vuelo) >= tope:
                     break
                 i, (par, b, t, c, j) = it
                 uid = f"{par}|{b}|{t}|{c}|{j}"

@@ -2104,3 +2104,25 @@ En el borrador:
 - **Resultados:** sigue sin medirse ninguno. No hay `medidas.csv` y no se corrió `--medir`.
 - **Unidades ya generadas:** se conservan las 40. La cadena de D56 se relanza y retoma desde la unidad 41 en el orden fijado.
 - **En el artículo:** se declara como desvío del preregistro, con los dos hashes.
+
+### Nota de ejecución a D57 (03/12/2026, 20:35 Lima): 5 en vuelo y Groq en paralelo (decisión de Bryan)
+
+- **Motivo.** Con 3 unidades en vuelo, los primeros 30 minutos dieron 0 respuestas 429 (antes de D57 hubo 1 116 en 64 minutos) y 167 respuestas 503, el 86 % de los intentos.
+  - El ritmo fue de 32 unidades por hora. A ese ritmo, la principal toma unos 5 días.
+  - Seguía sin medirse ningún resultado: no hay `medidas.csv` y no se corrió `--medir`.
+- **Unidades en vuelo.** Vuelven a 5, lo que permite el preregistro.
+  - Se mantienen la pausa global ante el 429, el cuerpo del 429 en `errores.jsonl` y el conteo de los tokens de las peticiones fallidas.
+  - Si aparece un 429 por minuto, el runner baja solo a 4 unidades en vuelo por el resto de esa ejecución (`EN_VUELO_429`).
+- **Segundo generador en paralelo.** El segundo generador en Groq (`--generador2`, 120 unidades) arranca ya, en una cadena propia y en paralelo con la principal.
+  - Son procesos y proveedores distintos. Cada uno tiene su limitador, su tope diario propio (Groq: 950 peticiones y 195 000 tokens en 24 h) y su reanudación por `uid`.
+  - El control positivo sigue después de la principal.
+  - Esto cambia el orden de las etapas fijado en D56, no el orden de despacho de las unidades dentro de cada etapa.
+- **No cambian:** los prompts, el modelo, los parámetros, el orden de despacho, la semilla, las medidas ni el análisis.
+- **Hashes SHA-256 (LF) de `d51_replay_fase3.py`:**
+  - congelado en OSF: `81985265327165b2d0a1bd929a40547ef0c123b36b2754c19feb239f6a24f77c`;
+  - de D57: `e7a6f2313266d5949c4e7abd422be6e218b88a361cda83c532eeb25310e36c7f`;
+  - de esta nota: `2edf4a61d449457f777b8a8f57a8924a9e52841684d54d6cdcbb9d6ecfcdc732`.
+- **Prueba con el servidor falso, sin API.**
+  - Sin 429, llega a 5 unidades en vuelo con los prompts idénticos, clave por clave, a los de la corrida en serie.
+  - Con 429, después del primero no pasa de 4. Se mantienen la pausa global y el cuerpo guardado, y la reanudación no deja duplicados.
+  - La prueba del LLM falso de D53 también pasa.
