@@ -2126,3 +2126,15 @@ En el borrador:
   - Sin 429, llega a 5 unidades en vuelo con los prompts idénticos, clave por clave, a los de la corrida en serie.
   - Con 429, después del primero no pasa de 4. Se mantienen la pausa global y el cuerpo guardado, y la reanudación no deja duplicados.
   - La prueba del LLM falso de D53 también pasa.
+
+### Nota a D50 (04/12/2026, 15:42 Lima): issues publicados
+
+- **Aprobación.** Bryan aprobó publicar los dos issues por esta vez y desde su cuenta. La regla general sigue: no se abren issues ni PR sin su aprobación explícita.
+- **Publicados:**
+  - CrewAI: https://github.com/crewAIInc/crewAI/issues/10239
+  - SillyTavern: https://github.com/SillyTavern/SillyTavern/issues/6300 (cita #5864)
+- **Texto:** el de los borradores de `context_delivery_kit/issues/`, sin cambios de contenido, repartido en los campos de la plantilla de cada repo.
+  - Única precisión: en SillyTavern el navegador se declara como Edge 158 sin interfaz, manejado por Playwright 1.60.0, que es como se reprodujo.
+  - No llevan atribución. No mencionan el artículo, la tesis ni el kit.
+- **Antes de publicar** se repitió la búsqueda de duplicados desde el 01/12. No había ninguno.
+- **En el artículo:** P2 puede citar los dos issues como defectos reportados a los mantenedores. Su respuesta se registra en una nota nueva cuando llegue.

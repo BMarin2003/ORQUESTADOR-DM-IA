@@ -1,6 +1,12 @@
-# Borradores de issue (no publicados; los publica Bryan)
+# Borradores de issue (publicados el 04/12/2026)
 
-Los dos `.md` se pegan tal cual: no mencionan el artículo, la tesis ni el kit. Los `repro_*.py` son los scripts que verificaron cada repro sin stub y sin LLM (USD 0); se corrieron el 02/12/2026.
+**Publicados el 04/12/2026 desde la cuenta de Bryan, con su aprobación para esta ocasión:**
+- CrewAI: https://github.com/crewAIInc/crewAI/issues/10239
+- SillyTavern: https://github.com/SillyTavern/SillyTavern/issues/6300
+
+El texto es el de los dos `.md`, repartido en los campos de la plantilla de cada repo. Antes de publicar se repitió la búsqueda de duplicados (desde el 01/12): no había ninguno.
+
+Los dos `.md` no mencionan el artículo, la tesis ni el kit. Los `repro_*.py` son los scripts que verificaron cada repro sin stub y sin LLM (USD 0); se corrieron el 02/12/2026.
 
 ## Búsqueda de issues existentes (`gh api search/issues`, 02/12/2026)
 
