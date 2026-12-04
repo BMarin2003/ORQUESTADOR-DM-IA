@@ -2055,3 +2055,29 @@ En el borrador:
   - `--medir DIR --nli --juez` sobre `replay/`, `control/` y `generador2/`, con el juez por lotes de 10 de D52;
   - `d53_analisis_replay.py --analizar replay --control control` y `--generador2 generador2`.
 - USD 0, en capas gratuitas (AI Studio y Groq).
+
+## D57 (03/12/2026, 19:45 Lima): pausa global ante el 429 y diagnóstico de la cuota (protocolo, antes de cambiar el runner)
+
+- **Motivo.** El replay principal arrancó a las 18:39 (D56). En los primeros 64 minutos dio 82 llamadas exitosas contra 1 660 fallos de transporte: respuestas 429 por minuto y 503. Se detuvo a las 19:40 con 40 unidades guardadas.
+  - Una petición de prueba mínima respondió 200 en pleno 429. Eso sugiere un límite de tokens que el runner subestima, porque al fallar la petición deja de contar sus tokens.
+  - A ese ritmo, los fallos agotan el tope diario de peticiones en unas 9 h, y el replay tomaría días de más.
+  - Bryan aprobó el cambio el 03/12. **Todavía no se había medido ningún resultado:** no hay `medidas.csv` y no se corrió `--medir`.
+- **Desvío del preregistro.** El runner congelado en OSF (https://osf.io/cbxt8) tiene SHA-256 (LF) `81985265327165b2d0a1bd929a40547ef0c123b36b2754c19feb239f6a24f77c`. Este cambio lo reemplaza, y va en el artículo como desvío declarado. Solo toca el transporte.
+- **Cambios en `d51_replay_fase3.py`:**
+  1. **Diagnóstico.** `errores.jsonl` guarda el cuerpo completo de cada 429, con el `quotaId` o la métrica y el `retryDelay` de `RetryInfo`. Antes de cerrar el diagnóstico se confirma con esos cuerpos qué cuota se supera: tokens o peticiones, por minuto o por día.
+  2. **Pausa global ante un 429** que no sea de cuota diaria. Ninguna llamada sale hasta que pase el `retryDelay` que indica Google, o 60 s si no viene. Después, la llamada que recibió el 429 se repite dentro de su unidad. Con 20 respuestas 429 seguidas en la misma llamada, la unidad vuelve a la cola.
+     - Con un 503 o un error de red sigue la espera exponencial por unidad de D55.
+  3. **Limitador.** Los tokens de una petición fallida siguen contando en la ventana de 60 s, igual que la petición.
+  4. **En vuelo:** pasa de 5 a 3 unidades.
+     - Si el diagnóstico muestra que el límite superado es el de peticiones por minuto, se baja también `RPM_MAX`, con una nota que lo registre.
+- **No cambian:**
+  - los prompts, el modelo, el endpoint y los parámetros (temperaturas, máximos de salida, `thinkingLevel`);
+  - el orden de despacho y la semilla;
+  - las medidas, `medir` y el script de análisis.
+- **Unidades ya generadas.** Las 40 guardadas se conservan, porque sus prompts y su configuración son idénticos. La corrida se reanuda desde la unidad 41 en el orden fijado; las que estaban en vuelo y no se guardaron se rehacen reutilizando las llamadas ya completadas.
+- **Prueba con el servidor falso, sin API.** Con 429 que traen `RetryInfo`, se comprueba que:
+  - los prompts son idénticos, clave por clave, a los de una corrida en serie;
+  - no sale ninguna petición durante la pausa global;
+  - el cuerpo del 429 queda en `errores.jsonl`;
+  - la reanudación funciona sin duplicados.
+- **Después:** nota de resultado con el hash nuevo y la prueba. Relanzar la cadena de D56 y medir el ritmo real a los 30 minutos (unidades por hora y porcentaje de fallos).
