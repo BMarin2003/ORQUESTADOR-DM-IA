@@ -8,4 +8,4 @@ You may share and adapt them for any purpose, provided you give appropriate cred
 
 Source code is licensed under the MIT License (see `LICENSE`).
 
-Third-party material keeps its own license and is not redistributed here: the esXNLI test data (Artetxe et al., 2020), the model weights (downloadable from their sources and pinned by hash), and the JAIR LaTeX template files in `docs/articulo_jair/`, which belong to JAIR/ACM.
+Third-party material keeps its own license and is not redistributed here: the esXNLI test data (Artetxe et al., 2020), the model weights (downloadable from their sources and pinned by hash), and the JAIR LaTeX template files in `revista/jair/`, which belong to JAIR/ACM.
