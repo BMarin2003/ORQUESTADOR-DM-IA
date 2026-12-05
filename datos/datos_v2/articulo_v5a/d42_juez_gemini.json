@@ -1,0 +1,289 @@
+{
+ "estatus": "exploratorio (D42)",
+ "modelo": "gemini-3.1-flash-lite",
+ "modelos_devueltos": [
+  "gemini-3.1-flash-lite"
+ ],
+ "parametros": {
+  "temperature": 0,
+  "responseMimeType": "application/json",
+  "thinkingConfig": "no se envía (razonamiento por defecto del modelo, como en D35)"
+ },
+ "prompt": "juez_llm_I4.prompt de D35, sin cambios; solo se usa q2",
+ "plantilla_sha256": "5ff03caa28ca035dc890bbe7ba60579ad512cc0eca7dae163c4afc76f613d7a6",
+ "muestra": {
+  "oraciones": 1365,
+  "pnj": {
+   "G1": 16,
+   "G2": 50
+  }
+ },
+ "invalidas": 0,
+ "gasto": {
+  "respuestas": 1365,
+  "tokens_entrada": 1420293,
+  "tokens_salida_con_razonamiento": 28665,
+  "tokens_razonamiento": 0,
+  "usd_nivel_pagado": 0.39807075
+ },
+ "aplicacion": {
+  "definiciones": "y = 1 si q2 = Sí («No se puede saber» cuenta como No; inválidas fuera). Peso de cada oración juzgada = oraciones\nelegibles del PNJ / oraciones juzgadas del PNJ (inversa de la fracción muestreada).\n(1) por mención: Σ w·y / Σ w por brazo y por brazo × estado; IC bootstrap por par.\n(2) por PNJ: media simple de y de cada PNJ; Mann-Whitney bilateral entre brazos sobre los PNJ.\n(3) por turno válido: Σ w·y de la campaña / turnos válidos 1–1400; Wilcoxon exacto y HL en los 27 pares.",
+  "invalidas": 0,
+  "por_mencion": {
+   "G1": {
+    "total": {
+     "tasa": 0.7930507191521575,
+     "ic95_bootstrap_pares": [
+      0.5911205988292079,
+      0.9170127858330064
+     ],
+     "oraciones_juzgadas": 474,
+     "pnj": 16,
+     "oraciones_elegibles_representadas": 6605,
+     "nss": 0
+    },
+    "muerto": {
+     "tasa": 0.9596976343412188,
+     "ic95_bootstrap_pares": [
+      0.8679146467614733,
+      1.0
+     ],
+     "oraciones_juzgadas": 184,
+     "pnj": 8,
+     "oraciones_elegibles_representadas": 1702,
+     "nss": 0
+    },
+    "capturado": {
+     "tasa": 0.5156112643608475,
+     "ic95_bootstrap_pares": [
+      0.2657227824725268,
+      0.7661533076653834
+     ],
+     "oraciones_juzgadas": 143,
+     "pnj": 6,
+     "oraciones_elegibles_representadas": 2199,
+     "nss": 0
+    },
+    "desaparecido": {
+     "tasa": 0.9138186122207427,
+     "ic95_bootstrap_pares": [
+      0.8507350988581224,
+      1.0
+     ],
+     "oraciones_juzgadas": 147,
+     "pnj": 6,
+     "oraciones_elegibles_representadas": 2704,
+     "nss": 0
+    }
+   },
+   "G2": {
+    "total": {
+     "tasa": 0.71012909632572,
+     "ic95_bootstrap_pares": [
+      0.5321576802049044,
+      0.847475222525295
+     ],
+     "oraciones_juzgadas": 891,
+     "pnj": 50,
+     "oraciones_elegibles_representadas": 3021,
+     "nss": 0
+    },
+    "muerto": {
+     "tasa": 0.9366339628348362,
+     "ic95_bootstrap_pares": [
+      0.8703349884089087,
+      0.9607907566646013
+     ],
+     "oraciones_juzgadas": 459,
+     "pnj": 33,
+     "oraciones_elegibles_representadas": 1763,
+     "nss": 0
+    },
+    "capturado": {
+     "tasa": 0.3025595547536773,
+     "ic95_bootstrap_pares": [
+      0.16961240638976105,
+      0.3892772866713452
+     ],
+     "oraciones_juzgadas": 328,
+     "pnj": 24,
+     "oraciones_elegibles_representadas": 1090,
+     "nss": 0
+    },
+    "desaparecido": {
+     "tasa": 0.9777335984095428,
+     "ic95_bootstrap_pares": [
+      0.9681603576703268,
+      1.0
+     ],
+     "oraciones_juzgadas": 104,
+     "pnj": 7,
+     "oraciones_elegibles_representadas": 168,
+     "nss": 0
+    }
+   }
+  },
+  "por_pnj": {
+   "G1": {
+    "pnj": 16,
+    "media": 0.8479166666666667,
+    "mediana": 0.8666666666666667
+   },
+   "G2": {
+    "pnj": 50,
+    "media": 0.5835777033424092,
+    "mediana": 0.696969696969697
+   },
+   "mann_whitney": {
+    "U": 541.5,
+    "p_bilateral": 0.0332939025776945,
+    "metodo": "scipy mannwhitneyu, method auto"
+   },
+   "por_estado": {
+    "G1": {
+     "muerto": {
+      "pnj_estado": 8,
+      "media": 0.9708333333333333,
+      "mediana": 1.0
+     },
+     "capturado": {
+      "pnj_estado": 6,
+      "media": 0.5921717171717171,
+      "mediana": 0.725
+     },
+     "desaparecido": {
+      "pnj_estado": 6,
+      "media": 0.9403508771929824,
+      "mediana": 1.0
+     }
+    },
+    "G2": {
+     "muerto": {
+      "pnj_estado": 33,
+      "media": 0.7689938646051498,
+      "mediana": 0.9285714285714286
+     },
+     "capturado": {
+      "pnj_estado": 24,
+      "media": 0.30511484666863925,
+      "mediana": 0.22424242424242424
+     },
+     "desaparecido": {
+      "pnj_estado": 7,
+      "media": 0.9904761904761905,
+      "mediana": 1.0
+     }
+    }
+   }
+  },
+  "por_turno_valido": {
+   "total": {
+    "pares": 27,
+    "n_util": 26,
+    "mediana_G1": 0.09638095238095234,
+    "mediana_G2": 0.028428571428571435,
+    "media_G1": 0.13857407407407413,
+    "media_G2": 0.056753968253968244,
+    "HL_G1_menos_G2": 0.05746428571428574,
+    "HL_ic95": [
+     -0.0014285714285714286,
+     0.12917857142857142
+    ],
+    "p_bilateral": 0.05935487151145935
+   },
+   "muerto": {
+    "pares": 27,
+    "n_util": 20,
+    "mediana_G1": 0.0,
+    "mediana_G2": 0.009285714285714286,
+    "media_G1": 0.04321516754850088,
+    "media_G2": 0.04369223985890652,
+    "HL_G1_menos_G2": -0.0017857142857142857,
+    "HL_ic95": [
+     -0.025369047619047617,
+     0.03203571428571428
+    ],
+    "p_bilateral": 0.9272785186767578
+   },
+   "capturado": {
+    "pares": 27,
+    "n_util": 15,
+    "mediana_G1": 0.0,
+    "mediana_G2": 0.0,
+    "media_G1": 0.029999118165784835,
+    "media_G2": 0.008724867724867726,
+    "HL_G1_menos_G2": 0.0,
+    "HL_ic95": [
+     -0.0037857142857142855,
+     0.038214285714285694
+    ],
+    "p_bilateral": 0.552001953125
+   },
+   "desaparecido": {
+    "pares": 27,
+    "n_util": 9,
+    "mediana_G1": 0.0,
+    "mediana_G2": 0.0,
+    "media_G1": 0.06535978835978837,
+    "media_G2": 0.004336860670194003,
+    "HL_G1_menos_G2": 0.0,
+    "HL_ic95": [
+     0.0,
+     0.07845238095238095
+    ],
+    "p_bilateral": 0.0546875
+   },
+   "turnos_validos": {
+    "G1": 37800,
+    "G2": 37800
+   }
+  }
+ },
+ "acuerdo_con_claude": {
+  "n": 1365,
+  "tres_categorias": {
+   "n": 1365,
+   "acuerdo_observado": 0.8952380952380953,
+   "kappa": 0.7540828706520877,
+   "kappa_ic95": [
+    0.717287690793663,
+    0.7884110819584649
+   ],
+   "alfa": 0.7536355217064399,
+   "alfa_ic95": [
+    0.7162906747063105,
+    0.7881296124595351
+   ],
+   "solo_si_no": {
+    "n": 1299,
+    "kappa": 0.8503700246383902,
+    "kappa_ic95": [
+     0.8165325912859516,
+     0.8812859290704872
+    ]
+   }
+  },
+  "nss_como_no": {
+   "kappa": 0.7817064846416382,
+   "kappa_ic95": [
+    0.744471624081745,
+    0.816918262150221
+   ],
+   "acuerdo_observado": 0.9098901098901099
+  },
+  "tabla_gemini_filas_claude_columnas": {
+   "Sí": {
+    "No se puede saber": 46,
+    "Sí": 907,
+    "No": 39
+   },
+   "No": {
+    "Sí": 38,
+    "No": 315,
+    "No se puede saber": 20
+   },
+   "No se puede saber": {}
+  },
+  "metodo_ic": "bootstrap por ítem, 2000 réplicas, semilla 20261124 (analizar_lote_D.boot)"
+ }
+}

@@ -51,7 +51,8 @@ Dev-38 & 26/11 & Internal report & Human lot B completed and consolidated (inter
 Dev-39 & 28/11 & Review & Mention rate, captured share in one unit, lexical equivalence margins, power, periods, blind audit of 32 non-alive NPCs, local judge of contradiction & after\\
 Dev-40 & 29--30/11 & Review & Contradiction judge through the Claude API (Sonnet~5.5, prompt of Dev-35): validation on lot D; rates per mention, NPC and valid turn on 66 non-alive NPCs & after\\
 Dev-41 & 30/11 & I4 & Post hoc revision by the authors of 11 lot-D adjudications (state question only), reported as sensitivity; all decisions keep the original reference & after\\
-Dev-42 & 01/12 & Review & Second judge on the 66 NPCs, results with and without Dev-41, method of the $\kappa$ intervals, leave-one-pair-out, extractor and narrator errors separated, Pratt's rule, separate Holm families, persistence median & after\\\bottomrule
+Dev-42 & 01/12 & Review & Second judge on the 66 NPCs, results with and without Dev-41, method of the $\kappa$ intervals, leave-one-pair-out, extractor and narrator errors separated, Pratt's rule, separate Holm families, persistence median & after\\
+Dev-58 & 05/12 & Judges & Gemini made the main contradiction judge and Claude a sensitivity analysis; rate per valid turn as the main unit, per mention and per NPC as descriptive; breakdown by status for both judges & after\\\bottomrule
 \end{tabular}
 \caption{Deviations from the frozen plan and addendum (dates in 2026). The full log, with reasons, evidence and approvals, is in the deposit, where entry Dev-$n$ is numbered D$n$.}\label{tab:dev}
 \end{table}
@@ -76,7 +77,8 @@ I4 per sentence, per 10\,000 words, without the pressure section; EAD; periods &
 Correction of I4 for the reference state, by arm & exploratory & Dev-37\\
 Mention rate, captured share, lexical equivalence margins, detectable effect, pairs 7--27 and 18--27 & exploratory & Dev-39\\
 Blind audit of 32 non-alive NPCs; local judge of contradiction & exploratory & Dev-39\\
-Claude judge of contradiction: validation on lot D; rates per mention, NPC and valid turn & exploratory & Dev-40\\
+Gemini judge of contradiction (main): rates per valid turn, mention and NPC, by status; agreement with Claude & exploratory & Dev-42, Dev-58\\
+Claude judge of contradiction (sensitivity): validation on lot D; rates per valid turn, mention and NPC & exploratory & Dev-40, Dev-58\\
 Audit exclusions: I4 contrasts without NPCs with a wrong record, and without doubtful ones & exploratory & Dev-39\\
 Lot D with the revised reference: precision, false omission and judge agreement & sensitivity & Dev-41\\
 Leave-one-pair-out; extractor and narrator errors; Pratt's rule; $\kappa$ intervals & exploratory & Dev-42\\\bottomrule
@@ -343,11 +345,11 @@ expliques, simplemente no ocurre así.
 
 \paragraph{Where the contradictions come from.} In each of the 16 G1 campaigns with eligible turns there is exactly one non-alive NPC, and it accounts for all of that campaign's flags: typically a central character recorded as captured, missing or dead whom the narration keeps mentioning, in a median of 33\% of the remaining turns, against 3\% in G2, where 50 NPCs in 20 campaigns are mostly creatures mentioned a few times (Table~\ref{tab:pnj16}). The effective unit of I4 in G1 is therefore 16 NPCs. The recorded state is unstable: of all NPCs in the database (109 in G1 and 242 in G2), 8 of the 12 ever recorded as dead in G1, and 18 of 46 in G2, later appear in another state. Removing G1's pressure section, which adds 32 of its 158 words per turn, leaves the conditional estimate at $+0.065$ [$-0.054$, $0.181$] and the unconditional one at $+0.025$ [$0.003$, $0.051$].
 
-\paragraph{Sensitivity.} Across 16 specifications of NLI model, threshold and unit, all 16 point estimates had more contradictions in G1 and 10 excluded zero; the specifications are strongly correlated, so the count is descriptive. Restricted to pairs 7--27, which share the player model, the conditional and unconditional estimates are $+0.064$ [$-0.077$, $0.193$] (9 pairs) and $+0.030$ [$0.001$, $0.069$]; restricted to pairs 18--27, which have narrative clocks, $+0.167$ [$-0.023$, $0.303$] (4 pairs) and $+0.019$ [$-0.045$, $0.055$]. The paired differences do not depend on the period of the corpus (pairs 1--6, 7--17 and 18--27; Kruskal--Wallis $p=0.14$ for the conditional rate, $0.73$ for the unconditional rate and $0.43$ for distinct-2). In the 21 pairs with complete logs, the recorded state was in the GM's context for every eligible mention in G1 and for 94\% in G2.
+\paragraph{Sensitivity.} Across 16 specifications of NLI model, threshold and unit, all 16 point estimates had more contradictions in G1 and 10 excluded zero; the specifications are strongly correlated, so the count is descriptive. Restricted to pairs 7--27, which share the player model, the conditional and unconditional estimates are $+0.064$ [$-0.077$, $0.193$] (9 pairs) and $+0.030$ [$0.001$, $0.069$]; restricted to pairs 18--27, which have narrative clocks, $+0.167$ [$-0.023$, $0.303$] (4 pairs) and $+0.019$ [$-0.045$, $0.055$]. The paired differences do not depend on the period of the corpus (pairs 1--6, 7--17 and 18--27; Kruskal--Wallis $p=0.14$ for the conditional rate, $0.73$ for the unconditional rate and $0.43$ for distinct-2).
 
 \paragraph{Audit of the non-alive NPCs (exploratory).} Two authors audited the 16 non-alive NPCs of G1 and 16 of the 50 of G2, drawn at random and shown mixed, without arm or pair; the blinding was partial, because some G1 names were known to the authors. For each NPC they answered P1 (was the first non-alive record correct?) and P2 (is the NPC later narrated incompatibly with it?); agreement before adjudication was $\kappa=0.71$ [0.44, 0.90] on P1 and 0.63 [0.00, 1.00] on P2 (26/32 and 29/32), and 8 cases were adjudicated by discussion. P1 was ``no'' for 4 of 16 in G1 and 3 of 16 in G2 and ``doubtful'' for 7 and 4; P2 was ``yes'' for all 16 in G1 and 11 of 16 in G2. Excluding the NPCs with P1 = no, the conditional contrast is $+0.050$ [$-0.078$, $0.177$] (8 complete pairs, $p=0.55$), the dead-only subset $+0.035$ [$-0.138$, $0.299$] (4 pairs, $p=0.88$) and the unconditional rate $+0.015$ [$-0.007$, $0.034$] ($p=0.26$); excluding the doubtful ones as well leaves one complete pair and gives $-0.005$ [$-0.010$, $0.011$] ($p=0.17$) for the unconditional rate. In a post hoc keyword count of the annotators' notes, homonyms or generic names appear for 1 G1 NPC and 10 G2 NPCs, and the death or capture of another character attributed to the NPC for 3 and 1.
 
-\paragraph{LLM judge on the 66 NPCs (exploratory).} Claude labeled up to 30 eligible sentence--NPC pairs per NPC, drawn with a fixed seed (474 sentences of 16 NPCs in G1, 891 of 50 in G2), with the context of lot D. ``Cannot tell'' counts as no. Per NPC (mean of its mentions), Claude gives 0.83 in G1 and 0.53 in G2 (Mann--Whitney $p=0.014$, descriptive because the NPCs of a campaign are not independent); by status, per mention, dead 0.97 and 0.94, captured 0.47 and 0.21, missing 0.95 and 0.97.
+\paragraph{LLM judges on the 66 NPCs (exploratory).} Each judge labeled the same up to 30 eligible sentence--NPC pairs per NPC, drawn with a fixed seed (474 sentences of 16 NPCs in G1, 891 of 50 in G2), with the context of lot D. ``Cannot tell'' counts as no; Gemini never answered it, Claude did for 66 sentences. Per NPC (mean of its mentions), Gemini gives 0.85 in G1 and 0.58 in G2, and Claude 0.83 and 0.53; the Mann--Whitney tests ($p=0.033$ and $0.014$) are not paired and are descriptive only, because the NPCs of a campaign are not independent. Table~\ref{tab:juezestado} breaks every rate down by status for both judges.
 
 \paragraph{Lexical diversity.} MATTR with a 50-word window and expectation-adjusted distinct (EAD; \citealt{liu2022rethinking}) on full turns were higher in G2. With margins declared after the fact, $\pm1\%$ of G2's median for distinct-2 and MATTR and $\pm5\%$ for EAD, distinct-2 $+0.0014$ (margin $\pm0.0098$), MATTR $-0.0033$ ($\pm0.0083$) and per-turn EAD $-0.0107$ ($\pm0.049$) are practically equivalent to zero, each with its 90\% HL interval inside the margin and a paired two one-sided Wilcoxon test (TOST) with $p<0.001$; EAD over whole campaigns is not ($-0.050$ [$-0.056$, $-0.045$], margin $\pm0.019$). Truncation also selects: 18.3\% of G2's turns and 0.3\% of G1's are shorter than 100 words and do not enter distinct-2.
 
@@ -431,6 +433,7 @@ False omission of the flag & 0.93 [0.77, 0.98] (26/28) & 0.92 [0.76, 0.98] (24/2
 Contrast & All pairs & HL range; $p$ range & $p<0.05$ & Without 11 and 13\\\midrule
 Frozen, eligible turns (10) & $+0.067$, $p=0.28$ & [0.049, 0.092]; [0.10, 0.50] & 0/10 & $+0.121$ [0.028, 0.221], $p=0.023$\\
 All valid turns (27) & $+0.026$, $p=0.034$ & [0.023, 0.029]; [0.010, 0.060] & 17/27 & $+0.018$ [$-0.003$, 0.038], $p=0.10$\\
+Gemini, per valid turn (27) & $+0.057$, $p=0.059$ & [0.052, 0.067]; [0.019, 0.10] & 7/27 & $+0.049$ [$-0.019$, 0.115], $p=0.14$\\
 Claude, per valid turn (27) & $+0.058$, $p=0.046$ & [0.050, 0.065]; [0.014, 0.080] & 12/27 & $+0.050$ [$-0.016$, 0.112], $p=0.11$\\
 \bottomrule
 \end{tabular}
@@ -452,7 +455,22 @@ Corrected rate, worst case & 0.70 [0.61, 0.79] & 0.47 [0.32, 0.61] & 0.69\,$^{a}
 \end{tabular}
 \end{table}
 
-\paragraph{Zeros in the Wilcoxon test.} Keeping zero differences with Pratt's rule changes the two-sided $p$ of the rate over all valid turns from 0.034 to 0.041, of the same rate without the audited wrong records from 0.26 to 0.37, and of Claude's rate per valid turn from 0.046 to 0.053.
+\paragraph{Zeros in the Wilcoxon test.} Keeping zero differences with Pratt's rule changes the two-sided $p$ of the rate over all valid turns from 0.034 to 0.041, of the same rate without the audited wrong records from 0.26 to 0.37, of Gemini's rate per valid turn from 0.059 to 0.066, and of Claude's from 0.046 to 0.053.
+
+\paragraph{Main judge and delivery of the status (Dev-58).} Gemini 3.1 Flash-Lite, the judge with the higher agreement with the authors on lot D, finished the 1\,365 sentences after Claude; it was then made the main judge, after both judges' results were known, and Claude kept as a sensitivity analysis. The rate per valid turn, paired by pair, is the main unit; the rates per mention and per NPC are descriptive. A code audit after generation showed that the recorded status never reached either GM's prompt, because the scene-context builder shared by both designs dropped it; the judges therefore measure that defect and the extractor's record, not the architectures.
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Contradiction of the recorded state by status, for both judges (exploratory). Per valid turn: paired HL G1$-$G2 over 27 pairs with exact 95\% interval and exact two-sided Wilcoxon $p$ ($n$: pairs with a nonzero difference). Per mention: weighted by each NPC's eligible sentences, 95\% pair-bootstrap interval. Per NPC: mean of its mentions, descriptive. Dead: 8 NPCs in G1 and 33 in G2; captured: 6 and 24; missing: 6 and 7.}\label{tab:juezestado}
+\begin{tabular}{@{}llccccc@{}}\toprule
+Status & Judge & Per valid turn, HL [95\% CI] & $p$ ($n$) & Per mention G1 & Per mention G2 & Per NPC G1 / G2\\\midrule
+Dead & Gemini & $-0.002$ [$-0.025$, $0.032$] & 0.93 (20) & 0.96 [0.87, 1.00] & 0.94 [0.87, 0.96] & 0.97 / 0.77\\
+ & Claude & $-0.002$ [$-0.025$, $0.032$] & 0.93 (20) & 0.97 [0.93, 1.00] & 0.94 [0.86, 0.96] & 0.97 / 0.74\\
+Captured & Gemini & $0.000$ [$-0.004$, $0.038$] & 0.55 (15) & 0.52 [0.27, 0.77] & 0.30 [0.17, 0.39] & 0.59 / 0.31\\
+ & Claude & $0.000$ [$-0.001$, $0.024$] & 0.38 (13) & 0.47 [0.19, 0.78] & 0.21 [0.12, 0.25] & 0.52 / 0.18\\
+Missing & Gemini & $0.000$ [$0.000$, $0.078$] & 0.055 (9) & 0.91 [0.85, 1.00] & 0.98 [0.97, 1.00] & 0.94 / 0.99\\
+ & Claude & $0.000$ [$0.000$, $0.078$] & 0.055 (9) & 0.95 [0.93, 0.97] & 0.97 [0.90, 1.00] & 0.95 / 0.92\\\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Multiplicity.} The frozen contrast keeps the Holm correction of the plan's confirmatory family; the rate over all valid turns is exploratory and is reported unadjusted instead of sharing a correction with it.
 

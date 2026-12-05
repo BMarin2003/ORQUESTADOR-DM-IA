@@ -2178,3 +2178,40 @@ En el borrador:
 - **Después:**
   - una nota de resultado con los hashes;
   - `_trabajo/d42_para_v31.md`, con cada cifra que cambia: valor anterior (Claude), valor nuevo (Gemini) y dónde está.
+
+### D58, resultado (05/12/2026, 12:45 Lima): Gemini como juez principal, aplicado a la v16
+
+- **Cálculos.** Se volvió a correr `d42_analisis_v5a.py` sin cambios, con prioridad baja y solo con SELECT.
+  - Cambiaron únicamente `4_unidad/lopo_por_turno_gemini` y `6_pratt/por_turno_gemini`, que estaban en `null`. El resto del JSON sale idéntico.
+  - `d58_jueces_v16.py` pone los dos jueces en el mismo formato en `d58_jueces_v16.md`. No calcula nada nuevo.
+- **Resultado principal: por turno válido, 27 pares.**
+  - Gemini: HL G1−G2 +0,057 [−0,001; 0,129], Wilcoxon exacto bilateral p = 0,059 (0,066 con Pratt). El intervalo incluye 0.
+  - Claude (sensibilidad): +0,058 [0,000; 0,123], p = 0,046 (0,053 con Pratt).
+- **Descriptivas:**
+  - Por mención: Gemini 0,79 [0,59; 0,92] en G1 y 0,71 [0,53; 0,85] en G2. Claude: 0,79 [0,56; 0,93] y 0,67 [0,47; 0,83].
+  - Por PNJ: Gemini 0,85 y 0,58 (Mann-Whitney p = 0,033, no pareado). Claude: 0,83 y 0,53 (p = 0,014).
+  - Por estado: la diferencia por mención está en los capturados. Gemini da 0,52 y 0,30, y Claude 0,47 y 0,21. Muertos y desaparecidos quedan sobre 0,90 en los dos brazos con los dos jueces.
+- **Acuerdo Gemini–Claude** (1 365 oraciones):
+  - κ = 0,75 [0,72; 0,79] con 3 categorías;
+  - κ = 0,78 [0,74; 0,82] en binario, con «No se puede saber» contado como No;
+  - κ = 0,85 [0,82; 0,88] en las 1 299 oraciones sin «No se puede saber».
+  - Gemini no usó nunca «No se puede saber»; Claude, en 66 oraciones.
+- **v16 (`docs/articulo_tmlr/v16/`):**
+  - el resumen;
+  - `tab:judges` (Gemini como principal, Claude como sensibilidad, turno válido primero);
+  - el párrafo de contradicciones de `res_i4`;
+  - la Discusión y las Conclusiones (el estado no llegó a ningún prompt, D43; se describe el defecto);
+  - en el apéndice: el párrafo de los jueces, la tabla nueva `tab:juezestado`, la fila Gemini en `tab:lopo`, Pratt, el párrafo «Main judge and delivery of the status (Dev-58)», y la fila Dev-58 en las tablas de desvíos y de estatus.
+  - Compila con tectonic 0.17.0 (32 páginas), sin cajas desbordadas ni referencias indefinidas.
+- **Para la v31:**
+  - `_trabajo/d42_para_v31.md`, con cada cifra anterior y nueva y su línea en la v30;
+  - la fila Dev-58 en `docs/articulo_tmlr/v31_insumos/dev_filas.tex`.
+- **Manifiesto:** `construir_manifiesto_v5.py` con `--sin-replay-en-curso`, que excluye `replay_fase3/replay/` y `replay_fase3/control/`.
+- **Hashes SHA-256 (LF):**
+  - `d58_jueces_v16.py`: `ee4b76d1bd808121ad57486ec0d482227a7fcb49bd0e4bd36ad2ace13542af39`;
+  - `d58_jueces_v16.md`: `3f160beae01b28ca79dfbe66c5887be39d4ee737a8a5bcdce58bb0ee6e956bf6`;
+  - `d42_analisis.json`: `bfd0445174673d30b800f167ea9e8f675678ae5ed54a5be0f0ddb7a88f611ce3`;
+  - `d42_juez_gemini.json`: `0c2298c8234a22f0cc5423c4f153b9a2771adc6ffd541fd497207b56cd95fff9`;
+  - `d42_juez_gemini/aplicacion_raw.jsonl`: `037f14c270f3bbba92d86b7162ed1e09104939863027d460c979500d99871332`;
+  - `construir_manifiesto_v5.py`: `205d8b778e8f2909cf3348727f6d661840386ae037c96119f19dd935b1325670`.
+- **Replay:** no se tocó. El runner sigue en `2edf4a61…c732`.
