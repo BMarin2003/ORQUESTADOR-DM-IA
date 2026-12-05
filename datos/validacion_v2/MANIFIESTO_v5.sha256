@@ -1,4 +1,4 @@
-# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 05/12/2026 12:43 (UTC-5) por construir_manifiesto_v5.py.
+# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 05/12/2026 12:47 (UTC-5) por construir_manifiesto_v5.py.
 # 1456 archivos (sin el replay en curso: datos/datos_v2/replay_fase3/replay/, datos/datos_v2/replay_fase3/control/). Formato: <sha256>  <ruta relativa a la raíz del repositorio>.
 10908a5c0f5d7541eaccf07352fb81d9ea66e28c134245f75ea6749bb1b9c726  .gitignore
 7dc14d7c3bfeb6b3203c801085c3315b55dabd9fd15fa839a2566b8949013573  correr_geval.cmd
@@ -1280,7 +1280,7 @@ fcfd38c152f3ccca07007b7487db32c75dfc67f572132942748000e94c226d93  datos/validaci
 8486a699580608235259323d8957ef51e776cf3ae2820d757f79914808a6cd2a  datos/validacion_v2/pool_pnj.py
 b1631a9238723dcec799e24770aa8528e752e1ed1fafda3469c4bf7ddc7215ff  datos/validacion_v2/qn1_v5_congelado.sha256
 906a9cc92e00b9ff73162896a6b5b3078ddc0f41c98c39b126fa6f0d525d585d  datos/validacion_v2/reconciliar_traduccion_geval.py
-ebd1c963fe8513f0d76922e3d5f8e0f89205c026f5289f051005678ecf522522  datos/validacion_v2/registro_desviaciones_v5.md
+580add8c45c6bba2f8d999fc1b08dfc24091381bfda8d03ab9ceea6384dcd968  datos/validacion_v2/registro_desviaciones_v5.md
 17d7d4c294fc1e8bd5a9a51e4701fd98c894391096d73436eb65d58ca1d40b87  datos/validacion_v2/respuestas/auditoria_afinidad_respuestas.csv
 b168d3eb5e69dbc139f161e900a65ef7a3cefd7319d1b01b5750780776b81fd7  datos/validacion_v2/respuestas/descartados/LEEME.md
 aa4af93a5299e395bd1cd18ae69293d97524ed24a0f6d36553221d6f9c446c0e  datos/validacion_v2/respuestas/descartados/r0_E2_formato_invalido.csv

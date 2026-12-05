@@ -2215,3 +2215,22 @@ En el borrador:
   - `d42_juez_gemini/aplicacion_raw.jsonl`: `037f14c270f3bbba92d86b7162ed1e09104939863027d460c979500d99871332`;
   - `construir_manifiesto_v5.py`: `205d8b778e8f2909cf3348727f6d661840386ae037c96119f19dd935b1325670`.
 - **Replay:** no se tocó. El runner sigue en `2edf4a61…c732`.
+
+### Nota de ejecución a D57 (05/12/2026, 12:50 Lima): autoarranque del replay tras un corte (pedido de Bryan)
+
+- **Motivo.** Un corte de luz detuvo la principal hacia las 04:10 del 05/12, en 1 447 de 3 600 unidades. No se perdió ningún dato: los JSONL quedaron íntegros. Sí se perdieron unas 8 h, porque nada arranca solo al volver la PC. A las 12:15 se relanzó la cadena a mano.
+- **Tarea programada «Replay DMIA autoarranque».**
+  - Se dispara al iniciar sesión, con 2 min de retraso, y corre `validacion_v2/_trabajo/autoarranque_replay.ps1`. Se creó a las 12:46, antes de esta nota.
+  - El script, en orden:
+    1. Si ya corre `d51_replay_fase3.py` o `cadena_replay.ps1`, no hace nada.
+    2. Comprueba que cada JSONL de `replay/` y `control/` termine en salto de línea y que todas sus líneas sean JSON válido. Si no, **no relanza** y lo anota en `logs/autoarranque.log`: la reparación la decide Bryan.
+    3. Abre Docker Desktop y arranca `dmia_db` hasta que quede `healthy`.
+    4. Relanza `cadena_replay.ps1 -modos --correr,--control`, con logs fechados.
+- **Idempotencia, comprobada:**
+  - **Por código:** el runner calcula las pendientes como las unidades cuyo `uid` no está en `unidades.jsonl`, y reutiliza las llamadas de `llamadas.jsonl` por su clave. Cada unidad se escribe en una sola línea, con `flush`.
+  - **Con los datos:** tras tres relanzamientos (D57, el runner huérfano y el corte), 1 480 unidades con 0 `uid` repetidos y 3 171 llamadas con 0 claves repetidas. Generador 2: 120 y 120, sin repetidos.
+  - **Prueba en vivo:** la tarea corrió con la cadena en marcha, anotó «ya corre» y no lanzó otra.
+  - **Prueba de la línea a medias:** sobre una copia en la carpeta temporal, con una línea truncada, el chequeo marca «sin salto de línea final» y «línea 2 inválida».
+  - **Prueba con una tarea temporal:** el proceso hijo sigue vivo después de que la tarea termina.
+- **No cambian:** el runner (`2edf4a61…c732`), los prompts, el modelo, los parámetros, el orden, las medidas ni el análisis.
+- **Al terminar el control:** `Disable-ScheduledTask "Replay DMIA autoarranque"` la desactiva, y `Unregister-ScheduledTask "Replay DMIA autoarranque" -Confirm:$false` la borra.
