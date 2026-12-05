@@ -2138,3 +2138,43 @@ En el borrador:
   - No llevan atribución. No mencionan el artículo, la tesis ni el kit.
 - **Antes de publicar** se repitió la búsqueda de duplicados desde el 01/12. No había ninguno.
 - **En el artículo:** P2 puede citar los dos issues como defectos reportados a los mantenedores. Su respuesta se registra en una nota nueva cuando llegue.
+
+## D58 (05/12/2026, 12:40 Lima): Gemini, juez principal del análisis exploratorio de contradicciones; integración a la v16 y manifiesto (protocolo, antes de ejecutar)
+
+- **Motivo.** D42 terminó a las 03:11 del 05/12: 1 365 de 1 365 oraciones juzgadas por `gemini-3.1-flash-lite`, 0 inválidas, en la capa gratuita. `--resumir` ya imprimió sus tasas, y Bryan las vio antes de esta decisión. **Esta entrada se registra después de ver los resultados de Gemini**, y todo lo que fija es exploratorio.
+- **Decisión de Bryan (05/12).** Gemini pasa a ser el juez principal del análisis exploratorio de contradicciones. Claude queda como sensibilidad.
+  - Razón declarada: en el lote D, Gemini tuvo el κ más alto frente a la referencia de los autores (0,76 [0,57; 0,89] contra 0,64 [0,44; 0,80]), y ninguna respuesta inválida.
+  - En la v16, cada cifra que hoy sale del juez Claude muestra a Gemini como valor principal y a Claude al lado o en la tabla de sensibilidad, con la misma unidad y el mismo método de intervalo.
+- **Unidad principal: la tasa por turno válido, pareada por par.** Es la del estimando 3 de D40: Σ w·y de la campaña sobre sus turnos válidos.
+  - Se reporta con HL, su IC exacto del 95 % y el Wilcoxon exacto bilateral (`analisis_confirmatorio_v5.comparar`), igual para los dos jueces.
+  - **Descriptivas:**
+    - la tasa por mención, con IC bootstrap por pares;
+    - la tasa por PNJ.
+  - El Mann-Whitney por PNJ no es pareado. Va como descriptivo, con la nota de que los PNJ de una campaña no son independientes.
+- **Desglose por estado** (capturado, muerto y desaparecido), para los dos jueces:
+  - por mención;
+  - por PNJ;
+  - por turno válido.
+- **Acuerdo Gemini–Claude** en las 1 365 oraciones, con IC bootstrap por ítem (2 000 réplicas, semilla 20261124):
+  - κ con las 3 categorías;
+  - κ binario, con «No se puede saber» contado como No, que es como entra a las tasas.
+- **Cálculos.** No llaman a ninguna API.
+  1. Volver a correr `d42_analisis_v5a.py` sin cambios, para llenar `lopo_por_turno_gemini` y `por_turno_gemini` (Pratt), que quedaron en `null` porque Gemini estaba incompleto.
+     - Solo hace SELECT en `dmia_db`. Corre con prioridad baja para no competir con el replay.
+     - Se comprueba que el resto de `d42_analisis.json` sale idéntico.
+  2. Un script nuevo, `d58_jueces_v16.py`, que lee `d40_juez_claude.json`, `d42_juez_gemini.json` y `d42_analisis.json` y escribe una tabla con cada cifra de los dos jueces en el mismo formato. No calcula nada nuevo.
+- **Redacción.**
+  - Exploratorio. Sin «casi significativo» ni «tendencia».
+  - El intervalo de Gemini por turno válido cruza 0.
+  - El estado registrado no llegó a ningún prompt de GM (D43). Por eso el texto describe el defecto, no compara arquitecturas.
+- **Manifiesto.**
+  - Se rota con las salidas finales de D42 (`d42_juez_gemini.json`, `d42_juez_gemini/`) y el `d42_analisis.json` completo.
+  - Se excluyen los archivos del replay que siguen creciendo: `replay_fase3/replay/` y `replay_fase3/control/`. Para eso, `construir_manifiesto_v5.py` gana la opción `--sin-replay-en-curso`.
+  - Esos archivos entran en la rotación final, cuando termine el control.
+- **No cambian:**
+  - el replay en curso: los JSONL, el runner y la base, salvo lecturas;
+  - los prompts y las respuestas de los dos jueces;
+  - el preregistro del replay.
+- **Después:**
+  - una nota de resultado con los hashes;
+  - `_trabajo/d42_para_v31.md`, con cada cifra que cambia: valor anterior (Claude), valor nuevo (Gemini) y dónde está.
