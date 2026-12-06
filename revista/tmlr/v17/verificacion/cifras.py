@@ -1,6 +1,6 @@
 """Preflight v17: cada cifra del cuerpo del artículo contra su fuente congelada y contra la tesis.
 Uso (desde la raíz del repo; necesita python-docx):
-  uv run --no-project --with python-docx python docs/articulo_tmlr/v17/verificacion/cifras.py <tesis.docx> [salida.md] [carpeta del artículo, por omisión v17]
+  uv run --no-project --with python-docx python revista/tmlr/v17/verificacion/cifras.py <tesis.docx> [salida.md] [carpeta del artículo, por omisión v17]
 Fuente de verdad: JSON de resultados de v5 (datos/datos_v2/v5_resultados, articulo_v5a, nli_v5) y el registro.
 Estado: OK si la fuente redondeada al número de decimales del artículo da la cifra del artículo y la cifra aparece en
 la tesis; «discrepa» si la fuente no da la cifra; «falta en tesis» si la tesis no la contiene (búsqueda textual).
@@ -12,7 +12,7 @@ from docx.oxml.ns import qn
 
 R = Path(".")
 D2 = R / "datos/datos_v2"
-ART = Path(sys.argv[3]) if len(sys.argv) > 3 else R / "docs/articulo_tmlr/v17"
+ART = Path(sys.argv[3]) if len(sys.argv) > 3 else R / "revista/tmlr/v17"
 _cache = {}
 
 
