@@ -2456,3 +2456,27 @@ En el borrador:
     - el control a nivel del juez, para Gemini y para este juez: sensibilidad y especificidad con IC de Wilson y la regla ≥ 0,90 con límite inferior ≥ 0,80.
 - **Qué no se hace en D62:** no se valida ni se juzga nada hasta que Bryan revise. No se llama al generador. La validación en el lote D puede correr antes del registro, como la de D52, si Bryan lo pide.
 - **Congelamiento:** al terminar se registran los hashes del script, del test y de `cuenta.json`, y se completan `[MISTRAL-MODEL-ID]`, `[MISTRAL-LIMITS]` y `[JUDGE-CLIENT-SHA256]` en el borrador del registro.
+
+### D62, nota de ejecución (08/12/2026, 00:10 Lima): cliente escrito y probado; la cuenta de Mistral no tiene el plan activado
+
+- **Hora del protocolo.** El encabezado de D62 dice 00:05. La hora real es la del commit `67fa8e3`: 07/12, 23:59:47, antes de la primera llamada a la API de Mistral (00:01).
+- **Cuenta:** `--cuenta` el 08/12 a las 00:03 (`datos/datos_v2/juez3/cuenta.json`). Solo GET de modelos y dos llamadas de prueba con un texto fijo, sin datos del corpus.
+  - La cuenta lista 51 modelos, ninguno `mistral-large`. `mistral-medium-latest` es alias de `mistral-medium-2604` (Medium 3.5), igual que `magistral-medium-latest`.
+  - `mistral-large-latest`: HTTP 403, «This model is not available in your subscription tier».
+  - `mistral-medium-latest` (y también `mistral-small-latest`): HTTP 402, «You need a subscription to access this API», con `x-ratelimit-limit-req-minute: 0`.
+  - **Lectura:** la cuenta no tiene activado el plan Experiment. Bryan lo activa en la consola. Después se repite `--cuenta`, que aplica la misma regla. Si con el plan activo aparece `mistral-large`, se elige ese.
+  - Por eso `[MISTRAL-MODEL-ID]` y `[MISTRAL-LIMITS]` siguen abiertos en el borrador.
+- **Cliente:** `d62_juez_tercera_familia.py`. El chequeo de envío proyecta cada ítem a `id`, `pnj`, `hecho`, `origen` y `turno`, y solo acepta los archivos de ítems listados. El acuerdo con los autores se calcula en local.
+- **Tests:** `test_d62_envio.py`, 6 de 6 pasan, más los 37 de `test_entrega_contexto.py`.
+  - Un ítem con campos de evaluador da el mismo texto que el ítem limpio, y sus valores no aparecen.
+  - Los campos reales que no se envían (`q1` del lote D; `verdad`, `clase`, `estado`, `plantilla` y `uid` del control) no llegan al texto.
+  - Las rutas bajo `respuestas/` o `privado_no_publicar` se rechazan.
+  - Un primer test fallaba porque buscaba la palabra «compatible», que está en la propia regla del juez. Se corrigió para envenenar los campos en vez de buscar palabras.
+- **Prueba de humo sin red:** con las etiquetas de Gemini del replay en el lugar del tercer juez, el acuerdo da κ = 1 y AC1 = 1 sobre 3 564 oraciones. Las 8 pruebas del replay salen iguales a `replay/analisis.json` (HL y p de Holm).
+- **Submuestra de respaldo (Groq):** `submuestra_groq.json`, 140 turnos (35 por diseño del replay y 35 de la saliencia), semilla 2089335079.
+- **No se validó ni se juzgó nada.**
+- **Hashes SHA-256 (LF):**
+  - `d62_juez_tercera_familia.py`: `91f9174acfd1df0ef434cb7fc6bb1910c87547ed866293ecaa9c5c52e4eb1378`;
+  - `test_d62_envio.py`: `2f2c2bd12e09401ec8a7ba982fd594e2df278f84a44831e6c0980362ac345da7`;
+  - `juez3/submuestra_groq.json`: `ab96c462713da279d685c915e40ddc798a09b9f82bb2a20d2e084764c7f0e2f1`;
+  - `juez3/cuenta.json` (estado sin plan; se reemplaza al activarlo): `feff473f2c847c3a0f8c28aefe2e09b7547f054c39bf2923c63472e5498b73ba`.
