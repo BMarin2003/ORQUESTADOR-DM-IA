@@ -8,6 +8,7 @@ Esto completa `validacion_v2/_trabajo/insumos_v31_redaccion.md` (del 03/12), que
 | `kit.tex` | sección nueva, después del replay | el test de entrega aplicado a CrewAI, Microsoft Agent Framework y SillyTavern (23 casos: 12, 8 y 3) |
 | `implicaciones.tex` | sección nueva, antes de la Discusión | «Implications for evaluating agents with external memory» |
 | `dev_filas.tex` | Tabla de desvíos (`tab:dev`), después de Dev-48–54 | filas Dev-55, Dev-56 y Dev-57, con las 7 columnas de la sección E4 |
+| `datasheet_jueces.tex` | apéndice «Corpus Datasheet», al final de «Content, licenses and uses» | la línea sobre los jueces en capa gratuita (decisión del 07/12); cuando el juez Mistral se use |
 
 ## Antes de pegar
 
