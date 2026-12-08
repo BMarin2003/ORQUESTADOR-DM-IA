@@ -2426,3 +2426,33 @@ En el borrador:
   - `saliencia/seco/resultado.json`: `fc0ef0fb5690f88f86cb16202c00f22372757f03e36cfbf60ddb948118b3fbcf`;
   - `d51_replay_fase3.py` y `d53_analisis_replay.py` siguen sin cambios: `2edf4a61…c732` y `b9954695…8784`.
 - **Para Bryan:** el plan final está en `_trabajo/plan_experimentos_saliencia_juez.md` y el borrador del registro, en inglés, en `_trabajo/preregistro_saliencia_borrador.md`.
+
+## D62 (08/12/2026, 00:05 Lima): juez de una tercera familia, verificación de la cuenta y cliente congelado (protocolo, antes de tocar la API y el código)
+
+- **Motivo.** Bryan decidió el 07/12:
+  - **Mistral sí** (plan gratuito Experiment), con condiciones:
+    1. al juez va solo lo mismo que recibe Gemini: la oración, su contexto y el estado registrado; nunca anotaciones de evaluadores, códigos de anotador, consentimientos ni nada de `privado_no_publicar`;
+    2. el cliente lo garantiza con un chequeo y un test;
+    3. la línea sobre los términos de uso va al preregistro y al datasheet.
+  - **La línea de términos incluye el generador.** Antes de cerrarla se revisaron los términos de Groq: su Services Agreement (§4.2, modificado el 22/06/2026) no permite usar inputs ni outputs para entrenar salvo permiso del cliente, sin excepción por capa. Por eso la última oración dice eso. Se comprobó además que lo que recibió el generador son solo prompts del motor y texto generado: en los 8 050 prompts del replay, el control, Groq y la prueba en seco no hay datos de evaluadores. Las únicas coincidencias de la búsqueda son prosa («mirada evaluadora»).
+- **Qué recibe hoy Gemini** (`juez_llm_I4.prompt`, por lotes con `d52.prompt_lote`): la regla de `regla_D.html` y, por ítem, `pnj`, `hecho`, `origen` y `turno`. Los archivos de ítems traen otros campos que **no** se envían: `q1` en `items_D.json`; `verdad`, `clase`, `estado` y `plantilla` en `items_control_juez.json`; `p_nli` y `uid` en `items_juez.json`.
+- **Verificación de la cuenta, antes de registrar en OSF.** Ningún texto del corpus va en ella:
+  1. GET `https://api.mistral.ai/v1/models` con la cuenta.
+  2. Elección por la regla del plan: el modelo de texto general más capaz que la cuenta liste y acepte, `mistral-large-latest`; si no está disponible, `mistral-medium-latest`. Quedan fuera los de código, los de razonamiento y los pequeños.
+  3. Una llamada mínima de prueba con un texto fijo sin datos del corpus, para leer el `model` que devuelve la API y las cabeceras de límites.
+  4. Se guarda `datos/datos_v2/juez3/cuenta.json`, sin la clave.
+- **Script nuevo:** `experimento/scripts/reporte_v2/d62_juez_tercera_familia.py`. Usa sin cambios el prompt por lotes de D52 (`prompt_lote`, `extraer_lote` adaptado a la respuesta de chat), la regla de `regla_D.html` y las funciones de `d53_analisis_replay.py` y `d61_saliencia.py`.
+  - **Proveedores:** Mistral (chat completions, temperatura 0, salida JSON) y, de respaldo, `openai/gpt-oss-120b` en Groq (`reasoning_effort: "low"`, temperatura 0).
+  - **Chequeo antes de cada llamada** (condición 2):
+    - cada ítem se proyecta a `id`, `pnj`, `hecho`, `origen` y `turno`, y el prompt se arma solo con la proyección;
+    - los ítems solo pueden venir de `items_D.json`, de los `items_juez.json` de las corridas o de `items_control_juez.json`; nunca de `respuestas/` ni de `privado_no_publicar`;
+    - si algo no cumple, no se envía y el script se detiene.
+  - **Test:** `experimento/scripts/reporte_v2/test_d62_envio.py`. Un ítem envenenado con campos de evaluador (`q1`, `q2`, `anotador`, `consentimiento`, `verdad`) da el mismo texto que el ítem limpio, y sus valores no aparecen en el texto. Un ítem de una ruta prohibida se rechaza.
+  - **Modos:** `--cuenta` (la verificación de arriba), `--validar` (lote D), `--juzgar <dir>` (reanudable), `--submuestra` (la regla de respaldo de Groq) y `--analizar`.
+  - **Validación en el lote D:** la de D52: 11 llamadas, κ(q2) ≥ 0,6 frente a la referencia de autores (96 ítems) y al menos 95 % de respuestas válidas. Las etiquetas de los autores se leen solo para calcular el acuerdo, en local; nunca entran a un prompt.
+  - **Análisis** (todo como sensibilidad del juez):
+    - acuerdo con Gemini: κ de tres categorías, κ Sí/No y AC1 binario, con IC bootstrap por ítem (2 000 réplicas, semilla 2220198506);
+    - las 8 pruebas del replay y la familia confirmatoria de la saliencia, con B de este juez;
+    - el control a nivel del juez, para Gemini y para este juez: sensibilidad y especificidad con IC de Wilson y la regla ≥ 0,90 con límite inferior ≥ 0,80.
+- **Qué no se hace en D62:** no se valida ni se juzga nada hasta que Bryan revise. No se llama al generador. La validación en el lote D puede correr antes del registro, como la de D52, si Bryan lo pide.
+- **Congelamiento:** al terminar se registran los hashes del script, del test y de `cuenta.json`, y se completan `[MISTRAL-MODEL-ID]`, `[MISTRAL-LIMITS]` y `[JUDGE-CLIENT-SHA256]` en el borrador del registro.
