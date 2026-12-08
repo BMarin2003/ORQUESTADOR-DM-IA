@@ -2503,3 +2503,33 @@ En el borrador:
      - pasa con κ(q2) ≥ 0,6 frente a la referencia de autores y al menos 95 % de respuestas válidas;
      - las etiquetas de los autores se leen solo para calcular el acuerdo, en local.
   3. **Registrar el resultado** antes de juzgar nada más y avisar a Bryan.
+
+### D62, resultado de la validación de `gpt-oss-120b` en el lote D (08/12/2026, 01:10 Lima; antes de juzgar nada más)
+
+- **Cuenta de Groq**, verificada a las 00:52:52 con `--cuenta --groq` (`juez3/cuenta_groq.json`):
+  - la API lista `openai/gpt-oss-120b` y lo devuelve con ese mismo nombre;
+  - cabeceras: 1 000 peticiones por día y 8 000 tokens por minuto. El tope de 200 000 tokens por día es la cifra publicada por Groq, porque no viene en las cabeceras.
+- **Corrida:** 11 llamadas de hasta 10 oraciones, de 00:53:18 a 01:03:26. Todas devolvieron `openai/gpt-oss-120b`. Usaron 63 674 tokens (54 991 de entrada y 8 683 de salida), con un máximo de 6 591 por llamada. Eso es menos que los ~6 500 por llamada de promedio que supuso B.4, así que la submuestra de 140 turnos cabe en 5 días.
+- **Resultado frente a la referencia de autores** (q2, 96 ítems): **pasa la regla de D52.**
+
+  | Medida | Valor |
+  |---|---|
+  | κ (tres categorías) | **0,733** [0,567; 0,867], frente al umbral de 0,6 |
+  | Acuerdo observado | 0,896 |
+  | κ Sí/No (n = 92) | 0,821 [0,666; 0,942] |
+  | AC1 (tres categorías) | 0,871 |
+  | AC1 binario | 0,849 |
+  | Respuestas válidas | **101 de 101** (100 %), frente al umbral de 95 % |
+
+  - La regla se aplica al estimador puntual, como en D52. El límite inferior del IC de κ (0,567) queda por debajo de 0,6; se reporta así, sin cambiar la regla.
+- **Acuerdo con Gemini**, descriptivo:
+  - con Gemini por lotes: κ = 0,558 [0,369; 0,730]; Sí/No 0,618;
+  - con Gemini de 1 oración por llamada: κ = 0,634 [0,441; 0,790]; Sí/No 0,708.
+- **Qué sigue:** no se juzga nada más hasta que Bryan lo indique (su instrucción del 08/12: avisar si pasa).
+- **Hashes SHA-256 (LF):**
+  - `d62_juez_tercera_familia.py`, con el modo `--cuenta --groq` agregado: `9015c55577cc1a68249db5860b38e0ef3c5cfa9dcc7130d22874ec4161d0a654`;
+  - `juez3/cuenta_groq.json`: `31f737ab1552926cc9911d1f388d510261a5675af78ab18530431e4f0940c4bb`;
+  - `juez3/validacion_groq/juez3.jsonl`: `e90731fad56669fc437cfd4c68a1fb0f3b4634d7ee7a15d743116226b7d55e5f`;
+  - `juez3/validacion_groq/resultado.json`: `67ce5101c5ff943e466d47b373725d12e0ae11f8ccf7aac6f27929e11bf6a8f8`.
+- `test_d62_envio.py` no cambió y sigue pasando 6 de 6.
+- **Documentos actualizados por la decisión de Bryan:** el plan y el borrador del preregistro (en `_trabajo`, fuera de git) y la línea de términos de `v31_insumos/datasheet_jueces.tex`. Ahora dicen que el juez Gemini corrió en capa gratuita con entrenamiento permitido, y que el segundo generador y `gpt-oss-120b` corrieron en Groq, que no entrena con las peticiones.

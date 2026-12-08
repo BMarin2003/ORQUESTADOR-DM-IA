@@ -4,7 +4,7 @@ Al juez va solo lo que ya recibe Gemini (juez_llm_I4.prompt, por lotes con d52.p
 por ítem, pnj, hecho, origen y turno. armar() proyecta cada ítem a esos campos antes de cada llamada, y cargar() solo
 acepta los archivos de ítems de la lista FUENTES (nunca respuestas/ ni privado_no_publicar). Test: test_d62_envio.py.
 
-  py d62_juez_tercera_familia.py --cuenta                 modelos y límites de la cuenta (llamada de prueba sin corpus)
+  py d62_juez_tercera_familia.py --cuenta [--groq]        modelos y límites de la cuenta (llamada de prueba sin corpus)
   py d62_juez_tercera_familia.py --validar [--groq]       lote D, regla de D52 (κ ≥ 0,6 y ≥ 95 % válidas)
   py d62_juez_tercera_familia.py --juzgar NOMBRE [--groq] NOMBRE: replay | control | saliencia | control-juez
   py d62_juez_tercera_familia.py --control-juez-gemini    el control a nivel del juez con el juez Gemini del replay
@@ -180,6 +180,26 @@ def cuenta():
     print(json.dumps(res, ensure_ascii=False, indent=1))
     if not elegido:
         sys.exit("ningún modelo de PREFERIDOS responde con esta cuenta")
+
+
+def cuenta_groq():
+    """D62, respaldo: GET de modelos y una llamada de prueba con un texto fijo sin corpus a gpt-oss-120b. Guarda el
+    modelo devuelto y las cabeceras de límites en cuenta_groq.json, sin la clave."""
+    p = Proveedor(groq=True)
+    h = {"Authorization": f"Bearer {p.key}"}
+    r = requests.get("https://api.groq.com/openai/v1/models", headers=h, timeout=60)
+    r.raise_for_status()
+    ids = {m["id"] for m in r.json().get("data", [])}
+    x = requests.post(p.url, headers=h, json=p.cuerpo('Responde solo con este objeto JSON: {"ok": true}'), timeout=120)
+    res = {"fecha": time.strftime("%Y-%m-%d %H:%M:%S"), "modelo_pedido": p.modelo, "listado": p.modelo in ids,
+           "http": x.status_code, "modelo_devuelto": x.json().get("model") if x.status_code == 200 else None,
+           "limites": {k: v for k, v in x.headers.items() if any(s in k.lower() for s in ("ratelimit", "retry"))},
+           "error": None if x.status_code == 200 else x.text[:300]}
+    DIR.mkdir(parents=True, exist_ok=True)
+    (DIR / "cuenta_groq.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+    if x.status_code != 200 or not res["listado"]:
+        sys.exit("gpt-oss-120b no responde con esta cuenta")
 
 
 # ---------------------------------------------------------------- validación en el lote D
@@ -372,7 +392,7 @@ def main():
     a = sys.argv
     groq = "--groq" in a
     if "--cuenta" in a:
-        return cuenta()
+        return cuenta_groq() if groq else cuenta()
     if "--validar" in a:
         return validar(groq)
     if "--submuestra" in a:
