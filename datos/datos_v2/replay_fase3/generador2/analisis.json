@@ -1,0 +1,55 @@
+{
+ "estatus": "segundo generador, descriptivo (D53 (4), D54)",
+ "descriptivos": {
+  "menciona": {
+   "SC|a": {
+    "n": 60,
+    "media": 0.8166666666666667
+   },
+   "SC|b": {
+    "n": 60,
+    "media": 0.85
+   }
+  },
+  "juez_contradice": {
+   "SC|a": {
+    "n": 60,
+    "media": 0.5833333333333334
+   },
+   "SC|b": {
+    "n": 60,
+    "media": 0.5333333333333333
+   }
+  },
+  "statusnli_marcado": {
+   "SC|a": {
+    "n": 60,
+    "media": 0.11666666666666667
+   },
+   "SC|b": {
+    "n": 60,
+    "media": 0.18333333333333332
+   }
+  },
+  "palabras": {
+   "SC|a": {
+    "n": 60,
+    "media": 151.21666666666667
+   },
+   "SC|b": {
+    "n": 60,
+    "media": 162.58333333333334
+   }
+  },
+  "juez_invalidos": {
+   "SC|a": {
+    "n": 60,
+    "media": 0.0
+   },
+   "SC|b": {
+    "n": 60,
+    "media": 0.0
+   }
+  }
+ }
+}

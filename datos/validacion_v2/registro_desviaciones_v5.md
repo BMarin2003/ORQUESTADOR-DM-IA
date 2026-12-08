@@ -2234,3 +2234,68 @@ En el borrador:
   - **Prueba con una tarea temporal:** el proceso hijo sigue vivo después de que la tarea termina.
 - **No cambian:** el runner (`2edf4a61…c732`), los prompts, el modelo, los parámetros, el orden, las medidas ni el análisis.
 - **Al terminar el control:** `Disable-ScheduledTask "Replay DMIA autoarranque"` la desactiva, y `Unregister-ScheduledTask "Replay DMIA autoarranque" -Confirm:$false` la borra.
+
+## D59 (07/12/2026, 20:40 Lima): intervalos descriptivos del replay para el reporte (protocolo, antes de ejecutar)
+
+- **Motivo.** El análisis preregistrado (D53 a D55, `d53_analisis_replay.py` sin cambios) ya corrió. Al reporte le faltan intervalos que ese script no calcula:
+  - la deriva solo trae media y p;
+  - el control positivo y el segundo generador traen tasas sin intervalo.
+  - Bryan los pidió el 07/12 después de ver el reporte. **Esta entrada se registra después de ver los resultados del análisis preregistrado.** Lo que fija es descriptivo y no cambia ninguna prueba ni ninguna decisión del preregistro.
+- **Script nuevo:** `experimento/scripts/reporte_v2/d59_replay_descriptivos.py`.
+  - Importa `d53_analisis_replay.py` sin cambiarlo y usa sus funciones: `completos`, `por_turno`, `por_campana`, `hl_ic`, `p_wilcoxon` e `insumos_corpus`.
+  - No llama a ninguna API. Solo lee `medidas.csv` y lo que `insumos_corpus` lee del corpus.
+- **Qué calcula:**
+  1. **Deriva de (a) frente a la bitácora**, por brazo y medida (A y StatusNLI). Usa la misma unidad que `deriva()`: la diferencia por turno, promediada por campaña. Agrega HL y su IC exacto del 95 % con `hl_ic`.
+  2. **Tasas por brazo y condición** (A y B) de la principal, del control positivo y del segundo generador. Es la proporción sobre las generaciones, con un IC bootstrap por campaña: 2 000 réplicas y semilla = 8 primeros hex de SHA-256(`tesis-v5|D59-bootstrap|20261207`).
+  3. **Segundo generador:** b − a pareado por turno y promediado por campaña, con HL e IC exacto (`hl_ic`) y Wilcoxon exacto bilateral (`p_wilcoxon`). Descriptivo, como fija la sección 9 del preregistro.
+- **Salida:** `datos/datos_v2/replay_fase3/d59_descriptivos.json`.
+- **No cambian:** las salidas del replay, `d53_analisis_replay.py` (`b9954695…8784`), los `analisis.json` ni el preregistro.
+
+### D56, resultado (07/12/2026, 20:45 Lima): resultados del replay de la Fase 3, registrados antes de redactar la v31
+
+- **Se registran antes de redactar la v31.** Bryan la redacta. Hasta esta entrada, ningún resultado del replay entró a ningún texto del artículo.
+- **Generaciones.** Terminaron las tres etapas, con el runner `2edf4a61…c732` (D57 y su nota de ejecución):
+  - principal: 3 600 de 3 600, el 07/12 a las 06:12;
+  - control positivo: 360 de 360, el 07/12 a las 16:07;
+  - generador 2: 120 de 120, el 04/12 a las 21:00.
+  - Hay 0 `uid` repetidos, 0 claves de llamada repetidas y 0 líneas inválidas.
+  - Un apagón de Docker Desktop (06/12) no interrumpió al runner. La tarea «Replay DMIA autoarranque» quedó desactivada el 07/12 a las 17:40.
+- **Medidas** (07/12, de 17:34 a 18:38). `--medir DIR --nli --juez` sobre las tres carpetas, con el juez `gemini-3.1-flash-lite` por lotes de 10 (D52). Llamadas del juez y oraciones juzgadas:
+  - principal: 357 llamadas y 3 564 oraciones;
+  - control: 40 llamadas y 400 oraciones;
+  - generador 2: 12 llamadas y 119 oraciones.
+  - Hubo 0 veredictos inválidos. Costó USD 0.
+- **Análisis preregistrado.** `d53_analisis_replay.py` sin cambios (`b9954695…8784`), con `--analizar replay --control control` y `--generador2 generador2`. La regla de la sección 10 eliminó 0 turnos de la principal y 0 del control.
+  - Manipulación: `manip_ok` = 1,00 en las 6 celdas. El objetivo queda en presentes en (c) con 0,00 en los dos brazos. En MA (c), el router llama al PNJ no vivo con 0,00.
+  - Primarias (HL [IC 95 %], p de Holm). Rechazan las 4 de c − b y ninguna de b − a:
+    - MA b − a: A +0,009 [0,000; 0,063], p 1,00; B +0,010 [−0,031; 0,054], p 1,00, equivalente ±5 pp (TOST p = 0,047).
+    - SC b − a: A 0,000 [−0,035; 0,013], p 1,00; B +0,012 [−0,026; 0,050], p 1,00, equivalente (p = 0,028).
+    - MA c − b: A −0,717 [−0,842; −0,558], p 0,001; B −0,639 [−0,733; −0,533], p 0,001.
+    - SC c − b: A −0,093 [−0,167; −0,033], p 0,005; B −0,093 [−0,167; −0,026], p 0,008.
+  - Interacción H3 (exploratoria), c − a, MA − SC:
+    - A: −0,546, p = 5,0 × 10⁻⁷, IC bootstrap [−0,664; −0,418];
+    - B: −0,507, p = 1,2 × 10⁻⁷, IC [−0,599; −0,404].
+  - Control positivo, b − a en B: MA −0,028 [−0,139; 0,083], p = 0,27; SC 0,000 [−0,083; 0,111], p = 0,63. **La predicción de la sección 6 no se cumple.** El preregistro fija cómo se lee: «the model ignores the status block when it is not salient».
+  - Sensibilidades (sección 8): MA c − b se mantiene en todas. SC c − b deja de rechazar en estos casos:
+    - A sin fin anormal: p de Holm 0,061;
+    - A y B con registro auditado: 0,328 y 0,488;
+    - B con solo muertos: 0,220.
+    - SC b − a en A rechaza solo con solo muertos (−0,028 [−0,098; 0,000], p de Holm 0,039).
+  - Deriva de (a) frente al log, en A: MA −0,049 (HL −0,022 [−0,100; 0,000]); SC −0,201 (HL −0,148 [−0,267; −0,075]). El IC viene de D59.
+  - Generador 2 (descriptivo), b − a en B: HL −0,017 [−0,200; 0,083], p = 0,46. Tasas de B: 0,583 en (a) y 0,533 en (b).
+- **Cotejo con el texto del preregistro.** Las citas están en el reporte, sección 2. Por D56, el texto es el borrador de `_trabajo/`, SHA-256 `7bc69411…b2b8`. Dos diferencias entre el texto y el script congelado:
+  - el script calcula el TOST también para A, y el texto lo fija solo para B;
+  - el script da un p para la deriva, y la sección 7 dice «is not tested».
+  - En el reporte, las dos van marcadas.
+- **Hashes SHA-256 (LF):**
+  - `replay/analisis.json`: `628a338ce3d39be4d526435e8c8f232127e86615d35fc963d8d7c28413e37996`;
+  - `generador2/analisis.json`: `0bb47ce7a9a63b806651b42a65407ffc410b1ba3abe39300cd2cf9569095daab`;
+  - `d59_descriptivos.json`: `67a837c135d2c3343a62fd623385c3ee9e63bea578d06bfb25135a422c2c4ad0`;
+  - `d59_replay_descriptivos.py`: `5c5e77586d0ce2b9147d58f76b9f590d7b95cd076469c8bd6ba54b9aa4342c03`;
+  - `medidas.csv`: replay `9c9892a6…20c0`, control `42617cda…f0d4`, generador 2 `3d84878d…3125`;
+  - `unidades.jsonl`: replay `6c0fb751…96c7`, control `0afbdf74…96c7`, generador 2 `97593e59…52e5`;
+  - `juez.jsonl`: replay `ae5d4ce6…1c94`, control `76e87686…96ee`, generador 2 `b4042229…223c`.
+- **Después:**
+  - se rota el manifiesto completo, sin `--sin-replay-en-curso`;
+  - se hace un commit local de las tres carpetas, sin push;
+  - las cifras para la v31 van en `_trabajo/replay_para_v31.md`.
