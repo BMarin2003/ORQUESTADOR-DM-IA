@@ -2299,3 +2299,51 @@ En el borrador:
   - se rota el manifiesto completo, sin `--sin-replay-en-curso`;
   - se hace un commit local de las tres carpetas, sin push;
   - las cifras para la v31 van en `_trabajo/replay_para_v31.md`.
+
+## D60 (07/12/2026, 22:45 Lima): cálculos y verificaciones exploratorios sobre el replay terminado (protocolo, antes de calcular)
+
+- **Motivo.** Bryan pidió revisar el replay para la v31 (07/12). **Esta entrada se registra después de ver los resultados del replay** (D56, resultado). Todo lo que fija es exploratorio y no cambia ninguna prueba ni ninguna decisión del preregistro. Es solo lectura: ninguna llamada al generador ni a ningún juez.
+- **Script nuevo:** `experimento/scripts/reporte_v2/d60_revision_replay.py`. Importa `d53_analisis_replay.py` sin cambiarlo y lee las salidas ya commiteadas en `f43d579`. Escribe `datos/datos_v2/replay_fase3/d60_revision.json`.
+- **Qué calcula:**
+  1. **B|A:** la tasa de contradicción entre las generaciones que nombran al PNJ (`menciona` = 1), por turno, condición y brazo.
+     - Se promedia por campaña y se contrastan, pareados por turno, (b) − (a) y (c) − (b), en MA y SC.
+     - Cada contraste da HL, su IC exacto del 95 % y el Wilcoxon exacto bilateral.
+     - Un turno entra a un contraste solo si tiene al menos una generación con A = 1 en las dos condiciones. Se reporta cuántos quedan.
+     - **Etiqueta:** exploratorio. Condiciona en una variable posterior al tratamiento (A), así que no estima un efecto causal de la condición sobre el error.
+  2. **IC del 90 % de (b) − (a) en B**, en MA y SC. Es el IC exacto de HL con colas de 0,05, el mismo método que `hl_ic`. Además, se documenta qué hace el TOST del script.
+  3. **Fin anormal por diseño y condición:** n y proporción, en la principal, el control y el generador 2.
+  4. **Leave-one-NPC-out de (c) − (b) en MA:** se comprueba si cada campaña de MA tiene un solo PNJ objetivo (`objetivo_ids`). Si alguna tiene más de uno, se calcula aparte quitando un PNJ a la vez.
+- **Verificaciones documentales**, sin cálculo, con cita textual y fuente:
+  - el origen de κ = 0,72 y κ = 0,76;
+  - cómo se justificó el margen de ±5 pp;
+  - el texto exacto del bloque de estado en (b) y su posición en cada prompt, tomado de prompts reales de `llamadas.jsonl`;
+  - los identificadores de modelos y frameworks, con sus fechas.
+- **Fuentes externas.** Para las fechas de publicación y los hashes de los paquetes de los frameworks se consulta la API pública de PyPI (GET), sin descargar paquetes. Para SillyTavern se usan el commit y su fecha de git.
+- **Salida para Bryan:** `_trabajo/revision_para_v31.md`, con la fuente de cada cifra.
+- **No cambian:** las salidas del replay, `d53_analisis_replay.py` (`b9954695…8784`), los `analisis.json` y el preregistro.
+
+### D60, resultado (07/12/2026, 22:55 Lima): cálculos y verificaciones exploratorios del replay
+
+- **Corrió:** `d60_revision_replay.py`, solo lectura de las salidas de `f43d579`. No hubo ninguna llamada a modelos.
+- **Para Bryan:** el detalle, con la fuente de cada cifra, está en `_trabajo/revision_para_v31.md`.
+- **B|A** (exploratorio, condicionado en A). HL [IC 95 %], Wilcoxon bilateral:
+  - MA (b) − (a): −0,008 [−0,052; 0,025], p = 0,70;
+  - MA (c) − (b): −0,256 [−0,333; −0,171], p = 0,002, en 10 campañas y 83 turnos;
+  - SC (b) − (a): +0,017 [−0,021; 0,071], p = 0,46;
+  - SC (c) − (b): 0,000 [−0,056; 0,018], p = 0,68.
+- **IC del 90 % de (b) − (a) en B:**
+  - MA: [−0,022; 0,042];
+  - SC: [−0,025; 0,042].
+  - Los dos quedan dentro de ±5 pp y coinciden con el TOST de d53. Ese TOST no construye un intervalo: hace dos Wilcoxon unilaterales desplazados, al 5 % cada uno.
+- **Fin anormal en la principal:**
+  - MA: 10, 3 y 10 de 600;
+  - SC: 47, 48 y 75 de 600.
+- **PNJ objetivo:** en MA hay uno solo por campaña, así que el leave-one-NPC-out es igual al leave-one-campaign-out.
+- **Hallazgos documentales:**
+  - el margen de ±5 pp no tiene justificación escrita en el preregistro («fixed now»), ni en D53;
+  - el AC1 = 0,87 que el preregistro atribuye al juez de 1 por llamada coincide con el del juez por lotes (0,872). El de 1 por llamada da 0,899 sobre 96 ítems. Hay que revisarlo antes de citarlo;
+  - Groq ya no ofrece un Llama de chat: la lista de modelos del 07/12 solo trae `llama-prompt-guard-2`.
+- **Hashes SHA-256 (LF):**
+  - `d60_revision_replay.py`: `ddc23b09854d93fb59278ca1ca9c31f51578776b5162a206374e20e373d97026`;
+  - `d60_revision.json`: `e50ba270881924b6b5ee2a8bacc110329f9cf6b42c25228ef9cdb5b891b93194`.
+- **Plan del experimento de saliencia y del juez de tercera familia:** está en `_trabajo/plan_experimentos_saliencia_juez.md`, como borrador para el registro en OSF. No se ejecutó nada. Implementar las variantes va en una entrada D61, después de que Bryan decida.
