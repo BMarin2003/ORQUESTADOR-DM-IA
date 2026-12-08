@@ -43,7 +43,7 @@ N_SUB = {"replay": 35, "saliencia": 26}   # D65: con 6 condiciones en la salienc
 CATS = L.CATS
 
 
-# ---------------------------------------------------------------- lo que se envía (condición de Bryan, 07/12)
+# ---------------------------------------------------------------- lo que se envía (condición de los autores, 07/12)
 def cargar(nombre):
     """Ítems de una fuente permitida. Cualquier otra ruta, o una bajo respuestas/ o privado_no_publicar, se rechaza."""
     p = Path(FUENTES[nombre]).resolve()

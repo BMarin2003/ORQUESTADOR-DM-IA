@@ -1,4 +1,4 @@
-"""D62: al juez de tercera familia va solo lo que recibe Gemini (condición de Bryan, 07/12). Sin red.
+"""D62: al juez de tercera familia va solo lo que recibe Gemini (condición de los autores, 07/12). Sin red.
 Uso: py -m pytest experimento/scripts/reporte_v2/test_d62_envio.py -q
 """
 import sys

@@ -2758,3 +2758,25 @@ Nada se corrió contra el generador ni contra los jueces.
 | SC | (c) − (b) | [−10,5, −5,3] | [−11,8, −6,7] |
 
 **Lectura:** las reducciones de (c) − (b) se mantienen en todas las variantes. La equivalencia de (b) − (a) en MA, a 5 pp, depende de cómo se cuenten los finales anormales. Lo que se informó del replay no cambia; esto se agrega como análisis de sensibilidad.
+
+### D67 (14:40 Lima, 08/12/2026): anonimato de los adjuntos de OSF antes del registro de saliencia
+
+Pedido por Bryan antes de registrar: el link anónimo muestra los adjuntos a los revisores. Se registra después de hacerlo, porque solo cambia comentarios y textos de los adjuntos, no el análisis.
+
+**Búsqueda:** apellidos de los autores, la universidad, la ciudad, usuarios, correos, rutas locales, IDs de cuenta, nombres de máquina y metadatos de autor. Se revisaron los 26 adjuntos y el texto del preregistro.
+
+**Cambios:**
+- `consentimiento_anexo.md` y `formulario_E.html` (línea 3 del anexo y línea 54 del formulario): tenían el título de la tesis y la universidad.
+  - A OSF van plantillas anonimizadas, con `[thesis title]` y `[institution]`. Están en `_trabajo/anotacion_ciega/osf_anonimo/`.
+  - Las versiones completas, para los anotadores, siguen en `_trabajo/anotacion_ciega/`.
+  - La §9 del preregistro lo aclara.
+- `d62_juez_tercera_familia.py:46` y `test_d62_envio.py:1`: un comentario nombraba a Bryan. Ahora dice «condición de los autores». Solo cambian comentarios; `test_d62_envio.py` pasa (6/6).
+- En el preregistro, el link `https://osf.io/cbxt8` se cambió por el link anónimo de ese registro. El de antes muestra a los autores cuando termine el embargo.
+- Los hashes de los cuatro archivos se recalcularon en §7 y §14.
+
+**Sin cambios:**
+- `d51_replay_fase3.py:2` nombra a Bryan en un comentario. Está congelado, y es el mismo archivo y el mismo hash que el adjunto del registro del replay, que ya no se puede editar. Bryan decide qué hacer.
+- `cuenta_groq.json` solo tiene límites y el modelo: no hay organización, usuario ni ID de cuenta.
+- No se encontraron correos, rutas locales ni nombres de máquina. `db.py` trae `host=127.0.0.1 user=postgres`, que es el usuario genérico de una base local.
+
+**Registro del replay** (solo lectura, `_trabajo/osf_adjuntos/` y el texto del preregistro): solo aparece el mismo comentario de `d51_replay_fase3.py:2`. No hay nada en los CSV, en `d53_analisis_replay.py` ni en el texto.
