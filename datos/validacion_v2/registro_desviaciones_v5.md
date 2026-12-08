@@ -2570,3 +2570,9 @@ En el borrador:
   - `test_d63_sensibilidad5.py`: `091a7d97803d23047e101949e5adf8e5d61583c61181767390d6fc2b4a521589`.
   - Los demás adjuntos no cambiaron.
 - **Hora del protocolo D63.** El encabezado dice 01:47, pero esa hora no se leyó del reloj. La real es la de su commit `8d61921`: 08/12, 01:43:31, antes de tocar el código.
+
+### D63, ajuste de forma antes de subir a OSF (08/12/2026, 12:03 Lima)
+
+- Pedido de Bryan. Los dos `resultado.json` chocaban de nombre al subirse a OSF, que no guarda carpetas. Ahora van en la raíz de `osf_adjuntos_saliencia/` como `seco_resultado.json` y `validacion_groq_resultado.json`, con el mismo contenido y el mismo hash. Sus nombres se cambiaron en la tabla de la sección 14.
+- Se quitó la línea «Draft of 8 December 2026.» del preregistro final.
+- No cambia ningún contenido preregistrado. SHA-256 del final (LF): `77f4af74c84caa5dd112a5fbe046569826d0d9dc924f0ee014a535213afa22da`.
