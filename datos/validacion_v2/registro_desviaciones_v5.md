@@ -2586,3 +2586,23 @@ En el borrador:
   3. Los largos: tokens del prompt y de la salida de la llamada principal de la unidad, anormal frente a normal, por condición. Para SC es el paso `sc`.
   4. Los presentes: la tasa de listas vacías por condición y la tabla 2×2 entre lista vacía y fin anormal, con el tipo de fin.
 - Se fija ahora cómo se lee: la causa más probable será la que explique la mayor parte del exceso de (c) frente a (b), unos 27 casos. Si nada lo explica, se dice así.
+### D64, resultado (08/12/2026, 12:28 Lima): finales anormales de SC en (c)
+
+- **Causa más probable:** bucles de repetición que llegan al tope de 500 tokens de salida. Son más frecuentes en (c), donde el refiltrado pone a otro PNJ vivo en el lugar del PNJ no vivo. Es exploratorio; no cambia nada preregistrado.
+- **Tipos de fin en SC, (a)/(b)/(c):**
+  - MAX_TOKENS: 41/42/67. De los cortes de (c), 65 de 67 son bucles (zlib de la cola < 0,2); en (a) son 40 de 41 y en (b) 40 de 42.
+  - RECITATION con narración vacía: 6/6/8.
+  - SAFETY y OTHER: 0.
+- **Presentes:** en SC la lista nunca queda vacía; siempre tiene un PNJ. En 186 de 200 turnos, el PNJ de (c) no es el de (b).
+  - En esos turnos: 69 de 558 en (c) y 42 de 558 en (b).
+  - En los 14 turnos con el mismo prompt: 6 de 42 en las dos condiciones.
+- **Largos:** el prompt de las anormales de (c) no es más largo (mediana 1 466 contra 1 485). La salida llega al tope (518 contra 168).
+- **Turnos y campañas:** solo 3 turnos tienen un fin anormal en las tres condiciones; 41 de los 66 turnos de (c) los tienen solo en (c). Se reparten en 13 pares; el que más tiene es el par 25, con 13.
+- **Signos por turno:** (c) frente a (b) queda 51 a 30 (p = 0,026); (a) frente a (b), 35 a 35 (p = 1).
+- **Desvíos del protocolo:**
+  - En el replay k = 3 por turno, no 5 (200 turnos por diseño). La distribución por turno va de 0 a 3.
+  - Las medidas 5 a 7 (PNJ reemplazado, bucle y signos) se agregaron después de ver la primera salida.
+- **Archivos:**
+  - script: `d64_finales_anormales.py`;
+  - salida: `replay_fase3/d64_finales_anormales.json`;
+  - nota: `_trabajo/finales_anormales_sc.md`.
