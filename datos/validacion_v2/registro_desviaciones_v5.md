@@ -2576,3 +2576,13 @@ En el borrador:
 - Pedido de Bryan. Los dos `resultado.json` chocaban de nombre al subirse a OSF, que no guarda carpetas. Ahora van en la raíz de `osf_adjuntos_saliencia/` como `seco_resultado.json` y `validacion_groq_resultado.json`, con el mismo contenido y el mismo hash. Sus nombres se cambiaron en la tabla de la sección 14.
 - Se quitó la línea «Draft of 8 December 2026.» del preregistro final.
 - No cambia ningún contenido preregistrado. SHA-256 del final (LF): `77f4af74c84caa5dd112a5fbe046569826d0d9dc924f0ee014a535213afa22da`.
+### D64, protocolo (08/12/2026, 12:26 Lima): finales anormales de SC en la condición (c), exploratorio
+
+- **Pedido de Bryan:** explicar por qué SC tiene más finales anormales en (c), 75 de 600, que en (a), 47, y en (b), 48. Solo se leen los datos ya generados del replay (`replay/llamadas.jsonl`, `unidades.jsonl` y `medidas.csv`). No se hacen llamadas a ninguna API y no se toca ningún análisis preregistrado.
+- **Carácter:** exploratorio y posterior a los resultados. Ningún número de D64 cambia las conclusiones del replay ni del preregistro de la saliencia.
+- **Qué se mide,** en un script nuevo, `d64_finales_anormales.py`, que deja su salida en `replay_fase3/d64_finales_anormales.json`:
+  1. El tipo de fin por condición y diseño: MAX_TOKENS, SAFETY, OTHER y narración vacía, contados por unidad (una unidad puede tener más de uno) y por llamada.
+  2. La concentración por turno y por campaña: unidades anormales por turno (de 5) y por par. También el solapamiento entre (a), (b) y (c) de los turnos con al menos un fin anormal.
+  3. Los largos: tokens del prompt y de la salida de la llamada principal de la unidad, anormal frente a normal, por condición. Para SC es el paso `sc`.
+  4. Los presentes: la tasa de listas vacías por condición y la tabla 2×2 entre lista vacía y fin anormal, con el tipo de fin.
+- Se fija ahora cómo se lee: la causa más probable será la que explique la mayor parte del exceso de (c) frente a (b), unos 27 casos. Si nada lo explica, se dice así.
