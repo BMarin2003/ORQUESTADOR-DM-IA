@@ -2553,3 +2553,20 @@ En el borrador:
     - con el campo tomado de la condición (b) del replay y copiado a las cuatro condiciones re-etiquetadas, deben quedar fuera exactamente los turnos que en (b) tenían al objetivo fuera de los presentes.
   - Nada más cambia: ni el runner, ni la muestra, ni las variantes, ni el juez.
 - **Hashes:** se registran en la nota del resultado. Cambia el de `d61_saliencia.py`, y el de cualquier adjunto que cambie.
+
+### D63, resultado (08/12/2026, 01:45 Lima): preregistro de la saliencia listo para congelar
+
+- **Sensibilidad 5** en `d61_saliencia.py --analizar`, como se fijó en el protocolo: `sensibilidad.solo_objetivo_en_presentes`, con `turnos_fuera` por diseño. No cambió nada más del script.
+- **Prueba** (`test_d63_sensibilidad5.py`), sobre las medidas del replay re-etiquetadas:
+  1. Con todos los turnos presentes, la sensibilidad 5 es idéntica al análisis principal.
+  2. Con la presencia de (b) del replay copiada a las cuatro condiciones, quedan fuera 15 turnos de SC, que son exactamente los que tenían al objetivo ausente. El resultado coincide con `principal()` calculado a mano sin esos turnos, y difiere del principal. En SC, la HL de (b3) − (b1) pasa de −0,078 a −0,117 con esos datos de prueba.
+  - Pasan los 44 tests: 1 de D63, 6 de D62 y 37 de D61.
+- **Borrador:** los seis ajustes de Bryan aplicados. Queda en `validacion_v2/_trabajo/preregistro_saliencia_final.md`, con fecha del 8 de diciembre de 2026 y sin placeholders.
+  - La URL del replay es https://osf.io/cbxt8.
+  - §4 tiene las dos lecturas nuevas, §6 la advertencia sobre la especificidad de Gemini, §8 la sensibilidad 5 y §12 el acuerdo entre jueces.
+- **Adjuntos:** `validacion_v2/_trabajo/osf_adjuntos_saliencia/`, 16 archivos con fin de línea LF. Cada hash se comprobó contra la tabla de la sección 14.
+- **Hashes SHA-256 (LF) que cambian o se agregan:**
+  - `d61_saliencia.py`: `7d84118c37b193bf966abda546cc588fefb5ed38e0515ff1cae4209ae4921482`, antes `2c2cc3ca…bc50`;
+  - `test_d63_sensibilidad5.py`: `091a7d97803d23047e101949e5adf8e5d61583c61181767390d6fc2b4a521589`.
+  - Los demás adjuntos no cambiaron.
+- **Hora del protocolo D63.** El encabezado dice 01:47, pero esa hora no se leyó del reloj. La real es la de su commit `8d61921`: 08/12, 01:43:31, antes de tocar el código.

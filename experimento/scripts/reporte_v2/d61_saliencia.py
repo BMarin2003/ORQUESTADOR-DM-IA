@@ -411,6 +411,7 @@ def analizar(dirp=DIR / "generacion"):
     sin_fa = [f for f in todas if str(f.get("fin_anormal")) != "1"]
     filas_sfa, elim_sfa = A53.completos(sin_fa, k_min=K)
     con_a = [f for f in filas if str(f["menciona"]) == "1"]
+    fuera = {(f["brazo"], f["par"], int(f["turn_id"])) for f in todas if str(f.get("objetivo_en_presentes")) == "0"}  # D63
     res = {"estatus": "análisis registrado (D61)", "turnos_eliminados": elim, **principal(filas),
            "exploratorio": {"B_dado_A": {"nota": "condicionado en A (posterior al tratamiento); se lee p_bilateral, sin Holm",
                                          **contrastes(con_a, "juez_contradice")},
@@ -420,6 +421,9 @@ def analizar(dirp=DIR / "generacion"):
            "secundarias": tasas(filas, ("actor_literal", "statusnli_marcado", "palabras", "juez_invalidos", "fin_anormal")),
            "sensibilidad": {"sin_fin_anormal": {"turnos_eliminados": elim_sfa, **principal(filas_sfa)},
                             "solo_muertos": principal(filas, lambda k: estado.get(k) == "muerto"),
+                            "solo_objetivo_en_presentes": {  # D63: sin los turnos en que ninguna variante muestra el estado
+                                "turnos_fuera": dict(Counter(A53.BRAZOS[b] for b, _, _ in fuera)),
+                                **principal(filas, lambda k: k not in fuera)},
                             "leave_one_campaign_out_B": {k: {"HL_min": min(v["HL"]), "HL_max": max(v["HL"]),
                                                              "p_max": max(v["p_unilateral"])} for k, v in loco.items()}}}
     (dirp / "analisis.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
