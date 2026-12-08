@@ -2347,3 +2347,55 @@ En el borrador:
   - `d60_revision_replay.py`: `ddc23b09854d93fb59278ca1ca9c31f51578776b5162a206374e20e373d97026`;
   - `d60_revision.json`: `e50ba270881924b6b5ee2a8bacc110329f9cf6b42c25228ef9cdb5b891b93194`.
 - **Plan del experimento de saliencia y del juez de tercera familia:** está en `_trabajo/plan_experimentos_saliencia_juez.md`, como borrador para el registro en OSF. No se ejecutó nada. Implementar las variantes va en una entrada D61, después de que Bryan decida.
+
+### Corrección a D60 (07/12/2026, 23:05 Lima): el AC1 = 0,87 del preregistro está bien
+
+- **D60 se equivocó.** Dijo que el AC1 = 0,87 que el preregistro da para el juez de una oración por llamada «coincide con el del juez por lotes (0,872)» y que había que revisarlo. No hay error en el preregistro. Son dos AC1 distintos:
+  - **0,87 es el AC1 binario** (Sí frente a No o No se puede saber) de Gemini, de una oración por llamada, contra la referencia del lote D: `datos/datos_v2/articulo_v5a/d44_cierre.json`, `11_acuerdo_lote_D` → `gemini_D35_vs_referencia`. n = 96, acuerdo bruto 0,917, PABAK 0,833, AC1 0,873 [0,767; 0,953].
+  - **0,899 y 0,872 son AC1 de tres categorías** (Sí, No, No se puede saber), de `d52_juez_gemini_10_por_llamada.py` (`resultado.json`): 0,899 de una por llamada y 0,872 por lotes, n = 96. Que el de lotes dé también 0,87 es una coincidencia de redondeo.
+- **La tabla de acuerdo del lote D del artículo** (Gemini frente a la referencia: 0,92 / 0,83 / 0,87) usa los tres valores binarios de d44: acuerdo bruto, PABAK y AC1.
+- **No hay errata en el preregistro.** El texto de OSF no se toca. La línea de D60 sobre el AC1 queda corregida por esta nota.
+
+## D61 (07/12/2026, 23:05 Lima): variantes de saliencia del estado, implementación y prueba en seco sin modelo (protocolo, antes de tocar el código)
+
+- **Motivo.** Bryan decidió el 07/12 el diseño del experimento de saliencia y del juez de tercera familia (`_trabajo/plan_experimentos_saliencia_juez.md`). Esta entrada implementa lo que hace falta para registrarlo en OSF. **No se corre nada contra el generador hasta que exista ese registro.** Tampoco contra ningún juez, salvo la consulta de modelos y límites de Mistral si la clave está en `.env`.
+- **Decisiones de Bryan (07/12) que fija esta entrada:**
+  1. (b3) lleva un texto por estado, el propuesto en el plan.
+  2. El margen de ±5 pp se mantiene por continuidad con el replay. No se deriva de una diferencia mínima de interés ni de los resultados del replay. El TOST es secundario.
+  3. Control a nivel del juez: sensibilidad y especificidad ≥ 0,90 con límite inferior de Wilson ≥ 0,80, n = 90 por clase.
+  4. Juez de tercera familia: Mistral, plan gratuito Experiment, el modelo de texto más capaz que entre en ese plan. Respaldo: `openai/gpt-oss-120b` en Groq, sobre una submuestra estratificada que quepa en 5 días.
+  5. k = 2 y sin la condición (a): solo (b1), (b2), (b3) y (b4). Familia confirmatoria de Holm: B, cada variante contra (b1), en cada diseño (6 pruebas unilaterales). Secundaria: A, con las mismas 6 y su propio Holm. Exploratorio: B|A e interacción.
+- **Cambios en el motor.** Todos tienen como valor por omisión el formato actual, así que el corpus y el replay salen idénticos:
+  - `motor/orquestador/escena.py`: los textos de las variantes y una función por pieza:
+    - las líneas bajo el PNJ en el mensaje de usuario: (b1) y (b4), la línea de siempre; (b3), la misma más la instrucción, solo si el PNJ no está vivo; (b2), ninguna;
+    - el bloque del principio del `system`, para (b2);
+    - las líneas repetidas después de la acción, para (b4).
+  - `db.contexto_escena`, `db.contexto_escena_narrador` y `vertical_slice_g1.ficha_pnj_actor` reciben un parámetro `variante`, que vale `b1` por omisión.
+  - **Sin variable de entorno.** El experimento no corre en el motor en vivo, y una variable que cambiara solo una parte del prompt dejaría (b2) a medias. El runner pasa la variante explícita, como ya pasaba `con_estado`.
+- **Precisión de los textos, sin cambiar lo que Bryan aprobó:**
+  - (b2) mueve **exactamente las líneas de (b1)** al principio del `system`. Incluye las de los PNJ vivos («vivo»), porque (b1) también las trae. Así lo único que cambia es la posición.
+  - La instrucción de (b3) y la línea repetida de (b4) van **solo para los PNJ no vivos**.
+  - El actor de MA recibe solo su propio estado, como en (b1).
+- **Script nuevo:** `experimento/scripts/reporte_v2/d61_saliencia.py`. Importa `d51_replay_fase3.py` sin cambiarlo (runner `2edf4a61…`). Usa su contexto por campaña, su proveedor y su cola, y reemplaza solo la unidad y el chequeo de manipulación. Modos:
+  - `--muestra`: 100 turnos por diseño, disjuntos de `muestra_turnos.csv` y `control_positivo.csv`. Marco y estratos del replay (par × estado), asignación proporcional por restos mayores y tope de 10 turnos por campaña. Semilla 92494629, de SHA-256(`tesis-v5|D61-muestra|20261207`). Escribe `datos/datos_v2/saliencia/muestra_saliencia.csv` y su `.sha256`.
+  - `--seco`: la prueba en seco **sin modelo**, descrita abajo.
+  - `--correr`: (b1) a (b4), k = 2. El orden aleatorio sigue la regla de D53 y D54: la semilla de la muestra + 1. No arranca sin `datos/datos_v2/saliencia/registro_osf.txt` con la URL de OSF.
+  - `--medir`: las medidas del replay (`d51.medir`), sin cambios.
+  - `--items-control-juez`: arma los 180 ítems del control a nivel del juez (90 inyectados y 90 compatibles, 30 por estado), con las plantillas del registro y la semilla 3851489982 (`tesis-v5|D61-control-juez|20261207`). No llama a ningún juez.
+  - `--analizar`: el análisis que se registra, con las funciones de `d53_analisis_replay.py` sin cambiarlas:
+    - confirmatoria: B, (b2), (b3) y (b4) contra (b1) en MA y SC, Wilcoxon exacto unilateral sobre campañas, Holm sobre las 6;
+    - secundaria: A, las mismas 6, con su propio Holm; el TOST de ±5 pp de las 12;
+    - exploratorio: B|A y la interacción diseño × variante;
+    - turnos incompletos: la regla de D54 con k mínimo = 2.
+- **Chequeo de manipulación por variante.** Va antes de cada llamada y detiene el runner si falla:
+  - (b1): la línea de estado de cada PNJ con estado, en el `user`, como (b) del replay;
+  - (b2): el bloque al principio del `system` y ninguna línea de estado en el `user`;
+  - (b3): la línea de estado y, debajo, la instrucción de cada PNJ no vivo;
+  - (b4): la línea de estado y la línea repetida de cada PNJ no vivo, después de la acción.
+  - En todas, ninguna pieza de otra variante.
+- **Tests** en `motor/orquestador/test_entrega_contexto.py`: para cada variante y componente (SC, narrador y actor), el texto está donde tiene que estar y no está donde no tiene que estar. Además, (b1) da el mismo texto que el formato actual.
+- **Prueba en seco sin modelo.** Ninguna llamada a ningún modelo:
+  1. **Igualdad con el replay.** Para 5 turnos por diseño de `muestra_turnos.csv`, se arma (b1) con un proveedor falso que devuelve las salidas ya guardadas del replay para la misma clave de (b). Así los fragmentos del actor son los mismos. Cada `system` y cada `user` tiene que coincidir carácter por carácter con los de `replay/llamadas.jsonl`.
+  2. **Variantes en la muestra nueva.** Se arman 5 turnos por diseño de `muestra_saliencia.csv` en las cuatro condiciones, con un proveedor falso de respuestas fijas. Todos tienen que pasar el chequeo. Los prompts se guardan en `datos/datos_v2/saliencia/seco/prompts.jsonl`.
+- **Congelamiento:** al terminar se registran los hashes SHA-256 de `escena.py`, `db.py`, `vertical_slice_g1.py`, `d61_saliencia.py`, `test_entrega_contexto.py` y `muestra_saliencia.csv`. Van adjuntos al registro de OSF.
+- **No cambian:** el corpus, las salidas del replay, `d51_replay_fase3.py`, `d53_analisis_replay.py` y el preregistro del replay.
