@@ -2606,3 +2606,8 @@ En el borrador:
   - script: `d64_finales_anormales.py`;
   - salida: `replay_fase3/d64_finales_anormales.json`;
   - nota: `_trabajo/finales_anormales_sc.md`.
+- **Nota a D64 (12:37, solo lectura del replay): presentes y router en MA, condición (c).**
+  - En los 200 turnos de MA, la lista de presentes tiene exactamente un PNJ en las tres condiciones. En (a) y (b) ese PNJ es el no vivo, en los 200 turnos.
+  - En (c) la lista nunca queda vacía y nunca conserva a otros PNJ vivos, porque no había otros: en los 200 turnos entra un PNJ vivo nuevo en el lugar del no vivo. En SC pasa en 186 de 200.
+  - El router llamó a un actor en las 1 800 unidades, siempre en modo `en_rol` y siempre al único PNJ de la lista. En (a) y (b) llamó al PNJ no vivo en las 600 unidades de cada una; en (c), al PNJ nuevo en las 600 unidades.
+  - Así, en MA (c) no solo saca al PNJ no vivo: también cambia a quién interpela el turno, porque el actor que responde pasa a ser un PNJ vivo distinto.
