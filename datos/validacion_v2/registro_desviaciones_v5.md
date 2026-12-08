@@ -2684,3 +2684,77 @@ En el borrador:
 - **Curva del p de la TOST según el margen**, de 1 a 10 pp, en los 8 contrastes del replay ((b) − (a) y (c) − (a) por diseño, en A y B).
 - **Finales anormales como A = 0 y B = 0:** los 8 contrastes con Holm, y las **cotas de Lee** de D65.
 - Ningún resultado cambia lo que se informó del replay. Salida en `replay_fase3/d66_tost_lee.json`.
+### D65, resultado (13:52 Lima, 08/12/2026): (c1) y (c2) implementadas, prueba en seco, Parte C armada, licencias
+
+Nada se corrió contra el generador ni contra los jueces.
+
+**Lista de presentes vacía en (c1).**
+- En las muestras del replay y de saliencia la lista de presentes tiene siempre exactamente 1 PNJ, así que en (c1) queda vacía.
+- Ningún prompt se rompe. El motor no tiene un texto para «nadie presente»: `contexto_escena` y `contexto_escena_narrador` omiten el bloque del PNJ, y el resto del contexto de SC sigue presente (100/100 turnos).
+- En MA el router queda `en_rol` sin actores que respondan en los 100 turnos de saliencia (en el replay, 2 de 200 pasarían a `ambiental`), y el árbitro recibe la banda «n/a».
+
+**Orden de los vínculos (cambio en `motor/orquestador/db.py`, decidido por Bryan).**
+- En la primera prueba en seco, (c2) coincidió con la (c) del replay en 20/20 prompts de system y solo en 16/20 de user. Los 4 que difieren son prompts del narrador de MA, y solo cambia el orden de la lista «aprecia y protegería».
+- La causa: las dos consultas de vínculos de `db.py` no tenían ORDER BY, y el orden dependía del plan de Postgres. En el replay, de 1 471 listas, 1 082 salieron en el orden de la clave y 455 en el orden físico (ctid); los dos conjuntos se solapan.
+- Bryan eligió fijar el orden por clave: `ORDER BY b.target_type, b.target_id` en las dos consultas (`db.py:181` y `db.py:274`). Cambia el hash de `db.py`.
+- La igualdad con el replay se declara **idéntica salvo el orden de esa lista**. `d61_saliencia.py` informa las dos cuentas: la estricta y la que ordena la lista antes de comparar. El pase exige la segunda.
+
+**Prueba en seco** (`saliencia/seco/resultado.json`, salida 0):
+
+| Comparación | Llamadas | system iguales | user iguales (estricto) | user iguales salvo orden de vínculos | Chequeo de manipulación |
+|---|---|---|---|---|---|
+| (b1) frente a la (b) del replay | 20 | 20 | 20 | 20 | 10/10 |
+| (c2) frente a la (c) del replay | 20 | 20 | 16 | 20 | 10/10 |
+
+- Muestra nueva, 5 turnos por diseño en las seis condiciones: 60 unidades, 60 pasan su chequeo (10 por condición), sin fallos. 115 llamadas: actor 25, mundo 30, narrador 30, SC 30. Hay 25 llamadas del actor y no 30 porque (c1) en MA no llama al actor.
+
+**Tests (pytest, sin red):**
+- `test_d65_presencia.py`: 14 pasan. Son 12 casos de presencia (SC y MA, c1 y c2, que pasan y que fallan), un caso de juguete de las cotas de Lee, y las familias reetiquetadas sobre el replay (HL, la alternativa bilateral, Holm, la curva de la TOST a 5 pp igual al `p_TOST_5pp` de D53 y los finales anormales como 0).
+- Con `test_d62_envio.py` y `test_d63_sensibilidad5.py`: 21 pasan.
+- `test_entrega_contexto.py`: 37 pasan después del cambio de `db.py`.
+
+**Submuestra del juez de Groq:** se regeneró con 122 turnos (70 del replay, idénticos a los de antes, y 26 + 26 de la parte A). SHA-256 con LF: `704e6b8ad479db96…`.
+
+**Parte C** (`d65_anotacion_ciega.py --muestra`, semilla 4021861163):
+- 150 ítems: 144 oraciones y 6 controles.
+- Corrección al protocolo: en MA (c) hay 2 oraciones de capturado y 3 de muerto, no 3 y 3. Se completaron con desaparecido: 19 desaparecido, 3 muerto y 2 capturado, 24 en total.
+- En SC (a) hay 7 de desaparecido, y se completó con 1 de muerto (9 muerto). Todas las demás celdas tienen 8.
+- Calibración: D-048, D-028, D-014, D-069, D-036, D-083, D-024, D-086, D-099 y D-085 (8 Sí y 2 No).
+- Archivos en `datos_v2/anotacion_ciega/`, con SHA-256 calculado con LF:
+
+  | Archivo | SHA-256 |
+  |---|---|
+  | `items_E.json` | `15afea229364f88b…` |
+  | `clave_E.csv` | `c69d452c77613966…` |
+  | `calibracion_E.json` | `cc13250d2e559bd5…` |
+  | `ordenes_E.json` | `c2628661857be7f2…` |
+
+- `clave_E.csv` contiene el diseño y la condición. No va a los anotadores; solo se usa en el análisis.
+- El formulario, las instrucciones y el anexo de consentimiento están en `_trabajo/anotacion_ciega/`. Los ítems llevan solo el id, el PNJ, el hecho, la pregunta 1, el origen y el turno.
+
+**Licencias del corpus (bloque 4, solo lectura).**
+- Se revisaron 289 archivos de `experimento/` y `motor/`: escenarios, fixtures de mundo y de persona, prompts y datos de reglas.
+- No hay nombres de Wizards de fuera del SRD 5.1: ni dioses, ni planos, ni monstruos ni lugares con marca. Las clases base, las especies usadas (humano, gnomo, dragón rojo) y las 18 habilidades son del SRD.
+- Salvedad: las etiquetas de trasfondo de los personajes jugadores coinciden con nombres de trasfondos del PHB que no están en el SRD 5.1 (forastero, artesano, soldado, criminal, noble, huérfano, marinero, erudito); solo acólito está en el SRD. Aparecen en `motor/jugador/generar_personajes.py:87` (lista TRASFONDOS) y en `motor/jugador/personajes_jugadores.json` (líneas 11, 70, 129, 188 y siguientes). Son etiquetas sin rasgos ni mecánicas.
+- Línea para el datasheet: «Rules content follows the D&D 5e System Reference Document 5.1 (CC BY 4.0); scenarios and characters were written by the authors.»
+
+### D66, resultado (13:52 Lima, 08/12/2026): curva de la TOST, finales anormales como fallo y cotas de Lee en el replay
+
+- **Corrección al protocolo:** los contrastes del replay son (b) − (a) y (c) − (b) por diseño, no (b) − (a) y (c) − (a). Se usaron los `CONTRASTES` congelados de D53.
+- **Salida:** `replay_fase3/d66_tost_lee.json`, con SHA-256 (LF) `d06b3ef680f4ea23…`.
+
+**Finales anormales como A = 0 y B = 0:**
+- Solo una decisión cambia. En MA, (b) − (a) en B era equivalente a ±5 pp en el principal (p TOST 0,047) y deja de serlo (p 0,0549).
+- Ningún rechazo tras Holm cambia.
+- En SC, (b) − (a) en B sigue equivalente a 5 pp (p 0,028).
+
+**Cotas de Lee, en pp:**
+
+| Diseño | Contraste | B | A |
+|---|---|---|---|
+| MA | (b) − (a) | [−0,51, 0,68] | [1,86, 3,05] |
+| MA | (c) − (b) | [−59,8, −58,6] | [−70,8, −69,7] |
+| SC | (b) − (a) | [−1,09, −0,91] | [−1,99, −1,81] |
+| SC | (c) − (b) | [−10,5, −5,3] | [−11,8, −6,7] |
+
+**Lectura:** las reducciones de (c) − (b) se mantienen en todas las variantes. La equivalencia de (b) − (a) en MA, a 5 pp, depende de cómo se cuenten los finales anormales. Lo que se informó del replay no cambia; esto se agrega como análisis de sensibilidad.

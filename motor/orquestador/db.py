@@ -177,7 +177,8 @@ class Campaña:
                           LEFT JOIN factions   f  ON f.id  = b.target_id
                           LEFT JOIN quests     q  ON q.id  = b.target_id
                           LEFT JOIN npcs       n2 ON n2.id = b.target_id
-                         WHERE b.npc_id = %s""", (pnj["id"],)).fetchall()
+                         WHERE b.npc_id = %s
+                         ORDER BY b.target_type, b.target_id""", (pnj["id"],)).fetchall()  # D65: orden fijo
                     if vin:
                         lin.append("    aprecia y protegería: "
                                    + ", ".join(f"{v['nombre']}" for v in vin if v['nombre']))
@@ -269,7 +270,8 @@ class Campaña:
                           LEFT JOIN factions   f  ON f.id  = b.target_id
                           LEFT JOIN quests     q  ON q.id  = b.target_id
                           LEFT JOIN npcs       n2 ON n2.id = b.target_id
-                         WHERE b.npc_id = %s""", (pnj["id"],)).fetchall()
+                         WHERE b.npc_id = %s
+                         ORDER BY b.target_type, b.target_id""", (pnj["id"],)).fetchall()  # D65: orden fijo
                     if vin:
                         lin.append("    aprecia y protegería: "
                                    + ", ".join(f"{v['nombre']}" for v in vin if v['nombre']))

@@ -38,7 +38,8 @@ MEDIDAS = {"replay": R51.DIR / "replay" / "medidas.csv", "saliencia": S.DIR / "g
 GEMINI = {"replay": R51.DIR / "replay" / "juez.jsonl", "control": R51.DIR / "control" / "juez.jsonl",
           "saliencia": S.DIR / "generacion" / "juez.jsonl", "control-juez": S.DIR / "control_juez_gemini" / "juez.jsonl"}
 PREFERIDOS = ("mistral-large-latest", "mistral-medium-latest")   # regla de D61/D62, en este orden
-SEM_BOOT, SEM_SUB, N_SUB = 2220198506, 2089335079, 35
+SEM_BOOT, SEM_SUB = 2220198506, 2089335079
+N_SUB = {"replay": 35, "saliencia": 26}   # D65: con 6 condiciones en la saliencia, 26 turnos por diseño caben en el presupuesto
 CATS = L.CATS
 
 
@@ -250,8 +251,8 @@ def validar(groq=False):
 
 # ---------------------------------------------------------------- submuestra de respaldo (Groq, 5 días)
 def submuestra():
-    """35 turnos por diseño de la principal del replay y 35 de la saliencia, proporcional a los turnos de cada campaña
-    (restos mayores); orden aleatorio de los 140 turnos con la misma semilla."""
+    """35 turnos por diseño de la principal del replay y 26 de la saliencia (D65; eran 35 con 4 condiciones), proporcional
+    a los turnos de cada campaña (restos mayores); orden aleatorio de los 122 turnos con la misma semilla."""
     rnd = random.Random(SEM_SUB)
     sel = []
     for fuente, filas in (("replay", R51.leer_muestra()), ("saliencia", S.leer_muestra())):
@@ -260,7 +261,7 @@ def submuestra():
             for x in filas:
                 if x["brazo"] == b:
                     por[x["par"]].append(int(x["turn_id"]))
-            for par, m in sorted(R51.asignar({p: len(v) for p, v in por.items()}, N_SUB).items()):
+            for par, m in sorted(R51.asignar({p: len(v) for p, v in por.items()}, N_SUB[fuente]).items()):
                 sel += [f"{fuente}|{par}|{b}|{t}" for t in sorted(rnd.sample(sorted(por[par]), m))]
     rnd.shuffle(sel)
     DIR.mkdir(parents=True, exist_ok=True)

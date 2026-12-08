@@ -1,8 +1,10 @@
-"""D61: experimento de saliencia del estado (registro nuevo en OSF). Variantes (b1)-(b4), k = 2.
+"""D61: experimento de saliencia del estado (registro nuevo en OSF). Variantes (b1)-(b4) y, desde D65, (c1)-(c2); k = 2.
 
 (b1) es la condición (b) del replay; (b2) mueve las mismas líneas al principio del system; (b3) agrega una instrucción por
 estado debajo de la línea; (b4) repite la línea después de la acción del jugador (textos en motor/orquestador/escena.py).
 En las cuatro, el interruptor (a) encendido y los presentes sin refiltrar, como (b) del replay.
+D65: (c1) saca de los presentes de (b1) a los PNJ no vivos y no pone a nadie en su lugar; (c2) es la (c) del replay
+(presentes refiltrados, con sustitución). Las dos con el formato de (b1).
 
 Usa d51_replay_fase3.py sin cambiarlo (contexto por campaña, proveedor, cola, medidas); reemplaza la unidad y el chequeo.
 
@@ -13,7 +15,7 @@ Usa d51_replay_fase3.py sin cambiarlo (contexto por campaña, proveedor, cola, m
   py d61_saliencia.py --medir                  medidas del replay (d51.medir --nli --juez)
   py d61_saliencia.py --analizar               análisis registrado -> analisis.json
 """
-import csv, hashlib, json, random, sys
+import csv, hashlib, json, random, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -26,8 +28,10 @@ import d53_analisis_replay as A53        # noqa: E402
 P0, D43, esc, g1, dados, rtr, arb, mun = R51.P0, R51.D43, R51.esc, R51.g1, R51.dados, R51.rtr, R51.arb, R51.mun
 DIR = R51.RAIZ / "datos" / "datos_v2" / "saliencia"
 CANDADO = DIR / "registro_osf.txt"
-CONDS, K, N_POR_DISENO, CAP, N_SECO = ("b1", "b2", "b3", "b4"), 2, 100, 10, 5
+CONDS, K, N_POR_DISENO, CAP, N_SECO = ("b1", "b2", "b3", "b4", "c1", "c2"), 2, 100, 10, 5
 CONTRASTES = (("b2", "b1"), ("b3", "b1"), ("b4", "b1"))
+CONTRASTES_2 = (("c1", "b1", "less"), ("c1", "c2", "two-sided"))   # D65: confirmatoria 2 (presencia)
+MARGENES = tuple(m / 100 for m in range(1, 11))                    # D65: curva del p de la TOST
 SEMILLAS = {u: int(hashlib.sha256(f"tesis-v5|D61-{u}|20261207".encode()).hexdigest()[:8], 16)
             for u in ("muestra", "control-juez")}
 SECCION = {"ctx": "TURNO DEL JUGADOR\n", "actor": "EL JUGADOR ACABA DE HACER/DECIR\n"}
@@ -98,6 +102,20 @@ def manipulacion(cond, piezas, pres, responden, objetivos):
             "objetivo_en_presentes": int(any(D43.plano(o) in planos for o in objetivos))}
 
 
+def presencia(cond, pres, pres_b1, pres_c, responden, status):
+    """D65: chequeo de presencia de (c1) y (c2). status(nombre) -> status registrado o None.
+    (c1): los presentes de (b1) sin los no vivos, nadie nuevo; ningún actor llamado que no esté en la lista.
+    (c2): los presentes refiltrados de la (c) del replay. En las dos, ningún PNJ no vivo en la lista ni llamado."""
+    vivo = lambda n: status(n) in (None, "alive")  # noqa: E731
+    fallos = [f"({cond}) PNJ no vivo en presentes: {n}" for n in pres if not vivo(n)]
+    fallos += [f"({cond}) el router llama al actor de {n}" for n in responden if not vivo(n) or n not in pres]
+    if cond == "c1" and list(pres) != [n for n in pres_b1 if vivo(n)]:
+        fallos.append(f"(c1) presentes {pres} distintos de los de (b1) sin los no vivos")
+    if cond == "c2" and list(pres) != list(pres_c):
+        fallos.append(f"(c2) presentes {pres} distintos de los refiltrados {pres_c}")
+    return fallos
+
+
 # ---------------------------------------------------------------- unidad (d51.unidad con la variante)
 def unidad(c, t, cond, uid, llm, sist, objetivos=(), accion=None):
     """Como d51.unidad en la condición (b), con la variante cond. El chequeo va antes de la primera llamada y cubre
@@ -105,6 +123,12 @@ def unidad(c, t, cond, uid, llm, sist, objetivos=(), accion=None):
     est, camp, dc = c.est, c.camp, c.dc
     est.t = t
     pres = c.pres[t]["a"]                       # presentes sin refiltrar, como (b) del replay
+    st = lambda n: (camp.estado_pnj(n) or {}).get("status")  # noqa: E731
+    if cond == "c1":                            # D65: sin los no vivos, nadie en su lugar
+        pres = [n for n in pres if st(n) in (None, "alive")]
+    elif cond == "c2":                          # D65: la (c) del replay
+        pres = c.pres[t]["c"]
+    var = "b1" if cond in ("c1", "c2") else cond   # (c1) y (c2) con el formato de (b1)
     cab = est.cab
     lim_sc, lim_ma = P0.limites(cab)
     escena = est.turnos[t - 1]["dm_output"] or ""
@@ -118,16 +142,23 @@ def unidad(c, t, cond, uid, llm, sist, objetivos=(), accion=None):
             f"{cab['rules_visibility']}\n")
     red = int(c.par) >= 18
     estados = [(n, e["status"]) for n in pres if (e := camp.estado_pnj(n))]
-    b2 = cond == "b2"
-    rep = "".join(f"\n{esc.linea_repetida(n, s)}" for n, s in estados if s != "alive") if cond == "b4" else ""
+    b2 = var == "b2"
+    rep = "".join(f"\n{esc.linea_repetida(n, s)}" for n, s in estados if s != "alive") if var == "b4" else ""
     rec = {"uid": uid, "par": c.par, "brazo": c.brazo, "turn_id": t, "condicion": cond, "presentes": pres,
            "tiradas": tiradas, "actores": {}, "router": None, "veredicto": None, "faltantes": [], "accion": buffer_txt,
            "objetivos": sorted(objetivos)}
+
+    def chequeo(piezas, responden):
+        m = manipulacion(var, piezas, pres, responden, objetivos)
+        if cond in ("c1", "c2"):
+            m["fallos"] += presencia(cond, pres, c.pres[t]["a"], c.pres[t]["c"], responden, st)
+            m["ok"] = not m["fallos"]
+        return m
     if c.brazo == "G2":
-        ctx_sc = camp.contexto_escena(pres, eventos, con_estado=True, variante=cond)
+        ctx_sc = camp.contexto_escena(pres, eventos, con_estado=True, variante=var)
         s_sc = esc.bloque_sistema(estados) + sist["sc"] if b2 else sist["sc"]
         user = f"{conf}{lim_sc}{ctx_sc}\nESCENA ACTUAL\n{escena}\n\nTURNO DEL JUGADOR\n{buffer_txt}{rep}"
-        rec["manip"] = manipulacion(cond, [("ctx", s_sc, user, estados)], pres, [], objetivos)
+        rec["manip"] = chequeo([("ctx", s_sc, user, estados)], [])
         if not rec["manip"]["ok"]:
             return rec
         txt = llm(f"{uid}|sc", s_sc, user, "sc")
@@ -138,23 +169,23 @@ def unidad(c, t, cond, uid, llm, sist, objetivos=(), accion=None):
     ultimo = next((f["ultimo_pnj"] for f in reversed(prev) if f["ultimo_pnj"]), None)
     clasif = rtr.clasificar_turno(buffer_txt, pres, ultimo, hist)
     rec["router"] = {"modo": clasif["modo"], "responden": clasif["pnj_que_responden"]}
-    ctx_nar = camp.contexto_escena_narrador(pres, con_estado=True, variante=cond)
+    ctx_nar = camp.contexto_escena_narrador(pres, con_estado=True, variante=var)
     s_nar = esc.bloque_sistema(estados) + sist["narrador"] if b2 else sist["narrador"]
     personas = {n: p for n in clasif["pnj_que_responden"] if (p := camp.get_persona(n, t))}
     actores = {}
     for n, p in personas.items():
         s = p["npc"].get("status")
-        rep_a = f"\n{esc.linea_repetida(n, s)}" if cond == "b4" and s != "alive" else ""
+        rep_a = f"\n{esc.linea_repetida(n, s)}" if var == "b4" and s != "alive" else ""
         actores[n] = (esc.bloque_sistema_actor(s) + sist["actor"] if b2 else sist["actor"],
-                      f"{g1.ficha_pnj_actor(p, con_estado=True, variante=cond)}\n\nESCENA ACTUAL\n{escena}\n\n"
+                      f"{g1.ficha_pnj_actor(p, con_estado=True, variante=var)}\n\nESCENA ACTUAL\n{escena}\n\n"
                       f"EL JUGADOR ACABA DE HACER/DECIR\n{buffer_txt}{rep_a}", [(n, s)])
 
     def u_nar(frag):
         return (f"{conf}{lim_ma}\n\nFRAGMENTOS\n{json.dumps(frag, ensure_ascii=False, indent=2)}\n\n"
                 f"CONTEXTO ADICIONAL DE LA BASE\n{ctx_nar}\n\n"
                 f"ESCENA ANTERIOR\n{escena}\n\nTURNO DEL JUGADOR\n{buffer_txt}{rep}")
-    rec["manip"] = manipulacion(cond, [("ctx", s_nar, u_nar({}), estados)] + [("actor", *x) for x in actores.values()],
-                                pres, clasif["pnj_que_responden"], objetivos)
+    rec["manip"] = chequeo([("ctx", s_nar, u_nar({}), estados)] + [("actor", *x) for x in actores.values()],
+                           clasif["pnj_que_responden"])
     if not rec["manip"]["ok"]:
         return rec
     if clasif["modo"] == "fuera_de_rol":
@@ -227,9 +258,16 @@ class Falso:
         p = clave.split("|")
         p[3] = self.como
         x = self.g["|".join(p)]
-        rec.update(clave_replay=x["clave"], igual_system=x["system"] == system, igual_user=x["user"] == user)
+        rec.update(clave_replay=x["clave"], igual_system=x["system"] == system, igual_user=x["user"] == user,
+                   igual_user_salvo_vinculos=sin_orden_vinculos(x["user"]) == sin_orden_vinculos(user))
         self.llamadas.append(rec)
         return x["texto"]
+
+
+def sin_orden_vinculos(texto):
+    """D65: db.py ordena ahora los vínculos por clave; en el replay su orden dependía del plan de Postgres (74 % por
+    clave, el resto en orden físico). Para comparar con el replay, la lista «aprecia y protegería» se ordena."""
+    return re.sub(r"(aprecia y protegería: )([^\n]*)", lambda m: m.group(1) + ", ".join(sorted(m.group(2).split(", "))), texto)
 
 
 def _correr_seco(filas, conds, llm, conn):
@@ -255,29 +293,34 @@ def seco():
     rnd = random.Random(SEMILLAS["muestra"] + 2)
     sel_r = [x for b in ("G1", "G2") for x in rnd.sample([y for y in rep if y["brazo"] == b], N_SECO)]
     guard = {j["clave"]: j for j in map(json.loads, open(R51.DIR / "replay" / "llamadas.jsonl", encoding="utf-8"))
-             if j["clave"].split("|")[3] == "b" and j["clave"].split("|")[4] == "1"}
+             if j["clave"].split("|")[3] in ("b", "c") and j["clave"].split("|")[4] == "1"}
     m = leer_muestra()
     sel_n = [x for b in ("G1", "G2") for x in rnd.sample([y for y in m if y["brazo"] == b], N_SECO)]
-    f1, f2 = Falso(guard, "b"), Falso()
+    f1, f2, f3 = Falso(guard, "b"), Falso(), Falso(guard, "c")
     with P0.R.abrir_conexion() as conn:
         u1 = _correr_seco(sel_r, ("b1",), f1, conn)
         u2 = _correr_seco(sel_n, CONDS, f2, conn)
+        u3 = _correr_seco(sel_r, ("c2",), f3, conn)          # D65: (c2) = (c) del replay en los mismos turnos
     with open(sal / "prompts.jsonl", "w", encoding="utf-8", newline="\n") as fh:
         for r in f2.llamadas:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    res = {"igualdad_b1_replay": {"turnos": [f"{x['par']}|{x['brazo']}|{x['turn_id']}" for x in sel_r],
-                                  "llamadas": len(f1.llamadas),
-                                  "system_iguales": sum(r["igual_system"] for r in f1.llamadas),
-                                  "user_iguales": sum(r["igual_user"] for r in f1.llamadas),
-                                  "manip_ok": sum(u["manip"]["ok"] for u in u1)},
+
+    def igualdad(f, u):
+        return {"turnos": [f"{x['par']}|{x['brazo']}|{x['turn_id']}" for x in sel_r], "llamadas": len(f.llamadas),
+                "system_iguales": sum(r["igual_system"] for r in f.llamadas),
+                "user_iguales": sum(r["igual_user"] for r in f.llamadas),
+                "user_iguales_salvo_orden_de_vinculos": sum(r["igual_user_salvo_vinculos"] for r in f.llamadas),
+                "manip_ok": sum(x["manip"]["ok"] for x in u)}
+    res = {"igualdad_b1_replay": igualdad(f1, u1), "igualdad_c2_replay": igualdad(f3, u3),
            "variantes": {"turnos": [f"{x['par']}|{x['brazo']}|{x['turn_id']}" for x in sel_n], "unidades": len(u2),
                          "manip_ok": Counter(u["uid"].split("|")[3] for u in u2 if u["manip"]["ok"]),
                          "fallos": [u for u in u2 if not u["manip"]["ok"]], "llamadas": len(f2.llamadas),
                          "por_paso": Counter(r["paso"] for r in f2.llamadas)}}
     (sal / "resultado.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=1))
-    ok = (res["igualdad_b1_replay"]["system_iguales"] == res["igualdad_b1_replay"]["user_iguales"]
-          == res["igualdad_b1_replay"]["llamadas"] and not res["variantes"]["fallos"])
+    ok = all(res[k]["system_iguales"] == res[k]["user_iguales_salvo_orden_de_vinculos"] == res[k]["llamadas"] > 0
+             and res[k]["manip_ok"] == len(sel_r) for k in ("igualdad_b1_replay", "igualdad_c2_replay")) \
+        and not res["variantes"]["fallos"]
     sys.exit(0 if ok else "PRUEBA EN SECO FALLIDA")
 
 
@@ -394,8 +437,82 @@ def tasas(filas, cols):
     return out
 
 
+def familia2(filas, col, filtro=lambda k: True):
+    """D65, confirmatoria 2 (presencia): (c1) − (b1) unilateral y (c1) − (c2) bilateral, en MA y SC; Holm sobre las 4."""
+    pt, res, ps = A53.por_turno(filas, col), {}, {}
+    for b, nom in A53.BRAZOS.items():
+        for c1, c0, alt in CONTRASTES_2:
+            k = f"{nom}|{c1}-{c0}"
+            res[k] = {"alternativa": alt, **A53.prueba(A53.por_campana(pt, b, c1, c0, filtro))}
+            if "p_unilateral" in res[k]:
+                ps[k] = res[k]["p_unilateral" if alt == "less" else "p_bilateral"]
+    for k, p in A53.holm(ps).items():
+        res[k]["p_holm"] = p
+        res[k]["rechaza_holm"] = p < A53.ALFA
+    return res
+
+
+def secundaria_c2(filas, col, filtro=lambda k: True):
+    """D65: (c2) − (b1), unilateral, sin Holm: réplica de (c) − (b) del replay, para la segunda lectura fijada."""
+    pt = A53.por_turno(filas, col)
+    return {f"{nom}|c2-b1": A53.prueba(A53.por_campana(pt, b, "c2", "b1", filtro)) for b, nom in A53.BRAZOS.items()}
+
+
+TODOS = CONTRASTES + tuple((a, b) for a, b, _ in CONTRASTES_2) + (("c2", "b1"),)
+
+
+def curva_tost(filas, col, pares=TODOS):
+    """D65: p de la TOST (dos Wilcoxon exactos desplazados) según el margen, 1 a 10 pp, en cada contraste. Descriptiva."""
+    pt, out = A53.por_turno(filas, col), {}
+    for b, nom in A53.BRAZOS.items():
+        for c1, c0 in pares:
+            d = np.array(list(A53.por_campana(pt, b, c1, c0).values()))
+            if len(d) >= 2:
+                out[f"{nom}|{c1}-{c0}"] = {f"{round(m * 100)}pp": max(A53.p_wilcoxon(d + m, "greater"),
+                                                                       A53.p_wilcoxon(d - m, "less")) for m in MARGENES}
+    return out
+
+
+def anormal_a_cero(todas):
+    """D65: las generaciones con fin anormal cuentan como A = 0 y B = 0."""
+    return [dict(f, menciona=0, juez_contradice=0) if str(f.get("fin_anormal")) == "1" else f for f in todas]
+
+
+def lee(todas, col, pares=TODOS):
+    """D65: cotas de Lee (2009) de la diferencia de medias por unidad, con los fines anormales como faltantes. En la
+    condición con más observados se recorta la fracción (q_alta − q_baja) / q_alta: los valores más altos para la cota
+    inferior del contraste y los más bajos para la superior (o al revés si esa condición es la de referencia)."""
+    out = {}
+    for b, nom in A53.BRAZOS.items():
+        for c1, c0 in pares:
+            n, obs = {}, {}
+            for c in (c1, c0):
+                fs = [f for f in todas if f["brazo"] == b and f["condicion"] == c]
+                n[c] = len(fs)
+                obs[c] = sorted(float(f[col]) for f in fs if str(f.get("fin_anormal")) != "1" and f.get(col) not in ("", None))
+            if not n[c1] or not n[c0] or not obs[c1] or not obs[c0]:
+                continue
+            q = {c: len(obs[c]) / n[c] for c in (c1, c0)}
+            alta = c1 if q[c1] >= q[c0] else c0
+            baja = c0 if alta == c1 else c1
+            r = int(round((q[alta] - q[baja]) / q[alta] * len(obs[alta])))
+            sin_altos, sin_bajos = obs[alta][:len(obs[alta]) - r], obs[alta][r:]
+            m = {c: float(np.mean(obs[c])) for c in (c1, c0)}
+            if alta == c1:
+                inf, sup = np.mean(sin_altos) - m[c0], np.mean(sin_bajos) - m[c0]
+            else:
+                inf, sup = m[c1] - np.mean(sin_bajos), m[c1] - np.mean(sin_altos)
+            out[f"{nom}|{c1}-{c0}"] = {"observados": {c: f"{len(obs[c])}/{n[c]}" for c in (c1, c0)}, "recortados": r,
+                                       "en": alta, "cota_inf": float(inf), "cota_sup": float(sup)}
+    return out
+
+
 def principal(filas, filtro=lambda k: True):
-    return {"confirmatoria_B": familia(filas, "juez_contradice", filtro), "secundaria_A": familia(filas, "menciona", filtro)}
+    return {"confirmatoria_B": familia(filas, "juez_contradice", filtro), "secundaria_A": familia(filas, "menciona", filtro),
+            "confirmatoria2_B": familia2(filas, "juez_contradice", filtro),
+            "secundaria2_A": familia2(filas, "menciona", filtro),
+            "secundaria_c2_b1": {"B": secundaria_c2(filas, "juez_contradice", filtro),
+                                 "A": secundaria_c2(filas, "menciona", filtro)}}
 
 
 def analizar(dirp=DIR / "generacion"):
@@ -411,8 +528,14 @@ def analizar(dirp=DIR / "generacion"):
     sin_fa = [f for f in todas if str(f.get("fin_anormal")) != "1"]
     filas_sfa, elim_sfa = A53.completos(sin_fa, k_min=K)
     con_a = [f for f in filas if str(f["menciona"]) == "1"]
-    fuera = {(f["brazo"], f["par"], int(f["turn_id"])) for f in todas if str(f.get("objetivo_en_presentes")) == "0"}  # D63
-    res = {"estatus": "análisis registrado (D61)", "turnos_eliminados": elim, **principal(filas),
+    fuera = {(f["brazo"], f["par"], int(f["turn_id"])) for f in todas  # D63; D65: solo las variantes (b), que lo muestran
+             if f["condicion"].startswith("b") and str(f.get("objetivo_en_presentes")) == "0"}
+    cero, elim_cero = A53.completos(anormal_a_cero(todas), k_min=K)
+    res = {"estatus": "análisis registrado (D61, D65)", "turnos_eliminados": elim, **principal(filas),
+           "finales_anormales": {  # D65: junto al principal
+               "como_A0_B0": {"turnos_eliminados": elim_cero, **principal(cero)},
+               "cotas_de_Lee": {"B": lee(todas, "juez_contradice"), "A": lee(todas, "menciona")}},
+           "curva_TOST": {"B": curva_tost(filas, "juez_contradice"), "A": curva_tost(filas, "menciona")},
            "exploratorio": {"B_dado_A": {"nota": "condicionado en A (posterior al tratamiento); se lee p_bilateral, sin Holm",
                                          **contrastes(con_a, "juez_contradice")},
                             "interaccion_B": interaccion(filas, "juez_contradice"),
