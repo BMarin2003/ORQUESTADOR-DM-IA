@@ -2787,3 +2787,15 @@ Pedido por Bryan antes de registrar: el link anónimo muestra los adjuntos a los
 - **Riesgo aceptado:** es un nombre de pila en un comentario de código, sin apellido ni ningún otro dato que identifique a los autores. El archivo está en los adjuntos del replay y en los de saliencia, que se ven con el link anónimo.
 - **Motivo:** `d51_replay_fase3.py` está congelado con su hash en el registro del replay en OSF, que ya no se puede editar. El preregistro de saliencia lo declara sin cambios y con el mismo hash. Cambiar el comentario rompería esa igualdad, que es lo que permite comprobar que el runner del replay no cambió.
 - El registro es de solo agregar, así que esto va como nota y no dentro de la entrada D67.
+### D61/D65, nota de ejecución (16:39 Lima, 08/12/2026): arranque después del registro en OSF
+
+- **Registro:** https://osf.io/68pfw, del 08/12/2026 a las 16:25, embargado. La URL está en `saliencia/registro_osf.txt`, que es el candado de `--correr`.
+- **Cadenas,** con `validacion_v2/_trabajo/cadena_saliencia.ps1` (el mismo patrón que la cadena del replay). Los logs van a `_trabajo/logs/saliencia_*.log`.
+  1. **Generación:** `d61_saliencia.py --correr` (2 400 unidades, 6 condiciones, k = 2), después `--medir` y después `d62 --juzgar saliencia --groq`. Arrancó a las 16:36.
+  2. **Jueces:** primero `d62 --control-juez-gemini`, terminado a las 16:39 (18 lotes). Después `d62 --juzgar control-juez --groq` y `d62 --juzgar replay --groq`, en el orden de `submuestra_groq.json`.
+- **Incidente sin cambio de código.** El primer intento del control con Gemini se detuvo antes de enviar nada: `d51.juzgar` no crea su carpeta de salida. Se creó `saliencia/control_juez_gemini/` y se relanzó.
+- **Clientes de Groq a la vez:**
+  - La cadena de generación iba a esperar a la de jueces antes de su paso con Groq, pero esperaba el PID del primer intento, que ya terminó.
+  - Si la generación y `--medir` terminan antes que el juez de Groq sobre el replay, los dos clientes pueden coincidir.
+  - Comparten el cupo de la cuenta: los 429 por minuto se reintentan y los diarios esperan 1 h. Dentro de cada fuente el orden fijado no cambia.
+- No se calculó ningún resultado. El análisis espera a que termine todo.
