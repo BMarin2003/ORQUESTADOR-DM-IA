@@ -2480,3 +2480,26 @@ En el borrador:
   - `test_d62_envio.py`: `2f2c2bd12e09401ec8a7ba982fd594e2df278f84a44831e6c0980362ac345da7`;
   - `juez3/submuestra_groq.json`: `ab96c462713da279d685c915e40ddc798a09b9f82bb2a20d2e084764c7f0e2f1`;
   - `juez3/cuenta.json` (estado sin plan; se reemplaza al activarlo): `feff473f2c847c3a0f8c28aefe2e09b7547f054c39bf2923c63472e5498b73ba`.
+
+### D62, Mistral no disponible sin pago: el juez de tercera familia pasa al respaldo de Groq (08/12/2026, 00:52 Lima; antes de llamar a Groq)
+
+- **Qué pasó.** Bryan activó en la consola el plan que ofrecía Mistral. `--cuenta` se repitió dos veces, a las 00:37 y a las 00:40, y las dos dieron lo mismo:
+  - `mistral-large-latest`: HTTP 403, código 1910 (`tier_not_allowed`); además, la cuenta no lo lista;
+  - `mistral-medium-latest`: HTTP 402, código 2314 (`billing_no_api_budget_configured`, «You need a subscription to access this API»), con `x-ratelimit-limit-req-minute: 0`.
+- **Lectura.** La documentación actual de Mistral (Admin › Billing & usage, consultada el 08/12) dice:
+  - «Free mode» incluye Vibe y Studio, pero no uso de API;
+  - las claves creadas en Free mode reciben HTTP 402 con código 2314;
+  - para usar la API hace falta crédito prepagado o un plan pago.
+  - Las dos cosas chocan con la regla de USD 0, así que **Mistral no está disponible sin pago**.
+- **Decisión de Bryan (08/12), definitiva para este registro:** se aplica el respaldo previsto en D62 y en el borrador del preregistro:
+  - **juez:** `openai/gpt-oss-120b` en la capa gratuita de Groq, con `reasoning_effort: "low"` y temperatura 0;
+  - **muestra:** la submuestra fija de 140 turnos (`juez3/submuestra_groq.json`, semilla 2089335079), no el replay completo;
+  - **si la validación falla:** no se reemplaza por otro juez. El juez de tercera familia queda reportado como fallido, y el resto sigue con Gemini.
+- **Evidencia:** `datos/datos_v2/juez3/cuenta.json` se guarda tal como quedó en la verificación de las 00:40, sin la clave. Su hash va en el manifiesto de este commit.
+- **Qué sigue, en este orden:**
+  1. **Verificar la cuenta de Groq**, con el modo nuevo `--cuenta --groq` del cliente: GET de modelos y una llamada de prueba con un texto fijo, sin datos del corpus. Se guardan en `juez3/cuenta_groq.json` el modelo que devuelve la API y las cabeceras de límites, sin la clave. El cliente cambia solo en ese modo. Su nuevo hash se registra en la nota del resultado.
+  2. **Validar en el lote D** con la regla fijada en D52 y D62:
+     - 11 llamadas de hasta 10 oraciones;
+     - pasa con κ(q2) ≥ 0,6 frente a la referencia de autores y al menos 95 % de respuestas válidas;
+     - las etiquetas de los autores se leen solo para calcular el acuerdo, en local.
+  3. **Registrar el resultado** antes de juzgar nada más y avisar a Bryan.
