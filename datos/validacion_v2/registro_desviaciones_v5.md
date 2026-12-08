@@ -2533,3 +2533,23 @@ En el borrador:
   - `juez3/validacion_groq/resultado.json`: `67ce5101c5ff943e466d47b373725d12e0ae11f8ccf7aac6f27929e11bf6a8f8`.
 - `test_d62_envio.py` no cambió y sigue pasando 6 de 6.
 - **Documentos actualizados por la decisión de Bryan:** el plan y el borrador del preregistro (en `_trabajo`, fuera de git) y la línea de términos de `v31_insumos/datasheet_jueces.tex`. Ahora dicen que el juez Gemini corrió en capa gratuita con entrenamiento permitido, y que el segundo generador y `gpt-oss-120b` corrieron en Groq, que no entrena con las peticiones.
+
+## D63 (08/12/2026, 01:47 Lima): ajustes de Bryan al preregistro de la saliencia antes de congelarlo, y la sensibilidad 5 en el análisis (protocolo, antes de tocar el código)
+
+- **Motivo.** Bryan revisó el borrador el 08/12 y pidió seis ajustes antes de congelarlo:
+  1. **URL y fecha.** `[REPLAY-PREREG-URL]` = https://osf.io/cbxt8, que es el registro y no el link anónimo. El borrador lleva la fecha del 8 de diciembre de 2026.
+  2. **§4, dos lecturas fijadas más:**
+     - la simétrica: si una variante reduce B en un diseño, el nulo del replay vale solo para ese formato de entrega;
+     - la de SC: allí el refiltro no cambió B dado A, así que una reducción por una variante ubicaría el error de SC en la saliencia y no en la lista de presentes.
+  3. **§8, sensibilidad 5:** solo los turnos en que el PNJ objetivo está en la lista de presentes. Deja fuera los 9 turnos de SC en que ninguna variante puede mostrar el estado (§5).
+  4. **§6, una advertencia:** los ítems del control salen de narraciones que Gemini no marcó, y eso puede favorecer la especificidad de Gemini frente al tercer juez. El código lo confirma: `items_control_juez` toma solo unidades del replay con `juez_contradice == "0"`.
+  5. **§12, lo que ya se sabe del tercer juez:** κ frente a Gemini en el lote D de 0,558 (por lotes) y 0,634 (uno por llamada). Así el lector ve que el acuerdo entre los dos jueces es menor que el de cada uno con los autores.
+  6. **Cierre:** se recalculan los hashes que cambien y el borrador final queda en `_trabajo/preregistro_saliencia_final.md`, con los adjuntos en `_trabajo/osf_adjuntos_saliencia/`, con fin de línea LF.
+- **Único cambio de código: la sensibilidad 5 en `d61_saliencia.py --analizar`.**
+  - Se agrega a `sensibilidad` una entrada `solo_objetivo_en_presentes`: la familia confirmatoria (B) y la secundaria (A), con `principal(filas, filtro)` como `solo_muertos`.
+  - **Filtro:** un turno queda fuera si alguna de sus unidades tiene `objetivo_en_presentes == 0`, el campo que ya escribe `d51.medir` desde el chequeo de manipulación. La lista de presentes no se refiltra, así que el valor es el mismo en las cuatro condiciones. Se informa cuántos turnos quedan fuera por diseño.
+  - **Prueba:** se repite la de D61 con las medidas del replay re-etiquetadas (réplicas 1 y 2):
+    - con todos los turnos presentes, la sensibilidad 5 debe ser idéntica al análisis principal;
+    - con el campo tomado de la condición (b) del replay y copiado a las cuatro condiciones re-etiquetadas, deben quedar fuera exactamente los turnos que en (b) tenían al objetivo fuera de los presentes.
+  - Nada más cambia: ni el runner, ni la muestra, ni las variantes, ni el juez.
+- **Hashes:** se registran en la nota del resultado. Cambia el de `d61_saliencia.py`, y el de cualquier adjunto que cambie.
