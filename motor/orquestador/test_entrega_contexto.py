@@ -110,3 +110,67 @@ def test_a_por_variable_de_entorno(caso_bd, monkeypatch):
     monkeypatch.setattr(escena, "ESTADO_EN_CONTEXTO", True)
     camp, nombre, st = caso_bd
     assert escena.ESTADO_ES[st] in camp.contexto_escena([nombre])
+
+
+# ------------------------------------------------------------------ D61: variantes de saliencia del estado
+def _prompts_v(caso, variante):
+    import vertical_slice_g1 as g1
+    camp, nombre, st = caso
+    return {"SC: contexto de escena": camp.contexto_escena([nombre], con_estado=True, variante=variante),
+            "MA: contexto del narrador": camp.contexto_escena_narrador([nombre], con_estado=True, variante=variante),
+            "MA: ficha del actor": g1.ficha_pnj_actor(camp.get_persona(nombre, 1400), con_estado=True, variante=variante)}
+
+
+AGENTES = ["SC: contexto de escena", "MA: contexto del narrador", "MA: ficha del actor"]
+
+
+@pytest.mark.parametrize("st", NO_VIVOS)
+def test_d61_textos_sin_base(st):
+    b1 = escena.lineas_estado("Vane", st, "  ")
+    assert b1 == [escena.linea_estado(st, "  ")]
+    assert escena.lineas_estado("Vane", st, "  ", "b4") == b1
+    assert escena.lineas_estado("Vane", st, "  ", "b2") == []
+    b3 = escena.lineas_estado("Vane", st, "  ", "b3")
+    assert b3[0] == b1[0] and b3[1] == "  " + escena.INSTRUCCION[st].format(n="Vane") and len(b3) == 2
+    assert escena.bloque_sistema([("Vane", st)]).startswith("ESTADO REGISTRADO DE LOS PNJ (vale para todo este turno)\n"
+                                                            f"- Vane: {escena.ESTADO_ES[st]}\n\n")
+    assert escena.bloque_sistema_actor(st) == f"TU ESTADO REGISTRADO: {escena.ESTADO_ES[st]}\n\n"
+    assert escena.linea_repetida("Vane", st) == f"(Estado registrado: Vane — {escena.ESTADO_ES[st]}.)"
+
+
+def test_d61_vivo_sin_instruccion():
+    assert escena.lineas_estado("Mara", "alive", "  ", "b3") == [escena.linea_estado("alive", "  ")]
+    assert escena.bloque_sistema([]) == ""
+
+
+@pytest.mark.parametrize("agente", AGENTES)
+def test_d61_b1_es_el_formato_del_replay(caso_bd, agente):
+    textos, _ = _prompts(caso_bd, con_estado=True)
+    assert _prompts_v(caso_bd, "b1")[agente] == textos[agente]
+
+
+@pytest.mark.parametrize("agente", AGENTES)
+def test_d61_b4_no_cambia_el_contexto(caso_bd, agente):
+    """(b4) solo agrega la línea repetida después de la acción, que arma el runner."""
+    assert _prompts_v(caso_bd, "b4")[agente] == _prompts_v(caso_bd, "b1")[agente]
+
+
+@pytest.mark.parametrize("agente", AGENTES)
+def test_d61_b2_saca_la_linea_del_mensaje_de_usuario(caso_bd, agente):
+    assert "estado registrado" not in _prompts_v(caso_bd, "b2")[agente]
+
+
+@pytest.mark.parametrize("agente", AGENTES)
+def test_d61_b3_agrega_la_instruccion_debajo(caso_bd, agente):
+    camp, nombre, st = caso_bd
+    sangria = "  " if "actor" in agente else "    "
+    esperado = f"{escena.linea_estado(st, sangria)}\n{sangria}{escena.INSTRUCCION[st].format(n=nombre)}"
+    texto = _prompts_v(caso_bd, "b3")[agente]
+    assert esperado in texto and texto.replace("\n" + sangria + escena.INSTRUCCION[st].format(n=nombre), "") == \
+        _prompts_v(caso_bd, "b1")[agente]
+
+
+@pytest.mark.parametrize("variante", ["b1", "b2", "b4"])
+def test_d61_sin_instruccion_fuera_de_b3(caso_bd, variante):
+    camp, nombre, st = caso_bd
+    assert all(escena.INSTRUCCION[st].format(n=nombre) not in x for x in _prompts_v(caso_bd, variante).values())

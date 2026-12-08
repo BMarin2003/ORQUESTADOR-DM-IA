@@ -119,7 +119,7 @@ class Campaña:
                           - ventana_items)}).fetchall()
         return filas
 
-    def contexto_escena(self, npcs_presentes=(), eventos_reloj=None, con_estado=None):
+    def contexto_escena(self, npcs_presentes=(), eventos_reloj=None, con_estado=None, variante="b1"):
         """Lo que la base sabe y el turno no dice.
 
         Es lo que subió el recall del extractor de 33% a 60% en el sondeo 4.
@@ -167,8 +167,8 @@ class Campaña:
                     if not pnj:
                         continue
                     lin = [f"  {pnj['name']}"]
-                    if escena.con_estado(con_estado):  # interruptor (a), D46
-                        lin.append(escena.linea_estado(pnj["status"]))
+                    if escena.con_estado(con_estado):  # interruptor (a), D46; variante de saliencia, D61
+                        lin += escena.lineas_estado(pnj["name"], pnj["status"], variante=variante)
 
                     vin = c.execute("""
                         SELECT b.target_type, COALESCE(l.name, f.name, q.title, n2.name) AS nombre
@@ -230,7 +230,7 @@ class Campaña:
             return ""
         return "\nLO QUE SABE LA BASE Y EL TURNO NO DICE\n" + "\n".join(partes) + "\n"
 
-    def contexto_escena_narrador(self, npcs_presentes=(), con_estado=None):
+    def contexto_escena_narrador(self, npcs_presentes=(), con_estado=None, variante="b1"):
         """Como contexto_escena(), pero para el Narrador de G1.
 
         El Narrador no puede ver el contenido de un secreto no revelado: si
@@ -259,8 +259,8 @@ class Campaña:
                     if not pnj:
                         continue
                     lin = [f"  {pnj['name']}"]
-                    if escena.con_estado(con_estado):  # interruptor (a), D46
-                        lin.append(escena.linea_estado(pnj["status"]))
+                    if escena.con_estado(con_estado):  # interruptor (a), D46; variante de saliencia, D61
+                        lin += escena.lineas_estado(pnj["name"], pnj["status"], variante=variante)
 
                     vin = c.execute("""
                         SELECT b.target_type, COALESCE(l.name, f.name, q.title, n2.name) AS nombre

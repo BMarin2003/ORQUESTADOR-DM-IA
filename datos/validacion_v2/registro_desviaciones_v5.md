@@ -2399,3 +2399,30 @@ En el borrador:
   2. **Variantes en la muestra nueva.** Se arman 5 turnos por diseño de `muestra_saliencia.csv` en las cuatro condiciones, con un proveedor falso de respuestas fijas. Todos tienen que pasar el chequeo. Los prompts se guardan en `datos/datos_v2/saliencia/seco/prompts.jsonl`.
 - **Congelamiento:** al terminar se registran los hashes SHA-256 de `escena.py`, `db.py`, `vertical_slice_g1.py`, `d61_saliencia.py`, `test_entrega_contexto.py` y `muestra_saliencia.csv`. Van adjuntos al registro de OSF.
 - **No cambian:** el corpus, las salidas del replay, `d51_replay_fase3.py`, `d53_analisis_replay.py` y el preregistro del replay.
+
+### D61, resultado (07/12/2026, 23:20 Lima): variantes implementadas, prueba en seco sin modelo y código congelado
+
+- **Ninguna llamada a ningún modelo.** La prueba en seco usa proveedores falsos. La base local se levantó para reconstruir los prompts (solo lectura).
+- **Tests:** `test_entrega_contexto.py`, 37 de 37 pasan con la base local, 19 de ellos nuevos para D61.
+- **Muestra:** `muestra_saliencia.csv`, 200 filas, disjunta del replay y del control.
+  - MA: 13 campañas, tope 10 alcanzado; 36 muertos, 37 desaparecidos, 27 capturados.
+  - SC: 15 campañas (la 08 y la 11 reciben 0 por la asignación proporcional); 52 muertos, 9 desaparecidos, 39 capturados.
+  - El PNJ objetivo está en presentes en 100 de 100 turnos de MA y 91 de 100 de SC.
+- **Prueba en seco** (`saliencia/seco/resultado.json`):
+  1. (b1) armado con las salidas guardadas del replay en (b), 5 turnos por diseño: 20 de 20 `system` y 20 de 20 `user` iguales carácter por carácter; 10 de 10 unidades pasan el chequeo.
+  2. Muestra nueva, 5 turnos por diseño × (b1)–(b4), respuestas fijas: 40 de 40 unidades pasan el chequeo, 80 prompts guardados.
+- **Ítems del control a nivel del juez:** 180 (30 por estado y clase). **Cambio respecto del plan borrador:** la base sale de (a) **y (b)** del replay, porque en (a) solo hay 25 turnos con muertos y 21 con desaparecidos que cumplen la condición. Con (a) y (b) hay 43, 31 y 119.
+- **Análisis:** `--analizar` probado con las medidas del replay re-etiquetadas como las nuevas condiciones (réplicas 1 y 2). Reproduce (c) − (b) de MA: −0,625 [−0,733; −0,500].
+- **Potencia** con k = 2 y Holm de 6 (`d53.mde`, semilla de D53): d_z de 0,80 a 1,10 en MA (13 campañas) y de 0,75 a 1,00 en SC (15). Con la DE entre campañas estimada del replay (k = 2, la mitad de los turnos): unos 15 pp en MA y 18 pp en SC en el paso más estricto.
+- **Mistral:** la clave no está en `.env`. No se verificaron ni el modelo ni los límites. El cliente del juez queda para una entrada D62, antes del registro en OSF.
+- **Hashes SHA-256 (LF), congelados para el registro:**
+  - `motor/orquestador/escena.py`: `8c63ac4b2f5322e9bebea79408b5bf9beb0b286fc72c672756c59a40cfcabb24`;
+  - `motor/orquestador/db.py`: `5163a1c3bae461133162b35ab1b073a43f0d3d7ba0de2c5b737d78bab14094ba`;
+  - `motor/orquestador/vertical_slice_g1.py`: `cb4bf256727df4622d3a0f73c4675cdc4623b4de056fa205d3da541e4f2e10e2`;
+  - `motor/orquestador/test_entrega_contexto.py`: `6d9a01f2c9f3ddd912486469f046d691ca440b1ec08ce04acd08da7759dac568`;
+  - `experimento/scripts/reporte_v2/d61_saliencia.py`: `2c2cc3cafd72d5b8fcaa47ff54af599c6e5731024fc5d5ef9bb8e7b7313abc50`;
+  - `saliencia/muestra_saliencia.csv`: `29bb8d83fce0946c7931459564ef47acc2f3bd0e118960f021619765ee749039`;
+  - `saliencia/items_control_juez.json`: `ee4d22d5578138e24b5e65f10967132edf570c3b73861b805e3c3624443c02a0`;
+  - `saliencia/seco/resultado.json`: `fc0ef0fb5690f88f86cb16202c00f22372757f03e36cfbf60ddb948118b3fbcf`;
+  - `d51_replay_fase3.py` y `d53_analisis_replay.py` siguen sin cambios: `2edf4a61…c732` y `b9954695…8784`.
+- **Para Bryan:** el plan final está en `_trabajo/plan_experimentos_saliencia_juez.md` y el borrador del registro, en inglés, en `_trabajo/preregistro_saliencia_borrador.md`.

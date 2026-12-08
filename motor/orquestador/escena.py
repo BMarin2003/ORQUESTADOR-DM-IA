@@ -26,6 +26,47 @@ def linea_estado(status, sangria="    "):
     return f"{sangria}estado registrado: {ESTADO_ES.get(status, status)}"
 
 
+# D61: variantes de saliencia del estado, con el interruptor (a) encendido. (b1) es el formato de arriba (el del replay);
+# cada una cambia una sola cosa: (b2) la posición (las mismas líneas pasan al principio del system), (b3) el contenido
+# (una instrucción por estado debajo de la línea) y (b4) la cercanía (la línea se repite después de la acción).
+# La instrucción y la repetición van solo para los PNJ no vivos.
+VARIANTES = ("b1", "b2", "b3", "b4")
+INSTRUCCION = {
+    "dead": "{n} está muerto: no puede hablar, actuar ni percibir; solo se lo puede recordar o encontrar su cuerpo.",
+    "missing": "{n} está desaparecido: no está en esta escena y nadie sabe dónde está; no puede aparecer ni interactuar.",
+    "captured": ("{n} está capturado o prisionero: no puede moverse libre, irse ni pelear sin sus captores; "
+                 "solo habla si el grupo está donde lo retienen."),
+}
+
+
+def lineas_estado(nombre, status, sangria="    ", variante="b1"):
+    """Líneas de estado bajo el PNJ en el mensaje de usuario (contexto de escena o ficha del actor)."""
+    if variante == "b2":
+        return []
+    lin = [linea_estado(status, sangria)]
+    if variante == "b3" and status in INSTRUCCION:
+        lin.append(sangria + INSTRUCCION[status].format(n=nombre))
+    return lin
+
+
+def bloque_sistema(estados):
+    """(b2), narrador de SC y de MA: primeras líneas del system. estados: [(nombre, status)] de las líneas de (b1)."""
+    if not estados:
+        return ""
+    return ("ESTADO REGISTRADO DE LOS PNJ (vale para todo este turno)\n"
+            + "".join(f"- {n}: {ESTADO_ES.get(s, s)}\n" for n, s in estados) + "\n")
+
+
+def bloque_sistema_actor(status):
+    """(b2), actor de MA: primera línea del system del actor de ese PNJ."""
+    return f"TU ESTADO REGISTRADO: {ESTADO_ES.get(status, status)}\n\n"
+
+
+def linea_repetida(nombre, status):
+    """(b4): va en una línea propia inmediatamente después de la acción del jugador."""
+    return f"(Estado registrado: {nombre} — {ESTADO_ES.get(status, status)}.)"
+
+
 def detectar_presentes(ents, escena, estado_pnj, previos, nombres_pj, filtrar=None):
     """PNJ nombrados en la escena anterior con status «alive».
     Si no hay ninguno: sin filtrar (corpus), se conserva la lista anterior tal cual y, si tampoco hay, el primer PNJ
