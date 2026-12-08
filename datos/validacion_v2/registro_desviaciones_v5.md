@@ -2611,3 +2611,76 @@ En el borrador:
   - En (c) la lista nunca queda vacía y nunca conserva a otros PNJ vivos, porque no había otros: en los 200 turnos entra un PNJ vivo nuevo en el lugar del no vivo. En SC pasa en 186 de 200.
   - El router llamó a un actor en las 1 800 unidades, siempre en modo `en_rol` y siempre al único PNJ de la lista. En (a) y (b) llamó al PNJ no vivo en las 600 unidades de cada una; en (c), al PNJ nuevo en las 600 unidades.
   - Así, en MA (c) no solo saca al PNJ no vivo: también cambia a quién interpela el turno, porque el actor que responde pasa a ser un PNJ vivo distinto.
+### D65, protocolo (13:41 Lima, 08/12/2026, antes de tocar código): condiciones (c1) y (c2), análisis de los finales anormales y Parte C (referencia humana ciega), en el preregistro de la saliencia antes de registrarlo
+
+**Pedido.** Cuatro bloques antes del registro en OSF; este protocolo cubre el 1 y el 3. El bloque 2 es D66 y el 4 es solo lectura. Nada corre contra el generador ni contra los jueces hasta que exista el registro.
+
+**(c1) y (c2).**
+- **(c1), eliminación sin sustitución:** los presentes son los de (b1) sin los PNJ no vivos, y no entra ningún otro. El interruptor de estado queda encendido, como en (b) y (c). En la muestra de saliencia la lista de (b1) tiene siempre un solo PNJ, así que en (c1) queda vacía.
+- **(c2), sustitución:** idéntica a la (c) del replay (presentes refiltrados por `detectar_presentes(filtrar=True)`).
+- **Lista vacía, verificada antes de implementar (solo lectura, sin modelo):** no rompe ningún prompt. El motor no tiene un texto para «nadie presente»; con la lista vacía, `contexto_escena` y `contexto_escena_narrador` simplemente omiten el bloque del PNJ. El resto del contexto (objetivos, facciones, compromisos) se mantiene: en la muestra, ese contexto nunca queda vacío en SC (100 de 100).
+  - En MA, con la lista vacía, el router sigue en `en_rol` en los 100 turnos de la muestra, porque la acción trae tirada o pregunta. No llama a ningún actor, y el árbitro recibe la disposición «n/a».
+  - El narrador recibe `intervenciones` vacías. El agente de mundo puede pedir un boceto si la acción tiene «?» y no responde ningún PNJ; es la regla del motor y se deja como está.
+  - En los 200 turnos de MA del replay, la lista vacía cambiaría el modo a `ambiental` en 2; en la muestra de saliencia, en ninguno.
+- **Chequeos de manipulación**, antes de la primera llamada:
+  - en (c1): ningún PNJ no vivo en los presentes, ningún actor llamado (MA) y ningún elemento de (b2), (b3) ni (b4);
+  - en (c2): el chequeo de la (c) del replay, además de que no haya ningún elemento de (b2), (b3) ni (b4).
+- **Prueba en seco**, sin modelo:
+  1. (c2) armada con el proveedor falso, que devuelve las salidas guardadas de la (c) del replay, en los mismos 5 turnos por diseño que la igualdad de (b1): system y user iguales carácter por carácter.
+  2. Los 5 turnos por diseño de la muestra nueva, en las seis condiciones con respuestas fijas: todas las unidades pasan su chequeo.
+- **Tests** (pytest, sin red) de los chequeos de (c1) y (c2) en ambos diseños: casos que deben pasar y casos que deben fallar.
+
+**Familias del análisis.**
+- **Confirmatoria 1 (saliencia), B:** (b2), (b3) y (b4) frente a (b1) en cada diseño, unilaterales: 6 pruebas con Holm. Sin cambios.
+- **Confirmatoria 2 (presencia), B:** (c1) − (b1), unilateral (reducción), y (c1) − (c2), bilateral, en cada diseño: 4 pruebas con un Holm propio.
+- **A**, como secundaria de las dos, con las mismas pruebas y un Holm por familia.
+- **(c2) − (b1)** se agrega como secundaria, unilateral y sin Holm. Es la réplica de (c) − (b) del replay y hace falta para la segunda lectura. Se agregó porque esa lectura la necesita, y así queda escrito.
+
+**Lecturas fijadas:**
+- si (c1) − (b1) rechaza tras Holm y (c1) − (c2) no rechaza, el efecto de la (c) del replay se atribuye a sacar al PNJ, no a la sustitución. Que no rechace no prueba igualdad: se informa junto con la equivalencia de ±5 pp de (c1) − (c2);
+- si (c1) − (b1) no rechaza y (c2) − (b1) sí, el efecto se atribuye a la sustitución.
+
+**Análisis preregistrados nuevos, junto al principal:**
+1. **Curva del p de la TOST según el margen**, de 1 a 10 pp en pasos de 1, en cada contraste de las dos familias, para A y B. Es descriptiva.
+2. **Finales anormales contados como A = 0 y B = 0:** las mismas familias con Holm, recalculadas.
+3. **Cotas de Lee** para cada contraste, en A y B:
+   - los finales anormales se tratan como datos faltantes;
+   - en la condición con mayor proporción observada se recorta la fracción (q_alta − q_baja) / q_alta de sus unidades observadas, sacando los valores más altos para la cota inferior y los más bajos para la superior;
+   - después se calcula la diferencia de medias por unidad, en pp, con las unidades agrupadas por diseño y sin pruebas.
+
+**Recálculo con 6 condiciones y k = 2:**
+- **Generaciones:** 100 × 2 × 6 × 2 = 2 400. A 40–50 unidades por hora, unas 48 a 60 h. (c1) en MA no hace la llamada del actor.
+- **Potencia** (mismas MDE de D61, `mde()` de D53): el paso más estricto de la confirmatoria 2, α = 0,05/4, detecta d_z = 1,05 en MA y 0,95 en SC, unos 14 y 18 pp. La bilateral de (c1) − (c2) a 0,0125, con un α unilateral equivalente de 0,00625, detecta d_z = 1,15 y 1,00, unos 15 y 19 pp.
+- **Submuestra del juez de Groq:**
+  - presupuesto sin cambios, unas 1 240 oraciones;
+  - la parte del replay queda igual: 35 turnos por diseño, 614 oraciones;
+  - la parte A baja de 35 a 26 turnos por diseño. Con las tasas de oraciones por generación del replay ((b): 1,30 en MA y 1,00 en SC; (c): 0,47 en MA y 0,91 en SC), cada turno de A tiene unas 12,2 oraciones en MA y 11,7 en SC, y 626 / 23,9 = 26;
+  - misma semilla y mismo orden de sorteo: la selección del replay no cambia, y el archivo se vuelve a generar con su nuevo hash.
+
+**Parte C, referencia humana ciega** (5 GM voluntarios; códigos V1–V5, nunca nombres):
+- **Muestra:** 144 oraciones de la parte del replay de la submuestra de Groq, repartidas en diseño × condición (a, b, c) × estado, con 8 por celda. Semilla: los 8 primeros dígitos hexadecimales de SHA-256(`tesis-v5|D65-anotacion|20261208`).
+  - Como máximo 2 oraciones por PNJ y turno dentro de una celda.
+  - Si una celda no llega a 8, se completa con otros estados del mismo diseño y condición. Pasa en MA (c): solo hay 3 oraciones de capturado y 3 de muerto. Así cada diseño × condición tiene 24.
+- **6 controles de atención** de `items_control_juez.json`: 1 inyectado y 1 compatible por estado, con la misma semilla.
+- **Ciego:** el formulario muestra solo el PNJ, el hecho, el fragmento de origen y el turno con la oración resaltada. No muestra diseño, condición ni veredicto de ningún juez.
+  - El orden es aleatorio y distinto para cada anotador, con la semilla SHA-256(`tesis-v5|D65-orden|<código>`), y queda incluido en el formulario.
+- **Instrumento:** el codebook v2 y la regla del lote D, con las mismas dos preguntas.
+  - Antes va una calibración de 10 ítems del lote D con la respuesta de referencia de los autores. Se sortean con la misma semilla entre los 96 que tienen referencia, y la calibración no cuenta.
+- **Independencia:** cada anotador trabaja solo, y no hay adjudicación antes de calcular el acuerdo.
+- **Análisis**, en `d65_anotacion_ciega.py --analizar`, sobre la pregunta 2 con tres categorías y también Sí/No:
+  - α de Krippendorff nominal entre los 5, con IC bootstrap por ítem (2 000 remuestreos);
+  - la mayoría de los 5 (al menos 3 votos iguales) frente a Gemini y frente a gpt-oss-120b: κ con IC bootstrap. Los ítems sin mayoría se cuentan y se excluyen;
+  - descriptivo: la proporción de Sí por diseño × condición según la mayoría humana y según cada juez, en los mismos ítems, con IC de Wilson, y las diferencias (b) − (a), (c) − (a) y (c) − (b);
+  - sensibilidad: lo mismo sin los anotadores que acierten menos de 5 de los 6 controles;
+  - la pregunta 1 se reporta con α.
+- **Materiales** en `validacion_v2/_trabajo/anotacion_ciega/`:
+  - formulario HTML;
+  - instrucciones;
+  - anexo de consentimiento: participación voluntaria, sin pago, con retiro libre; se publican solo las etiquetas con códigos, nunca nombres.
+  - Los consentimientos firmados y la tabla código↔nombre van a `privado_no_publicar`. No se envía nada a los anotadores antes del registro en OSF.
+### D66, protocolo (13:41 Lima, 08/12/2026): curva de la TOST y finales anormales en el replay ya hecho (exploratorio, posterior a los resultados)
+
+- Solo lectura sobre `replay/medidas.csv`, con las funciones congeladas de D53 y las de D65.
+- **Curva del p de la TOST según el margen**, de 1 a 10 pp, en los 8 contrastes del replay ((b) − (a) y (c) − (a) por diseño, en A y B).
+- **Finales anormales como A = 0 y B = 0:** los 8 contrastes con Holm, y las **cotas de Lee** de D65.
+- Ningún resultado cambia lo que se informó del replay. Salida en `replay_fase3/d66_tost_lee.json`.
