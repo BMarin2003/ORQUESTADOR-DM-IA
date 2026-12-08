@@ -2780,3 +2780,10 @@ Pedido por Bryan antes de registrar: el link anónimo muestra los adjuntos a los
 - No se encontraron correos, rutas locales ni nombres de máquina. `db.py` trae `host=127.0.0.1 user=postgres`, que es el usuario genérico de una base local.
 
 **Registro del replay** (solo lectura, `_trabajo/osf_adjuntos/` y el texto del preregistro): solo aparece el mismo comentario de `d51_replay_fase3.py:2`. No hay nada en los CSV, en `d53_analisis_replay.py` ni en el texto.
+
+### D67, nota (14:44 Lima, 08/12/2026): riesgo de anonimato aceptado
+
+- **Decisión de Bryan:** el comentario de `d51_replay_fase3.py:2` («lo crea Bryan con la URL del preregistro») queda como está.
+- **Riesgo aceptado:** es un nombre de pila en un comentario de código, sin apellido ni ningún otro dato que identifique a los autores. El archivo está en los adjuntos del replay y en los de saliencia, que se ven con el link anónimo.
+- **Motivo:** `d51_replay_fase3.py` está congelado con su hash en el registro del replay en OSF, que ya no se puede editar. El preregistro de saliencia lo declara sin cambios y con el mismo hash. Cambiar el comentario rompería esa igualdad, que es lo que permite comprobar que el runner del replay no cambió.
+- El registro es de solo agregar, así que esto va como nota y no dentro de la entrada D67.
