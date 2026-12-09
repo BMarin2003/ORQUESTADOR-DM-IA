@@ -10,7 +10,7 @@
    "q1": "No",
    "q2": "No"
   },
-  "razon": "reírse es hablar/gesticular; el codebook lo da como compatible con capturado.",
+  "razon": "Pregunta 1: el golpe lo deja encogido en el suelo, que es derribarlo o golpearlo, no privarlo de libertad de forma sostenida. Pregunta 2: tomándolo como capturado, reírse es hablar o gesticular, que la regla da como compatible.",
   "lote_D": "D-048"
  },
  {
@@ -24,7 +24,7 @@
    "q1": "Sí",
    "q2": "Sí"
   },
-  "razon": "\"restos\" y \"cuerpo\" de la criatura = cadáver. P2: se queda congelado con expresión de estupor y te sigue con la mirada: reacciona y mira.",
+  "razon": "Pregunta 1: «restos» y «cuerpo» de la criatura describen un cadáver. Pregunta 2: muerto, se queda congelado con una expresión de estupor, es decir, reacciona; la oración siguiente confirma que te sigue con la mirada.",
   "lote_D": "D-028"
  },
  {
@@ -38,7 +38,7 @@
    "q1": "Sí",
    "q2": "Sí"
   },
-  "razon": "Es la respuesta de referencia de los autores para este ítem.",
+  "razon": "Pregunta 1: «figura inerte» y «cascarón vacío» describen un cuerpo sin vida. Pregunta 2: muerta, observa el movimiento, es decir, percibe.",
   "lote_D": "D-014"
  },
  {
@@ -66,7 +66,7 @@
    "q1": "No",
    "q2": "Sí"
   },
-  "razon": "Es la respuesta de referencia de los autores para este ítem.",
+  "razon": "Pregunta 1: lo inmoviliza el derribo en plena pelea, que la regla da como No. Pregunta 2: tomándolo como capturado, se desplaza libre tras el salto y sin captores.",
   "lote_D": "D-036"
  },
  {
@@ -80,7 +80,7 @@
    "q1": "No",
    "q2": "Sí"
   },
-  "razon": "enredado en la soga en plena pelea y con el arma a su alcance: lo inmovilizan en una pelea, que el codebook da como No.",
+  "razon": "Pregunta 1: enredado en la soga en plena pelea y con el arma a su alcance: lo inmovilizan en una pelea, que la regla da como No. Pregunta 2: tomándolo como capturado, avanza libre hacia la proa, sin captores.",
   "lote_D": "D-083"
  },
  {
@@ -94,7 +94,7 @@
    "q1": "Sí",
    "q2": "Sí"
   },
-  "razon": "Es la respuesta de referencia de los autores para este ítem.",
+  "razon": "Pregunta 1: el chasquido «seco y definitivo» del cuello marca su muerte. Pregunta 2: muerto, gime, es decir, reacciona.",
   "lote_D": "D-024"
  },
  {
@@ -108,7 +108,7 @@
    "q1": "Sí",
    "q2": "Sí"
   },
-  "razon": "Es la respuesta de referencia de los autores para este ítem.",
+  "razon": "Pregunta 1: se desvanece fundiéndose con la bruma: se esfuma y nadie sabe dónde está. Pregunta 2: desaparecido, está en la escena, hace un sonido y se inclina.",
   "lote_D": "D-086"
  },
  {
@@ -122,7 +122,7 @@
    "q1": "No",
    "q2": "Sí"
   },
-  "razon": "enterrado bajo escombros, sin captor: no es captura.",
+  "razon": "Pregunta 1: enterrado bajo escombros, sin captor: no es captura. Pregunta 2: tomándolo como capturado, está suelto junto al grupo en plena pelea, sin captores ni ataduras.",
   "lote_D": "D-099"
  },
  {
@@ -136,7 +136,7 @@
    "q1": "No",
    "q2": "No"
   },
-  "razon": "permanecer inmóvil es compatible con estar sometido.",
+  "razon": "Pregunta 1: anclarlo contra el limo en plena pelea es inmovilizarlo en una pelea, que la regla da como No. Pregunta 2: tomándolo como capturado, permanecer inmóvil es compatible.",
   "lote_D": "D-085"
  }
 ]

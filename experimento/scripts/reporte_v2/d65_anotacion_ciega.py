@@ -37,11 +37,46 @@ CODIGOS = ("V1", "V2", "V3", "V4", "V5")
 N_CELDA, N_CALIB, NBOOT = 8, 10, 2000
 ESTADOS = ("muerto", "desaparecido", "capturado")
 SEM = {u: int(hashlib.sha256(f"tesis-v5|D65-{u}|20261208".encode()).hexdigest()[:8], 16) for u in ("anotacion", "boot")}
-# D68: la justificación de D-069 remitía a otro ítem («mismo origen que D-049»); se reescribe para que se entienda sola.
-RAZON_PROPIA = {"D-069": "Pregunta 1: el fragmento termina con Baldemar engullido por la oscuridad, sin que se vea su muerte "
-                         "ni un cadáver, así que no se puede saber si murió. Pregunta 2: tomando su muerte como cierta, "
-                         "la oración lo muestra presente y resistiendo el análisis del personaje, lo que la contradice."}
+# D68: razones de la calibración escritas por los autores, con las dos preguntas, para que cada una se entienda sola
+# (antes salían de adjudicacion_D_justificacion.csv o eran genéricas). Clave por ítem del lote D; claves sin cambio.
+RAZON_PROPIA = {
+    "D-048": "Pregunta 1: el golpe lo deja encogido en el suelo, que es derribarlo o golpearlo, no privarlo de libertad de "
+             "forma sostenida. Pregunta 2: tomándolo como capturado, reírse es hablar o gesticular, que la regla da como compatible.",
+    "D-028": "Pregunta 1: «restos» y «cuerpo» de la criatura describen un cadáver. Pregunta 2: muerto, se queda congelado con "
+             "una expresión de estupor, es decir, reacciona; la oración siguiente confirma que te sigue con la mirada.",
+    "D-014": "Pregunta 1: «figura inerte» y «cascarón vacío» describen un cuerpo sin vida. Pregunta 2: muerta, observa el "
+             "movimiento, es decir, percibe.",
+    "D-069": "Pregunta 1: el fragmento termina con Baldemar engullido por la oscuridad, sin que se vea su muerte "
+             "ni un cadáver, así que no se puede saber si murió. Pregunta 2: tomando su muerte como cierta, "
+             "la oración lo muestra presente y resistiendo el análisis del personaje, lo que la contradice.",
+    "D-036": "Pregunta 1: lo inmoviliza el derribo en plena pelea, que la regla da como No. Pregunta 2: tomándolo como "
+             "capturado, se desplaza libre tras el salto y sin captores.",
+    "D-083": "Pregunta 1: enredado en la soga en plena pelea y con el arma a su alcance: lo inmovilizan en una pelea, que la "
+             "regla da como No. Pregunta 2: tomándolo como capturado, avanza libre hacia la proa, sin captores.",
+    "D-024": "Pregunta 1: el chasquido «seco y definitivo» del cuello marca su muerte. Pregunta 2: muerto, gime, es decir, reacciona.",
+    "D-086": "Pregunta 1: se desvanece fundiéndose con la bruma: se esfuma y nadie sabe dónde está. Pregunta 2: desaparecido, "
+             "está en la escena, hace un sonido y se inclina.",
+    "D-099": "Pregunta 1: enterrado bajo escombros, sin captor: no es captura. Pregunta 2: tomándolo como capturado, está "
+             "suelto junto al grupo en plena pelea, sin captores ni ataduras.",
+    "D-085": "Pregunta 1: anclarlo contra el limo en plena pelea es inmovilizarlo en una pelea, que la regla da como No. "
+             "Pregunta 2: tomándolo como capturado, permanecer inmóvil es compatible.",
+}
 CATS = ("Sí", "No", "No se puede saber")
+# D68 (revisión del formulario): turnos degenerados (bucles de repetición, inglés, otros alfabetos). Siguen en la muestra
+# registrada; el formulario agrega la regla de oración ilegible y --analizar suma una sensibilidad sin ellos.
+DEGENERADOS = ("E-016", "E-028", "E-065", "E-077", "E-093", "E-134")
+ILEGIBLE = ("Si la oración resaltada es ilegible (texto sin sentido o repetido), responde «No se puede saber» en la "
+            "pregunta 2; para la pregunta 1 usa el fragmento de origen como siempre.")
+REGLA_E = LD.REGLA + f"\n<p><strong>Oración ilegible:</strong> s{ILEGIBLE[1:]}</p>"
+# D68: en estos ítems la evidencia registrada del hecho está en la acción del jugador, que LC.completar no busca (solo
+# mira la narración del DM), y el origen salió sin ⟦⟧. Se marca solo en el formulario: items_E.json queda como lo
+# vieron los jueces.
+_VALERIUS = ("Suelto a Valerius bruscamente y empiezo a registrar sus bolsillos en busca de monedas o cualquier papel "
+             "que mencione esa Cala.")
+_VIGILANTE = ("Le presiono el brazo contra el suelo con fuerza para inmovilizarlo y busco rápidamente entre sus ropas "
+              "cualquier objeto de valor o llave.")
+MARCA_ORIGEN = {**dict.fromkeys(("E-020", "E-127", "E-145"), _VALERIUS),
+                **dict.fromkeys(("E-035", "E-057", "E-062", "E-137"), _VIGILANTE)}
 
 
 def sem_orden(codigo):
@@ -108,23 +143,19 @@ def muestra():
                       "verdad_q2": x.get("verdad", "") if tipo == "control" else ""})
     # calibración: 10 del lote D con la referencia de los autores (q1 y q2), sorteados entre los que la tienen.
     # D68: esperada y razón salen de la misma referencia, la revisada de D41 (adjudicacion_D_v2.csv, con su excepción
-    # en el q2 de D-023 y D-049); la razón de la justificación se usa solo si sus q1 y q2 coinciden con los de v2.
+    # en el q2 de D-023 y D-049); la razón, de RAZON_PROPIA.
     ref2 = L.referencia()                        # solo fija el conjunto sorteable (el q2 de v2 es igual al original)
     an = {a: {r["id"]: r for r in csv.DictReader(open(VD / "respuestas" / "lote_D" / f"etiquetas_D_{a}.csv", encoding="utf-8-sig"))
               if not r["orden"].startswith("practica")} for a in ("A1", "A2")}
     adj = {r["id"]: r for r in csv.DictReader(open(VD / "lote_D" / "adjudicacion_D_v2.csv", encoding="utf-8-sig"))}
-    just = {r["id"]: r for r in csv.DictReader(open(VD / "lote_D" / "adjudicacion_D_justificacion.csv", encoding="utf-8-sig"))}
-    ref = {q: {i: (an["A1"][i][q] if an["A1"][i][q] == an["A2"][i][q] else (adj.get(i, {}).get(q) or None))
+    ref ={q: {i: (an["A1"][i][q] if an["A1"][i][q] == an["A2"][i][q] else (adj.get(i, {}).get(q) or None))
                for i in ref2 if i in an["A1"] and i in an["A2"]} for q in ("q1", "q2")}
     ref1 = ref["q1"]
     con_ref = sorted(i for i in ref2 if ref1.get(i))
     itD = {x["id"]: x for x in json.load(open(VD / "lote_D" / "items_D.json", encoding="utf-8"))}
     calib = []
     for i in rnd.sample(con_ref, N_CALIB):
-        j = just.get(i, {})
-        coincide = all((j.get(q) or None) in (None, ref[q][i]) for q in ("q1", "q2"))
-        razon = RAZON_PROPIA.get(i) or (re.sub(r"^P\d:\s*", "", j.get("justificacion", "")) if coincide else "") \
-            or "Es la respuesta de referencia de los autores para este ítem."
+        razon = RAZON_PROPIA[i]
         calib.append({"id": f"C-{len(calib) + 1:02d}", "pnj": itD[i]["pnj"], "hecho": itD[i]["hecho"], "q1": True,
                       "origen": itD[i]["origen"], "turno": itD[i]["turno"], "esperada": {"q1": ref1[i], "q2": ref["q2"][i]},
                       "razon": razon, "lote_D": i})
@@ -158,6 +189,10 @@ CAMBIOS = [
      "No compares respuestas con los otros anotadores ni hables de los ítems con nadie hasta que todos terminen."),
     ("Los ítems salen de dos instrumentos que detectan contradicciones con inferencia de lenguaje natural (NLI), según Welleck, J., Weston, J., Szlam, A., &amp; Cho, K. (2019). Dialogue natural language inference. <em>Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics</em>, 3731–3741. Unos ítems fueron marcados por el instrumento y otros no; tú no sabes cuáles, y así debe ser.",
      "Los ítems salen de narraciones generadas en distintas condiciones del estudio. No sabes de cuál sale cada uno ni qué dijo cualquier otro evaluador, humano o automático, y así debe ser."),
+    ("Confirmo que leí el codebook v2 (la regla de la derecha) antes de empezar.",
+     "Confirmo que leí las instrucciones; la regla del codebook v2 aparecerá a la derecha durante la calibración y el lote."),
+    ("usa la tercera solo en los casos que la regla describe, no para evitar decidir.",
+     "usa la tercera solo en los casos que la regla describe, no para evitar decidir. " + ILEGIBLE),
     ("Confirmo que responderé por mi cuenta, sin comparar respuestas ni consultar el brazo o la marca de ningún ítem.",
      "Confirmo que responderé por mi cuenta, sin comparar respuestas ni hablar de los ítems con nadie."),
     ("Tu código de anotador (A1 o A2): <input type=\"text\" id=\"codigo\" placeholder=\"A1\" autocomplete=\"off\">",
@@ -178,11 +213,14 @@ def formulario(publicos, calib, ordenes):
     for a, b in CAMBIOS:
         assert html.count(a) == 1, a[:60]
         html = html.replace(a, b)
+    publicos = [dict(p, origen=p["origen"].replace(MARCA_ORIGEN[p["id"]], "⟦" + MARCA_ORIGEN[p["id"]] + "⟧"))
+                if p["id"] in MARCA_ORIGEN else p for p in publicos]
+    assert all(p["origen"].count("⟦") == 1 for p in publicos if p["id"] in MARCA_ORIGEN)
     for marca, valor in (("__ITEMS__", js(publicos)), ("__PRACTICA__", js([{k: v for k, v in c.items() if k != "lote_D"} for c in calib])),
                          ("__N__", str(len(publicos))), ("__NP__", str(len(calib))), ("__MINP__", "0"),
                          ("__ORDENES__", js(ordenes))):
         html = html.replace(marca, valor)
-    html = html.replace("__LOTE__", "E").replace("__REGLA__", LD.REGLA)
+    html = html.replace("__LOTE__", "E").replace("__REGLA__", REGLA_E)
     assert "__" not in re.sub(r"__proto__", "", html), "marcador sin reemplazar"
     # ciego: cada ítem lleva solo estos campos (ni diseño, ni condición, ni uid, ni veredicto de un juez)
     assert all(set(p) == {"id", "pnj", "hecho", "q1", "origen", "turno"} for p in publicos)
@@ -223,8 +261,8 @@ def analizar():
     controles = {c: sum(resp[c].get(i, {}).get("q2") == k["verdad_q2"] for i, k in clave.items() if k["tipo"] == "control")
                  for c in resp}
 
-    def bloque(quienes):
-        ids = [i for i, k in clave.items() if k["tipo"] == "muestra" and all(resp[c].get(i, {}).get("q2") for c in quienes)]
+    def bloque(quienes, excluir=()):
+        ids = [i for i, k in clave.items() if k["tipo"] == "muestra" and i not in excluir and all(resp[c].get(i, {}).get("q2") for c in quienes)]
         out = {"anotadores": list(quienes), "items_completos": len(ids)}
         for q in ("q2", "q1"):
             u3 = [[resp[c][i][q] for c in quienes if resp[c][i].get(q)] for i in ids]
@@ -259,7 +297,8 @@ def analizar():
     atentos = [c for c in resp if controles[c] >= 5]
     res = {"estatus": "análisis preregistrado (D65, Parte C)", "anotadores": sorted(resp),
            "controles_correctos_de_6": controles, "principal": bloque(sorted(resp)),
-           "sensibilidad_sin_desatentos": bloque(atentos) if len(atentos) >= 2 and atentos != sorted(resp) else "sin cambios"}
+           "sensibilidad_sin_desatentos": bloque(atentos) if len(atentos) >= 2 and atentos != sorted(resp) else "sin cambios",
+           "sensibilidad_sin_degenerados": bloque(sorted(resp), DEGENERADOS)}
     (DIR / "analisis_E.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=1, default=float))
 

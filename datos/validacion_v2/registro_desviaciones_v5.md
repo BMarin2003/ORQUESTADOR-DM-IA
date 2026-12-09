@@ -2850,3 +2850,28 @@ Pedido por Bryan antes de registrar: el link anónimo muestra los adjuntos a los
 | `d65_anotacion_ciega.py` | `faa6bcdf10ed580d…` | `88182d9d875ffa32…` |
 
 El formulario completo para los anotadores tiene SHA-256 `789855d576131707…`.
+
+**D68, nota (08/12/2026): revisión del formulario E antes de enviarlo.** También es una corrección previa a la anotación: todavía no se envió nada a los anotadores. Se revisó el formulario de hash `789855d5…`.
+
+1. **Turnos degenerados.** Hay 6 ítems con bucles de repetición, texto en inglés u otros alfabetos: E-016, E-028, E-065, E-077, E-093 y E-134. Una búsqueda en los 150 no encontró otros. Los 6 son de SC: E-065 en la condición a, E-016 y E-028 en la b, y E-077, E-093 y E-134 en la c. E-016 y E-134 salen del mismo turno y del mismo PNJ. En E-016, E-065 y E-134 la oración resaltada se lee; la degeneración está en el resto del turno. Siguen en la muestra registrada. El formulario (bloque inicial y regla de la derecha) e `instrucciones.md` agregan: «Si la oración resaltada es ilegible (texto sin sentido o repetido), responde "No se puede saber" en la pregunta 2; para la pregunta 1 usa el fragmento de origen como siempre». `d65 --analizar` suma la sensibilidad `sensibilidad_sin_degenerados`: el mismo bloque del análisis principal sin esos 6 ítems. Un humo con respuestas simuladas dio 144 ítems en el principal y 138 sin ellos.
+2. **Razones de la calibración.** Ahora las escriben los autores. Las 10 traen «Pregunta 1:» y «Pregunta 2:» y salen de `RAZON_PROPIA` en d65; ya no se toman de `adjudicacion_D_justificacion.csv` ni hay razones genéricas. En C-02, la pregunta 2 se apoya en la oración resaltada («se queda congelado con una expresión de estupor»), y que te sigue con la mirada queda como confirmación de la oración siguiente. C-04 conserva la razón de D68. Las claves no cambian: en `calibracion_E.json` solo cambia el campo `razon`.
+3. **Origen sin ⟦⟧.** Hay 8 ítems: E-004, E-020, E-035, E-057, E-062, E-127, E-137 y E-145. `construir_lote_C.completar` busca la evidencia registrada del hecho solo en la narración del DM. Si ninguna oración comparte al menos la mitad de sus palabras de 4 letras o más, muestra el turno entero sin marcar.
+   - En E-020, E-127 y E-145 (Valerius) la evidencia es la acción del jugador «Suelto a Valerius bruscamente y empiezo a registrar sus bolsillos». En E-035, E-057, E-062 y E-137 (Vigilante del Granero) es «inmovilizarlo», también en la acción del jugador. En esos 7 ítems se marca la oración del jugador que la contiene, solo en el formulario (`MARCA_ORIGEN` en d65). `items_E.json` queda como lo vieron los jueces, que recibieron el origen sin marca.
+   - En E-004 (control, masa blindada) la evidencia es una paráfrasis que no está en el registro («El golpe crítico al núcleo ha neutralizado a la masa blindada»). La mejor oración comparte un tercio de sus palabras, así que queda sin marca.
+4. **Inicio.** «Confirmo que leí el codebook v2 (la regla de la derecha)» pasa a «Confirmo que leí las instrucciones; la regla del codebook v2 aparecerá a la derecha durante la calibración y el lote». En la pantalla de inicio la regla todavía no se ve.
+
+**No cambian** los hechos, los turnos, los controles ni las órdenes. `items_E.json`, `ordenes_E.json` y `clave_E.csv` tienen los mismos hashes.
+
+**Chequeos.** Al responder la calibración con la clave, el formulario completo y el anonimizado dan 10 de 10. Las 10 razones empiezan con «Pregunta 1:» y contienen una sola «Pregunta 2:», y ninguna tiene un ID interno. `test_d65_presencia` pasa: 14 de 14.
+
+**Hashes nuevos** (SHA-256 sobre LF; reemplazan los de la nota anterior de D68):
+
+| Archivo | Hash |
+|---|---|
+| `calibracion_E.json` | `c56dd21e5d2a7fc56e0a168975f1e834487721da04742213f1aed3a66c09e154` |
+| `formulario_E.html` (completo, para los anotadores) | `48f15651f8d80e6cdaff5c6f799c4a158408467574564e44894610a6d2a2d185` |
+| `formulario_E.html` (plantilla anonimizada) | `b0dad05df44a69e1766a7da69bff1ef15da86cb8b9450b33e68b7baefda296d7` |
+| `instrucciones.md` | `293592beebbf5fc0ed00bb91666da8b3bede2b50ca7b49e99776f653d768fdb1` |
+| `d65_anotacion_ciega.py` | `d1ec003d24731fc07d1bd2252a1ae9d72063fadf002d6292873c3f195ef88f71` |
+
+**Relación con el preregistro.** El preregistro (§9) no se modifica. Sigue describiendo el formulario: 150 ítems, 10 de calibración con la referencia de los autores y su razón, y las tres respuestas. La regla de oración ilegible precisa cuándo usar «No se puede saber», que ya era una opción. La sensibilidad sin degenerados es adicional y se reporta como exploratoria; el análisis principal no cambia.
