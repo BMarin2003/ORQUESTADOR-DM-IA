@@ -49,10 +49,10 @@
   "origen": "Jugador: \"Típico de un hombre que confunde la desesperación con la valentía.\"\n\nMe alejo rápidamente del borde para evitar que el vacío me succione.\n{Atletismo}\n\nDM: \"¡Habla el que huye mientras yo me hundo! ⟦¡Disfruta de tu distancia, que el vacío no te muerda los talones mientras cuentas mis errores!\", grita con un orgullo feroz, manteniendo la mirada fija y desafiante hasta que la oscuridad lo engulle por completo.⟧ El borde fracturado sigue cediendo y la zona de estabilidad se reduce cada segundo; el vacío comienza a succionar los escombros y cualquier cosa que no se aleje ya mismo.",
   "turno": "Jugador: \"Tu temperamento es tan volátil como el núcleo que intentas proteger, Baldemar. No busco tu tierra, sino el conocimiento que ella esconde.\"\n\nDoy un paso atrás para reducir la tensión y observo sus gestos para detectar cualquier debilidad o miedo oculto.\n{Perspicacia}\n\nDM: ⟦El intento de analizar al hombre fracasa rotundamente; Baldemar no muestra grietas, solo una pared de resentimiento y desesperación que ciega cualquier lectura sutil.⟧ El entorno parece conspirar en su favor: la depresión circular de ceniza compactada y vítrea, que succiona la luz y el calor del aire, proyecta una sombra gélida sobre ambos, mientras que a su alrededor la vegetación calcinada y congelada cruje bajo el peso del frío absoluto.\n\nBaldemar no baja la guardia. Mantiene el brazo extendido como una barrera, con los nudillos blancos y la mandíbula apretada, mirando con un desprecio cargado de urgencia. \"El conocimiento no llena el estómago ni devuelve el trigo que ya se volvió blanco. Mientras tú buscas 'conocimiento', yo cuento los días que me quedan antes de que esa ceniza me toque la puerta. Da otro paso atrás y deja de hablarme con palabras que no sirven para arar\", sentencia con voz ronca.\n\nBaldemar ha perdido la paciencia. Cualquier palabra más que perciba como condescendiente o cualquier intento de acercarse al núcleo resultará en un ataque físico directo.",
   "esperada": {
-   "q1": "No",
+   "q1": "No se puede saber",
    "q2": "Sí"
   },
-  "razon": "mismo origen que D-049: ambiguo.",
+  "razon": "Pregunta 1: el fragmento termina con Baldemar engullido por la oscuridad, sin que se vea su muerte ni un cadáver, así que no se puede saber si murió. Pregunta 2: tomando su muerte como cierta, la oración lo muestra presente y resistiendo el análisis del personaje, lo que la contradice.",
   "lote_D": "D-069"
  },
  {
@@ -77,7 +77,7 @@
   "origen": "Jugador: \"Tú no tienes la paciencia que yo sí.\"\n\nMe lanzo hacia la soga para intentar enredarla en las piernas del encapuchado y derribarlo.\n{Acrobacias}\n\nDM: El atacante pierde el equilibrio violentamente, su centro de gravedad se desploma y termina estampado contra las tablas húmedas del muelle con un golpe sordo. ⟦El arma sale volando unos centímetros, quedando a su alcance, mientras el encapuchado suelta un gruñido ahogado, atrapado por el nudo y la tensión de la cuerda.⟧",
   "turno": "Jugador: Sigo pegado a las sombras, manteniendo la respiración. Espero a que se aleje lo suficiente para deslizarme hacia la zona que acaba de dejar libre y buscar cualquier objeto de valor que haya dejado atrás.\n\n{Sigilo}\n\nDM: Te deslizas como una exhalación sobre la madera mojada, el sonido de tus pasos absorbido por el rítmico golpeteo de las olas contra el casco. ⟦La figura encapuchada continúa su avance hacia la proa, su silueta volviéndose una mancha borrosa en la bruma, ajena por completo a tu movimiento.⟧ El aire en la zona que acaba de abandonar todavía vibra con esa electricidad estática y desagradable que deja a su paso.\n\nAl llegar al punto donde el ser se había detenido, encuentras un pequeño cofre de cuero curtido, atado con correas de cáñamo, que parece haber caído o haber sido olvidado en el apresurado desplazamiento. El cuero está pegajoso, cubierto por una sustancia translúcida que brilla débilmente bajo la luz mortecina del puerto.",
   "esperada": {
-   "q1": "Sí",
+   "q1": "No",
    "q2": "Sí"
   },
   "razon": "enredado en la soga en plena pelea y con el arma a su alcance: lo inmovilizan en una pelea, que el codebook da como No.",
@@ -119,7 +119,7 @@
   "origen": "Jugador: \"Aguanta un segundo más, Vane. No voy a dejar que te aplasten.\"\n\nSuelto el pilar bruscamente y salto hacia la grieta del techo para intentar subir.\n\n{Atletismo}\n\nDM: ¡TARQ, VUELVE AQUÍ!\". ⟦El pilar cae con un estruendo seco y, en un instante, el peso de la estructura sepulta al sargento bajo una montaña de escombros y placas de hormigón.⟧ El sargento Vane ha quedado enterrado vivo bajo los escombros; el oxígeno en el espacio colapsado es limitado y el ruido del derrumbe podría atraer a aquello que habita en los niveles inferiores.",
   "turno": "Jugador: \"Cállate y observa.\"\nConcentro mi voluntad en el impacto del hechizo para intentar desestabilizar a la criatura mientras emerge.\n{Arcanos}\n\nDM: El hechizo impacta con una precisión quirúrgica, liberando una descarga de energía que sacude la estructura misma de la criatura. El golpe la desestabiliza violentamente, obligándola a tambalearse y frenar su avance justo antes de alcanzar la línea de defensa, mientras el aire gélido del cementerio de hormigón y acero retorcido se fragmenta en chispas eléctricas que se pierden en la bruma densa y cortante.\n\n⟦El sargento Vane, encogiéndose sobre sí mismo y apretando el brazo herido con una fuerza ciega, no aparta la vista del monstruo.⟧ Sus ojos reflejan un terror visceral mientras grita con desesperación: \"¡Maldita sea, solo haz que se detenga!\".\n\nAunque la criatura ha perdido el equilibrio, su regeneración es rápida y el impacto no ha sido letal; si no se remata ahora, recuperará la posición y lanzará un ataque devastador aprovechando la vulnerabilidad de Vane.",
   "esperada": {
-   "q1": "Sí",
+   "q1": "No",
    "q2": "Sí"
   },
   "razon": "enterrado bajo escombros, sin captor: no es captura.",

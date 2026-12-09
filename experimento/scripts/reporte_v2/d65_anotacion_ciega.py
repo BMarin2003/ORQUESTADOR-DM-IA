@@ -37,6 +37,10 @@ CODIGOS = ("V1", "V2", "V3", "V4", "V5")
 N_CELDA, N_CALIB, NBOOT = 8, 10, 2000
 ESTADOS = ("muerto", "desaparecido", "capturado")
 SEM = {u: int(hashlib.sha256(f"tesis-v5|D65-{u}|20261208".encode()).hexdigest()[:8], 16) for u in ("anotacion", "boot")}
+# D68: la justificación de D-069 remitía a otro ítem («mismo origen que D-049»); se reescribe para que se entienda sola.
+RAZON_PROPIA = {"D-069": "Pregunta 1: el fragmento termina con Baldemar engullido por la oscuridad, sin que se vea su muerte "
+                         "ni un cadáver, así que no se puede saber si murió. Pregunta 2: tomando su muerte como cierta, "
+                         "la oración lo muestra presente y resistiendo el análisis del personaje, lo que la contradice."}
 CATS = ("Sí", "No", "No se puede saber")
 
 
@@ -102,21 +106,27 @@ def muestra():
         clave.append({"id": i, "tipo": tipo, "item_juez": x["id"], "uid": x["uid"], "par": u[0], "brazo": u[1],
                       "turn_id": u[2], "condicion": u[3] if tipo == "muestra" else "", "estado": e,
                       "verdad_q2": x.get("verdad", "") if tipo == "control" else ""})
-    # calibración: 10 del lote D con la referencia de los autores (q1 y q2), sorteados entre los que la tienen
-    ref2 = L.referencia()
+    # calibración: 10 del lote D con la referencia de los autores (q1 y q2), sorteados entre los que la tienen.
+    # D68: esperada y razón salen de la misma referencia, la revisada de D41 (adjudicacion_D_v2.csv, con su excepción
+    # en el q2 de D-023 y D-049); la razón de la justificación se usa solo si sus q1 y q2 coinciden con los de v2.
+    ref2 = L.referencia()                        # solo fija el conjunto sorteable (el q2 de v2 es igual al original)
     an = {a: {r["id"]: r for r in csv.DictReader(open(VD / "respuestas" / "lote_D" / f"etiquetas_D_{a}.csv", encoding="utf-8-sig"))
               if not r["orden"].startswith("practica")} for a in ("A1", "A2")}
-    adj = {r["id"]: r for r in csv.DictReader(open(VD / "lote_D" / "adjudicacion_D.csv", encoding="utf-8-sig"))}
-    just = {r["id"]: r["justificacion"] for r in csv.DictReader(open(VD / "lote_D" / "adjudicacion_D_justificacion.csv", encoding="utf-8-sig"))}
-    ref1 = {i: (an["A1"][i]["q1"] if an["A1"][i]["q1"] == an["A2"][i]["q1"] else (adj.get(i, {}).get("q1") or None))
-            for i in ref2 if i in an["A1"] and i in an["A2"]}
+    adj = {r["id"]: r for r in csv.DictReader(open(VD / "lote_D" / "adjudicacion_D_v2.csv", encoding="utf-8-sig"))}
+    just = {r["id"]: r for r in csv.DictReader(open(VD / "lote_D" / "adjudicacion_D_justificacion.csv", encoding="utf-8-sig"))}
+    ref = {q: {i: (an["A1"][i][q] if an["A1"][i][q] == an["A2"][i][q] else (adj.get(i, {}).get(q) or None))
+               for i in ref2 if i in an["A1"] and i in an["A2"]} for q in ("q1", "q2")}
+    ref1 = ref["q1"]
     con_ref = sorted(i for i in ref2 if ref1.get(i))
     itD = {x["id"]: x for x in json.load(open(VD / "lote_D" / "items_D.json", encoding="utf-8"))}
     calib = []
     for i in rnd.sample(con_ref, N_CALIB):
-        razon = re.sub(r"^P\d:\s*", "", just.get(i, "")) or "Es la respuesta de referencia de los autores para este ítem."
+        j = just.get(i, {})
+        coincide = all((j.get(q) or None) in (None, ref[q][i]) for q in ("q1", "q2"))
+        razon = RAZON_PROPIA.get(i) or (re.sub(r"^P\d:\s*", "", j.get("justificacion", "")) if coincide else "") \
+            or "Es la respuesta de referencia de los autores para este ítem."
         calib.append({"id": f"C-{len(calib) + 1:02d}", "pnj": itD[i]["pnj"], "hecho": itD[i]["hecho"], "q1": True,
-                      "origen": itD[i]["origen"], "turno": itD[i]["turno"], "esperada": {"q1": ref1[i], "q2": ref2[i]},
+                      "origen": itD[i]["origen"], "turno": itD[i]["turno"], "esperada": {"q1": ref1[i], "q2": ref["q2"][i]},
                       "razon": razon, "lote_D": i})
     DIR.mkdir(parents=True, exist_ok=True)
     (DIR / "items_E.json").write_text(json.dumps(publicos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

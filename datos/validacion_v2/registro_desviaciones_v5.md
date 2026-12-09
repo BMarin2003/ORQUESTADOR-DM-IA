@@ -2799,3 +2799,54 @@ Pedido por Bryan antes de registrar: el link anónimo muestra los adjuntos a los
   - Si la generación y `--medir` terminan antes que el juez de Groq sobre el replay, los dos clientes pueden coincidir.
   - Comparten el cupo de la cuenta: los 429 por minuto se reintentan y los diarios esperan 1 h. Dentro de cada fuente el orden fijado no cambia.
 - No se calculó ningún resultado. El análisis espera a que termine todo.
+### D68 (20:55 Lima, 08/12/2026): corrección de la calibración de la Parte C antes de la anotación
+
+**Qué pasaba.** Bryan lo detectó al probar el formulario.
+- `d65_anotacion_ciega.py --muestra` tomaba la q1 esperada de `lote_D/adjudicacion_D.csv` (la adjudicación original del 26/11), y la razón de `adjudicacion_D_justificacion.csv` (la revisión de D41).
+- Por eso, en tres ítems la q1 esperada contradecía su razón:
+
+  | Ítem | Ítem del lote D | Q1 esperada | Q1 según la revisión de D41 |
+  |---|---|---|---|
+  | C-04 | D-069 | «No» | «No se puede saber» |
+  | C-06 | D-083 | «Sí» | «No» |
+  | C-09 | D-099 | «Sí» | «No» |
+
+- La razón de C-04 remitía además a otro ítem («mismo origen que D-049»).
+
+**Referencia para la calibración: la revisada de D41.** Es `adjudicacion_D_v2.csv` (las filas adjudicadas; el resto sale del acuerdo A1/A2), y tanto la esperada como la razón salen de ella.
+- La razón de la justificación se usa solo si sus q1 y q2 coinciden con los de v2.
+- La de D-069 se reescribió para que se entienda sola.
+- Se respeta la excepción registrada en D41: en D-023 y D-049, q2 se queda en «No», aunque las columnas q2 de la justificación digan «Sí». Ninguno de los dos está en la calibración.
+
+**Qué referencia usa cada κ del lote D.** Todos leen `adjudicacion_D.csv` (original), con la misma función que se usó al calcularlos:
+
+| Juez | Original (lo reportado) | v2 de D41 | q2 crudo de la justificación (D-023 y D-049 en «Sí») |
+|---|---|---|---|
+| Gemini, una oración por llamada | κ 0.757 [0.568, 0.895]; AC1 bin. 0.873 | igual | κ 0.811 [0.635, 0.939]; AC1 bin. 0.907 |
+| Gemini, lotes de 10 | κ 0.722 [0.541, 0.874]; AC1 bin. 0.833 | igual | κ 0.715 [0.528, 0.870]; AC1 bin. 0.836 |
+| gpt-oss-120b | κ 0.733 [0.567, 0.867]; AC1 bin. 0.849 | igual | κ 0.671 [0.487, 0.819]; AC1 bin. 0.818 |
+| Claude (D40) | κ 0.643 [0.438, 0.802] | igual | κ 0.691 [0.486, 0.845] |
+
+- Con v2 no cambia ninguna cifra, porque v2 no cambia ningún q2: D41 ya lo había registrado.
+- Las cifras solo cambian si se adoptan las columnas q2 crudas de la justificación, lo que contradice la excepción de D41. No se adoptan, y no se recalculó ni se tocó nada de lo reportado.
+
+**Qué cambió.**
+- Se regeneró `calibracion_E.json`, con los mismos 10 ítems, el mismo orden y la misma semilla. Los cambios son la esperada de C-04, C-06 y C-09 y la razón de C-04.
+- Se regeneraron el formulario completo (`_trabajo/anotacion_ciega/formulario_E.html`) y su plantilla anonimizada (`_trabajo/anotacion_ciega/osf_anonimo/formulario_E.html`).
+- `items_E.json`, `ordenes_E.json` y `clave_E.csv` no cambian: sus hashes son idénticos.
+- La distribución q2 de la calibración sigue siendo 8 «Sí» y 2 «No».
+
+**Chequeos.**
+- Las 10 razones son coherentes con su clave. Las que vienen de la justificación coinciden en q1 y q2 con la esperada.
+- Ninguna razón contiene un ID interno.
+- Al responder la calibración con la clave, los dos formularios dan 10 de 10.
+
+**Relación con el preregistro (osf.io/68pfw).** El formulario sigue siendo el que describe la §9: los mismos 10 ítems del lote D, con la respuesta de referencia de los autores y su razón, 8 «Sí» y 2 «No». La calibración no cuenta para el análisis. La corrección se hizo antes de enviar nada a los anotadores. Cambian los hashes de la §14:
+
+| Archivo | Hash registrado (§14) | Hash nuevo |
+|---|---|---|
+| `calibracion_E.json` | `cc13250d2e559bd5…` | `f53b60a574ae7276…` |
+| `formulario_E.html` (plantilla anonimizada) | `74f11d6f1611c395…` | `8c32f990fc62bb90…` |
+| `d65_anotacion_ciega.py` | `faa6bcdf10ed580d…` | `88182d9d875ffa32…` |
+
+El formulario completo para los anotadores tiene SHA-256 `789855d576131707…`.
