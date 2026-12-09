@@ -1,4 +1,4 @@
-# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 08/12/2026 23:52 (UTC-5) por construir_manifiesto_v5.py.
+# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 09/12/2026 00:00 (UTC-5) por construir_manifiesto_v5.py.
 # 1512 archivos. Formato: <sha256>  <ruta relativa a la raíz del repositorio>.
 10908a5c0f5d7541eaccf07352fb81d9ea66e28c134245f75ea6749bb1b9c726  .gitignore
 7dc14d7c3bfeb6b3203c801085c3315b55dabd9fd15fa839a2566b8949013573  correr_geval.cmd
@@ -990,9 +990,9 @@ c096302613bf995bf3a3d14b97e88c46679a8f2f591b4b939d049eae219cb539  datos/datos_v2
 a04284b7b1f6231d9a2e90b6db658c0f7dc840a9a52e06a06b981a07e009d047  datos/datos_v2/residuos_formato.json
 bc7703ad519e4f6a912d822290550588a33f2d9d1aeac6de0ba99b35d37d6193  datos/datos_v2/resumen_por_campana.csv
 a9405563a764bb58c65126f62f3d57adb727aa79c68d8594c25aa31a17aca632  datos/datos_v2/saliencia/control_juez_gemini/juez.jsonl
-754bb84cf882b94e0d74190ddf19e15b75b745a7e6a440dd35361286eb4d2d40  datos/datos_v2/saliencia/generacion/errores.jsonl
-81f4a0c776ede8451cea00eb30ecd4205254c231598c82b757212bd259319f40  datos/datos_v2/saliencia/generacion/llamadas.jsonl
-cd35f533a50e9c4c98a78baa52141be7039f61ca889ec7459977baf944867255  datos/datos_v2/saliencia/generacion/unidades.jsonl
+1ea096e2bea9bda9be0d31e03080a6a6f891f8505284e99f113a83097e20dce1  datos/datos_v2/saliencia/generacion/errores.jsonl
+08f295e859080f6a64e25bb1a39086605814847936a31499aaae28b083b7da49  datos/datos_v2/saliencia/generacion/llamadas.jsonl
+f130ebe684d9037c76a7267b4094e33bcd283040ffe931dfb8177bead7899aef  datos/datos_v2/saliencia/generacion/unidades.jsonl
 20329e150cf6d3d247dca8cd06128cdcb103c4de8e656a47d91a85d3088c7f4d  datos/datos_v2/saliencia/items_control_juez.json
 29bb8d83fce0946c7931459564ef47acc2f3bd0e118960f021619765ee749039  datos/datos_v2/saliencia/muestra_saliencia.csv
 5322ac85151b7ca6af747b56cd56f58fe6d1c99d647c1721c2e26dda954b3fc8  datos/datos_v2/saliencia/muestra_saliencia.sha256
