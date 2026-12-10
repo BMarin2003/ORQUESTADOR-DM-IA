@@ -105,8 +105,14 @@ class Proveedor:
             if r.status_code in (429, 500, 502, 503, 504):
                 time.sleep(float(r.headers.get("retry-after") or 60))
                 continue
+            if r.status_code == 413:                 # D69: el pedido supera el tope de tokens por minuto
+                raise DemasiadoGrande(r.text[:300])
             sys.exit(f"HTTP {r.status_code}: {r.text[:300]}")
         sys.exit("demasiados reintentos")
+
+
+class DemasiadoGrande(Exception):
+    """HTTP 413: el proveedor rechaza el pedido por tamaño (D69)."""
 
 
 def extraer(contenido, grupo):
@@ -117,29 +123,68 @@ def extraer(contenido, grupo):
 
 
 def juzgar(grupos, sal, prov):
-    """Reanudable: cada línea de juez3.jsonl es un lote. Guarda el SHA-256 del texto enviado, no el texto."""
+    """Reanudable: cada línea de juez3.jsonl es una llamada. Guarda el SHA-256 del texto enviado, no el texto.
+    D69: si el proveedor rechaza un lote por tamaño (HTTP 413), se parte en mitades (con número impar, la primera
+    lleva una más) y se sigue partiendo hasta 1 oración por llamada; una oración sola que no entra queda sin juzgar
+    («sin_juzgar»), sin recortar el texto. Mismo prompt, regla y orden. Cada línea lleva «lote» y «parte»
+    ("" = lote entero; "a", "b", "ab"… = mitades sucesivas)."""
     sal.mkdir(parents=True, exist_ok=True)
     p = sal / "juez3.jsonl"
-    hechos = {}
+    hechos, sin = {}, set()
     for j in (map(json.loads, open(p, encoding="utf-8")) if p.exists() else []):
         hechos.update(j["etiquetas"])
+        sin.update(j.get("sin_juzgar", []))
+    listo = lambda g: all(it["id"] in hechos or it["id"] in sin for it in g)  # noqa: E731
+
+    def escribir(fila):
+        fh.write(json.dumps(fila, ensure_ascii=False) + "\n")
+        fh.flush()
+
+    def enviar(g, lote, parte):
+        if listo(g):
+            return
+        texto, env = armar(g)
+        t0 = time.time()
+        try:
+            contenido, resp = prov(texto)
+        except DemasiadoGrande as e:
+            if len(g) == 1:
+                escribir({"etiquetas": {}, "sin_juzgar": [g[0]["id"]], "lote": lote, "parte": parte, "motivo": str(e)[:200],
+                          "proveedor": prov.nombre, "hora": time.strftime("%Y-%m-%d %H:%M:%S")})
+                sin.add(g[0]["id"])
+                return
+            m = (len(g) + 1) // 2
+            print(f"  lote {lote}{'.' + parte if parte else ''}: rechazado por tamaño, se parte en {m} + {len(g) - m}", flush=True)
+            enviar(g[:m], lote, parte + "a")
+            enviar(g[m:], lote, parte + "b")
+            return
+        et = extraer(contenido, env)
+        escribir({"etiquetas": {k: list(v) for k, v in et.items()}, "lote": lote, "parte": parte, "proveedor": prov.nombre,
+                  "modelo_pedido": prov.modelo, "modelo_devuelto": resp.get("model"),
+                  "uso": resp.get("usage", {}), "ms": round((time.time() - t0) * 1000),
+                  "sha256_enviado": hashlib.sha256(texto.encode("utf-8")).hexdigest(),
+                  "hora": time.strftime("%Y-%m-%d %H:%M:%S")})
+        hechos.update(et)
+
     with open(p, "a", encoding="utf-8") as fh:
         for i, g in enumerate(grupos, 1):
-            if all(it["id"] in hechos for it in g):
+            if listo(g):
                 continue
-            texto, env = armar(g)
-            t0 = time.time()
-            contenido, resp = prov(texto)
-            et = extraer(contenido, env)
-            fh.write(json.dumps({"etiquetas": {k: list(v) for k, v in et.items()}, "proveedor": prov.nombre,
-                                 "modelo_pedido": prov.modelo, "modelo_devuelto": resp.get("model"),
-                                 "uso": resp.get("usage", {}), "ms": round((time.time() - t0) * 1000),
-                                 "sha256_enviado": hashlib.sha256(texto.encode("utf-8")).hexdigest(),
-                                 "hora": time.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False) + "\n")
-            fh.flush()
-            hechos.update(et)
+            enviar(g, i, "")
             print(f"  {i}/{len(grupos)}", flush=True)
     return {k: tuple(v) for k, v in hechos.items()}
+
+
+def partidos(p):
+    """D69: lotes partidos ({lote: llamadas}), oraciones de esos lotes y oraciones que quedaron sin juzgar."""
+    llamadas, ids, sin = defaultdict(int), set(), []
+    for j in (map(json.loads, open(p, encoding="utf-8")) if p and Path(p).exists() else []):
+        if j.get("parte"):
+            llamadas[j["lote"]] += 1
+            ids.update(j["etiquetas"])
+            ids.update(j.get("sin_juzgar", []))
+        sin += j.get("sin_juzgar", [])
+    return dict(llamadas), ids, sin
 
 
 def lotes(items, tam=L.TAM):
@@ -365,19 +410,29 @@ def analizar():
         p = next((DIR / f"{nombre}_{pv}" / "juez3.jsonl" for pv in ("mistral", "groq") if (DIR / f"{nombre}_{pv}" / "juez3.jsonl").exists()), None)
         q3 = leer_q2(p, "etiquetas") if p else {}
         qg = leer_q2(GEMINI[nombre], "q2")
-        r = {"fuente": str(p.relative_to(RAIZ)) if p else None, "acuerdo_con_gemini": acuerdo_gemini(q3, qg)}
-        if nombre in MEDIDAS and q3 and MEDIDAS[nombre].exists():
-            solo = None
-            if p.parent.name.endswith("_groq"):
-                solo = {k.split("|", 1)[1] for k in json.loads((DIR / "submuestra_groq.json").read_text(encoding="utf-8"))
-                        if k.startswith(nombre + "|")}
-            filas, sin = filas_con_juez3(MEDIDAS[nombre], cargar(nombre), q3, solo)
-            if nombre == "replay":
-                filas, elim = A53.completos(filas)
-                r.update(turnos_sin_juzgar_completos=sin, turnos_eliminados=elim, primarias=A53.primarias(filas))
-            else:
-                filas, elim = A53.completos(filas, k_min=S.K)
-                r.update(turnos_sin_juzgar_completos=sin, turnos_eliminados=elim, **S.principal(filas))
+
+        def bloque(q3):
+            r = {"acuerdo_con_gemini": acuerdo_gemini(q3, qg)}
+            if nombre in MEDIDAS and q3 and MEDIDAS[nombre].exists():
+                solo = None
+                if p.parent.name.endswith("_groq"):
+                    solo = {k.split("|", 1)[1] for k in json.loads((DIR / "submuestra_groq.json").read_text(encoding="utf-8"))
+                            if k.startswith(nombre + "|")}
+                filas, sin = filas_con_juez3(MEDIDAS[nombre], cargar(nombre), q3, solo)
+                if nombre == "replay":
+                    filas, elim = A53.completos(filas)
+                    r.update(turnos_sin_juzgar_completos=sin, turnos_eliminados=elim, primarias=A53.primarias(filas))
+                else:
+                    filas, elim = A53.completos(filas, k_min=S.K)
+                    r.update(turnos_sin_juzgar_completos=sin, turnos_eliminados=elim, **S.principal(filas))
+            return r
+        r = {"fuente": str(p.relative_to(RAIZ)) if p else None, **bloque(q3)}
+        # D69: lotes partidos por tamaño; la sensibilidad saca todas sus oraciones (sus turnos quedan incompletos y salen)
+        llamadas, ids, sin = partidos(p)
+        r.update(lotes_partidos=llamadas, sin_juzgar_por_tamano=sin)
+        if ids:
+            r["sensibilidad_sin_lotes_partidos"] = {"oraciones_quitadas": len(ids),
+                                                    **bloque({k: v for k, v in q3.items() if k not in ids})}
         if nombre == "control-juez":
             r["control_tercer_juez"] = control_juez(q3) if q3 else None
             r["control_gemini"] = control_juez(qg) if qg else None

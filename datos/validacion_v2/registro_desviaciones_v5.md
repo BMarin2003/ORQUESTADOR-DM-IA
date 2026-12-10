@@ -2875,3 +2875,46 @@ El formulario completo para los anotadores tiene SHA-256 `789855d576131707…`.
 | `d65_anotacion_ciega.py` | `d1ec003d24731fc07d1bd2252a1ae9d72063fadf002d6292873c3f195ef88f71` |
 
 **Relación con el preregistro.** El preregistro (§9) no se modifica. Sigue describiendo el formulario: 150 ítems, 10 de calibración con la referencia de los autores y su razón, y las tres respuestas. La regla de oración ilegible precisa cuándo usar «No se puede saber», que ya era una opción. La sensibilidad sin degenerados es adicional y se reporta como exploratoria; el análisis principal no cambia.
+
+### D69 (01:55 Lima, 10/12/2026): partir los lotes que Groq rechaza por tamaño, un solo cliente de Groq y autoarranque de la saliencia
+
+Se registra antes de relanzar el juez de Groq.
+
+**Problema.** El 10/12 a las 00:53 se relanzó el juez de Groq sobre el replay. El lote 28 de 62 lo rechazó Groq con HTTP 413: pidió 10.507 tokens y la capa gratuita acepta como máximo 8.000 tokens por minuto (el tope verificado el 08/12, §9 del preregistro). Con lotes de 10 ese lote nunca pasa. Sus 10 oraciones vienen del mismo turno, 09|G2|398, que tiene bucles de repetición; con 30.192 caracteres es el lote más largo (el siguiente tiene 24.650). Según el uso real de los 27 lotes ya juzgados (0,263 tokens por carácter), de los 35 que faltan solo el 28 supera el tope. El que sigue en tamaño está estimado en unos 6.500 tokens, como el mayor que ya pasó (6.537). Antes de esto la cadena ya estaba detenida desde el 09/12 a las 03:54, por un corte o un reinicio: Docker estaba caído.
+
+**Regla (mecánica y fijada antes de correr).**
+1. Un lote se parte solo si Groq lo rechaza por tamaño (HTTP 413).
+2. Se divide en mitades; con número impar, la primera mitad lleva una oración más.
+3. Si una mitad vuelve a superar el tope, se sigue partiendo, hasta 1 oración por llamada.
+4. Si una oración sola supera el tope, queda sin juzgar y se reporta. No se recorta el texto.
+5. Mismo modelo, prompt, regla y orden de las oraciones. Al retomar, no se repite ninguna parte ya juzgada.
+
+**Registro.** Cada línea de `juez3.jsonl` lleva ahora `lote` y `parte` (`""` = lote entero; `a`, `b`, `ab`… = mitades sucesivas). Una oración que no entra sola queda en `sin_juzgar`. `d62 --analizar` informa, por estudio, `lotes_partidos` ({lote: llamadas}) y `sin_juzgar_por_tamano`.
+
+**Análisis.** El análisis principal usa todas las oraciones juzgadas, también las de lotes partidos. Se suma la sensibilidad `sensibilidad_sin_lotes_partidos`: sin ninguna oración de un lote partido, cuyos turnos quedan así incompletos y salen. En el replay se espera que sea solo el lote 28. En la saliencia no se sabe de antemano.
+
+**Por qué se limita a los lotes rechazados.** El tamaño del lote puede influir en el juicio. En el lote D, Gemini dio κ 0,757 juzgando una oración por llamada y 0,722 con lotes de 10. Por eso solo se parten los lotes que Groq rechaza, y sus oraciones se reportan aparte con la sensibilidad.
+
+**Un solo cliente de Groq.** El paso de Groq de la cadena de la generación esperaba al proceso de la cadena del juez (`-esperar PID`). Después del corte ese PID ya no existía, así que la espera no protegía nada. `cadena_saliencia.ps1` usa ahora un candado, `_trabajo/logs/groq.lock`: un paso con `--groq` lo toma antes de correr (guarda el PID de su cadena) y lo suelta al terminar o al parar, y lo conserva durante sus esperas de cuota. Un candado cuyo dueño ya no vive se recupera. Probado con dos cadenas de prueba: la segunda esperó y arrancó 45 s después de que terminara la primera. También se probó la recuperación de un candado abandonado (PID inexistente). La cadena de la generación, lanzada con la versión anterior, se detiene y se relanza con la nueva.
+
+**Autoarranque.** `autoarranque_saliencia.ps1` queda programado al iniciar sesión, con 2 min de retraso (tarea «Saliencia DMIA autoarranque»). Mismo patrón que el del replay, que sigue deshabilitado porque el replay terminó:
+1. No hace nada si ya corre una cadena o un script de saliencia.
+2. Comprueba que todos los JSONL de la generación y de los jueces terminen en salto de línea y que cada línea sea JSON válido; si no, no relanza y deja el aviso.
+3. Levanta Docker y dmia_db.
+4. Borra un `groq.lock` de antes del corte.
+5. Relanza cada cadena solo con los pasos que su log no da por TERMINADO: primero el juez y, 20 s después, la generación.
+
+`-Probar` informó: JSONL íntegros (7 archivos), dmia_db healthy, y relanzaría el juez con el replay y la generación con `--correr`, `--medir` y la saliencia de Groq.
+
+**Hashes** (SHA-256 sobre LF):
+
+| Archivo | Hash |
+|---|---|
+| `d62_juez_tercera_familia.py` | `3c6f66eaeb1501e57c05efd91fd335eda99e0b10812e3b0b6f9a4fd7757072ad` (registrado en OSF 68pfw: `f58082b2f8212067…`) |
+| `test_d62_envio.py` | `11796498850a65053ddfd24d774e948fe90f25d6b61491a4506b99d78d8d488d` |
+| `cadena_saliencia.ps1` (`_trabajo`) | `a2af0d20fc684e633096adf12fe30a8f2d8e742a55ceec26f4797a85fadcb60e` |
+| `autoarranque_saliencia.ps1` (`_trabajo`) | `3e7e36123ad9602dbae069fe2aabad91b5ce551d6313477a9933a4b60f78552d` |
+
+**Prueba de la regla** (`test_d69_lote_rechazado_por_tamano_se_parte_en_mitades`, sin red): un lote de 9 con un tope de 3 oraciones, más una oración que no entra ni sola. Se parte en 5+4, 3+2, 2+2 y 1+1, en el mismo orden. La oración que no entra queda en `sin_juzgar`, `partidos()` da {1: 5}, y al retomar no se repite ninguna llamada. `test_d62_envio.py`: 7 de 7.
+
+**Relación con el preregistro.** El juez, el prompt, la regla, la submuestra y el orden no cambian. Cambia cuántas oraciones van por llamada, y solo en los lotes que el proveedor rechaza.
