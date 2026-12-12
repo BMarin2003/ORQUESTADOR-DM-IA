@@ -2918,3 +2918,44 @@ Se registra antes de relanzar el juez de Groq.
 **Prueba de la regla** (`test_d69_lote_rechazado_por_tamano_se_parte_en_mitades`, sin red): un lote de 9 con un tope de 3 oraciones, más una oración que no entra ni sola. Se parte en 5+4, 3+2, 2+2 y 1+1, en el mismo orden. La oración que no entra queda en `sin_juzgar`, `partidos()` da {1: 5}, y al retomar no se repite ninguna llamada. `test_d62_envio.py`: 7 de 7.
 
 **Relación con el preregistro.** El juez, el prompt, la regla, la submuestra y el orden no cambian. Cambia cuántas oraciones van por llamada, y solo en los lotes que el proveedor rechaza.
+
+### D70 (15:50 Lima, 12/12/2026, antes de tocar código): el descriptivo de la Parte C en los mismos ítems, como dice D65
+
+**Problema.** D65 pide la proporción de Sí por diseño × condición «según la mayoría humana y según cada juez, en los mismos ítems». `d65_anotacion_ciega.py` cuenta a los humanos solo en los ítems con mayoría, pero a cada juez en todos los ítems de la celda.
+- **Bloque principal (5 anotadores) y sensibilidad sin degenerados:** no cambian, porque los 144 y los 138 ítems tienen mayoría.
+- **Sensibilidad sin desatentos (V2 a V5):** 7 ítems quedan sin mayoría. En G1 (b), G1 (c), G2 (b) y G2 (c), los jueces se contaron sobre 24 ítems y los humanos sobre 22 o 23.
+
+**Cambio.**
+1. En el descriptivo, cada juez se cuenta solo en los ítems de la celda que tienen mayoría humana.
+2. Cada celda informa también cuántos ítems quedaron sin mayoría.
+
+Lo demás no cambia: α, κ de la mayoría frente a cada juez, controles y semillas. El descriptivo no toma números aleatorios, así que el bootstrap da los mismos valores.
+
+**Verificación.** Al volver a correr `--analizar`, todo `analisis_E.json` debe quedar igual al anterior (SHA-256 `03b7c7cc…bcda`, del commit ae254e6), salvo dos cosas: el descriptivo de la sensibilidad sin desatentos y el campo nuevo de ítems sin mayoría por celda.
+- `d65_anotacion_ciega.py` antes del cambio: SHA-256 `d1ec003d…8f71`.
+
+**Nota sobre el suplemento (hecho el 12/12, antes de esta entrada).** `armar_suplemento_tmlr.py` vive en `_trabajo` y no forma parte del pipeline. Con la generación de saliencia, el zip pesaba 104,2 MB y TMLR acepta hasta 100.
+- Los `llamadas.jsonl` de `datos/datos_v2` pasaron de la raíz del zip a `logs.tar.xz`, con la misma anonimización y en la misma ruta al extraer. El zip quedó en 86,2 MB.
+- No cambia ningún dato ni ningún análisis; solo cómo se empaqueta.
+
+### D71 (15:50 Lima, 12/12/2026, antes de correrlo): exploratorio post hoc de G1 en la condición (c) de la Parte C
+
+**Etiqueta.** Exploratorio y **posterior a los resultados**. Se decide después de ver el descriptivo de D65, donde la diferencia (c) − (a) en G1 es +0,21 según la mayoría humana y −0,21 según Gemini.
+- No tiene prueba ni valor p, y no cambia ninguna conclusión confirmatoria.
+- Se reporta como exploratorio.
+
+**Pregunta.** En G1, condición (c), ¿en qué ítems de la Parte C la mayoría humana y Gemini dan una etiqueta distinta en la pregunta 2?
+
+**Ítems.** Los 24 ítems de muestra de la Parte C con brazo G1 y condición c en `clave_E.csv`, en el bloque principal de 5 anotadores, donde los 24 tienen mayoría.
+
+**Qué se compara.**
+- La mayoría humana en q2 (al menos 3 de 5 votos iguales), en tres categorías, frente a la etiqueta de Gemini del replay para el mismo `item_juez` (`replay/juez.jsonl`).
+- Un ítem cuenta como discrepante si las dos etiquetas difieren.
+
+**Salida.** `d71_g1c_discrepancias.py` escribe `datos/datos_v2/anotacion_ciega/d71_g1c_discrepancias.csv`. Para cada ítem discrepante lista:
+- id, PNJ y hecho;
+- la oración resaltada;
+- los votos de q2 de V1 a V5 y la mayoría;
+- la etiqueta de Gemini.
+
+Al final va el conteo por par (mayoría, Gemini). Se lista sin interpretar.
