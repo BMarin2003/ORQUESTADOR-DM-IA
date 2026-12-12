@@ -2959,3 +2959,5 @@ Lo demás no cambia: α, κ de la mayoría frente a cada juez, controles y semil
 - la etiqueta de Gemini.
 
 Al final va el conteo por par (mayoría, Gemini). Se lista sin interpretar.
+
+- **Manifiesto rotado (12/12/2026):** el manifiesto sellado el 02/12 (SHA-256 `24f2c4a9aaf265a2adcc7aa7eb452e384074caf645a45e02758b0fb1a189bbb1`, commit 43a623a) y su sello se archivan como `MANIFIESTO_v5_2026-12-12_1554.sha256` (+ `.ots`). Motivo: desde el 02/12 el manifiesto se reconstruyó varias veces sin sellar, y ahora entran las corridas de saliencia, los análisis de d61, d62 y d65 (con D70), el exploratorio D71 y las respuestas del lote E. Se genera un manifiesto nuevo y se sella en los 4 calendarios con `sellar_ots.py`. El anclaje en Bitcoin se completa después con `actualizar_ots.py`.
