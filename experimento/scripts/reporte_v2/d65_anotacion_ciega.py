@@ -276,12 +276,14 @@ def analizar():
         for nom, et in jueces.items():
             q3 = {i: et[clave[i]["item_juez"]] for i in ids if may[i] and clave[i]["item_juez"] in et}
             out["mayoria_vs_juez"][nom] = J.acuerdo_gemini(q3, {i: may[i] for i in q3}) if q3 else None
-        desc = {}
+        desc, sin_may = {}, {}
         for b, nom in S.A53.BRAZOS.items():
             for cnd in "abc":
                 sel = [i for i in ids if clave[i]["brazo"] == b and clave[i]["condicion"] == cnd]
+                sin_may[f"{nom}|{cnd}"] = sum(not may[i] for i in sel)
+                sel = [i for i in sel if may[i]]  # D70: humanos y jueces en los mismos ítems (los que tienen mayoría)
                 fila = {}
-                for fuente, et in (("humanos", {i: may[i] for i in sel if may[i]}),
+                for fuente, et in (("humanos", {i: may[i] for i in sel}),
                                    *((n, {i: e[clave[i]["item_juez"]] for i in sel if clave[i]["item_juez"] in e})
                                      for n, e in jueces.items())):
                     k, n = sum(v == "Sí" for v in et.values()), len(et)
@@ -293,6 +295,7 @@ def analizar():
                                           if desc[f"{nom}|{x}"][f]["prop"] is not None and desc[f"{nom}|{y}"][f]["prop"] is not None else None
                                           for f in desc[f"{nom}|{x}"]}
         out["descriptivo_por_condicion"] = desc
+        out["sin_mayoria_por_celda"] = sin_may
         return out
     atentos = [c for c in resp if controles[c] >= 5]
     res = {"estatus": "análisis preregistrado (D65, Parte C)", "anotadores": sorted(resp),
