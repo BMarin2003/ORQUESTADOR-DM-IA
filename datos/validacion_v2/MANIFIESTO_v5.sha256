@@ -1,5 +1,5 @@
-# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 12/12/2026 12:31 (UTC-5) por construir_manifiesto_v5.py.
-# 1519 archivos. Formato: <sha256>  <ruta relativa a la raíz del repositorio>.
+# MANIFIESTO_v5: SHA-256 de la evidencia del plan v5. Generado 12/12/2026 14:33 (UTC-5) por construir_manifiesto_v5.py.
+# 1526 archivos. Formato: <sha256>  <ruta relativa a la raíz del repositorio>.
 10908a5c0f5d7541eaccf07352fb81d9ea66e28c134245f75ea6749bb1b9c726  .gitignore
 7dc14d7c3bfeb6b3203c801085c3315b55dabd9fd15fa839a2566b8949013573  correr_geval.cmd
 d0fc7f81380b3df9fbd33d7321cbc690b2a92b0cee1fac14c0e15374a9793793  datos/datos_v2/_esperar_paquete.sh
@@ -15,6 +15,7 @@ ec859615243f7562ee973e24bc1f9af32e3e4499bdcd1aecd489b942d7ab82a7  datos/datos_v2
 ec859615243f7562ee973e24bc1f9af32e3e4499bdcd1aecd489b942d7ab82a7  datos/datos_v2/_final_consolidar2.log
 74a488826193b5196959edc9d3fa0c8621a173da6b07f8c081e1f28bb86e01e5  datos/datos_v2/_final_paquete.log
 528c6f8232a2a4831a1dfb1ac84e916cfb2549138ea540c3760d80117a07d1a2  datos/datos_v2/_lt_cache.json
+03b7c7cc26bb1230491db2f56234cc9fbaa64de880b130a7064663018eabcbda  datos/datos_v2/anotacion_ciega/analisis_E.json
 4d9c1be80ddbffa3ce8b05ca43eac0739d1aa8a49a850351141f6231e78b8a24  datos/datos_v2/anotacion_ciega/calibracion_E.json
 c69d452c776139665c2432fa1ec520c8188a10d7ad6b75d2508eb9899022d2f2  datos/datos_v2/anotacion_ciega/clave_E.csv
 50f9784676333184be65483ca52ef6ae69005c524cb348beaf6bb3af5139c65d  datos/datos_v2/anotacion_ciega/items_E.json
@@ -1385,6 +1386,12 @@ ace9cf084d8fde8f93925874371aba3714b040cb6a774d5d8ad3033e0fd664ec  datos/validaci
 328e0da73e03f918ff1dede95933c25f3c274a14ae99e555ecb3fc2105928995  datos/validacion_v2/respuestas/lote_D/etiquetas_D_A1.csv
 de4f6fcf417f290f523c055528c9c8f475277393c79bbfb6c0e5904827a8add2  datos/validacion_v2/respuestas/lote_D/etiquetas_D_A2.csv
 c974c44cddadddd5dd1afbc428dcfc748775959fb34262eaec008d1a6be42531  datos/validacion_v2/respuestas/lote_D/etiquetas_D_A2_recibido.xlsx
+078b71de7f6ee058690f9349183d669a23d37a6f327bc97928521d23fa56abd1  datos/validacion_v2/respuestas/lote_E/etiquetas_E_V1.csv
+c7437715887174220a0934b93f3621e61a27654446fadccec7432b45e3f0062f  datos/validacion_v2/respuestas/lote_E/etiquetas_E_V2.csv
+0e9c02faf09eef2c1414a102caab2b73426017239b27d70ba8d7851a6bd3f4b0  datos/validacion_v2/respuestas/lote_E/etiquetas_E_V3.csv
+78b10b5af8e4e3eed334ad7af7467fef695fc070e3f8db048f1dc51945adaf00  datos/validacion_v2/respuestas/lote_E/etiquetas_E_V4.csv
+b5dde9648967223c1d24389413df1209cd0751224cab6cc906c5e793e28d58c5  datos/validacion_v2/respuestas/lote_E/etiquetas_E_V5.csv
+95dd95524b25e023921b3817286844b7eb2a1994107a08d98f9cf466ee5db05f  datos/validacion_v2/respuestas/lote_E/recibidas_E.sha256
 26798d1cbb680833dccdb84b28ce65e2cb0508a6bc017eb318d6093fb2248468  datos/validacion_v2/resultados_validacion_v2.json
 c9b6de103954f9e818b0514e7b7b4f6a9dcad9ae7739b76ec48321abfc8b0145  datos/validacion_v2/resultados_validacion_v2.md
 97f59caa6aadf5bbdb92dd3e6ab22f1752642052b0f5333a89aae16392581da9  datos/validacion_v2/resumen_pool.py
