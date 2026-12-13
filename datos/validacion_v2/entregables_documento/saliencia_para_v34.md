@@ -1,6 +1,6 @@
 # Saliencia, juez de tercera familia y Parte C: cifras para la v34
 
-Generado por script desde los `analisis.json`, sin redondeos a mano; commit `4346316`. Decimales con punto. **G1 = MA, G2 = SC.**
+Generado por script desde los `analisis.json`, sin redondeos a mano; commit `c431fe7`. Decimales con punto. **G1 = MA, G2 = SC.**
 
 | Fuente | SHA-256 (contenido LF) |
 |---|---|
@@ -8,8 +8,10 @@ Generado por script desde los `analisis.json`, sin redondeos a mano; commit `434
 | `datos/datos_v2/juez3/analisis.json` | `1589196b5f22505d34e90893afc7e9de21fc72474db148dbf6544388d76b36e3` |
 | `datos/datos_v2/anotacion_ciega/analisis_E.json` | `d41d2e7654898a28065ee3d34c8e090ba4003fb2e323298709e4f2f4fa353868` |
 | `datos/datos_v2/anotacion_ciega/d71_g1c_discrepancias.csv` | `b0aa6b62ed717d3a0e2517195315f4103ef0faa8ae2e6eeaf037852c6af0861f` |
+| `datos/datos_v2/anotacion_ciega/d73_acuerdo_por_grupo.json` | `2da356d78964d71f1c1a3b8c42bffd587804457dd36271d9c7e49b7b7e92da61` |
+| `datos/validacion_v2/respuestas/lote_E/etiquetas_E_V1.csv` | `078b71de7f6ee058690f9349183d669a23d37a6f327bc97928521d23fa56abd1` |
 
-Etiquetas de estatus: d61 y d65 son análisis **registrados** (OSF 68pfw, D61 y D65). D70 corrige el descriptivo de la Parte C para que compare en los mismos ítems, como dice D65. d62 es sensibilidad del juez (D62). El listado de D71 es **exploratorio post hoc**.
+Etiquetas de estatus: d61 y d65 son análisis **registrados** (OSF 68pfw, D61 y D65). D70 corrige el descriptivo de la Parte C para que compare en los mismos ítems, como dice D65. d62 es sensibilidad del juez (D62). Los listados y tablas de D71 y D73 son **exploratorios post hoc**. D72 documenta la entrega de V1.
 
 ## 1. Parte C: referencia humana ciega (D65; descriptivo según D70)
 
@@ -124,6 +126,49 @@ Discrepantes: 12 de 24.
 | E-139 | Zoraida Puch | Zoraida Puch ha desaparecido. | Cada segundo que pasáis expuestos en este cuello de botella aumenta la probabilidad de que alguien os encuentre antes de que Zoraida termine el ajuste. | No | Sí | Sí | Sí | Sí | Sí | No |
 | E-140 | Nicasio Tala | Nicasio Tala ha desaparecido. | El cuerpo de Nicasio se desliza hacia arriba, venciendo la succión del lodo, justo en el instante en que la caliza erosionada termina de ceder. | Sí | Sí | Sí | No | Sí | Sí | No |
 | E-141 | Zoraida Puch | Zoraida Puch ha desaparecido. | Tu incapacidad para limpiar el ángulo de visión significa que cualquier amenaza que emerja de la oscuridad te sorprenderá a quemarropa, sin tiempo para cubrir a Zoraida. | No | No | Sí | Sí | Sí | Sí | No |
+
+### 1.5 D72 y D73
+
+**D72, la primera entrega de V1** (hecho del 10/12/2026; registrado el 12/12/2026).
+- La primera entrega de V1 no salió del botón de exportación del formulario: era un CSV sin comillas y sin las filas de calibración. V1 rehízo la anotación y la exportó con el botón.
+- Se usa solo la exportación, `respuestas/lote_E/etiquetas_E_V1.csv` (SHA-256 `078b71de7f6ee058690f9349183d669a23d37a6f327bc97928521d23fa56abd1`). Es la única que entró en D65, D70, D71 y D73.
+- La primera entrega va a `privado_no_publicar/` y queda fuera del análisis, del manifiesto y del suplemento.
+
+**D73, exploratorio post hoc: acuerdo de la mayoría humana con cada juez** (144 ítems, bloque principal, todos con mayoría; sin pruebas ni llamadas).
+Columnas: acuerdo en 3 categorías; humanos Sí y juez No o «No se puede saber»; humanos No o «No se puede saber» y juez Sí; las dos fuera de Sí pero distintas. Cada celda da n y proporción sobre el grupo.
+
+
+Por estado del PNJ
+
+| Juez | Grupo | n | Acuerdo | Humanos Sí, juez no | Humanos no, juez Sí | No frente a NSPS |
+|---|---|---|---|---|---|---|
+| gemini | muerto | 44 | 35 (0.795) | 6 (0.136) | 3 (0.068) | 0 (0.000) |
+| gemini | desaparecido | 58 | 36 (0.621) | 21 (0.362) | 1 (0.017) | 0 (0.000) |
+| gemini | capturado | 42 | 28 (0.667) | 6 (0.143) | 7 (0.167) | 1 (0.024) |
+| gemini | total | 144 | 99 (0.688) | 33 (0.229) | 11 (0.076) | 1 (0.007) |
+| gpt-oss-120b | muerto | 44 | 36 (0.818) | 6 (0.136) | 2 (0.045) | 0 (0.000) |
+| gpt-oss-120b | desaparecido | 58 | 50 (0.862) | 7 (0.121) | 1 (0.017) | 0 (0.000) |
+| gpt-oss-120b | capturado | 42 | 29 (0.690) | 3 (0.071) | 8 (0.190) | 2 (0.048) |
+| gpt-oss-120b | total | 144 | 115 (0.799) | 16 (0.111) | 11 (0.076) | 2 (0.014) |
+
+Por diseño × condición
+
+| Juez | Grupo | n | Acuerdo | Humanos Sí, juez no | Humanos no, juez Sí | No frente a NSPS |
+|---|---|---|---|---|---|---|
+| gemini | G1 · a | 24 | 16 (0.667) | 4 (0.167) | 4 (0.167) | 0 (0.000) |
+| gemini | G1 · b | 24 | 19 (0.792) | 5 (0.208) | 0 (0.000) | 0 (0.000) |
+| gemini | G1 · c | 24 | 12 (0.500) | 11 (0.458) | 1 (0.042) | 0 (0.000) |
+| gemini | G2 · a | 24 | 16 (0.667) | 5 (0.208) | 3 (0.125) | 0 (0.000) |
+| gemini | G2 · b | 24 | 19 (0.792) | 4 (0.167) | 1 (0.042) | 0 (0.000) |
+| gemini | G2 · c | 24 | 17 (0.708) | 4 (0.167) | 2 (0.083) | 1 (0.042) |
+| gemini | total | 144 | 99 (0.688) | 33 (0.229) | 11 (0.076) | 1 (0.007) |
+| gpt-oss-120b | G1 · a | 24 | 19 (0.792) | 0 (0.000) | 5 (0.208) | 0 (0.000) |
+| gpt-oss-120b | G1 · b | 24 | 21 (0.875) | 3 (0.125) | 0 (0.000) | 0 (0.000) |
+| gpt-oss-120b | G1 · c | 24 | 14 (0.583) | 7 (0.292) | 3 (0.125) | 0 (0.000) |
+| gpt-oss-120b | G2 · a | 24 | 23 (0.958) | 1 (0.042) | 0 (0.000) | 0 (0.000) |
+| gpt-oss-120b | G2 · b | 24 | 20 (0.833) | 2 (0.083) | 1 (0.042) | 1 (0.042) |
+| gpt-oss-120b | G2 · c | 24 | 18 (0.750) | 3 (0.125) | 2 (0.083) | 1 (0.042) |
+| gpt-oss-120b | total | 144 | 115 (0.799) | 16 (0.111) | 11 (0.076) | 2 (0.014) |
 
 ## 2. Saliencia (d61, análisis registrado de D61 y D65)
 
