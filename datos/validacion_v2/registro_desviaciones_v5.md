@@ -2991,3 +2991,5 @@ Al final va el conteo por par (mayoría, Gemini). Se lista sin interpretar.
   - las dos fuera de Sí pero distintas (No frente a «No se puede saber»).
 
 **Salida.** `d73_acuerdo_por_grupo.py` escribe `datos/datos_v2/anotacion_ciega/d73_acuerdo_por_grupo.json`. Se reporta sin interpretar.
+
+- **Manifiesto rotado (12/12/2026, tras D72 y D73):** el manifiesto sellado hoy a las 15:54 (SHA-256 `0eb1c9b4a680a5ab69718809c51cbf3d2899ef40fd22baf8c7203ec68ff95a7e`) y su sello se archivan como `MANIFIESTO_v5_2026-12-12_1954.sha256` (+ `.ots`). Entran D72, D73 y la sección 1.5 de `saliencia_para_v34.md`. Se genera un manifiesto nuevo y se sella en los 4 calendarios.
