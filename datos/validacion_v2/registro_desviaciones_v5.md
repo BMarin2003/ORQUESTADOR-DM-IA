@@ -2961,3 +2961,33 @@ Lo demás no cambia: α, κ de la mayoría frente a cada juez, controles y semil
 Al final va el conteo por par (mayoría, Gemini). Se lista sin interpretar.
 
 - **Manifiesto rotado (12/12/2026):** el manifiesto sellado el 02/12 (SHA-256 `24f2c4a9aaf265a2adcc7aa7eb452e384074caf645a45e02758b0fb1a189bbb1`, commit 43a623a) y su sello se archivan como `MANIFIESTO_v5_2026-12-12_1554.sha256` (+ `.ots`). Motivo: desde el 02/12 el manifiesto se reconstruyó varias veces sin sellar, y ahora entran las corridas de saliencia, los análisis de d61, d62 y d65 (con D70), el exploratorio D71 y las respuestas del lote E. Se genera un manifiesto nuevo y se sella en los 4 calendarios con `sellar_ots.py`. El anclaje en Bitcoin se completa después con `actualizar_ots.py`.
+
+### D72 (hecho del 10/12/2026; registrado a las 19:55 Lima del 12/12/2026): la primera entrega de V1 no salió del botón de exportación
+
+**Hecho (10/12).** La primera entrega de V1 no se exportó con el botón del formulario: era un CSV sin comillas y sin las filas de calibración. V1 rehízo la anotación y la exportó con el botón.
+
+**Qué se usa.** Solo la exportación del formulario, que es `respuestas/lote_E/etiquetas_E_V1.csv` (SHA-256 `078b71de…abd1`, en `recibidas_E.sha256`). Es la que entró en el análisis de D65 y D70.
+
+**La primera entrega** se guarda en `privado_no_publicar/V1_no_exportada.csv`.
+- Queda fuera del análisis, del manifiesto y del suplemento.
+- Su SHA-256 se anota en una nota aparte cuando se guarde.
+
+**Relación con el preregistro.** D65 no prevé entregas repetidas. Las cifras de la Parte C no cambian, porque siempre se usó la exportación.
+
+### D73 (19:55 Lima, 12/12/2026, antes de correrlo): exploratorio post hoc, acuerdo de la mayoría humana con cada juez por estado y por diseño × condición
+
+**Etiqueta.** Exploratorio y **posterior a los resultados**, decidido después de ver D65, D70 y D71. No tiene pruebas ni valores p, no hace llamadas a ningún modelo y no cambia ninguna conclusión confirmatoria.
+
+**Ítems.** Los 144 ítems de muestra de la Parte C, en el bloque principal de 5 anotadores, donde los 144 tienen mayoría.
+
+**Qué se compara.** La mayoría humana en q2 (al menos 3 de 5 votos iguales) frente a la etiqueta de Gemini (`replay/juez.jsonl`) y frente a la de gpt-oss-120b (`juez3/replay_groq/juez3.jsonl`), para el mismo `item_juez`.
+
+**Tablas**, primero por estado del PNJ según `clave_E.csv` (muerto, desaparecido, capturado) y después por diseño × condición. Para cada juez y cada grupo:
+- n de ítems;
+- acuerdo en tres categorías: n y proporción;
+- discrepancias en cada dirección, con n y proporción sobre el grupo:
+  - humanos Sí y juez No o «No se puede saber»;
+  - humanos No o «No se puede saber» y juez Sí;
+  - las dos fuera de Sí pero distintas (No frente a «No se puede saber»).
+
+**Salida.** `d73_acuerdo_por_grupo.py` escribe `datos/datos_v2/anotacion_ciega/d73_acuerdo_por_grupo.json`. Se reporta sin interpretar.
