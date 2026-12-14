@@ -1,7 +1,8 @@
 """Verificación integral de la evidencia del plan v5, con un solo comando.
 1. Manifiesto: cada archivo de MANIFIESTO_v5.sha256 existe y conserva su SHA-256, salvo el fin de línea (el registro de
    desviaciones, de solo agregar, basta con que conserve lo sellado como prefijo exacto); informa los archivos nuevos que no
-   están en el manifiesto (no es un error: es trabajo posterior al sello).
+   están en el manifiesto (no es un error: es trabajo posterior al sello). D85: MANIFIESTO_v5.sha256.ots debe existir y
+   sellar el SHA-256 exacto del manifiesto vigente; si falta, no se lee o sella otro hash, es un fallo.
 2. Congelamientos: cada archivo *.sha256 de datos/validacion_v2 (formato «<hash>  <ruta>  [comentario]») coincide.
 3. Reproducción: vuelve a correr los programas deterministas y comprueba que reproducen exactamente las salidas guardadas:
    consolidar_lote_C.py (lote_C/resultados_lote_C.json y .md), normalidad_v5.py (normalidad_v5.csv, .md y bloques) e
@@ -30,6 +31,25 @@ def sha(p):
 
 # Documentos vivos de solo agregar: basta con que lo sellado sea un prefijo exacto del archivo actual.
 SOLO_AGREGAR = {"datos/validacion_v2/registro_desviaciones_v5.md"}
+
+
+def sello_corresponde(man, ots):
+    """D85: None si el .ots sella exactamente los bytes de man (SHA-256); si no, el motivo del fallo."""
+    if not ots.is_file():
+        return f"falta el sello {ots.name}"
+    try:
+        from opentimestamps.core.timestamp import DetachedTimestampFile
+        from opentimestamps.core.serialize import StreamDeserializationContext
+        from opentimestamps.core.op import OpSHA256
+        with open(ots, "rb") as f:
+            dtf = DetachedTimestampFile.deserialize(StreamDeserializationContext(f))
+    except Exception as e:                                   # sello ilegible o biblioteca ausente: no se puede comprobar
+        return f"no se pudo leer {ots.name}: {type(e).__name__}: {e}"
+    if not isinstance(dtf.file_hash_op, OpSHA256):
+        return f"{ots.name} no usa SHA-256"
+    if dtf.file_digest.hex() != sha(man):
+        return f"{ots.name} sella {dtf.file_digest.hex()[:12]}…, pero {man.name} tiene SHA-256 {sha(man)[:12]}…"
+    return None
 
 
 def prefijo_sellado(p, h):
@@ -111,8 +131,11 @@ def main():
     nuevos = [r for r in archivos() if r not in en_man]
     print(f"[1] Manifiesto: {len(pares)} archivos, {len(pares) - sum(f.startswith(('falta', 'cambió')) for f in fallos)} intactos; "
           f"{len(nuevos)} archivos posteriores al manifiesto.")
-    if man.with_suffix(".sha256.ots").is_file():
-        print("    Sello OpenTimestamps presente: MANIFIESTO_v5.sha256.ots")
+    motivo = sello_corresponde(man, man.with_suffix(".sha256.ots"))
+    if motivo:
+        fallos.append(f"sello: {motivo}")
+    else:
+        print(f"    Sello OpenTimestamps corresponde al manifiesto vigente (SHA-256 {sha(man)[:12]}…)")
     # 2. Congelamientos
     n2 = 0
     for f in sorted(VAL.glob("*.sha256")):

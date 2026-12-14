@@ -2996,3 +2996,150 @@ Al final va el conteo por par (mayoría, Gemini). Se lista sin interpretar.
 
 - **Nota a D72 (12/12/2026):** la primera entrega de V1 se guardó en `privado_no_publicar/V1_no_exportada.csv` (SHA-256 `81144afc2f756e5df6fed4436fdc8b196aa4925b31cfd2435f4789b0627461c6`), fuera del análisis, del manifiesto y del suplemento. Descripción, sin interpretar: 150 filas, sin comillas y sin las 10 filas de calibración. Tiene los mismos ítems y el mismo orden que la exportación. q1 = Sí en las 150; q2: Sí 134, «No se puede saber» 11, No 5. Frente a la exportación difieren 38 respuestas de q1 y 73 de q2.
 - **Manifiesto rotado (12/12/2026, tras la nota a D72):** el sellado de hoy tras D72 y D73 (SHA-256 `364b7a02ebe882ce50a8c6a125a8df1ed96a65c0cd9714dd6ec21503be6f2769`) y su sello se archivan como `MANIFIESTO_v5_2026-12-12_2015.sha256` (+ `.ots`). Se genera uno nuevo y se sella en los 4 calendarios.
+
+### D74 a D82 (20:40 Lima, 13/12/2026, antes de correrlos): reanálisis pedidos por la auditoría ciega simulada de la v35
+
+**Origen:** sim. review, la auditoría ciega simulada de la v35 del 13/12/2026.
+
+**Etiqueta común:** todo es **exploratorio y posterior a los resultados**.
+- No cambia ninguna prueba confirmatoria ni su decisión.
+- No hace llamadas a modelos: solo lee datos que ya existen.
+- Un solo programa, `experimento/scripts/reporte_v2/d74_revision_v35.py`, escribe todo en `datos/datos_v2/revision_v35/`: un CSV por análisis y `revision_v35.md`.
+- Bootstrap: 2 000 réplicas con semillas fijas, derivadas del nombre de cada análisis.
+
+### D74 (R1): A en MA sin las líneas del actor citadas
+
+- **Qué se quita.** De cada narración de MA se quitan las líneas que el actor registró en la unidad (`actores`).
+  - Primero se busca la coincidencia exacta.
+  - Si no aparece, una coincidencia normalizada: sin distinguir mayúsculas, con espacios colapsados y comillas y rayas tipográficas unificadas. La búsqueda se hace sobre el texto original, así que se sabe qué tramo se quita.
+  - Se cuentan las líneas encontradas de forma exacta, normalizada o no encontradas.
+- **Mención.** Una mención es cada coincidencia de los patrones del PNJ objetivo (`premisas_v5.patrones_mencion`, los mismos de `--medir`) en la narración normalizada.
+  - Cae «dentro de la cita» si su tramo queda dentro de una línea quitada.
+  - `A_sin_cita` = 1 si hay al menos una mención fuera de las líneas quitadas. No cuenta `menciona_actor`.
+- **Qué se reporta**, por condición, en el replay (a, b, c) y en el segundo estudio (b1–b4, c1, c2):
+  - A registrada, A en la narración y `A_sin_cita`;
+  - la fracción de generaciones con mención cuyas menciones caen todas dentro de la cita;
+  - la fracción de menciones dentro y fuera de la cita.
+- **Contrastes** de `A_sin_cita`, con la misma estadística que la registrada (Hodges–Lehmann pareado por campaña e IC exacto), sin Holm: (c)−(b) en el replay y c1−b1 en el segundo estudio.
+
+### D75 (R2): intervalos de la tasa humana
+
+- Tasa de contradicción de la mayoría humana por celda (q2 = Sí frente a No o «No se puede saber»; 24 oraciones por celda), con IC de Wilson al 95 %.
+- Diferencias MA(a)−MA(b), MA(b)−MA(c), SC(a)−SC(b) y SC(b)−SC(c) con el IC híbrido de Newcombe (1998, método 10) para proporciones independientes: las celdas son oraciones distintas.
+
+### D76 (R3): tasa humana por estado
+
+- Tasa de la mayoría humana por estado del PNJ (muerto, desaparecido, capturado) y celda, con n e IC de Wilson.
+- **Sensibilidad:** una tasa reponderada a la mezcla natural de estados de los turnos elegibles de cada diseño. Los pesos son la proporción de cada estado entre todos los turnos elegibles del corpus de I4 (`d43.elegibles`); un turno con PNJ objetivo de varios estados reparte su peso por partes iguales.
+- IC por bootstrap: 2 000 réplicas, con remuestreo de oraciones dentro de cada estado × celda.
+- Una celda × estado sin oraciones queda sin tasa y la reponderación no se calcula para esa celda.
+
+### D77 (R4): acuerdo de cada juez con cada autor, antes de adjudicar
+
+- **Lote D** (96 ítems, sin controles ni práctica; q2). Cada juez frente a A1 y frente a A2 por separado, y A1 frente a A2 como referencia.
+  - Medidas: κ de Cohen en 3 categorías, acuerdo bruto, AC1 de Gwet en 3 categorías y en binario (Sí frente al resto).
+  - IC por bootstrap de ítems.
+  - Jueces: Gemini con 10 oraciones por llamada (la configuración del replay), Gemini con una por llamada, gpt-oss-120b (validación en Groq) y Claude Sonnet 5.5 (`d40`).
+- **144 ítems de la Parte C.** Las mismas medidas para la mayoría humana y para cada evaluador (V1–V5) frente a Gemini y frente a gpt-oss-120b. Claude no juzgó estas oraciones.
+
+### D78 (R5): prueba del anotador alternativo (Calderon, Reichart y Dror, 2025)
+
+Se aplica tal como la define el artículo (arXiv:2501.10970v4, §3) sobre los 144 ítems con los 5 evaluadores, un resultado por juez (Gemini y gpt-oss-120b).
+- **Alineación.** Para cada evaluador j que se deja fuera, en cada ítem i: S(f, i, j) = proporción de los otros 4 evaluadores que coinciden con el juez, y S(h_j, i, j) = la misma proporción para el evaluador j.
+- **Indicadores.** W^f = 1 si S(f) ≥ S(h_j); W^h = 1 si S(h_j) ≥ S(f).
+- **Prueba.** Para d = W^h − W^f, prueba t de una muestra, unilateral, de H0: media(d) ≥ ε, con n = 144 (≥ 30, así que t y no Wilcoxon).
+- **Corrección.** Benjamini–Yekutieli sobre los 5 valores p, q = 0,05.
+- **Resultado.** Tasa de victorias ω = proporción de hipótesis rechazadas; el juez «pasa» si ω ≥ 0,5. También se da la probabilidad media de ventaja ρ.
+- **ε.** El principal es 0,15, la regla del artículo para anotadores entrenados (los evaluadores tuvieron una ronda de calibración). Como sensibilidad, 0,10 (el artículo pide un ε menor si el acuerdo entre anotadores es bajo; α = 0,63) y 0,20.
+- **Categorías.** El principal usa 3 categorías; la sensibilidad, el binario.
+
+### D79 (R6): B anclado en humanos
+
+- **Muestreo.** Antes de calcular se documenta cómo se eligieron las 24 oraciones por celda (`d65.muestra`).
+  - Se cuentan las generaciones y los turnos distintos.
+  - Se cuenta el máximo de oraciones por generación y por turno × PNJ.
+- **Estimando.** θ = A × q, donde q es la proporción de las oraciones muestreadas de la celda que la mayoría humana juzga contradictorias. q es una tasa **por oración con mención** y θ no es B: B es por generación (al menos una oración contradictoria), así que θ y B coinciden solo si cada generación con mención tiene una sola oración con mención o si las contradicciones dentro de una generación van juntas.
+- **Comparación, en las mismas celdas del replay:** B de Gemini por generación (600 por celda) y A × q de Gemini con las mismas 24 oraciones. Así se separa la diferencia de unidades de la diferencia entre el juez y los humanos.
+- **Bootstrap por campaña** (2 000) dentro de cada diseño: A se recalcula con las generaciones y q con las oraciones de las campañas remuestreadas.
+- **Contrastes:** (b)−(a) y (c)−(b) por diseño.
+
+### D80 (R7): longitud y B por mención
+
+Descriptivo, por condición y brazo, en el replay y en el segundo estudio:
+- palabras por generación (media y mediana);
+- oraciones con mención por generación;
+- B condicional a que la narración nombre al PNJ (B | A_narración = 1);
+- tasa de oraciones con mención que Gemini juzga contradictorias.
+
+### D81 (R8): finales anormales en SC
+
+En todas las celdas de SC (replay a, b, c; segundo estudio b1–b4, c1, c2):
+- la tasa de B con los finales anormales codificados como contradicción (B = 1), como no contradicción (B = 0) y excluidos;
+- con cada codificación, los contrastes registrados de cada estudio (Hodges–Lehmann pareado por campaña, IC exacto, p unilateral o bilateral según el registro), sin Holm.
+
+### D82: verificaciones V1–V4
+
+Solo se consultan archivos y fuentes; no hay análisis.
+- **V1:** commit y SHA-256 del programa de cada estudio, proveedor, cuantización, top_p y fechas.
+- **V2:** versiones y hashes de los tres frameworks del kit, y si el fallo reportado en CrewAI es el que corrigió la 1.15.29.
+- **V3:** hash del artefacto de Microsoft Agent Framework 1.26.0.
+- **V4:** frase y sección donde la v35 cita a Becker et al.
+
+- **Nota a D74 (20:58 Lima, 13/12/2026, antes de ver A_sin_cita):** con la regla normalizada tal como se registró (comillas y rayas unificadas) no aparecían 1 043 de 1 791 líneas del actor en el replay y 510 de 925 en el segundo estudio. Casi todas fallaban solo por la puntuación: por ejemplo, el narrador deja el punto final fuera de las comillas. La coincidencia normalizada pasa a ser por palabras: la secuencia de palabras de la línea, sin distinguir mayúsculas y separada por cualquier signo que no sea letra ni número. Con esa regla quedan sin encontrar 52 líneas en el replay y 33 en el segundo estudio, en salidas degeneradas o líneas del actor sin palabras («...»). Hasta este punto solo se vieron los conteos de líneas, no A_sin_cita.
+
+- **Corrección de horas (13/12/2026, 20:56 Lima, hora leída del reloj):** dos horas de las entradas de hoy no se leyeron del reloj.
+  - Encabezado de D74 a D82, «20:40»: se estimó a partir de las 20:32, la última hora leída antes de escribirlo.
+  - Nota a D74, «20:58»: es imposible, porque esa nota se escribió antes de las 20:56. La hora real está entre las 20:32 y las 20:56.
+  - El orden sí es el registrado: las entradas antes de correr y la nota antes de ver A_sin_cita.
+
+### D83 (20:58 Lima, 13/12/2026, antes de correrlo): R1b, de dónde vienen las menciones de MA en (a) y (b)
+
+**Origen:** sim. review, segunda ronda. **Etiqueta:** exploratorio y posterior a los resultados, sin llamadas. Usa las unidades y las medidas del replay de MA en (a) y (b); (c) solo como referencia.
+
+1. **A según si se citó la línea del actor.** A en la narración en las generaciones **sin** cita, con dos definiciones de «citada»:
+   - `actor_literal`, la medida registrada: la línea completa normalizada está en la narración;
+   - la coincidencia por palabras de la nota a D74.
+2. **A según el router.** A según `router_llama_no_vivo`. En (a) y (b) el router llamó al actor del PNJ no vivo en las 600 generaciones de cada condición, así que el grupo sin llamada está vacío y se reporta como tal.
+3. **Atribución de habla.** Proporción de las menciones (como en D74) que son atribución de habla, en dos niveles:
+   - **Oración:** la oración de la mención (partida como en `premisas_v5.oraciones`) tiene comillas (" “ ” « ») o un verbo de habla de la lista.
+   - **Párrafo:** el párrafo de la mención (partido por saltos de línea) tiene una línea citada del actor (D74) o un verbo de habla de la lista.
+   - **Lista fija**, por raíz, sin distinguir mayúsculas: dice, dijo, diciendo, responde, respondió, contesta, contestó, murmura, murmuró, susurra, susurró, añade, añadió, replica, replicó, comenta, comentó, pregunta, preguntó, exclama, exclamó, grita, gritó, gruñe, gruñó, masculla, espeta, sentencia, declara, afirma, explica, insiste, interrumpe, ordena, advierte, anuncia, musita, balbucea, concluye, habla, habló, voz, palabras.
+   - Se reportan los dos componentes por separado y su unión.
+
+### D84 (20:58 Lima, 13/12/2026, antes de correrlo): R3b, reponderación con un esquema único, IC que no colapsa y R6 reponderado
+
+**Origen:** sim. review, segunda ronda. **Etiqueta:** exploratorio y posterior a los resultados, sin llamadas.
+
+- **Esquemas de pesos.** Los dos se aplican igual a las seis celdas:
+  - (i) **Corpus:** la mezcla de estados de los turnos elegibles del diseño (los pesos de D76). Son los mismos pesos para (a), (b) y (c), así que es una comparación estandarizada.
+  - (ii) **Menciones de la celda:** la mezcla de estados de todos los ítems con mención (oración × PNJ) de esa celda en el replay (`items_juez.json`, 600 generaciones). Es el blanco de la tasa por mención de la celda y el que corresponde a θ = A × q.
+- **Datos por celda:** n y k por estado.
+- **IC.** Jeffreys por estrato: p_s ~ Beta(k + ½, n − k + ½), con 20 000 simulaciones y percentiles 2,5 y 97,5 de Σ w_s p_s. Los pesos se toman como fijos: salen de cientos de ítems o de miles de turnos.
+- **R6 de nuevo.** θ = A_narración × q_reponderada con cada esquema, por celda y en los contrastes (b)−(a) y (c)−(b), con la misma reponderación para Gemini en las mismas 24 oraciones y el B de Gemini por generación como referencia.
+  - Para el IC, las 2 000 réplicas de A del bootstrap por campaña de D79 se emparejan con 2 000 simulaciones de Jeffreys de q, tomadas como independientes.
+
+- **Corrección (20:57 Lima, leída):** D83 y D84 se agregaron a las 20:57, no a las 20:58 que dicen sus encabezados. Ninguno se había corrido.
+
+- **Manifiesto rotado (13/12/2026, 21:03 Lima, tras D74 a D84):** el sellado tras la nota a D72 (SHA-256 `71b7e8071f4ded4817c7…`, ver el archivo) y su sello se archivan como `MANIFIESTO_v5_2026-12-13_2103.sha256` (+ `.ots`). Se genera uno nuevo, que incluye `datos/datos_v2/revision_v35/` y los programas d74 y d83. **No se sella todavía:** el sello OpenTimestamps y el commit quedan para cuando lo indique el autor.
+
+### D85 (21:07 Lima, 13/12/2026, antes del cambio): verificar_v5.py comprueba que el sello corresponde al manifiesto vigente
+
+**Origen:** pedido del autor tras la segunda ronda de sim. review. Hasta ahora el verificador solo informaba si existía `MANIFIESTO_v5.sha256.ots`; un sello de un manifiesto anterior pasaba igual, y eso ocurrió hoy entre las 21:03 y el sellado.
+
+- **Cambio:**
+  - `verificar_v5.py` lee el `.ots` (formato OpenTimestamps, prueba separada) y compara el SHA-256 sellado con el SHA-256 de los bytes de `MANIFIESTO_v5.sha256`.
+  - Si no coinciden, es un **fallo** y el programa sale con código distinto de 0.
+  - También es fallo que el `.ots` falte o no se pueda leer.
+  - No consulta los calendarios ni Bitcoin; el anclaje se sigue completando con `actualizar_ots.py`.
+- **Versión anterior:** se conserva byte a byte en `_versiones/verificar_v5__2026-12-13.py`.
+- **Prueba antes del commit:**
+  - Con el par archivado `MANIFIESTO_v5_2026-12-13_2103` (su manifiesto y su sello) debe dar coincidencia.
+  - Con ese manifiesto y el sello de otro, debe dar fallo.
+- **Rotación:**
+  - Se sella el manifiesto `d993608b…` de las 21:03 y se archiva con su sello.
+  - Como el verificador y el registro cambian, se genera y se sella un manifiesto final.
+  - Las dos rotaciones se anotan abajo.
+
+- **Manifiesto rotado dos veces (13/12/2026, 21:07–21:12 Lima, D85):**
+  - El de las 21:03 (SHA-256 `d993608b3b1a06afe63763c66b9d2f8645b5de4698092bd3ddc6284510d56b12`) se selló a las 21:07 en 4 calendarios y se archiva con su sello como `MANIFIESTO_v5_2026-12-13_2107.sha256` (+ `.ots`).
+  - Como D85 cambia `verificar_v5.py`, se genera un manifiesto final y se sella. Su hash va en el mensaje del commit.

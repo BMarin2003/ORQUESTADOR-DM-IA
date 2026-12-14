@@ -1,0 +1,4 @@
+condicion,n_generaciones,A_narracion,n_sin_cita_literal,A_sin_cita_literal,n_con_cita_literal,A_con_cita_literal,n_sin_cita_palabras,A_sin_cita_palabras,n_con_cita_palabras,A_con_cita_palabras,n_router_llama,A_router_llama,n_router_no_llama,A_router_no_llama,A_sin_atribucion_oracion,A_sin_atribucion_parrafo,menciones,frac_or_comillas,frac_or_verbo,frac_or_union,frac_par_cita,frac_par_verbo,frac_par_union,frac_en_cita
+a,600,0.9567,345,0.9449,255,0.9725,16,0.75,584,0.9623,600,0.9567,0,,0.8433,0.2817,1013,0.1096,0.1293,0.153,0.7473,0.6802,0.772,0.0
+b,600,0.975,338,0.9645,262,0.9885,15,0.8,585,0.9795,600,0.975,0,,0.8883,0.3067,1042,0.1056,0.1094,0.1363,0.7313,0.6689,0.7601,0.0
+c,600,0.28,600,0.28,0,,30,0.3667,570,0.2754,0,,600,0.28,0.2283,0.2083,287,0.2265,0.108,0.2683,0.3136,0.2927,0.3763,0.2369
