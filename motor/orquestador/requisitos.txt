@@ -22,3 +22,8 @@ spacy>=3.8
 # Java no está instalado, esta sección del reporte se omite sola con un
 # aviso, el resto del script sigue funcionando normal.
 language-tool-python>=2.8
+
+# OpenTimestamps: datos/validacion_v2/verificar_v5.py comprueba que MANIFIESTO_v5.sha256.ots sella el
+# manifiesto vigente (D85, D86). Versión probada: 0.5.0. También sirve `pip install opentimestamps-client`,
+# que la trae junto con el cliente `ots`.
+opentimestamps==0.5.0

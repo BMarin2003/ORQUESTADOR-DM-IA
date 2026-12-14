@@ -3143,3 +3143,25 @@ Solo se consultan archivos y fuentes; no hay análisis.
 - **Manifiesto rotado dos veces (13/12/2026, 21:07–21:12 Lima, D85):**
   - El de las 21:03 (SHA-256 `d993608b3b1a06afe63763c66b9d2f8645b5de4698092bd3ddc6284510d56b12`) se selló a las 21:07 en 4 calendarios y se archiva con su sello como `MANIFIESTO_v5_2026-12-13_2107.sha256` (+ `.ots`).
   - Como D85 cambia `verificar_v5.py`, se genera un manifiesto final y se sella. Su hash va en el mensaje del commit.
+
+- **Sello anclado (14/12/2026, 18:14 Lima):** `actualizar_ots.py` completó el sello de `MANIFIESTO_v5.sha256` (`c765f823…`) en los bloques de Bitcoin 980070, 980082 y 980089 (commit 5e4eff2). El `.ots` está fuera del manifiesto, así que su hash no cambió.
+
+### D86 (18:16 Lima, 14/12/2026, antes del cambio): mensaje claro si falta la biblioteca opentimestamps, y dependencia documentada
+
+**Origen:** pedido del autor. Con D85, si `opentimestamps` no está instalada el verificador informa «no se pudo leer el sello», que parece un sello inválido.
+
+- **Cambio en `verificar_v5.py`:**
+  - Si falta la biblioteca, el fallo dice «falta la biblioteca opentimestamps: instala opentimestamps-client (pip install opentimestamps-client)», y no «no se pudo leer».
+  - El código de salida sigue siendo 1.
+  - Un `.ots` corrupto o de otro hash sigue dando los fallos de D85.
+  - La versión de D85 se conserva en `_versiones/verificar_v5__2026-12-14.py`.
+- **Documentación:**
+  - `opentimestamps==0.5.0` (la versión probada) entra en `motor/orquestador/requisitos.txt`.
+  - La instalación y el chequeo del sello se agregan a las instrucciones de verificación de `matriz_trazabilidad_v5.md`, del README raíz y del README del suplemento.
+  - El datasheet del artículo y el texto de OSF los edita el autor.
+- **Prueba:**
+  - Correr el chequeo con la biblioteca oculta (un `sys.modules` que bloquea `opentimestamps`) debe dar el mensaje nuevo.
+  - Con la biblioteca, `verificar_v5.py` completo debe salir con 0 tras la rotación.
+- **Manifiesto:** como cambian el verificador y `matriz_trazabilidad_v5.md`, se rota otra vez. `c765f823…` se archiva con su sello anclado y el manifiesto nuevo **reemplaza a c765f823… como hash de referencia** para el artículo y OSF.
+
+- **Manifiesto rotado (14/12/2026, D86):** `c765f82319a76a9cfdbbd89a5643df40362d7a0b86eb7b60a09e6ff25c2544d2` y su sello, anclado en los bloques 980070, 980082 y 980089, se archivan como `MANIFIESTO_v5_2026-12-14_1816.sha256` (+ `.ots`). Se genera uno nuevo y se sella. Su hash va en el mensaje del commit y es el de referencia para la v36 y OSF.

@@ -9,12 +9,14 @@ Cada afirmación de la tesis apunta a:
 **Cómo verificar todo con un solo comando:**
 
 ```
+pip install opentimestamps-client   # o: pip install opentimestamps==0.5.0 (la versión probada)
 PYTHONUTF8=1 python datos/validacion_v2/verificar_v5.py
 ```
 
 El comando:
 - comprueba los 1 193 hashes del manifiesto y los 59 congelamientos;
 - vuelve a correr la consolidación de los lotes, la normalidad y la invarianza, y comprueba que reproducen exactamente sus salidas guardadas;
+- comprueba que `MANIFIESTO_v5.sha256.ots` sella el SHA-256 exacto del manifiesto vigente (D85). Si el sello falta, sella otro hash o no se puede leer, es un fallo. Si falta la biblioteca `opentimestamps`, el verificador pide instalarla (D86);
 - termina con código 0 si todo coincide.
 
 **Fecha verificable por terceros:** `MANIFIESTO_v5.sha256` (SHA-256 `5d7f43864b689035…`) está sellado con OpenTimestamps en `MANIFIESTO_v5.sha256.ots`. Ese sello prueba que toda la evidencia listada existía **a más tardar el 15/11/2026**. Para fechas anteriores valen los commits de Git y este registro.

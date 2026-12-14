@@ -37,13 +37,17 @@ def sello_corresponde(man, ots):
     """D85: None si el .ots sella exactamente los bytes de man (SHA-256); si no, el motivo del fallo."""
     if not ots.is_file():
         return f"falta el sello {ots.name}"
-    try:
+    try:                                                     # D86: la falta de la biblioteca no es un sello inválido
         from opentimestamps.core.timestamp import DetachedTimestampFile
         from opentimestamps.core.serialize import StreamDeserializationContext
         from opentimestamps.core.op import OpSHA256
+    except ImportError:
+        return ("falta la biblioteca opentimestamps, así que no se puede comprobar el sello: instala opentimestamps-client "
+                "(pip install opentimestamps-client)")
+    try:
         with open(ots, "rb") as f:
             dtf = DetachedTimestampFile.deserialize(StreamDeserializationContext(f))
-    except Exception as e:                                   # sello ilegible o biblioteca ausente: no se puede comprobar
+    except Exception as e:                                   # sello ilegible: no se puede comprobar
         return f"no se pudo leer {ots.name}: {type(e).__name__}: {e}"
     if not isinstance(dtf.file_hash_op, OpSHA256):
         return f"{ots.name} no usa SHA-256"
