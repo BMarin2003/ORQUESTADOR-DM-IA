@@ -3165,3 +3165,107 @@ Solo se consultan archivos y fuentes; no hay análisis.
 - **Manifiesto:** como cambian el verificador y `matriz_trazabilidad_v5.md`, se rota otra vez. `c765f823…` se archiva con su sello anclado y el manifiesto nuevo **reemplaza a c765f823… como hash de referencia** para el artículo y OSF.
 
 - **Manifiesto rotado (14/12/2026, D86):** `c765f82319a76a9cfdbbd89a5643df40362d7a0b86eb7b60a09e6ff25c2544d2` y su sello, anclado en los bloques 980070, 980082 y 980089, se archivan como `MANIFIESTO_v5_2026-12-14_1816.sha256` (+ `.ots`). Se genera uno nuevo y se sella. Su hash va en el mensaje del commit y es el de referencia para la v36 y OSF.
+
+### D87 (17:42 Lima, 15/12/2026, antes de correrlo): el 0.82 de la sección 5.1 con la coincidencia por palabras
+
+**Origen:** pendiente de la v36 (autor). **Etiqueta:** exploratorio y posterior a los resultados, sin llamadas a modelos. No cambia ninguna medida registrada; agrega una medida al lado.
+
+- **Qué es el 0.82 hoy:** el ítem (b) de D43 (`d43_diagnosticos_v5a.py`, `actor_g1`). No es `actor_literal` (esa medida es del replay). La regla de D43: el PNJ no vivo coincide con el hablante de una línea del actor, la línea normalizada con `plano` tiene al menos 15 caracteres, y sus primeros 60 caracteres normalizados están en la narración normalizada.
+- **Unidades:** las mismas de D43 (b). Son los turnos elegibles de MA de los pares 07–27 con bitácora completa: 4 290 en total y 1 681 marcados por I4. Un turno cuenta si alguna línea del actor de algún PNJ no vivo elegible del turno está citada.
+- **Medida nueva:** la coincidencia por palabras de la nota a D74, con la misma regla que `d74_revision_v35.tramos_cita`. Primero se busca la línea exacta; si no aparece, se buscan sus palabras (`\w+`) en orden, sin distinguir mayúsculas y separadas por `\W+`, en la narración de la bitácora. Una línea sin palabras cuenta como no encontrada.
+- **Truncamiento:** la bitácora guarda solo los primeros 80 caracteres de cada línea del actor. Se cuenta como truncada una línea registrada de 80 caracteres o más.
+  - En una línea truncada, lo registrado es un prefijo de lo que dijo el actor. La búsqueda por palabras exige ese prefijo en orden.
+  - La última palabra, que puede estar cortada a la mitad, se busca sin límite de palabra al final, así que su comienzo se reconoce dentro de la palabra completa.
+  - Es la misma regla, sin ajustes. Se reportan cuántas líneas y cuántos turnos dependen de una línea truncada.
+- **Se reporta:**
+  1. El 0.82 y el 0.83 recalculados con la regla de D43, para comprobar que se reproducen.
+  2. La proporción con la regla por palabras, en los elegibles y en los marcados.
+  3. Las mismas proporciones restringidas a los turnos sin ninguna línea truncada.
+  4. El número de líneas del actor de PNJ no vivos y cuántas están truncadas.
+- **Texto del artículo:** lo decide el autor. Este registro solo da las cifras.
+
+### D88 (17:42 Lima, 15/12/2026, antes de correrlo): fig_contrastes desde las salidas registradas
+
+**Origen:** pendiente de la v36 (autor). **Etiqueta:** figura y cotejo, sin llamadas a modelos y sin análisis nuevos.
+
+- **Fuente:** las salidas de los análisis registrados, no las tablas del artículo.
+  - Replay (D51–D53): `datos/datos_v2/replay_fase3/replay/analisis.json`, clave `primarias`. H1 = b−a y H2 = c−b, por brazo, en las medidas A y B.
+  - Segundo estudio: `datos/datos_v2/saliencia/generacion/analisis.json`.
+    - b2−b1, b3−b1 y b4−b1: `confirmatoria_B` en B y `secundaria_A` en A.
+    - c1−b1 y c1−c2: `confirmatoria2_B` en B y `secundaria2_A` en A.
+  - Como comprobación, cada HL e IC se recalcula también desde `medidas.csv` con las funciones de prueba registradas (`d53_analisis_replay`). Cualquier diferencia con el JSON se reporta.
+- **Diseño:** el de `fig_contrastes.py` de la v36, usado como plantilla. Solo cambia la lectura de los datos.
+- **Cotejo:** cada HL y cada IC 95 % se compara con la Tabla 2, la Tabla 12 y la tabla del segundo estudio de la v36, al redondeo que usa el artículo. Se reporta cada diferencia.
+
+- **Resultado de D87 (15/12/2026, `validacion_v2/_trabajo/v36/d87_cita_actor.py`, `d87_resultados.json`):**
+  - **Regla de D43:** 3 501 / 4 290 = 0.816 en los elegibles y 1 395 / 1 681 = 0.830 en los marcados. Se reproducen el 0.82 y el 0.83.
+  - **Regla por palabras (nota a D74):** 3 720 / 4 290 = 0.867 en los elegibles y 1 463 / 1 681 = 0.870 en los marcados.
+  - **El techo:** en 540 de los 4 290 turnos (0.126) el actor no dejó línea para el PNJ no vivo. Esa parte coincide con el «actor sin línea válida» de D43. Contra los 3 750 turnos con línea, la regla por palabras encuentra 3 720 (0.992) y la de D43, 3 501 (0.934).
+  - **Líneas:** 3 750 líneas del actor de PNJ no vivos, una por turno, de las que 2 841 están truncadas (≥ 80 caracteres). Se encontraron:
+    - 3 445 exactas (2 813 de ellas truncadas);
+    - 275 por palabras (9 truncadas).
+  - **No encontradas:** 22 (19 truncadas), más 8 líneas sin palabras.
+  - **Tasa de hallazgo por tipo de línea:** 2 822 / 2 841 (0.993) en las truncadas y 898 / 909 (0.988) en las no truncadas. El truncamiento no baja la tasa: la regla busca el prefijo registrado.
+  - **Restricción registrada a turnos sin línea truncada:** 898 / 1 449 = 0.620 en los elegibles y 309 / 515 = 0.600 en los marcados. Ese denominador incluye los 540 turnos sin línea, que nunca están truncados, así que la restricción no mide el efecto del truncamiento.
+  - **Lo que fallaba con D43:** casi todo era puntuación, como en la nota a D74. Además, la regla de D43 corta en 60 caracteres normalizados y exige al menos 15.
+
+### D89 (17:49 Lima, 15/12/2026, antes de cambiar nada): el verificador en un clon limpio, sin rotar el manifiesto sellado
+
+**Origen:** autor, tras la prueba de la fusión en main (un clon nuevo no pasaba `verificar_v5.py`). **Etiqueta:** desviación del artículo (procedimiento de verificación). No cambia ningún dato ni ninguna medida.
+
+- **Diagnóstico:**
+  - El manifiesto `ce1bc4cb…4e25` se calculó sobre los bytes de la copia de trabajo en Windows. Git guarda los archivos de texto con LF.
+  - El verificador ya compara tres formas de cada archivo: los bytes crudos, CRLF convertido a LF y LF convertido a CRLF. Por eso los 1 520 archivos que en Git están con LF y en disco con CRLF pasan en cualquier sistema.
+  - Un clon nuevo fallaba por tres razones:
+    1. `.gitignore` y `registro_desviaciones_v5.md` se sellaron con saltos de línea mezclados: 28 líneas CRLF y 1 LF en el primero; en el prefijo sellado del segundo, 3 167 líneas con 27 LF. Ninguna de las tres formas reproduce esos bytes, y el chequeo de prefijo del registro solo miraba los bytes crudos.
+    2. Cinco archivos de `experimento/scripts/reporte_v2/.pytest_cache/` entraron al manifiesto, pero no están versionados: los ignora Git.
+    3. El tercer archivo con saltos mezclados, `construir_manifiesto_v5.py`, no está en el manifiesto y no afecta.
+- **El manifiesto no se rota:** el valor de `ce1bc4cb…4e25` y de su sello es la fecha.
+- **Cambios en `verificar_v5.py`:**
+  1. **Tres formas también en el prefijo:** el chequeo de prefijo del registro de solo agregar compara las tres formas, igual que los demás archivos.
+  2. **Reconstrucción de los bytes mezclados:** un archivo nuevo, `fin_de_linea_v5.json`, declara para cada archivo mezclado qué líneas terminaban en LF; el resto, en CRLF. El verificador rearma los bytes desde el contenido normalizado y los compara con el hash sellado.
+     - El mapa no puede hacer pasar un contenido distinto: solo vale si el SHA-256 del resultado coincide.
+     - Si no coincide, el archivo queda como fallo.
+  3. **Caché:** una ruta de `.pytest_cache/` que falta se informa como «no versionado (caché)», como aviso y no como fallo. Si está y coincide, pasa como siempre.
+  4. **El propio verificador:** su versión sellada (SHA-256 `eee9818f…`) se conserva byte a byte en `_versiones/verificar_v5__2026-12-15.py`.
+     - Una capa nueva, `sustituciones_posteriores_v5.json`, la declara como sustitución por D89.
+     - Se lee después de `sustituciones_v5.json`, que está sellado y no se toca. Su regla es la misma: solo vale si la copia anterior conserva el hash sellado.
+- **Prueba:** un clon limpio de `main` (`b4b61d0`), con estos cambios sin commit copiados encima, dentro de un contenedor Linux (`python:3.12-slim`, con numpy, scipy y opentimestamps). `verificar_v5.py` debe salir con 0.
+- **Para el envío (capa nueva, no ahora):**
+  - Al reconstruir el suplemento se agrega `.gitattributes`. Se agrega también un manifiesto nuevo con hashes normalizados a LF, sellado aparte con OpenTimestamps, que cita `ce1bc4cb…4e25` y su sello.
+  - El manifiesto original no se reemplaza.
+  - La línea de `.gitignore` que trae `main` (`datos_v2/*.ok`) entra en esa misma capa.
+
+- **Nota a D89 (15/12/2026, tras la primera prueba en Linux):**
+  - **Primera prueba:** el clon limpio de `b4b61d0` en un contenedor `python:3.12-slim` (Linux 6.18, Python 3.12.16, numpy 2.5.0, scipy 1.18.1, opentimestamps 0.5.0) pasó la sección del manifiesto. Quedaron dos fallos del mismo origen (CRLF frente a LF):
+    1. **El sello:** `MANIFIESTO_v5.sha256.ots` sella los bytes CRLF del manifiesto (`ce1bc4cb…`), y en Linux el archivo está en LF (`fd05a7da…`).
+    2. **La reproducción:** `normalidad_v5.py` escribe sus CSV con CRLF (el valor por omisión del módulo `csv`) sobre las copias en LF, así que el hash antes y después difería aunque el contenido era el mismo.
+  - **Arreglo:** las dos comparaciones usan también las tres formas, igual que el resto. La línea del sello muestra el SHA-256 sellado (con CRLF) y el del disco.
+  - **Segunda prueba:**
+    - `verificar_v5.py` sale con código 0.
+    - Las salidas reproducidas coinciden en contenido con las del clon (`git diff --ignore-cr-at-eol` vacío).
+    - Los dos archivos sellados con fin de línea mezclado (`.gitignore` y el prefijo sellado del registro) se rearman con `fin_de_linea_v5.json` y coinciden con su hash. Por eso no hace falta declarar ninguna excepción en el LEEME del suplemento.
+    - En Windows también sale con 0.
+
+- **Segunda nota a D89 (15/12/2026, antes del commit):**
+  - **La capa posterior al sello solo declara lo fijado en el código:** `sustituciones_posteriores_v5.json` no está sellado. Por eso el verificador solo acepta, por esa capa, las rutas de `POSTERIORES_PERMITIDAS`, que hoy es solo `verificar_v5.py`. Una entrada para cualquier otra ruta se ignora.
+  - **Resumen del cambio:** queda en la entrada de la capa (`resumen_del_cambio`): +55/−20 líneas frente a la copia sellada, sin contar el fin de línea.
+  - **Lo que el nuevo verificador acepta y el sellado rechazaba:**
+    1. diferencias de fin de línea en el sello, en el prefijo del registro y en la reproducción;
+    2. los 2 archivos rearmados, solo con su hash exacto;
+    3. las 5 rutas de caché que faltan;
+    4. el propio verificador, con la copia sellada íntegra.
+    Nada más.
+  - **Pruebas negativas, todas rechazadas:**
+    - `.gitignore` con un byte cambiado;
+    - `.gitignore` con la línea de main agregada;
+    - un archivo cubierto con contenido cambiado;
+    - una ruta no permitida en la capa.
+  - **Avisos en el clon de Linux:** 1 523, de los cuales 1 505 son de fin de línea (1 463 del manifiesto y 42 de congelamientos). Los otros 18 son:
+    - 5 de caché;
+    - 1 rearmado;
+    - 1 prefijo del registro;
+    - 4 sustituciones registradas (D21, D26, D27 y D89);
+    - 7 congelamientos cuya versión está íntegra en Git.
+  - **Cuáles ya existían:** salvo los 5 de caché, el rearmado y la sustitución por D89, ya aparecían antes de D89.
+  - **Un rótulo engañoso:** el «[2] Congelamientos: … con aviso» cuenta todos los avisos, no solo los de congelamientos. Se deja tal cual.
