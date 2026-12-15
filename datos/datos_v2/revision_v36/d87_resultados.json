@@ -1,0 +1,42 @@
+{
+ "lineas_del_actor_de_pnj_no_vivo": {
+  "total": 3750,
+  "truncadas": 2841,
+  "exacta": 3445,
+  "exacta_truncada": 2813,
+  "normalizada": 275,
+  "normalizada_truncada": 9,
+  "no_encontrada": 22,
+  "no_encontrada_truncada": 19,
+  "sin_palabras": 8,
+  "sin_palabras_truncada": 0
+ },
+ "elegibles": {
+  "turnos": 4290,
+  "con_linea_del_pnj": 3750,
+  "d43": 3501,
+  "palabras": 3720,
+  "turnos_con_linea_truncada": 2841,
+  "sin_truncar_turnos": 1449,
+  "sin_truncar_d43": 676,
+  "sin_truncar_palabras": 898,
+  "prop_d43": 0.8161,
+  "prop_palabras": 0.8671,
+  "prop_sin_truncar_d43": 0.4665,
+  "prop_sin_truncar_palabras": 0.6197
+ },
+ "marcados": {
+  "turnos": 1681,
+  "con_linea_del_pnj": 1477,
+  "d43": 1395,
+  "palabras": 1463,
+  "turnos_con_linea_truncada": 1166,
+  "sin_truncar_turnos": 515,
+  "sin_truncar_d43": 238,
+  "sin_truncar_palabras": 309,
+  "prop_d43": 0.8299,
+  "prop_palabras": 0.8703,
+  "prop_sin_truncar_d43": 0.4621,
+  "prop_sin_truncar_palabras": 0.6
+ }
+}

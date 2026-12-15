@@ -3269,3 +3269,17 @@ Solo se consultan archivos y fuentes; no hay análisis.
     - 7 congelamientos cuya versión está íntegra en Git.
   - **Cuáles ya existían:** salvo los 5 de caché, el rearmado y la sustitución por D89, ya aparecían antes de D89.
   - **Un rótulo engañoso:** el «[2] Congelamientos: … con aviso» cuenta todos los avisos, no solo los de congelamientos. Se deja tal cual.
+
+- **Nota a D87 y D88 (15/12/2026): rutas versionadas.**
+  - **Traslado:** los dos programas estaban en `validacion_v2/_trabajo/v36/`, que Git ignora. Pasan a `experimento/scripts/reporte_v2/`, junto a `d43_diagnosticos_v5a.py` y `d74_revision_v35.py`, que usan:
+    - `experimento/scripts/reporte_v2/d87_cita_actor.py` (D87) escribe `datos/datos_v2/revision_v36/d87_resultados.json`;
+    - `experimento/scripts/reporte_v2/fig_contrastes_registrado.py` (D88) escribe `datos/datos_v2/revision_v36/fig_contrastes.pdf` y `.png`.
+  - **Solo cambió dónde escriben:** la ruta de salida (antes, la carpeta del programa y una carpeta personal fuera del repositorio) y el texto del docstring.
+  - **Comprobación:** después del traslado, `d87_resultados.json` es idéntico al de `_trabajo`, y la figura repite los 28 contrastes con la misma única diferencia de redondeo.
+  - **Rutas vigentes:** las que citaba el resultado de D87 quedan reemplazadas por estas.
+- **Nota a D89 (15/12/2026): `invarianza_v5.json` en Linux.**
+  - **El síntoma:** en el clon limpio de Linux, la reproducción reescribe `datos/datos_v2/v5_resultados/invarianza_v5.json` con 4 decimales distintos en el último dígito (por ejemplo, 0.22457888499102052 → 0.22457888499102058). Es ruido de punto flotante de las librerías numéricas de Linux. En Windows el archivo no cambia.
+  - **Por qué no es un fallo:**
+    - no cambia ninguna cifra reportada;
+    - el verificador compara la salida impresa de `invarianza_v5.py` con `invarianza_v5_salida.md`, y coincide.
+  - **Para la rotación final:** el clon queda con ese archivo modificado. Se corrige con que la reproducción escriba en una carpeta temporal.
