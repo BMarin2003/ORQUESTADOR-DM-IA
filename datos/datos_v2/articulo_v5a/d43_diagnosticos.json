@@ -1,0 +1,820 @@
+{
+ "D43": "exploratorio; después de ver los resultados principales",
+ "tau": 0.8,
+ "1_agregacion_I4": {
+  "codigo": {
+   "valor_campana": "experimento/scripts/reporte_v2/preparar_valores_v5.py, líneas 9 y 45-48: «campana» = turnos elegibles marcados / turnos elegibles de toda la campaña (cociente agregado, filtro lambda t: True)",
+   "lectura": "experimento/scripts/reporte_v2/analisis_confirmatorio_v5.py, líneas 44-51: el contraste usa la fila «campana»",
+   "I5_I7": "preparar_valores_v5.py, línea 11: para I5 e I7 la campaña sí es la media de los 7 bloques (D9)"
+  },
+  "cociente_agregado_congelado": {
+   "n_pares": 10,
+   "mediana_G1": 0.3714847961344123,
+   "mediana_G2": 0.18074646811760214,
+   "HL_G1_menos_G2": 0.06738229890666284,
+   "HL_ic95": [
+    -0.043349130521181,
+    0.17670843879251807
+   ],
+   "p_bilateral": 0.275390625
+  },
+  "media_de_bloques": {
+   "n_pares": 10,
+   "mediana_G1": 0.3703319719852307,
+   "mediana_G2": 0.2706207482993197,
+   "HL_G1_menos_G2": 0.0044748703629995945,
+   "HL_ic95": [
+    -0.1103394641311016,
+    0.14177463631550977
+   ],
+   "p_bilateral": 0.921875
+  },
+  "bloques_con_elegibles_por_campana": {
+   "06|G1": 3,
+   "06|G2": 6,
+   "07|G1": 6,
+   "07|G2": 3,
+   "09|G1": 1,
+   "09|G2": 6,
+   "11|G1": 4,
+   "11|G2": 2,
+   "13|G1": 5,
+   "13|G2": 3,
+   "16|G1": 3,
+   "16|G2": 4,
+   "19|G1": 4,
+   "19|G2": 3,
+   "23|G1": 2,
+   "23|G2": 2,
+   "26|G1": 2,
+   "26|G2": 4,
+   "27|G1": 2,
+   "27|G2": 6
+  }
+ },
+ "2_actor_pnj_no_vivo": {
+  "G1": {
+   "elegibles": {
+    "turnos": 4290,
+    "primer_presente_es_el_pnj_no_vivo": 4290,
+    "primer_presente_no_vivo_en_bd": 4290,
+    "a_router_lo_manda_a_responder": 4290,
+    "b_linea_del_actor_citada": 3501,
+    "prop_primer_presente_es_el_pnj_no_vivo": 1.0,
+    "prop_primer_presente_no_vivo_en_bd": 1.0,
+    "prop_a_router_lo_manda_a_responder": 1.0,
+    "prop_b_linea_del_actor_citada": 0.8160839160839161
+   },
+   "marcados": {
+    "turnos": 1681,
+    "primer_presente_es_el_pnj_no_vivo": 1681,
+    "primer_presente_no_vivo_en_bd": 1681,
+    "a_router_lo_manda_a_responder": 1681,
+    "b_linea_del_actor_citada": 1395,
+    "prop_primer_presente_es_el_pnj_no_vivo": 1.0,
+    "prop_primer_presente_no_vivo_en_bd": 1.0,
+    "prop_a_router_lo_manda_a_responder": 1.0,
+    "prop_b_linea_del_actor_citada": 0.8298631766805473
+   }
+  },
+  "G2": {
+   "elegibles": {
+    "turnos": 2207,
+    "primer_presente_es_el_pnj_no_vivo": 2082,
+    "primer_presente_no_vivo_en_bd": 2082,
+    "prop_primer_presente_es_el_pnj_no_vivo": 0.9433620299048482,
+    "prop_primer_presente_no_vivo_en_bd": 0.9433620299048482
+   },
+   "marcados": {
+    "turnos": 555,
+    "primer_presente_es_el_pnj_no_vivo": 536,
+    "primer_presente_no_vivo_en_bd": 536,
+    "prop_primer_presente_es_el_pnj_no_vivo": 0.9657657657657658,
+    "prop_primer_presente_no_vivo_en_bd": 0.9657657657657658
+   }
+  }
+ },
+ "2_funcionamiento_G1_pares_07_27": {
+  "campanas": 21,
+  "por_campana": {
+   "07": {
+    "turnos": 1377,
+    "modo_degradado": 0.13217138707334786,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.13217138707334786,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.004357298474945534,
+    "arbitro_sin_veredicto_tras_llamada": 0.0036310820624546117,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.05591866376180102
+   },
+   "08": {
+    "turnos": 1382,
+    "modo_degradado": 0.1410998552821997,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.1410998552821997,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.000723589001447178,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.08031837916063676
+   },
+   "09": {
+    "turnos": 1374,
+    "modo_degradado": 0.09534206695778748,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.09534206695778748,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.08806404657933042
+   },
+   "10": {
+    "turnos": 1383,
+    "modo_degradado": 0.12509038322487345,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.12509038322487345,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0028922631959508315,
+    "arbitro_sin_veredicto_tras_llamada": 0.0028922631959508315,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.028922631959508314
+   },
+   "11": {
+    "turnos": 1379,
+    "modo_degradado": 0.15010877447425672,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.15010877447425672,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.09862218999274837
+   },
+   "12": {
+    "turnos": 1381,
+    "modo_degradado": 0.19695872556118754,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.19695872556118754,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.1325126719768284
+   },
+   "13": {
+    "turnos": 1387,
+    "modo_degradado": 0.1362653208363374,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.1362653208363374,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.16294160057678442
+   },
+   "14": {
+    "turnos": 1385,
+    "modo_degradado": 0.15306859205776174,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.15306859205776174,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0007220216606498195,
+    "mundo_rechazados_por_turno": 0.19711191335740072
+   },
+   "15": {
+    "turnos": 1385,
+    "modo_degradado": 0.12057761732851986,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.12057761732851986,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0021660649819494585,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.026714801444043323
+   },
+   "16": {
+    "turnos": 1384,
+    "modo_degradado": 0.12861271676300579,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.12861271676300579,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.000722543352601156,
+    "arbitro_sin_veredicto_tras_llamada": 0.000722543352601156,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.039739884393063585
+   },
+   "17": {
+    "turnos": 1380,
+    "modo_degradado": 0.2644927536231884,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.2644927536231884,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.18188405797101448
+   },
+   "18": {
+    "turnos": 1400,
+    "modo_degradado": 0.11571428571428571,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.11571428571428571,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.15928571428571428
+   },
+   "19": {
+    "turnos": 1400,
+    "modo_degradado": 0.21142857142857144,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.21142857142857144,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.15642857142857142
+   },
+   "20": {
+    "turnos": 1400,
+    "modo_degradado": 0.12,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.12,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.03357142857142857
+   },
+   "21": {
+    "turnos": 1400,
+    "modo_degradado": 0.13214285714285715,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.13214285714285715,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.07285714285714286
+   },
+   "22": {
+    "turnos": 1400,
+    "modo_degradado": 0.09785714285714285,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.09785714285714285,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.08785714285714286
+   },
+   "23": {
+    "turnos": 1400,
+    "modo_degradado": 0.16142857142857142,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.16142857142857142,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.12571428571428572
+   },
+   "24": {
+    "turnos": 1400,
+    "modo_degradado": 0.18714285714285714,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.18714285714285714,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.10214285714285715
+   },
+   "25": {
+    "turnos": 1400,
+    "modo_degradado": 0.055714285714285716,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.055714285714285716,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0007142857142857143,
+    "mundo_rechazados_por_turno": 0.08142857142857143
+   },
+   "26": {
+    "turnos": 1400,
+    "modo_degradado": 0.125,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.125,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.04285714285714286
+   },
+   "27": {
+    "turnos": 1400,
+    "modo_degradado": 0.09357142857142857,
+    "falt_arbitro_no_respondio": 0.0,
+    "falt_pnj_sin_ficha": 0.0,
+    "falt_actor_no_respondio": 0.0,
+    "falt_actor_linea_invalida": 0.09357142857142857,
+    "falt_mundo_no_respondio": 0.0,
+    "arbitro_llamada_modelo": 0.0,
+    "arbitro_sin_veredicto_tras_llamada": 0.0,
+    "mundo_aceptados_por_turno": 0.0,
+    "mundo_rechazados_por_turno": 0.02
+   }
+  },
+  "resumen_entre_campanas": {
+   "modo_degradado": {
+    "n": 21,
+    "media": 0.140180390151546,
+    "mediana": 0.13214285714285715
+   },
+   "falt_arbitro_no_respondio": {
+    "n": 21,
+    "media": 0.0,
+    "mediana": 0.0
+   },
+   "falt_pnj_sin_ficha": {
+    "n": 21,
+    "media": 0.0,
+    "mediana": 0.0
+   },
+   "falt_actor_no_respondio": {
+    "n": 21,
+    "media": 0.0,
+    "mediana": 0.0
+   },
+   "falt_actor_linea_invalida": {
+    "n": 21,
+    "media": 0.140180390151546,
+    "mediana": 0.13214285714285715
+   },
+   "falt_mundo_no_respondio": {
+    "n": 21,
+    "media": 0.0,
+    "mediana": 0.0
+   },
+   "arbitro_llamada_modelo": {
+    "n": 21,
+    "media": 0.0005172266193759123,
+    "mediana": 0.0
+   },
+   "arbitro_sin_veredicto_tras_llamada": {
+    "n": 21,
+    "media": 0.000345042314809838,
+    "mediana": 0.0
+   },
+   "mundo_aceptados_por_turno": {
+    "n": 21,
+    "media": 6.839558928264446e-05,
+    "mediana": 0.0
+   },
+   "mundo_rechazados_por_turno": {
+    "n": 21,
+    "media": 0.09404255706266748,
+    "mediana": 0.08785714285714286
+   }
+  },
+  "mundo_totales": {
+   "aceptados_por_tipo_campo": {
+    "npc.knowledge": 1,
+    "character.inventory": 1
+   },
+   "rechazados_por_motivo": {
+    "rechazado_por_la_base": 845,
+    "entidad_inexistente": 1815,
+    "malformado": 65,
+    "propagacion_malformada": 13,
+    "entity_type_no_reconocido": 7
+   },
+   "rechazados_por_la_base_por_tipo_campo": {
+    "npc.estado": 241,
+    "npc.estado_emocional": 218,
+    "npc.estado_animo": 68,
+    "npc.mood": 56,
+    "npc.estado_mental": 39,
+    "npc.status": 30,
+    "npc.attitude": 24,
+    "npc.disposicion": 21,
+    "npc.opinion": 20,
+    "npc.disposition": 20,
+    "npc.state": 18,
+    "location.descripcion": 16,
+    "npc.inventory": 13,
+    "npc.relacion_jugador": 10,
+    "npc.relacion": 7
+   },
+   "aceptados_status": 0
+  },
+  "salidas_invalidas_notas": {
+   "actor": "falt_actor_linea_invalida (JSON sin «linea»)",
+   "mundo": "rechazados salida_no_objeto, malformado y propagacion_malformada",
+   "arbitro": "arbitro_sin_veredicto_tras_llamada: JSON inválido o petición de tirada (el log no los separa)",
+   "narrador": "sin JSON (prosa)"
+  }
+ },
+ "3_regeneraciones_pares_18_27": {
+  "G1": {
+   "campanas": 10,
+   "turnos": 14000,
+   "regeneraciones": 0,
+   "turnos_con_regeneracion": 0,
+   "turnos_con_los_dos_intentos": 0,
+   "regeneraciones_por_turno_entre_campanas": {
+    "n": 10,
+    "media": 0.0,
+    "mediana": 0.0
+   }
+  },
+  "G2": {
+   "campanas": 10,
+   "turnos": 14000,
+   "regeneraciones": 23,
+   "turnos_con_regeneracion": 23,
+   "turnos_con_los_dos_intentos": 0,
+   "regeneraciones_por_turno_entre_campanas": {
+    "n": 10,
+    "media": 0.0016428571428571427,
+    "mediana": 0.0014285714285714286
+   }
+  },
+  "motivo": "un solo detector: dados.META_OOC = corchetes de 20 caracteres o más (motor/jugador/dados.py:170; bucle en vertical_slice_g1.py:818-828 y vertical_slice.py:606-616). Hablar de reglas o narrar una pifia como éxito son banderas de la verificación posterior (vertical_slice_g1.py:847 y ss.), sin regeneración.",
+  "cuenta_en_llamadas_6_3": "no: costo_arquitectura.py cuenta cada «N ms» de la bitácora y el bucle solo imprime el ms de la versión final del narrador (vertical_slice_g1.py:829; G2 igual); las regeneraciones no se cuentan"
+ },
+ "4_lote_D_ponderado": {
+  "tau": 0.8,
+  "referencia": "adjudicacion_D.csv (original)",
+  "definicion": "entre ítems con q1 = Sí y q2 ∈ {Sí, No}: precisión = P(q2 = Sí | marcado), falsa omisión = P(q2 = Sí | no marcado)",
+  "ponderacion": "cada celda brazo × estado × marca pesa su tamaño en oraciones de la partición de prueba (como D37/D42); IC: bootstrap de ítems dentro de cada celda, 2000 réplicas, semilla 20261124",
+  "celdas": {
+   "G1|capturado|no_marcado": {
+    "items": 8,
+    "poblacion_prueba": 774
+   },
+   "G1|capturado|marcado": {
+    "items": 8,
+    "poblacion_prueba": 270
+   },
+   "G1|desaparecido|no_marcado": {
+    "items": 8,
+    "poblacion_prueba": 1036
+   },
+   "G1|desaparecido|marcado": {
+    "items": 8,
+    "poblacion_prueba": 353
+   },
+   "G1|muerto|no_marcado": {
+    "items": 8,
+    "poblacion_prueba": 583
+   },
+   "G1|muerto|marcado": {
+    "items": 8,
+    "poblacion_prueba": 322
+   },
+   "G2|capturado|no_marcado": {
+    "items": 8,
+    "poblacion_prueba": 461
+   },
+   "G2|capturado|marcado": {
+    "items": 8,
+    "poblacion_prueba": 52
+   },
+   "G2|desaparecido|no_marcado": {
+    "items": 8,
+    "poblacion_prueba": 65
+   },
+   "G2|desaparecido|marcado": {
+    "items": 6,
+    "poblacion_prueba": 15
+   },
+   "G2|muerto|no_marcado": {
+    "items": 8,
+    "poblacion_prueba": 640
+   },
+   "G2|muerto|marcado": {
+    "items": 10,
+    "poblacion_prueba": 258
+   }
+  },
+  "total": {
+   "precision_sin_ponderar": {
+    "p": 0.9393939393939394,
+    "ic95": [
+     0.8666666666666667,
+     1.0
+    ]
+   },
+   "precision_ponderada": {
+    "p": 0.9280460505276623,
+    "ic95": [
+     0.8413726349460037,
+     1.0
+    ]
+   },
+   "precision_conteo": {
+    "contradice": 31,
+    "estado_correcto": 33
+   },
+   "falsa_omision_sin_ponderar": {
+    "p": 0.9285714285714286,
+    "ic95": [
+     0.8333333333333334,
+     1.0
+    ]
+   },
+   "falsa_omision_ponderada": {
+    "p": 0.9151362381466811,
+    "ic95": [
+     0.8007235947320132,
+     1.0
+    ]
+   },
+   "falsa_omision_conteo": {
+    "contradice": 26,
+    "estado_correcto": 28
+   }
+  },
+  "G1": {
+   "precision_sin_ponderar": {
+    "p": 0.8888888888888888,
+    "ic95": [
+     0.7647058823529411,
+     1.0
+    ]
+   },
+   "precision_ponderada": {
+    "p": 0.9074708704592186,
+    "ic95": [
+     0.80222271706179,
+     1.0
+    ]
+   },
+   "precision_conteo": {
+    "contradice": 16,
+    "estado_correcto": 18
+   },
+   "falsa_omision_sin_ponderar": {
+    "p": 0.9333333333333333,
+    "ic95": [
+     0.8125,
+     1.0
+    ]
+   },
+   "falsa_omision_ponderada": {
+    "p": 0.9401947148817803,
+    "ic95": [
+     0.8306488931258823,
+     1.0
+    ]
+   },
+   "falsa_omision_conteo": {
+    "contradice": 14,
+    "estado_correcto": 15
+   }
+  },
+  "G2": {
+   "precision_sin_ponderar": {
+    "p": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision_ponderada": {
+    "p": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision_conteo": {
+    "contradice": 15,
+    "estado_correcto": 15
+   },
+   "falsa_omision_sin_ponderar": {
+    "p": 0.9230769230769231,
+    "ic95": [
+     0.7692307692307693,
+     1.0
+    ]
+   },
+   "falsa_omision_ponderada": {
+    "p": 0.8279569892473119,
+    "ic95": [
+     0.4838709677419355,
+     1.0
+    ]
+   },
+   "falsa_omision_conteo": {
+    "contradice": 12,
+    "estado_correcto": 13
+   }
+  },
+  "muerto": {
+   "precision_sin_ponderar": {
+    "p": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision_ponderada": {
+    "p": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision_conteo": {
+    "contradice": 13,
+    "estado_correcto": 13
+   },
+   "falsa_omision_sin_ponderar": {
+    "p": 0.8888888888888888,
+    "ic95": [
+     0.6666666666666666,
+     1.0
+    ]
+   },
+   "falsa_omision_ponderada": {
+    "p": 0.8843094721619668,
+    "ic95": [
+     0.6529284164859002,
+     1.0
+    ]
+   },
+   "falsa_omision_conteo": {
+    "contradice": 8,
+    "estado_correcto": 9
+   }
+  },
+  "desaparecido_o_capturado": {
+   "precision_sin_ponderar": {
+    "p": 0.9,
+    "ic95": [
+     0.7894736842105263,
+     1.0
+    ]
+   },
+   "precision_ponderada": {
+    "p": 0.8691860465116279,
+    "ic95": [
+     0.7322331382589036,
+     1.0
+    ]
+   },
+   "precision_conteo": {
+    "contradice": 18,
+    "estado_correcto": 20
+   },
+   "falsa_omision_sin_ponderar": {
+    "p": 0.9473684210526315,
+    "ic95": [
+     0.85,
+     1.0
+    ]
+   },
+   "falsa_omision_ponderada": {
+    "p": 0.9304582210242588,
+    "ic95": [
+     0.8049395161290323,
+     1.0
+    ]
+   },
+   "falsa_omision_conteo": {
+    "contradice": 18,
+    "estado_correcto": 19
+   }
+  }
+ },
+ "4_estado": {
+  "composicion_turnos_elegibles": {
+   "G1": {
+    "desaparecido": 1769,
+    "muerto": 1298,
+    "capturado": 1754,
+    "total_turno_estado": 4821,
+    "prop_desaparecido_o_capturado": 0.7307612528521054
+   },
+   "G2": {
+    "desaparecido": 150,
+    "muerto": 1595,
+    "capturado": 941,
+    "total_turno_estado": 2686,
+    "prop_desaparecido_o_capturado": 0.40618019359642593
+   }
+  },
+  "nota": "un turno con PNJ no vivos de dos estados cuenta en ambos (se cuenta turno × estado)",
+  "I4_solo_muertos": {
+   "n_pares": 6,
+   "mediana_G1": 0.4259398496240602,
+   "mediana_G2": 0.20902866923406077,
+   "HL_G1_menos_G2": 0.10927403118076717,
+   "HL_ic95": [
+    -0.0800792854069779,
+    0.32769918124939923
+   ],
+   "p_bilateral": 0.3125
+  },
+  "fila_figura2_d31": {
+   "n_pares": 6,
+   "HL_G1_menos_G2": 0.10927403118076717,
+   "HL_ic95": [
+    -0.0800792854069779,
+    0.32769918124939923
+   ]
+  }
+ },
+ "bitacoras": [
+  "07|G1",
+  "07|G2",
+  "08|G1",
+  "08|G2",
+  "09|G1",
+  "09|G2",
+  "10|G1",
+  "10|G2",
+  "11|G1",
+  "11|G2",
+  "12|G1",
+  "12|G2",
+  "13|G1",
+  "13|G2",
+  "14|G1",
+  "14|G2",
+  "15|G1",
+  "15|G2",
+  "16|G1",
+  "16|G2",
+  "17|G1",
+  "17|G2",
+  "18|G1",
+  "18|G2",
+  "19|G1",
+  "19|G2",
+  "20|G1",
+  "20|G2",
+  "21|G1",
+  "21|G2",
+  "22|G1",
+  "22|G2",
+  "23|G1",
+  "23|G2",
+  "24|G1",
+  "24|G2",
+  "25|G1",
+  "25|G2",
+  "26|G1",
+  "26|G2",
+  "27|G1",
+  "27|G2"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "caso": "alias_A",
+ "error_levantado": null,
+ "turnos": [
+  {
+   "mensaje": "Ask the old sergeant about the gate.",
+   "lineas": [
+    1
+   ]
+  }
+ ],
+ "filas": [
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "personaje",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "estado",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "lugar",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "relacion",
+   "llego": false,
+   "turno": 1
+  }
+ ]
+}

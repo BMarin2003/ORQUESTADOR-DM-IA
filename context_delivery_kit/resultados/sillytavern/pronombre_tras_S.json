@@ -1,0 +1,76 @@
+{
+ "caso": "pronombre_tras_S",
+ "error_levantado": null,
+ "turnos": [
+  {
+   "mensaje": "We walk to the market.",
+   "lineas": [
+    1
+   ]
+  },
+  {
+   "mensaje": "Ask him about the gate.",
+   "lineas": [
+    2
+   ]
+  }
+ ],
+ "filas": [
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "personaje",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "estado",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "lugar",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "relacion",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 2,
+   "agente": "SillyTavern",
+   "campo": "personaje",
+   "llego": false,
+   "turno": 2
+  },
+  {
+   "linea": 2,
+   "agente": "SillyTavern",
+   "campo": "estado",
+   "llego": false,
+   "turno": 2
+  },
+  {
+   "linea": 2,
+   "agente": "SillyTavern",
+   "campo": "lugar",
+   "llego": false,
+   "turno": 2
+  },
+  {
+   "linea": 2,
+   "agente": "SillyTavern",
+   "campo": "relacion",
+   "llego": false,
+   "turno": 2
+  }
+ ]
+}

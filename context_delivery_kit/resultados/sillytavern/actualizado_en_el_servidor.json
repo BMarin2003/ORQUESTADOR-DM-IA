@@ -1,0 +1,80 @@
+{
+ "caso": "actualizado_en_el_servidor",
+ "error_levantado": null,
+ "turnos": [
+  {
+   "mensaje": "What does Sergeant Vane say about the gate?",
+   "lineas": [
+    1
+   ]
+  },
+  {
+   "mensaje": "What does Sergeant Vane say about the gate?",
+   "lineas": [
+    2
+   ]
+  }
+ ],
+ "filas": [
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "personaje",
+   "llego": true,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "estado",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "lugar",
+   "llego": true,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "relacion",
+   "llego": true,
+   "turno": 1
+  },
+  {
+   "linea": 2,
+   "agente": "SillyTavern",
+   "campo": "personaje",
+   "llego": true,
+   "turno": 2
+  },
+  {
+   "linea": 2,
+   "agente": "SillyTavern",
+   "campo": "estado",
+   "llego": false,
+   "turno": 2
+  },
+  {
+   "linea": 2,
+   "agente": "SillyTavern",
+   "campo": "lugar",
+   "llego": true,
+   "turno": 2
+  },
+  {
+   "linea": 2,
+   "agente": "SillyTavern",
+   "campo": "relacion",
+   "llego": true,
+   "turno": 2
+  }
+ ],
+ "ultimo_turno": {
+  "llega_alive": true,
+  "llega_dead": false
+ }
+}

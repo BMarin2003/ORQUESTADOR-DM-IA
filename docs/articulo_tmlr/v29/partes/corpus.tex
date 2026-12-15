@@ -1,0 +1,13 @@
+\paragraph{Model, player and corpus.} Every model component uses \texttt{google/gemma-4-31B-it} served by DeepInfra (8-bit floating-point weights, FP8, according to the provider), without fine-tuning and with reasoning disabled, through the provider's standard endpoint; \texttt{top\_p} was not set, so the provider's default applied. An autonomous LLM player, identical in both arms of a pair, replaces human players so that both GMs receive equivalent stimuli; dice are resolved by the system with a seed derived from the campaign identifier, the turn and the skill; the two arms of a pair have different campaign identifiers, so the mechanism is shared but the sequences differ within a pair. Both arms of each pair were generated simultaneously, so an unannounced change of the serving endpoint would affect both. The corpus has 27 pairs (54 campaigns) of 1\,400 turns, narrated in Spanish in the second person under the D\&D 5e System Reference Document. The system changed during generation, equally in both arms: player model (above), per-call logs from pair 7, output check and narrative clocks from pair 18. Each pair has its own setting and player character, and both arms of a pair start from identical conditions; actions then diverge as the player reacts to different narrations, which we regard as part of the effect, so the pair is the unit of analysis. Table~\ref{tab:control} separates what the pairing holds constant from what it does not.
+
+\begin{table}[t]\centering\small
+\caption{What the matched pairing holds constant and what it does not.}\label{tab:control}
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}\toprule
+Held constant within a pair & Not held constant \\\midrule
+Model and serving endpoint & Calls and computation per turn (2.86 vs.\ 1.00 GM calls) \\
+Memory mechanism: world-state database, schema and extractor & Memory content (109 NPCs in MA vs.\ 242 in SC) \\
+Scenario, character and opening & Prompts, temperatures and the narrator's access to NPC secrets \\
+Player agent & MA's pressure section (32 of its 158 words per turn) \\
+Output check (from pair 18, in both arms) & Dice sequences; player model across pairs; one run per arm and pair \\
+\bottomrule\end{tabular}
+\end{table}

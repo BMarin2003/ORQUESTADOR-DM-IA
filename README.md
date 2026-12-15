@@ -111,6 +111,8 @@ py -m spacy download es_core_news_sm
 py -m pip install sentence-transformers huggingface_hub   # solo para el instrumento semántico exploratorio
 ```
 
+`requisitos.txt` incluye `opentimestamps`, que `datos/validacion_v2/verificar_v5.py` necesita para comprobar el sello del manifiesto. Sin esa biblioteca, el verificador lo avisa y termina con código 1 (ver [`matriz_trazabilidad_v5.md`](datos/validacion_v2/matriz_trazabilidad_v5.md)).
+
 ### 4. Verificar el modelo (antes de cada tanda)
 
 ```powershell

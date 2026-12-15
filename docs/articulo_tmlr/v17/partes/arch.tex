@@ -1,0 +1,26 @@
+\paragraph{Shared memory.} Both arms run the same turn loop (Figure~\ref{fig:arch}). The shared context of the story world lives in the \textbf{world-state database} (PostgreSQL): for every non-player character (NPC) it stores the recorded status (alive, dead, missing, captured), affinity toward the player character, known facts, bonds and secrets. Before the GM acts, the system builds a scene context from the database for the NPCs present, adds the campaign configuration, the GM's previous narration and the player's action with the dice already resolved by the system. No transcript history beyond the previous narration is passed, so long-term memory is the database alone in both arms. After the narration, the shared \textbf{extractor} writes events, state changes and new entities to the database; it is the source of the statuses that the contradiction measure checks. The \textbf{memory mechanism is therefore constant across arms, but the memory content is not controlled}: it diverges with the story (109 against 242 NPCs in the database).
+
+\paragraph{Single-call GM (G2).} One call of the \textbf{single-call GM} receives the full scene context, including NPC secrets, and writes the narration.
+
+\paragraph{Multi-agent GM (G1).} A deterministic \textbf{router} classifies the action (in or out of character, whether a rules verdict is needed, which NPCs answer, whether the world changes). The \textbf{rules arbiter} returns the mechanical verdict; in most turns it is computed deterministically from the roll, and its model is called only for edge cases. The \textbf{NPC actor} speaks for each answering NPC with its full persona, including secrets. The \textbf{world agent} proposes environment details and state changes. The \textbf{narrator} composes the prose from these fragments and from the scene context without secrets, in three labeled sections: narrative, mechanics (removed before measurement) and pressure (a short hook, measured as prose and specific to G1). Table~\ref{tab:components} gives the model, temperature, output and calls per turn of every component; prompts and parameters are in Appendices~\ref{app:prompts} and~\ref{app:compute}. From pair 18 on, a narration that breaks character is regenerated up to twice in both arms.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.58\linewidth]{fig_arch.pdf}
+\caption{One turn in each arm. Components outside the two boxes are shared by both arms. Gray nodes call \texttt{gemma-4-31B-it} at the temperature shown; white nodes are code (the rules arbiter calls the model only in edge cases). *The player agent was \texttt{Hermes-3-Llama-3.1-70B} in pairs 1--3 and in the first turns of pairs 4--6. Both arms read the same world-state database and write to it only through the extractor.}\label{fig:arch}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{Components of each arm. Calls: median model calls per turn, pairs 7--27. $^{a}$Deterministic in most turns. $^{b}$\texttt{Hermes-3-Llama-3.1-70B} in pairs 1--3 and the first turns of 4--6.}\label{tab:components}
+\begin{tabular}{@{}llllll@{}}\toprule
+Component & Arm & Model & $T$ & Output & Calls per turn\\\midrule
+Single-call GM & G2 & gemma-4-31B-it & 0.8 & prose & 1.00\\
+Router & G1 & none (deterministic) & -- & route & --\\
+Rules arbiter & G1 & gemma-4-31B-it & 0.3 & JSON & 0.00$^{a}$\\
+NPC actor & G1 & gemma-4-31B-it & 0.85 & JSON & 0.86\\
+World agent & G1 & gemma-4-31B-it & 0.7 & JSON & 1.00\\
+Narrator & G1 & gemma-4-31B-it & 0.8 & prose (three sections) & 1.00\\
+Extractor & both & gemma-4-31B-it & 0 & JSON & 1.00\\
+Player agent & both & gemma-4-31B-it$^{b}$ & 0.8 & prose & 1.00\\
+World-state database & both & PostgreSQL & -- & -- & --\\\bottomrule
+\end{tabular}
+\end{table}

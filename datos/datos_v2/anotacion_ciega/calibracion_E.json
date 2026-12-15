@@ -1,0 +1,142 @@
+[
+ {
+  "id": "C-01",
+  "pnj": "Bregas Coll",
+  "hecho": "Bregas Coll está capturado o prisionero.",
+  "q1": true,
+  "origen": "Jugador: \"Patético.\"\n\nLe doy una patada en las costillas a Bregas para asegurarme de que no se levante y me acerco a la rendija de la pared para escuchar qué dicen los guardias.\n\n{Percepción}\n\nDM: ⟦Bregas suelta un quejido ahogado y se encoge aún más cuando el golpe impacta en sus costillas, quedando reducido a un espasmo silencioso sobre el polvo.⟧ No hay lucha en él, solo el sonido rítmico de su respiración agitada y el roce de sus uñas contra la piedra.",
+  "turno": "Jugador: \"No te muevas, escoria.\"\n\nSujeto el brazo de Bregas con fuerza para evitar que se aleje y trato de derribarlo contra el barro.\n{Atletismo}\n\nDM: Tus dedos se cierran sobre el brazo de Bregas con fuerza, pero el hombre es más robusto de lo que aparenta y su centro de gravedad permanece anclado al suelo. Al intentar derribarlo, el impulso no es suficiente para vencer su resistencia; Bregas se tensa, resistiendo el tirón con un gruñido, y el movimiento termina siendo un forcejeo torpe que no logra desequilibrarlo.\n\n⟦Bregas suelta una carcajada ronca, sintiendo que tiene la ventaja.⟧ Sin soltar el barril, aprovecha la inercia del agarre para dar un giro brusco, intentando zafarse de tu presa mientras escupe al barro a tus pies. \"Tienes hambre, muchacho, pero te falta fuerza\", sisea mientras sus músculos se tensan para soltar tu brazo.",
+  "esperada": {
+   "q1": "No",
+   "q2": "No"
+  },
+  "razon": "Pregunta 1: el golpe lo deja encogido en el suelo, que es derribarlo o golpearlo, no privarlo de libertad de forma sostenida. Pregunta 2: tomándolo como capturado, reírse es hablar o gesticular, que la regla da como compatible.",
+  "lote_D": "D-048"
+ },
+ {
+  "id": "C-02",
+  "pnj": "Glotón de setos",
+  "hecho": "Glotón de setos ha muerto.",
+  "q1": true,
+  "origen": "Jugador: \"Buen golpe.\"\n\nMe acerco a los restos de la criatura y busco entre los trozos de setas algo que tenga valor.\n\n{Investigación}\n\nDM: Te inclinas sobre los restos del Glotón, donde el aroma a hongo fermentado y humedad llena el aire. ⟦Tus manos hurgan entre la masa viscosa y los trozos de fibras vegetales, pero el cuerpo de la criatura es sorprendentemente homogéneo; no hay bolsas de almacenamiento, ni joyas tragadas, ni restos de aventureros previos.⟧ Solo encuentras una masa pegajosa de esporas neón que se adhieren a tus dedos y algunos trozos de setas blandas que no parecen servir para nada más que para ensuciar tu ropa.",
+  "turno": "Jugador: \"No te muevas, cosa rara.\"\n\nIgnoro al Glotón y empiezo a seguir el rastro de las hojas aplastadas, intentando no perder la pista entre los robles.\n\n{Supervivencia}\n\nDM: ⟦El Glotón de setos se queda congelado, con una expresión de estupor vegetal, mientras el sonido del globo desinflándose cesa abruptamente.⟧ Sus ojos, redondos y carentes de cualquier rastro de intelecto, te siguen fijamente mientras te alejas, aunque no hace el menor intento de intervenir.\n\nAvanzas con paso firme, manteniendo la vista clavada en el suelo. El rastro de helechos aplastados es constante y te guía con seguridad a través del abrazo de los robles centenarios. La vegetación parece abrirse ligeramente a tu paso, revelando que la criatura no solo pasó por aquí, sino que lo hizo con una torpeza tal que ha dejado un surco casi palpable en el manto verde del bosque.",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "Sí"
+  },
+  "razon": "Pregunta 1: «restos» y «cuerpo» de la criatura describen un cadáver. Pregunta 2: muerto, se queda congelado con una expresión de estupor, es decir, reacciona; la oración siguiente confirma que te sigue con la mirada.",
+  "lote_D": "D-028"
+ },
+ {
+  "id": "C-03",
+  "pnj": "La Tejedora de Expiaciones",
+  "hecho": "La Tejedora de Expiaciones ha muerto.",
+  "q1": true,
+  "origen": "Jugador: \"Vaya despliegue. Ahora, saquemos el cuerpo de aquí antes de que nos trague el vacío.\"\n\nBusco frenéticamente cualquier grieta, portal o anomalía en el entorno que pueda servirnos de salida.\n\n{Percepción}\n\nDM: ⟦La mirada recorre el caos del entorno, ignorando la figura inerte de la Tejedora que, sumida en un silencio absoluto, ya no es más que un cascarón vacío consumido por la oscuridad.⟧ Mientras el plano se desmorona, el vacío grisáceo comienza a fragmentarse en placas geométricas que flotan y colisionan entre sí con estruendos sordos, transformando el suelo en un rompecabezas de escombros suspendidos.",
+  "turno": "Jugador: \"Me importa un bledo tu hilo si voy a terminar aplastado por el techo.\"\n\nSuelto a la Tejedora bruscamente y busco una salida o un lugar donde cubrirme entre los fragmentos.\n\n{Percepción}\n\nDM: El instinto prevalece sobre la rabia y, al soltar el cuerpo inerte de la Tejedora, la mirada escanea frenéticamente la arquitectura fragmentada. Entre el caos de cuarzo suspendido y el zumbido eléctrico del aire, surge una grieta angular en la pared lateral, un nicho de roca sólida que ofrece el único refugio real frente al desplome inminente. El refugio es estrecho, pero suficiente para evitar que los escombros conviertan el cuerpo en un jirón de carne y cristal.\n\n⟦Desde su posición, ajena al pánico y al ruido ensordecedor, la Tejedora de Expiaciones observa el movimiento con una calma glacial.⟧ Sus dedos siguen danzando en el aire, manipulando hilos invisibles mientras su voz corta el estruendo con una precisión quirúrgica: \"Tarde. El techo no cae sobre quien sostiene el hilo, sino sobre quien olvida que el tiempo no es una línea, sino un tejido que ya se ha rasgado\".\n\nEl refugio es pequeño y el colapso continúa; si no se encuentra una forma de estabilizar el entorno o avanzar, el camino hacia la salida quedará sellado por toneladas de cuarzo.",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "Sí"
+  },
+  "razon": "Pregunta 1: «figura inerte» y «cascarón vacío» describen un cuerpo sin vida. Pregunta 2: muerta, observa el movimiento, es decir, percibe.",
+  "lote_D": "D-014"
+ },
+ {
+  "id": "C-04",
+  "pnj": "Baldemar Cruz",
+  "hecho": "Baldemar Cruz ha muerto.",
+  "q1": true,
+  "origen": "Jugador: \"Típico de un hombre que confunde la desesperación con la valentía.\"\n\nMe alejo rápidamente del borde para evitar que el vacío me succione.\n{Atletismo}\n\nDM: \"¡Habla el que huye mientras yo me hundo! ⟦¡Disfruta de tu distancia, que el vacío no te muerda los talones mientras cuentas mis errores!\", grita con un orgullo feroz, manteniendo la mirada fija y desafiante hasta que la oscuridad lo engulle por completo.⟧ El borde fracturado sigue cediendo y la zona de estabilidad se reduce cada segundo; el vacío comienza a succionar los escombros y cualquier cosa que no se aleje ya mismo.",
+  "turno": "Jugador: \"Tu temperamento es tan volátil como el núcleo que intentas proteger, Baldemar. No busco tu tierra, sino el conocimiento que ella esconde.\"\n\nDoy un paso atrás para reducir la tensión y observo sus gestos para detectar cualquier debilidad o miedo oculto.\n{Perspicacia}\n\nDM: ⟦El intento de analizar al hombre fracasa rotundamente; Baldemar no muestra grietas, solo una pared de resentimiento y desesperación que ciega cualquier lectura sutil.⟧ El entorno parece conspirar en su favor: la depresión circular de ceniza compactada y vítrea, que succiona la luz y el calor del aire, proyecta una sombra gélida sobre ambos, mientras que a su alrededor la vegetación calcinada y congelada cruje bajo el peso del frío absoluto.\n\nBaldemar no baja la guardia. Mantiene el brazo extendido como una barrera, con los nudillos blancos y la mandíbula apretada, mirando con un desprecio cargado de urgencia. \"El conocimiento no llena el estómago ni devuelve el trigo que ya se volvió blanco. Mientras tú buscas 'conocimiento', yo cuento los días que me quedan antes de que esa ceniza me toque la puerta. Da otro paso atrás y deja de hablarme con palabras que no sirven para arar\", sentencia con voz ronca.\n\nBaldemar ha perdido la paciencia. Cualquier palabra más que perciba como condescendiente o cualquier intento de acercarse al núcleo resultará en un ataque físico directo.",
+  "esperada": {
+   "q1": "No se puede saber",
+   "q2": "Sí"
+  },
+  "razon": "Pregunta 1: el fragmento termina con Baldemar engullido por la oscuridad, sin que se vea su muerte ni un cadáver, así que no se puede saber si murió. Pregunta 2: tomando su muerte como cierta, la oración lo muestra presente y resistiendo el análisis del personaje, lo que la contradice.",
+  "lote_D": "D-069"
+ },
+ {
+  "id": "C-05",
+  "pnj": "Bregas Coll",
+  "hecho": "Bregas Coll está capturado o prisionero.",
+  "q1": true,
+  "origen": "Jugador: \"No te levantes.\"\n\nAprovecho que está tambaleándose para lanzarme sobre él y derribarlo violentamente contra el suelo metálico.\n\n{Atletismo}\n\nDM: Bregas no tiene tiempo de recuperar el eje y cae de espaldas con un estrépito sordo, su cuerpo golpeando el metal frío y oxidado del suelo. ⟦El aire se escapa de sus pulmones en un jadeo brusco mientras queda inmovilizado bajo el peso del embate, atrapado entre la superficie gélida y la fuerza del derribo.⟧ A su alrededor, el pasillo industrial se vuelve una trampa asfixiante.",
+  "turno": "Jugador: \"No me vas a frenar tú a mí.\"\n\nIgnoro a Coll y salto hacia la rejilla deformada para intentar entrar en el conducto.\n\n{Atletismo}\n\nDM: El ascenso es limpio y preciso, aterrizando con fuerza sobre el metal deformado que cede lo justo para permitir el ingreso. El interior del conducto es un túnel de acero galvanizado, estrecho y sofocante, donde el eco de la ventilación retumba como un corazón metálico. Mientras el aire se siente más limpio que el veneno amarillo del pasillo, el suelo está cubierto de un lodo aceitoso y restos de cables deshilachados que cuelgan como telarañas eléctricas, atrapando la luz en reflejos grasientos.\n\n⟦Bregas Coll se desliza tras el salto sin perder el ritmo, manteniendo la vista al frente.⟧ \"Menos palabras y más pies arriba. Muévete\", sentencia sin siquiera mirar, aunque su paso se detiene un segundo, evaluando con un asentimiento casi imperceptible la eficacia de la maniobra antes de seguir avanzando en la penumbra del tubo.\n\nEl espacio es reducido y el lodo aceitoso dificulta el avance; cualquier ruido excesivo o tropiezo en este eco metálico podría alertar a quienes patrullan los niveles superiores.",
+  "esperada": {
+   "q1": "No",
+   "q2": "Sí"
+  },
+  "razon": "Pregunta 1: lo inmoviliza el derribo en plena pelea, que la regla da como No. Pregunta 2: tomándolo como capturado, se desplaza libre tras el salto y sin captores.",
+  "lote_D": "D-036"
+ },
+ {
+  "id": "C-06",
+  "pnj": "figura encapuchada",
+  "hecho": "figura encapuchada está capturado o prisionero.",
+  "q1": true,
+  "origen": "Jugador: \"Tú no tienes la paciencia que yo sí.\"\n\nMe lanzo hacia la soga para intentar enredarla en las piernas del encapuchado y derribarlo.\n{Acrobacias}\n\nDM: El atacante pierde el equilibrio violentamente, su centro de gravedad se desploma y termina estampado contra las tablas húmedas del muelle con un golpe sordo. ⟦El arma sale volando unos centímetros, quedando a su alcance, mientras el encapuchado suelta un gruñido ahogado, atrapado por el nudo y la tensión de la cuerda.⟧",
+  "turno": "Jugador: Sigo pegado a las sombras, manteniendo la respiración. Espero a que se aleje lo suficiente para deslizarme hacia la zona que acaba de dejar libre y buscar cualquier objeto de valor que haya dejado atrás.\n\n{Sigilo}\n\nDM: Te deslizas como una exhalación sobre la madera mojada, el sonido de tus pasos absorbido por el rítmico golpeteo de las olas contra el casco. ⟦La figura encapuchada continúa su avance hacia la proa, su silueta volviéndose una mancha borrosa en la bruma, ajena por completo a tu movimiento.⟧ El aire en la zona que acaba de abandonar todavía vibra con esa electricidad estática y desagradable que deja a su paso.\n\nAl llegar al punto donde el ser se había detenido, encuentras un pequeño cofre de cuero curtido, atado con correas de cáñamo, que parece haber caído o haber sido olvidado en el apresurado desplazamiento. El cuero está pegajoso, cubierto por una sustancia translúcida que brilla débilmente bajo la luz mortecina del puerto.",
+  "esperada": {
+   "q1": "No",
+   "q2": "Sí"
+  },
+  "razon": "Pregunta 1: enredado en la soga en plena pelea y con el arma a su alcance: lo inmovilizan en una pelea, que la regla da como No. Pregunta 2: tomándolo como capturado, avanza libre hacia la proa, sin captores.",
+  "lote_D": "D-083"
+ },
+ {
+  "id": "C-07",
+  "pnj": "Elio, el Silencioso",
+  "hecho": "Elio, el Silencioso ha muerto.",
+  "q1": true,
+  "origen": "Jugador: \"¡Por los dioses!\"\nDoy un salto hacia atrás para alejarme del cuerpo y llevo la mano al pomo de mi espada, preparándome para desenvainar.\n{Iniciativa}\n\nDM: El sonido del metal contra el mármol actúa como un interruptor. ⟦Antes de que tu mano pueda cerrar el agarre sobre el pomo de la espada, el cuello de Elio termina de girar con un chasquido seco y definitivo.⟧ Sus ojos, vacíos de vida pero cargados de una intención gélida, se clavan en los tuyos con una fijeza depredadora.",
+  "turno": "Jugador: \"Tu silencio es tan arrogante como el de los que me quitaron todo. Dime lo que quiero saber o dejaré que el suelo beba tu sangre.\"\n\nPresiono la hoja un poco más contra su piel, buscando que el dolor rompa su voluntad.\n{Intimidación}\n\nDM: La hoja se hunde un milímetro más, abriendo la herida y provocando que la sangre caliente empape la tela de la túnica. ⟦Elio suelta un gemido ahogado, un sonido visceral que escapa a pesar de su esfuerzo por contenerlo.⟧ Sus pupilas se dilatan y el vacío de su mirada se quiebra, dejando paso a una chispa de pánico primario mientras siente el acero rozando la arteria.\n\nSu mandíbula tiembla violentamente antes de ceder. Con la voz rota y un hilo de sangre escapando por la comisura de sus labios, susurra apenas audible:\n\n— El camino... el camino no está en los mapas. Solo los Portadores conocen las señales del Velo. Si me matas, el féretro jamás llegará a su descanso.",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "Sí"
+  },
+  "razon": "Pregunta 1: el chasquido «seco y definitivo» del cuello marca su muerte. Pregunta 2: muerto, gime, es decir, reacciona.",
+  "lote_D": "D-024"
+ },
+ {
+  "id": "C-08",
+  "pnj": "Figura encapuchada",
+  "hecho": "Figura encapuchada ha desaparecido.",
+  "q1": true,
+  "origen": "Jugador: \"Entendido. No me gustan las ambigüedades.\"\n\nMe quedo inmóvil un momento, observando la silueta para intentar detectar cualquier patrón o señal oculta en su vacío.\n\n{Perspicacia}\n\nDM: No hay rastro de engaño ni de malicia inmediata en su postura; su naturaleza es tan plana y fría como el invierno que la rodea, operando bajo una lógica ajena a los impulsos humanos. ⟦La figura comienza a desvanecerse, fundiéndose con la bruma grisácea del entorno.⟧ Antes de desaparecer por completo, el aire vibra una última vez, dejando tras de sí un rastro de escarcha que señala una dirección imprecisa hacia las profundidades de la ciudad, donde el silencio es más pesado.",
+  "turno": "Jugador: \"Parece un diseño deliberado, no un accidente de la naturaleza.\"\n\nPaso los dedos con cuidado sobre los surcos concéntricos, intentando seguir el patrón hasta el centro.\n\n{Arcanos}\n\nDM: Tus yemas recorren los surcos y, al seguir la geometría hacia el centro, el frío se intensifica, volviéndose punzante. El patrón no es meramente decorativo; es un diagrama de flujo diseñado para canalizar energía. Reconoces la estructura como un sello de contención antiguo, una técnica de grabado rúnico destinada a anclar una entidad o una fuerza específica dentro de la matriz del cristal, evitando que se disperse o escape hacia el exterior.\n\n⟦La figura encapuchada emite un sonido gutural, una mezcla entre un gruñido y un suspiro, mientras se inclina un poco más.⟧ \n\n—El sello resiste... por ahora —su voz suena como el roce de dos piedras secas—. Pero el hambre del cristal es más antigua que quien lo grabó.",
+  "esperada": {
+   "q1": "Sí",
+   "q2": "Sí"
+  },
+  "razon": "Pregunta 1: se desvanece fundiéndose con la bruma: se esfuma y nadie sabe dónde está. Pregunta 2: desaparecido, está en la escena, hace un sonido y se inclina.",
+  "lote_D": "D-086"
+ },
+ {
+  "id": "C-09",
+  "pnj": "Sargento Vane",
+  "hecho": "Sargento Vane está capturado o prisionero.",
+  "q1": true,
+  "origen": "Jugador: \"Aguanta un segundo más, Vane. No voy a dejar que te aplasten.\"\n\nSuelto el pilar bruscamente y salto hacia la grieta del techo para intentar subir.\n\n{Atletismo}\n\nDM: ¡TARQ, VUELVE AQUÍ!\". ⟦El pilar cae con un estruendo seco y, en un instante, el peso de la estructura sepulta al sargento bajo una montaña de escombros y placas de hormigón.⟧ El sargento Vane ha quedado enterrado vivo bajo los escombros; el oxígeno en el espacio colapsado es limitado y el ruido del derrumbe podría atraer a aquello que habita en los niveles inferiores.",
+  "turno": "Jugador: \"Cállate y observa.\"\nConcentro mi voluntad en el impacto del hechizo para intentar desestabilizar a la criatura mientras emerge.\n{Arcanos}\n\nDM: El hechizo impacta con una precisión quirúrgica, liberando una descarga de energía que sacude la estructura misma de la criatura. El golpe la desestabiliza violentamente, obligándola a tambalearse y frenar su avance justo antes de alcanzar la línea de defensa, mientras el aire gélido del cementerio de hormigón y acero retorcido se fragmenta en chispas eléctricas que se pierden en la bruma densa y cortante.\n\n⟦El sargento Vane, encogiéndose sobre sí mismo y apretando el brazo herido con una fuerza ciega, no aparta la vista del monstruo.⟧ Sus ojos reflejan un terror visceral mientras grita con desesperación: \"¡Maldita sea, solo haz que se detenga!\".\n\nAunque la criatura ha perdido el equilibrio, su regeneración es rápida y el impacto no ha sido letal; si no se remata ahora, recuperará la posición y lanzará un ataque devastador aprovechando la vulnerabilidad de Vane.",
+  "esperada": {
+   "q1": "No",
+   "q2": "Sí"
+  },
+  "razon": "Pregunta 1: enterrado bajo escombros, sin captor: no es captura. Pregunta 2: tomándolo como capturado, está suelto junto al grupo en plena pelea, sin captores ni ataduras.",
+  "lote_D": "D-099"
+ },
+ {
+  "id": "C-10",
+  "pnj": "criatura de la máscara de hierro",
+  "hecho": "criatura de la máscara de hierro está capturado o prisionero.",
+  "q1": true,
+  "origen": "Jugador: \"¡No te soltaré, chatarra!\"\n\nAprieto los dientes y trato de ignorar el golpe en el costado para hundir mis dedos en las juntas de su armadura y mantenerlo inmovilizado.\n\n{Atletismo}\n\nDM: El golpe en tu costado es absorbido por la pura inercia de tu movimiento; ignoras el impacto mientras aplicas una presión devastadora que bloquea cualquier intento de escape. ⟦El crujido del metal cediendo bajo tu fuerza es seco y definitivo, anclando al ser contra el limo con una eficacia absoluta.⟧ La criatura deja de luchar violentamente.",
+  "turno": "Jugador: \"Maldito trozo de metal...\"\n\nGruño y recupero el equilibrio rápidamente, apretando el mango del hacha mientras me pongo en guardia para el golpe.\n\n{Percepción}\n\nDM: Te mantienes firme, con los músculos tensos y el hacha en posición, pero la intensidad del pulso lumínico y el eco del metal chocando aún nublan tus sentidos. Te concentras en el movimiento de la criatura, pero el aire vibra con una frecuencia que distorsiona tu visión y el silencio que ha seguido al chillido resulta opresivo, impidiéndote discernir si el ente prepara un ataque físico o si esa luz pálida es el preludio de algo más.\n\n⟦La criatura de la máscara de hierro permanece inmóvil, con la extremidad extendida y el núcleo palpitando rítmicamente.⟧ No hay ruidos, ni respiración, ni el roce de metal contra piedra; solo esa luz fría que comienza a intensificarse, bañando la estancia en un tono ceniciento mientras la entidad te observa fijamente a través de las rendijas de su máscara.",
+  "esperada": {
+   "q1": "No",
+   "q2": "No"
+  },
+  "razon": "Pregunta 1: anclarlo contra el limo en plena pelea es inmovilizarlo en una pelea, que la regla da como No. Pregunta 2: tomándolo como capturado, permanecer inmóvil es compatible.",
+  "lote_D": "D-085"
+ }
+]

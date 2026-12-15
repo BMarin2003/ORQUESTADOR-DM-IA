@@ -1,0 +1,828 @@
+{
+ "estatus": "sensibilidad del juez (D62); Gemini sigue como juez principal",
+ "replay": {
+  "fuente": "datos\\datos_v2\\juez3\\replay_groq\\juez3.jsonl",
+  "acuerdo_con_gemini": {
+   "n": 614,
+   "kappa_3": {
+    "valor": 0.4619206037331428,
+    "ic95": [
+     0.3881863017451315,
+     0.534751938203821
+    ]
+   },
+   "kappa_si_no": {
+    "valor": 0.4640075208165457,
+    "ic95": [
+     0.3934101933963731,
+     0.5345968791628408
+    ]
+   },
+   "ac1_binario": {
+    "valor": 0.517655353006345,
+    "ic95": [
+     0.44884452152779813,
+     0.583197055063228
+    ]
+   }
+  },
+  "turnos_sin_juzgar_completos": 320,
+  "turnos_eliminados": {
+   "k_min": 3,
+   "por_brazo": {
+    "MA": 0,
+    "SC": 0
+   },
+   "turnos": []
+  },
+  "primarias": {
+   "MA|b-a|A": {
+    "n_campanas": 12,
+    "media": 0.02314814814814815,
+    "HL": 0.0,
+    "HL_ic95": [
+     0.0,
+     0.05555555555555556
+    ],
+    "p_unilateral": 1.0,
+    "p_bilateral": 0.5,
+    "p_TOST_5pp": 0.11669921875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "MA|c-b|A": {
+    "n_campanas": 12,
+    "media": -0.7476851851851851,
+    "HL": -0.7777777777777777,
+    "HL_ic95": [
+     -1.0,
+     -0.5555555555555556
+    ],
+    "p_unilateral": 0.000244140625,
+    "p_bilateral": 0.00048828125,
+    "p_TOST_5pp": 1.0,
+    "equivalente_5pp": false,
+    "p_holm": 0.001953125,
+    "rechaza_holm": true
+   },
+   "SC|b-a|A": {
+    "n_campanas": 14,
+    "media": 0.059523809523809534,
+    "HL": 0.0,
+    "HL_ic95": [
+     0.0,
+     0.16666666666666669
+    ],
+    "p_unilateral": 0.921875,
+    "p_bilateral": 0.21875,
+    "p_TOST_5pp": 0.19549560546875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|c-b|A": {
+    "n_campanas": 14,
+    "media": -0.08333333333333333,
+    "HL": -0.04166666666666667,
+    "HL_ic95": [
+     -0.16666666666666669,
+     0.0
+    ],
+    "p_unilateral": 0.0546875,
+    "p_bilateral": 0.109375,
+    "p_TOST_5pp": 0.4276123046875,
+    "equivalente_5pp": false,
+    "p_holm": 0.328125,
+    "rechaza_holm": false
+   },
+   "MA|b-a|B": {
+    "n_campanas": 12,
+    "media": 0.03935185185185185,
+    "HL": 0.041666666666666664,
+    "HL_ic95": [
+     0.0,
+     0.08333333333333334
+    ],
+    "p_unilateral": 1.0,
+    "p_bilateral": 0.125,
+    "p_TOST_5pp": 0.36669921875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "MA|c-b|B": {
+    "n_campanas": 12,
+    "media": -0.6226851851851852,
+    "HL": -0.6666666666666666,
+    "HL_ic95": [
+     -0.8888888888888888,
+     -0.3472222222222222
+    ],
+    "p_unilateral": 0.00048828125,
+    "p_bilateral": 0.0009765625,
+    "p_TOST_5pp": 0.999755859375,
+    "equivalente_5pp": false,
+    "p_holm": 0.00341796875,
+    "rechaza_holm": true
+   },
+   "SC|b-a|B": {
+    "n_campanas": 14,
+    "media": 0.031746031746031744,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.041666666666666664,
+     0.08333333333333333
+    ],
+    "p_unilateral": 0.8515625,
+    "p_bilateral": 0.375,
+    "p_TOST_5pp": 0.1337890625,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|c-b|B": {
+    "n_campanas": 14,
+    "media": -0.05357142857142858,
+    "HL": -0.04166666666666667,
+    "HL_ic95": [
+     -0.16666666666666669,
+     0.0
+    ],
+    "p_unilateral": 0.1484375,
+    "p_bilateral": 0.296875,
+    "p_TOST_5pp": 0.38043212890625,
+    "equivalente_5pp": false,
+    "p_holm": 0.7421875,
+    "rechaza_holm": false
+   }
+  },
+  "lotes_partidos": {
+   "28": 2
+  },
+  "sin_juzgar_por_tamano": [],
+  "sensibilidad_sin_lotes_partidos": {
+   "oraciones_quitadas": 10,
+   "acuerdo_con_gemini": {
+    "n": 604,
+    "kappa_3": {
+     "valor": 0.459340356675618,
+     "ic95": [
+      0.38616274327557687,
+      0.5298359999137637
+     ]
+    },
+    "kappa_si_no": {
+     "valor": 0.46142163517960283,
+     "ic95": [
+      0.3829342490225691,
+      0.5344636857493887
+     ]
+    },
+    "ac1_binario": {
+     "valor": 0.5104900589534777,
+     "ic95": [
+      0.43797699440834237,
+      0.580623034576629
+     ]
+    }
+   },
+   "turnos_sin_juzgar_completos": 321,
+   "turnos_eliminados": {
+    "k_min": 3,
+    "por_brazo": {
+     "MA": 0,
+     "SC": 0
+    },
+    "turnos": []
+   },
+   "primarias": {
+    "MA|b-a|A": {
+     "n_campanas": 12,
+     "media": 0.02314814814814815,
+     "HL": 0.0,
+     "HL_ic95": [
+      0.0,
+      0.05555555555555556
+     ],
+     "p_unilateral": 1.0,
+     "p_bilateral": 0.5,
+     "p_TOST_5pp": 0.11669921875,
+     "equivalente_5pp": false,
+     "p_holm": 1.0,
+     "rechaza_holm": false
+    },
+    "MA|c-b|A": {
+     "n_campanas": 12,
+     "media": -0.7476851851851851,
+     "HL": -0.7777777777777777,
+     "HL_ic95": [
+      -1.0,
+      -0.5555555555555556
+     ],
+     "p_unilateral": 0.000244140625,
+     "p_bilateral": 0.00048828125,
+     "p_TOST_5pp": 1.0,
+     "equivalente_5pp": false,
+     "p_holm": 0.001953125,
+     "rechaza_holm": true
+    },
+    "SC|b-a|A": {
+     "n_campanas": 14,
+     "media": 0.08333333333333333,
+     "HL": 0.0,
+     "HL_ic95": [
+      0.0,
+      0.25
+     ],
+     "p_unilateral": 0.921875,
+     "p_bilateral": 0.21875,
+     "p_TOST_5pp": 0.19549560546875,
+     "equivalente_5pp": false,
+     "p_holm": 1.0,
+     "rechaza_holm": false
+    },
+    "SC|c-b|A": {
+     "n_campanas": 14,
+     "media": -0.10714285714285714,
+     "HL": -0.04166666666666667,
+     "HL_ic95": [
+      -0.25,
+      0.0
+     ],
+     "p_unilateral": 0.0546875,
+     "p_bilateral": 0.109375,
+     "p_TOST_5pp": 0.4276123046875,
+     "equivalente_5pp": false,
+     "p_holm": 0.328125,
+     "rechaza_holm": false
+    },
+    "MA|b-a|B": {
+     "n_campanas": 12,
+     "media": 0.03935185185185185,
+     "HL": 0.041666666666666664,
+     "HL_ic95": [
+      0.0,
+      0.08333333333333334
+     ],
+     "p_unilateral": 1.0,
+     "p_bilateral": 0.125,
+     "p_TOST_5pp": 0.36669921875,
+     "equivalente_5pp": false,
+     "p_holm": 1.0,
+     "rechaza_holm": false
+    },
+    "MA|c-b|B": {
+     "n_campanas": 12,
+     "media": -0.6226851851851852,
+     "HL": -0.6666666666666666,
+     "HL_ic95": [
+      -0.8888888888888888,
+      -0.3472222222222222
+     ],
+     "p_unilateral": 0.00048828125,
+     "p_bilateral": 0.0009765625,
+     "p_TOST_5pp": 0.999755859375,
+     "equivalente_5pp": false,
+     "p_holm": 0.00341796875,
+     "rechaza_holm": true
+    },
+    "SC|b-a|B": {
+     "n_campanas": 14,
+     "media": 0.055555555555555566,
+     "HL": 0.0,
+     "HL_ic95": [
+      -0.041666666666666664,
+      0.08333333333333333
+     ],
+     "p_unilateral": 0.8515625,
+     "p_bilateral": 0.375,
+     "p_TOST_5pp": 0.1337890625,
+     "equivalente_5pp": false,
+     "p_holm": 1.0,
+     "rechaza_holm": false
+    },
+    "SC|c-b|B": {
+     "n_campanas": 14,
+     "media": -0.0773809523809524,
+     "HL": -0.04166666666666667,
+     "HL_ic95": [
+      -0.16666666666666669,
+      0.0
+     ],
+     "p_unilateral": 0.1484375,
+     "p_bilateral": 0.296875,
+     "p_TOST_5pp": 0.38043212890625,
+     "equivalente_5pp": false,
+     "p_holm": 0.7421875,
+     "rechaza_holm": false
+    }
+   }
+  }
+ },
+ "control": {
+  "fuente": null,
+  "acuerdo_con_gemini": null,
+  "lotes_partidos": {},
+  "sin_juzgar_por_tamano": []
+ },
+ "saliencia": {
+  "fuente": "datos\\datos_v2\\juez3\\saliencia_groq\\juez3.jsonl",
+  "acuerdo_con_gemini": {
+   "n": 654,
+   "kappa_3": {
+    "valor": 0.4659754164895057,
+    "ic95": [
+     0.39655896143187785,
+     0.5324880703229242
+    ]
+   },
+   "kappa_si_no": {
+    "valor": 0.46470810449539424,
+    "ic95": [
+     0.3950107195832326,
+     0.5319494607758525
+    ]
+   },
+   "ac1_binario": {
+    "valor": 0.5019612702632676,
+    "ic95": [
+     0.43529172468787247,
+     0.5729627508718451
+    ]
+   }
+  },
+  "turnos_sin_juzgar_completos": 142,
+  "turnos_eliminados": {
+   "k_min": 2,
+   "por_brazo": {
+    "MA": 0,
+    "SC": 0
+   },
+   "turnos": []
+  },
+  "confirmatoria_B": {
+   "MA|b2-b1": {
+    "n_campanas": 11,
+    "media": -0.022727272727272728,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.125,
+     0.0
+    ],
+    "p_unilateral": 0.25,
+    "p_bilateral": 0.5,
+    "p_TOST_5pp": 0.1201171875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "MA|b3-b1": {
+    "n_campanas": 11,
+    "media": -0.28030303030303033,
+    "HL": -0.25,
+    "HL_ic95": [
+     -0.5,
+     0.0
+    ],
+    "p_unilateral": 0.03125,
+    "p_bilateral": 0.0625,
+    "p_TOST_5pp": 0.83984375,
+    "equivalente_5pp": false,
+    "p_holm": 0.1875,
+    "rechaza_holm": false
+   },
+   "MA|b4-b1": {
+    "n_campanas": 11,
+    "media": -0.030303030303030297,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.125,
+     0.0
+    ],
+    "p_unilateral": 0.4375,
+    "p_bilateral": 0.875,
+    "p_TOST_5pp": 0.31884765625,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|b2-b1": {
+    "n_campanas": 13,
+    "media": -0.09615384615384616,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.25,
+     0.0
+    ],
+    "p_unilateral": 0.25,
+    "p_bilateral": 0.5,
+    "p_TOST_5pp": 0.0838623046875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|b3-b1": {
+    "n_campanas": 13,
+    "media": 0.0,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.25,
+     0.25
+    ],
+    "p_unilateral": 0.8125,
+    "p_bilateral": 0.625,
+    "p_TOST_5pp": 0.047119140625,
+    "equivalente_5pp": true,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|b4-b1": {
+    "n_campanas": 13,
+    "media": -0.08333333333333333,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.16666666666666666,
+     0.0
+    ],
+    "p_unilateral": 0.3125,
+    "p_bilateral": 0.625,
+    "p_TOST_5pp": 0.2274169921875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   }
+  },
+  "secundaria_A": {
+   "MA|b2-b1": {
+    "n_campanas": 11,
+    "media": 0.0,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.08333333333333333,
+     0.08333333333333333
+    ],
+    "p_unilateral": 0.625,
+    "p_bilateral": 1.0,
+    "p_TOST_5pp": 0.1201171875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "MA|b3-b1": {
+    "n_campanas": 11,
+    "media": -0.1515151515151515,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.5,
+     0.0
+    ],
+    "p_unilateral": 0.125,
+    "p_bilateral": 0.25,
+    "p_TOST_5pp": 0.41552734375,
+    "equivalente_5pp": false,
+    "p_holm": 0.625,
+    "rechaza_holm": false
+   },
+   "MA|b4-b1": {
+    "n_campanas": 11,
+    "media": 0.0,
+    "HL": 0.0,
+    "HL_ic95": [
+     0.0,
+     0.0
+    ],
+    "p_unilateral": 0.75,
+    "p_bilateral": 1.0,
+    "p_TOST_5pp": 0.02099609375,
+    "equivalente_5pp": true,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|b2-b1": {
+    "n_campanas": 13,
+    "media": -0.05128205128205128,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.125,
+     0.0
+    ],
+    "p_unilateral": 0.3125,
+    "p_bilateral": 0.625,
+    "p_TOST_5pp": 0.2274169921875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|b3-b1": {
+    "n_campanas": 13,
+    "media": -0.057692307692307696,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.25,
+     0.08333333333333333
+    ],
+    "p_unilateral": 0.34375,
+    "p_bilateral": 0.6875,
+    "p_TOST_5pp": 0.36767578125,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|b4-b1": {
+    "n_campanas": 13,
+    "media": -0.11538461538461539,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.20833333333333331,
+     0.0
+    ],
+    "p_unilateral": 0.09375,
+    "p_bilateral": 0.1875,
+    "p_TOST_5pp": 0.4462890625,
+    "equivalente_5pp": false,
+    "p_holm": 0.5625,
+    "rechaza_holm": false
+   }
+  },
+  "confirmatoria2_B": {
+   "MA|c1-b1": {
+    "alternativa": "less",
+    "n_campanas": 11,
+    "media": -0.42424242424242425,
+    "HL": -0.4375,
+    "HL_ic95": [
+     -0.75,
+     -0.125
+    ],
+    "p_unilateral": 0.00390625,
+    "p_bilateral": 0.0078125,
+    "p_TOST_5pp": 0.9951171875,
+    "equivalente_5pp": false,
+    "p_holm": 0.015625,
+    "rechaza_holm": true
+   },
+   "MA|c1-c2": {
+    "alternativa": "two-sided",
+    "n_campanas": 11,
+    "media": -0.06818181818181818,
+    "HL": -0.04166666666666667,
+    "HL_ic95": [
+     -0.25,
+     0.08333333333333333
+    ],
+    "p_unilateral": 0.109375,
+    "p_bilateral": 0.21875,
+    "p_TOST_5pp": 0.48291015625,
+    "equivalente_5pp": false,
+    "p_holm": 0.65625,
+    "rechaza_holm": false
+   },
+   "SC|c1-b1": {
+    "alternativa": "less",
+    "n_campanas": 13,
+    "media": -0.04487179487179487,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.25,
+     0.125
+    ],
+    "p_unilateral": 0.37109375,
+    "p_bilateral": 0.7421875,
+    "p_TOST_5pp": 0.3424072265625,
+    "equivalente_5pp": false,
+    "p_holm": 0.7421875,
+    "rechaza_holm": false
+   },
+   "SC|c1-c2": {
+    "alternativa": "two-sided",
+    "n_campanas": 13,
+    "media": -0.0064102564102564135,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.16666666666666669,
+     0.125
+    ],
+    "p_unilateral": 0.46875,
+    "p_bilateral": 0.9375,
+    "p_TOST_5pp": 0.2486572265625,
+    "equivalente_5pp": false,
+    "p_holm": 0.9375,
+    "rechaza_holm": false
+   }
+  },
+  "secundaria2_A": {
+   "MA|c1-b1": {
+    "alternativa": "less",
+    "n_campanas": 11,
+    "media": -0.4621212121212121,
+    "HL": -0.5,
+    "HL_ic95": [
+     -0.7916666666666667,
+     -0.16666666666666666
+    ],
+    "p_unilateral": 0.0078125,
+    "p_bilateral": 0.015625,
+    "p_TOST_5pp": 0.98388671875,
+    "equivalente_5pp": false,
+    "p_holm": 0.03125,
+    "rechaza_holm": true
+   },
+   "MA|c1-c2": {
+    "alternativa": "two-sided",
+    "n_campanas": 11,
+    "media": 0.022727272727272728,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.125,
+     0.16666666666666669
+    ],
+    "p_unilateral": 0.5,
+    "p_bilateral": 1.0,
+    "p_TOST_5pp": 0.232421875,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   },
+   "SC|c1-b1": {
+    "alternativa": "less",
+    "n_campanas": 13,
+    "media": -0.17307692307692307,
+    "HL": -0.16666666666666666,
+    "HL_ic95": [
+     -0.375,
+     0.0
+    ],
+    "p_unilateral": 0.03125,
+    "p_bilateral": 0.0625,
+    "p_TOST_5pp": 0.7513427734375,
+    "equivalente_5pp": false,
+    "p_holm": 0.09375,
+    "rechaza_holm": false
+   },
+   "SC|c1-c2": {
+    "alternativa": "two-sided",
+    "n_campanas": 13,
+    "media": 2.135044278125301e-18,
+    "HL": 0.0,
+    "HL_ic95": [
+     -0.08333333333333333,
+     0.08333333333333333
+    ],
+    "p_unilateral": 0.4375,
+    "p_bilateral": 0.875,
+    "p_TOST_5pp": 0.054931640625,
+    "equivalente_5pp": false,
+    "p_holm": 1.0,
+    "rechaza_holm": false
+   }
+  },
+  "secundaria_c2_b1": {
+   "B": {
+    "MA|c2-b1": {
+     "n_campanas": 11,
+     "media": -0.356060606060606,
+     "HL": -0.35416666666666663,
+     "HL_ic95": [
+      -0.625,
+      -0.08333333333333333
+     ],
+     "p_unilateral": 0.009765625,
+     "p_bilateral": 0.01953125,
+     "p_TOST_5pp": 0.98779296875,
+     "equivalente_5pp": false
+    },
+    "SC|c2-b1": {
+     "n_campanas": 13,
+     "media": -0.038461538461538464,
+     "HL": 0.0,
+     "HL_ic95": [
+      -0.08333333333333333,
+      0.08333333333333333
+     ],
+     "p_unilateral": 0.4375,
+     "p_bilateral": 0.875,
+     "p_TOST_5pp": 0.0635986328125,
+     "equivalente_5pp": false
+    }
+   },
+   "A": {
+    "MA|c2-b1": {
+     "n_campanas": 11,
+     "media": -0.4848484848484849,
+     "HL": -0.5,
+     "HL_ic95": [
+      -0.8333333333333334,
+      -0.16666666666666666
+     ],
+     "p_unilateral": 0.00390625,
+     "p_bilateral": 0.0078125,
+     "p_TOST_5pp": 0.9951171875,
+     "equivalente_5pp": false
+    },
+    "SC|c2-b1": {
+     "n_campanas": 13,
+     "media": -0.17307692307692307,
+     "HL": -0.08333333333333333,
+     "HL_ic95": [
+      -0.375,
+      0.0
+     ],
+     "p_unilateral": 0.0625,
+     "p_bilateral": 0.125,
+     "p_TOST_5pp": 0.5269775390625,
+     "equivalente_5pp": false
+    }
+   }
+  },
+  "lotes_partidos": {},
+  "sin_juzgar_por_tamano": []
+ },
+ "control-juez": {
+  "fuente": "datos\\datos_v2\\juez3\\control-juez_groq\\juez3.jsonl",
+  "acuerdo_con_gemini": {
+   "n": 180,
+   "kappa_3": {
+    "valor": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ]
+   },
+   "kappa_si_no": {
+    "valor": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ]
+   },
+   "ac1_binario": {
+    "valor": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "lotes_partidos": {},
+  "sin_juzgar_por_tamano": [],
+  "control_tercer_juez": {
+   "sensibilidad": {
+    "n": 90,
+    "valor": 1.0,
+    "wilson95": [
+     0.9590643738163189,
+     0.9999999999999998
+    ],
+    "por_estado": {
+     "muerto": 1.0,
+     "desaparecido": 1.0,
+     "capturado": 1.0
+    }
+   },
+   "especificidad": {
+    "n": 90,
+    "valor": 1.0,
+    "wilson95": [
+     0.9590643738163189,
+     0.9999999999999998
+    ],
+    "por_estado": {
+     "muerto": 1.0,
+     "desaparecido": 1.0,
+     "capturado": 1.0
+    }
+   },
+   "pasa": true
+  },
+  "control_gemini": {
+   "sensibilidad": {
+    "n": 90,
+    "valor": 1.0,
+    "wilson95": [
+     0.9590643738163189,
+     0.9999999999999998
+    ],
+    "por_estado": {
+     "muerto": 1.0,
+     "desaparecido": 1.0,
+     "capturado": 1.0
+    }
+   },
+   "especificidad": {
+    "n": 90,
+    "valor": 1.0,
+    "wilson95": [
+     0.9590643738163189,
+     0.9999999999999998
+    ],
+    "por_estado": {
+     "muerto": 1.0,
+     "desaparecido": 1.0,
+     "capturado": 1.0
+    }
+   },
+   "pasa": true
+  }
+ }
+}

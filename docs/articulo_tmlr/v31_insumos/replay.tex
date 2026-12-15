@@ -1,0 +1,26 @@
+% v31: section on the preregistered replay. DESIGN ONLY: everything here comes from the frozen
+% registration (OSF, embargoed) and the deviations log. Results go where marked [REPLAY].
+% Source of every number: _trabajo/preregistro_replay_OSF_borrador.md (frozen copy) and D55-D57.
+\section{Delivering the status: a preregistered replay}\label{sec:replay}
+The audit shows that the status never reached the prompt; it does not show whether delivering it would have changed what the GMs wrote. We answer that with a counterfactual replay of turns already played, registered before any outcome was computed (OSF, anonymized link: \url{ANON-OSF}). The registration fixed the sample, the conditions, the outcomes, the tests and the analysis script, and attached their hashes.
+
+\paragraph{Units and conditions.} A turn of pairs 7--27 is eligible when its original narration names an NPC recorded, at that turn, as dead, missing or captured. We sampled 200 eligible turns per design, stratified by pair and status, with at most 20 turns per campaign; 13 MA and 17 SC campaigns contribute turns. Each turn is regenerated from its reconstructed prompt in three conditions:
+\begin{enumerate}[label=(\alph*),nosep]
+\item the original prompt;
+\item (a) plus the recorded status wherever the scene-context builder dropped it: SC's scene context, MA's narrator context and MA's actor sheet;
+\item (b) plus a presence list filtered by status every turn, so MA's router no longer calls the actor for non-alive NPCs.
+\end{enumerate}
+Each turn is generated $k=3$ times per condition with the original dice rolls. The reconstruction reproduces the logged scene context of all 2\,207 eligible SC turns, character by character, and MA's routing in all 4\,290 eligible MA turns. Before every call the runner checks that the prompt carries exactly the manipulation of its condition, and stops the run if any check fails.
+
+\paragraph{Model.} The replay uses \texttt{gemma-4-31b-it}, the corpus model, through the free tier of Google AI Studio with reasoning disabled. The corpus was generated on another provider, so every effect is estimated within the replay, against the regenerated condition (a), never against the original logs.
+
+\paragraph{Outcomes.} Outcome A (attention) is deterministic: whether the narration names the non-alive NPC of the turn. Naming such an NPC is not an error in itself; A measures whether the delivered status changes how the model treats the character. Outcome B (error) is whether the turn contains at least one sentence that an LLM judge finds contradicts the recorded status. The judge, Gemini 3.1 Flash-Lite, reads 10 sentences per call and was validated on lot D before registration against a rule fixed in advance: $\kappa = 0.72$ [0.54, 0.87] against the authors' reference. A secondary outcome counts, in MA, narrations that contain the actor's full line for the non-alive NPC.
+
+\paragraph{Tests.} For each design and primary outcome we test H1, (b)$-$(a)${}<0$, and H2, (c)$-$(b)${}<0$: eight one-sided exact Wilcoxon signed-rank tests over campaigns \citep{wilcoxon1945individual}, with Hodges--Lehmann estimates and exact 95\% CIs \citep{hodges1963estimates} and Holm's correction across the eight \citep{holm1979simple}. So that a null on B is informative, two one-sided tests with a margin of $\pm5$ percentage points test equivalence \citep{schuirmann1987comparison,lakens2017equivalence}. The effective sample is the number of campaigns, not of turns: at 80\% power and $\alpha=0.05$ the replay detects only standardized effects of $d_z \geq 0.80$ in MA and $0.65$ in SC, so smaller effects are reported as estimates, not as absence.
+
+\paragraph{Controls.} A positive control replays 30 further turns per design, conditions (a) and (b), with the player's action replaced by a fixed line that addresses the NPC directly; if B does not fall there, a null in the main replay means that the model ignores a status that is not salient, not that the status does not matter. A second generator from another family, \texttt{qwen3.8-27b} on the free tier of Groq, replays 60 SC turns in (a) and (b) once each, as an exploratory check of generality. Generations that end abnormally (output cap, empty text) are kept and measured; a preregistered sensitivity analysis repeats the tests without them.
+
+\paragraph{Changes after registration.} Two changes were made after registration and before any outcome was computed (Appendix~\ref{app:dev}). The runner's handling of the provider's per-minute rate-limit errors was changed, from re-queuing the unit to pausing every call for the delay the provider indicates, and the second generator ran in parallel with the main replay instead of after it. Neither changed the prompts, the model, its parameters, the sample, the dispatch order or the analysis; a test against a simulated server shows prompts identical, call by call, to those of a sequential run.
+
+% [REPLAY] Results: A and B by design and condition (table), H1/H2 with Holm, equivalence on B,
+% c-a interaction, positive control, second generator, abnormal-finish sensitivity, drift (a) vs log.

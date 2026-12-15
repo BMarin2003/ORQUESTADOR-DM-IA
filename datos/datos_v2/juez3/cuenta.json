@@ -1,0 +1,37 @@
+{
+ "fecha": "2026-12-08 00:40:27",
+ "n_modelos": 51,
+ "modelos_large_medium": [
+  "magistral-medium-latest",
+  "mistral-medium",
+  "mistral-medium-2604",
+  "mistral-medium-3",
+  "mistral-medium-3-5",
+  "mistral-medium-3.5",
+  "mistral-medium-latest"
+ ],
+ "alias_del_elegido": [],
+ "prueba": [
+  {
+   "alias": "mistral-large-latest",
+   "listado": false,
+   "http": 403,
+   "limites": {},
+   "modelo_devuelto": null,
+   "error": "{\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
+  },
+  {
+   "alias": "mistral-medium-latest",
+   "listado": true,
+   "http": 402,
+   "limites": {
+    "x-ratelimit-limit-req-minute": "0",
+    "x-ratelimit-remaining-req-minute": "0"
+   },
+   "modelo_devuelto": null,
+   "error": "{\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
+  }
+ ],
+ "modelo": null,
+ "pausa_s": null
+}

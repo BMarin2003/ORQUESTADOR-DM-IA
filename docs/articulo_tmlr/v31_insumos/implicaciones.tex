@@ -1,0 +1,15 @@
+% v31: implications section (half a page). No replay numbers; the sentence marked [REPLAY]
+% is completed with the result. Citations are all in v30/refs.bib.
+\section{Implications for evaluating agents with external memory}\label{sec:implications}
+\paragraph{Storage is not context.} Comparisons of agent architectures often hold a memory mechanism constant, or let it change with the architecture \citep{jorgensen2025static,ho2026magnet}, and compute-matched comparisons hold the budget constant \citep{tran2026single,kapoor2025agents}. All of them assume that the facts the memory stores reach the model as designed. In our system that assumption failed silently, in code shared by both designs; in two of three open frameworks we found a path where it fails without any warning. Failure taxonomies for multi-agent systems \citep{cemri2025why} start once the agents have their inputs; this failure is upstream of coordination, and it can affect a single-call system as much as a multi-agent one. In the terms of treatment fidelity \citep{bellg2004enhancing}, delivery has to be verified before differences in output are attributed to the architecture. % [REPLAY] add: what delivering the status changed, in one sentence.
+
+\paragraph{What reaches the prompt can depend on the turn.} In 5 of the 23 framework cases the state arrived only if the current request was similar enough to it or named it by its key: CrewAI retrieves the five most similar memories, and SillyTavern's lorebook fires on a keyword within the recent chat. Under such rules, two evaluations that differ only in their user turns can give the model different memories, and a benchmark that varies the prompts also varies the delivered state.
+
+\paragraph{Recommendations.}
+\begin{enumerate}[nosep]
+\item Log the full prompt of every call; our audit was possible only because the prompt-building code and per-call logs were kept.
+\item Run a delivery check with an injected-defect control before generating, for every agent and every state field the comparison relies on.
+\item Report delivery per field and agent next to the outcome metrics.
+\item When a comparison concerns memory, make delivery a manipulation check that stops the run, as the replay runner does (Section~\ref{sec:replay}).
+\end{enumerate}
+These checks cost no model calls.

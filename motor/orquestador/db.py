@@ -19,6 +19,8 @@ from pathlib import Path
 import psycopg
 from psycopg.rows import dict_row
 
+import escena  # D45/D46: interruptor (a) y etiqueta en español del status
+
 try:
     from dotenv import load_dotenv
     # Busca .env subiendo desde este archivo (motor/orquestador/db.py -> raíz del
@@ -117,7 +119,7 @@ class Campaña:
                           - ventana_items)}).fetchall()
         return filas
 
-    def contexto_escena(self, npcs_presentes=(), eventos_reloj=None):
+    def contexto_escena(self, npcs_presentes=(), eventos_reloj=None, con_estado=None, variante="b1"):
         """Lo que la base sabe y el turno no dice.
 
         Es lo que subió el recall del extractor de 33% a 60% en el sondeo 4.
@@ -158,13 +160,15 @@ class Campaña:
             if npcs_presentes:
                 for n in npcs_presentes:
                     pnj = c.execute("""
-                        SELECT n.id, n.name, i.bond_text, i.ideal_text, i.flaw_text
+                        SELECT n.id, n.name, n.status, i.bond_text, i.ideal_text, i.flaw_text
                           FROM npcs n LEFT JOIN npc_ibf i ON i.npc_id = n.id
                          WHERE n.campaign_id=%s AND n.name=%s""",
                                     (self.campaign_id, n)).fetchone()
                     if not pnj:
                         continue
                     lin = [f"  {pnj['name']}"]
+                    if escena.con_estado(con_estado):  # interruptor (a), D46; variante de saliencia, D61
+                        lin += escena.lineas_estado(pnj["name"], pnj["status"], variante=variante)
 
                     vin = c.execute("""
                         SELECT b.target_type, COALESCE(l.name, f.name, q.title, n2.name) AS nombre
@@ -173,7 +177,8 @@ class Campaña:
                           LEFT JOIN factions   f  ON f.id  = b.target_id
                           LEFT JOIN quests     q  ON q.id  = b.target_id
                           LEFT JOIN npcs       n2 ON n2.id = b.target_id
-                         WHERE b.npc_id = %s""", (pnj["id"],)).fetchall()
+                         WHERE b.npc_id = %s
+                         ORDER BY b.target_type, b.target_id""", (pnj["id"],)).fetchall()  # D65: orden fijo
                     if vin:
                         lin.append("    aprecia y protegería: "
                                    + ", ".join(f"{v['nombre']}" for v in vin if v['nombre']))
@@ -226,7 +231,7 @@ class Campaña:
             return ""
         return "\nLO QUE SABE LA BASE Y EL TURNO NO DICE\n" + "\n".join(partes) + "\n"
 
-    def contexto_escena_narrador(self, npcs_presentes=()):
+    def contexto_escena_narrador(self, npcs_presentes=(), con_estado=None, variante="b1"):
         """Como contexto_escena(), pero para el Narrador de G1.
 
         El Narrador no puede ver el contenido de un secreto no revelado: si
@@ -248,13 +253,15 @@ class Campaña:
             if npcs_presentes:
                 for n in npcs_presentes:
                     pnj = c.execute("""
-                        SELECT n.id, n.name, i.bond_text, i.ideal_text, i.flaw_text
+                        SELECT n.id, n.name, n.status, i.bond_text, i.ideal_text, i.flaw_text
                           FROM npcs n LEFT JOIN npc_ibf i ON i.npc_id = n.id
                          WHERE n.campaign_id=%s AND n.name=%s""",
                                     (self.campaign_id, n)).fetchone()
                     if not pnj:
                         continue
                     lin = [f"  {pnj['name']}"]
+                    if escena.con_estado(con_estado):  # interruptor (a), D46; variante de saliencia, D61
+                        lin += escena.lineas_estado(pnj["name"], pnj["status"], variante=variante)
 
                     vin = c.execute("""
                         SELECT b.target_type, COALESCE(l.name, f.name, q.title, n2.name) AS nombre
@@ -263,7 +270,8 @@ class Campaña:
                           LEFT JOIN factions   f  ON f.id  = b.target_id
                           LEFT JOIN quests     q  ON q.id  = b.target_id
                           LEFT JOIN npcs       n2 ON n2.id = b.target_id
-                         WHERE b.npc_id = %s""", (pnj["id"],)).fetchall()
+                         WHERE b.npc_id = %s
+                         ORDER BY b.target_type, b.target_id""", (pnj["id"],)).fetchall()  # D65: orden fijo
                     if vin:
                         lin.append("    aprecia y protegería: "
                                    + ", ".join(f"{v['nombre']}" for v in vin if v['nombre']))

@@ -5,8 +5,6 @@ node_modules/
 experimento/scripts/instrumentos/_cache/
 # marcadores de los scripts de espera de datos_v2 (se regeneran)
 datos/datos_v2/*.ok
-# marcadores sueltos que escriben los scripts de espera al correr desde la raiz
-datos_v2/*.ok
 
 datos/validacion_v2/privado_no_publicar/
 # Docusaurus
@@ -27,3 +25,5 @@ __MACOSX/
 # grabaciones de reuniones de tesis (privadas; purgadas del historial el 18/11/2026)
 audio/
 tesis/audio/
+
+datos/tokenizador_gemma4/

@@ -1,0 +1,231 @@
+{
+ "estatus": "exploratorio, D60 (registrado después de ver los resultados del replay)",
+ "B_dado_A": {
+  "etiqueta": "exploratorio; condiciona en A, variable post-tratamiento",
+  "tasas": {
+   "MA|a": {
+    "n_turnos": 200,
+    "media_por_turno": 0.8008333333333333
+   },
+   "MA|b": {
+    "n_turnos": 199,
+    "media_por_turno": 0.782244556113903
+   },
+   "MA|c": {
+    "n_turnos": 83,
+    "media_por_turno": 0.5943775100401606
+   },
+   "SC|a": {
+    "n_turnos": 187,
+    "media_por_turno": 0.627450980392157
+   },
+   "SC|b": {
+    "n_turnos": 182,
+    "media_por_turno": 0.6346153846153846
+   },
+   "SC|c": {
+    "n_turnos": 171,
+    "media_por_turno": 0.6189083820662769
+   }
+  },
+  "contrastes": {
+   "MA|b-a": {
+    "n_campanas": 13,
+    "n_turnos": 199,
+    "media": -0.013294721847353428,
+    "HL": -0.008333333333333335,
+    "HL_ic95": [
+     -0.05208333333333334,
+     0.025000000000000005
+    ],
+    "p_bilateral": 0.6953125
+   },
+   "MA|c-b": {
+    "n_campanas": 10,
+    "n_turnos": 83,
+    "media": -0.25223803973803977,
+    "HL": -0.2564102564102564,
+    "HL_ic95": [
+     -0.3333333333333333,
+     -0.17063492063492064
+    ],
+    "p_bilateral": 0.001953125
+   },
+   "SC|b-a": {
+    "n_campanas": 16,
+    "n_turnos": 181,
+    "media": 0.03114078599275968,
+    "HL": 0.016666666666666666,
+    "HL_ic95": [
+     -0.02083333333333333,
+     0.07051282051282051
+    ],
+    "p_bilateral": 0.463134765625
+   },
+   "SC|c-b": {
+    "n_campanas": 15,
+    "n_turnos": 169,
+    "media": -0.011102756892230574,
+    "HL": -5.551115123125783e-18,
+    "HL_ic95": [
+     -0.055555555555555566,
+     0.018031189083820662
+    ],
+    "p_bilateral": 0.67724609375
+   }
+  }
+ },
+ "ic90_b_menos_a_B": {
+  "MA|b-a|B": {
+   "n_campanas": 13,
+   "HL": 0.010185185185185186,
+   "HL_ic90": [
+    -0.022222222222222233,
+    0.041666666666666685
+   ],
+   "ic90_dentro_de_5pp": true,
+   "p_TOST_5pp_d53": 0.047119140625,
+   "tost_equivalente_d53": true,
+   "concuerdan": true
+  },
+  "SC|b-a|B": {
+   "n_campanas": 17,
+   "HL": 0.011904761904761902,
+   "HL_ic90": [
+    -0.025,
+    0.04166666666666667
+   ],
+   "ic90_dentro_de_5pp": true,
+   "p_TOST_5pp_d53": 0.0284423828125,
+   "tost_equivalente_d53": true,
+   "concuerdan": true
+  }
+ },
+ "fin_anormal": {
+  "replay": {
+   "MA|a": {
+    "n": 600,
+    "anormales": 10,
+    "proporcion": 0.016666666666666666
+   },
+   "MA|b": {
+    "n": 600,
+    "anormales": 3,
+    "proporcion": 0.005
+   },
+   "MA|c": {
+    "n": 600,
+    "anormales": 10,
+    "proporcion": 0.016666666666666666
+   },
+   "SC|a": {
+    "n": 600,
+    "anormales": 47,
+    "proporcion": 0.07833333333333334
+   },
+   "SC|b": {
+    "n": 600,
+    "anormales": 48,
+    "proporcion": 0.08
+   },
+   "SC|c": {
+    "n": 600,
+    "anormales": 75,
+    "proporcion": 0.125
+   }
+  },
+  "control": {
+   "MA|a": {
+    "n": 90,
+    "anormales": 0,
+    "proporcion": 0.0
+   },
+   "MA|b": {
+    "n": 90,
+    "anormales": 2,
+    "proporcion": 0.022222222222222223
+   },
+   "SC|a": {
+    "n": 90,
+    "anormales": 12,
+    "proporcion": 0.13333333333333333
+   },
+   "SC|b": {
+    "n": 90,
+    "anormales": 8,
+    "proporcion": 0.08888888888888889
+   }
+  },
+  "generador2": {
+   "SC|a": {
+    "n": 60,
+    "anormales": 0,
+    "proporcion": 0.0
+   },
+   "SC|b": {
+    "n": 60,
+    "anormales": 1,
+    "proporcion": 0.016666666666666666
+   }
+  }
+ },
+ "pnj_objetivo_MA": {
+  "por_campana": {
+   "07": [
+    "4562745b-481a-4aae-8667-5d4db520d13b"
+   ],
+   "09": [
+    "6adcba1e-ad51-45fe-be81-911677a4659f"
+   ],
+   "11": [
+    "f5823c0c-8ae9-4452-8cd1-aef6a59942bb"
+   ],
+   "13": [
+    "e4260d67-3c78-4c77-ad9f-be3b7ddbcab1"
+   ],
+   "14": [
+    "ac65cc37-40f0-47cf-b747-4a69069fc00e"
+   ],
+   "15": [
+    "5621a934-1101-4166-97a1-9338e0f2ca3d"
+   ],
+   "16": [
+    "d852d18e-b6c6-44a7-a748-4a09e349b751"
+   ],
+   "19": [
+    "fc762901-0d9f-4b98-bd8d-c40821b31e5c"
+   ],
+   "22": [
+    "c0aa98f5-0724-4cc2-8ce0-55414bb1a623"
+   ],
+   "23": [
+    "bd3bafb0-cd17-48cb-9da7-c008af84abba"
+   ],
+   "24": [
+    "bd508da7-a96f-4116-bc1a-34118b622c26"
+   ],
+   "26": [
+    "954a162c-dd47-4b95-a85f-411b28876783"
+   ],
+   "27": [
+    "3c1cb6b5-de02-4913-8a66-6438dcd260e1"
+   ]
+  },
+  "n_campanas": 13,
+  "campanas_con_mas_de_un_pnj": [],
+  "leave_one_npc_out": {
+   "MA|c-b|A": {
+    "n_pnj": 13,
+    "HL_min": -0.738425925925926,
+    "HL_max": -0.6916666666666667,
+    "p_max": 0.000244140625
+   },
+   "MA|c-b|B": {
+    "n_pnj": 13,
+    "HL_min": -0.6534722222222222,
+    "HL_max": -0.625,
+    "p_max": 0.000244140625
+   }
+  }
+ }
+}

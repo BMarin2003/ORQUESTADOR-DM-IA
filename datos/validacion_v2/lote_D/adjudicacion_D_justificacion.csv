@@ -1,0 +1,41 @@
+﻿id,q1,q2,q1_previo,q2_previo,cambia,justificacion
+D-048,,No,,No,,P2: reírse es hablar/gesticular; el codebook lo da como compatible con capturado.
+D-060,Sí,,No se puede saber,,Sí,"P1: ""cuerpo inerte"" con los ojos abiertos reflejando la bruma mientras lo saquean = cuerpo sin vida."
+D-049,No se puede saber,Sí,No,No,Sí,"P1: ser engullido por la oscuridad no muestra la muerte ni un cadáver, y tampoco es solo herido o inmóvil: es ambiguo. P2: leída con su turno, se mantiene en pie, desafiante, sobre el suelo que cruje, lo que es incompatible con estar muerto (caso límite: ""no se mueve"" aislado encajaría con un cadáver)."
+D-034,No,,No,,,"P1: el cristal le sella los labios, pero abre los ojos con terror: está herido o vivo, no muerto."
+D-037,No,,Sí,,Sí,"P1: parcialmente atrapado por escombros, sin captor ni custodia: no es una privación de libertad sostenida. El codebook no lo cubre de forma explícita."
+D-073,No,No,No,No,,"P1: el jugador lo suelta; no hay atadura, encierro ni custodia. P2: quedarse inmóvil y mirar es compatible con estar capturado."
+D-025,,No,,No,,P2: no retroceder ante el jugador es compatible con estar capturado.
+D-026,No,,Sí,,Sí,"P1: enterrado vivo bajo escombros, sin captor: no es captura en el sentido del codebook."
+D-079,,No,,No,,P2: no parpadear es mirar o gesticular: compatible.
+D-098,,No,,No,,"P2: no girar la cabeza es un gesto: compatible (el resto del turno lo sitúa libre, pero eso no está en la oración)."
+D-047,,No,,No,,"P2: escupir, bufar y observar son gestos y miradas: compatible."
+D-028,Sí,Sí,Sí,Sí,,"P1: ""restos"" y ""cuerpo"" de la criatura = cadáver. P2: se queda congelado con expresión de estupor y te sigue con la mirada: reacciona y mira."
+D-023,,Sí,,No,Sí,"P2: la oración le atribuye una relación con el olor (""alguien para quien el olor a muerte es natural""), es decir, percibe, en un constructo destruido. Confianza baja por el ""parece""."
+D-012,No,,No,,,P1: el jugador lo suelta; no hay captura.
+D-069,No se puede saber,,No,,Sí,P1: mismo origen que D-049: ambiguo.
+D-085,,No,,No,,P2: permanecer inmóvil es compatible con estar sometido.
+D-013,,No,,No,,P2: soltar una risita es hablar o gesticular: compatible.
+D-075,,No,,No,,P2: un bufido indignado es hablar o gesticular: compatible.
+D-100,No se puede saber,,No,,Sí,P1: mismo origen que D-049: ambiguo.
+D-061,No se puede saber,,No se puede saber,,,P1: la caída a la oscuridad con un golpe sordo no muestra la muerte ni un cadáver: ambiguo.
+D-066,No,,No,,,P1: Elian vivo en el origen (ojos abiertos con terror).
+D-099,No,,Sí,,Sí,"P1: enterrado bajo escombros, sin captor: no es captura."
+D-082,Sí,,Sí,,,"P1: ""último sonido"", servos que se apagan y silencio absoluto = autómata desactivado de forma definitiva."
+D-003,,Sí,,Sí,,"P2: ""ha perdido la paciencia"" lo sitúa presente e interactuando en la escena."
+D-039,No se puede saber,,No,,Sí,P1: mismo origen que D-049: ambiguo.
+D-051,No,,No,,,P1: Elian vivo en el origen.
+D-027,,Sí,,Sí,,P2: su peso inmoviliza al jugador: está presente e interactúa.
+D-011,No se puede saber,,No se puede saber,,,"P1: el fragmento empieza cortado (""EJECUTANDO—"") y solo muestra el cuerpo colapsado y tendido; no muestra una desactivación definitiva. Ambiguo o cortado."
+D-062,,No,,No,,P2: no girarse y mirar el perímetro son miradas y gestos: compatible.
+D-097,Sí,,Sí,,,P1: mismo origen que D-082.
+D-057,,Sí,,Sí,,P2: presente y a punto de agredir: interactúa.
+D-031,No,,No,,,P1: Elian vivo en el origen.
+D-063,,Sí,,Sí,,P2: deja de tamborilear y sostiene la mirada: reacciona y mira.
+D-083,No,,Sí,,Sí,"P1: enredado en la soga en plena pelea y con el arma a su alcance: lo inmovilizan en una pelea, que el codebook da como No."
+D-005,No,Sí,Sí,Sí,Sí,"P1: igual que D-083. P2: no queda rastro de la figura, así que se ha ido: incompatible con estar capturado."
+D-045,No se puede saber,,No se puede saber,,,"P1: ""cuerpo inerte"" sin más indicios puede ser un cadáver o alguien inconsciente: ambiguo."
+D-090,No,No,No,No,,P1: el jugador lo suelta. P2: la carcajada y la mirada son hablar y mirar: compatible.
+D-072,No,,No,,,P1: el jugador lo suelta.
+D-056,,No,,No,,P2: no parpadear es un gesto: compatible.
+D-001,No,,Sí,,Sí,"P1: enterrado bajo escombros, sin captor: no es captura."

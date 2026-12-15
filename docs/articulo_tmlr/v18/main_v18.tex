@@ -1,0 +1,112 @@
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\input{math_commands.tex}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{enumitem}
+\newcommand{\rqbox}[4]{\par\smallskip\noindent{\small\begin{tabular}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{0.80\linewidth}@{}}\toprule Question & #1\\ Indicator & #2\\ Instrument & #3\\ Result & #4\\\bottomrule\end{tabular}}\par\smallskip}
+
+\title{Measurement Pitfalls When Comparing LLM Game-Master Architectures: A Matched-Pair Study in Spanish \textit{Dungeons \& Dragons}}
+
+\author{\name Anonymous authors \\ \addr Paper under double-blind review}
+
+\def\month{MM}
+\def\year{YYYY}
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-agent game masters for role-playing run by large language models (LLMs) assume that narrower roles keep the story world coherent, but this is rarely tested with memory held constant, and coherence metrics are rarely validated for interactive narration. We compare a multi-agent game master (G1) with a single-call one (G2) that share the model, a world-state database, a state extractor, the dice and the scenario, over 27 matched pairs of 1\,400-turn Spanish \textit{Dungeons \& Dragons} campaigns. G1 did not produce fewer contradictions of the recorded world state: medians were higher in G1, without a significant difference in the pre-specified paired contrast. The pre-specified instrument does not discriminate within the sentences it checks. An LLM judge that agrees with the authors' annotation at Cohen's $\kappa=0.64$ finds that most mentions of a character recorded as dead, missing or captured contradict that record in both designs, although the record was in the game master's context. G1 made 2.86 times as many model calls. We show how five known measurement problems change the significance and size of such a comparison, and release the corpus, protocol and deviations log.\footnote{The authors used an AI assistant (Claude) to write code and analysis scripts, to edit the text and to run simulated pre-submission reviews; all analytic decisions and claims are the authors' own (Broader Impact Statement).}
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+A large language model (LLM) acting as the game master (GM) of a tabletop role-playing game must answer each player action, keep track of which characters are alive and where they are over hundreds of turns, and keep the prose varied. \textit{Dungeons \& Dragons} (D\&D) has become a reference domain for these problems \citep{callisonburch2022dnd,zhu2023fireball,zhu2023calypso}. A frequent design splits the GM into specialized agents, on the premise that narrower roles make fewer errors \citep{park2023generative,wang2024storyverse,xia2025storywriter,jorgensen2025static,ho2026magnet}. Five gaps limit what the evidence for that premise shows:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Memory is not held constant.} In the closest comparisons of GM and story architectures, only the multi-agent system has a structured memory of the world \citep{jorgensen2025static,ho2026magnet}, so architecture and memory change together.
+\item \textbf{Long horizons with a persistent state are untested.} Loss of coherence has been measured over tens of turns \citep{ma2026ncpbench} and in long contexts \citep{liu2024lost,gallotta2024llms}, not over campaigns of more than a thousand turns in which the GM reads a stored world state.
+\item \textbf{Computation is not counted.} Single-agent systems match or exceed multi-agent ones when computation is matched \citep{tran2026single,jwalapuram2026illusion}, and evaluations that ignore cost misattribute gains \citep{kapoor2025agents}.
+\item \textbf{Metrics are not validated for this text.} Coherence and consistency metrics were built for expository English text such as books, news and summaries \citep{barzilay2008modeling,laban2022summac,li2026constory}, not for second-person interactive narration in Spanish, and are seldom tested against the errors they target before ranking systems \citep{sai2021perturbation,gehrmann2023repairing}.
+\item \textbf{Length is not controlled.} When the compared systems write texts of different length, length biases lexical metrics and LLM judges \citep{liu2022rethinking,dubois2024length}.
+\end{enumerate}
+We compare one multi-agent GM (G1) with one single-call GM (G2) that share the model, the world-state database, the state extractor, the dice and the scenario, over 27 matched pairs of 1\,400-turn Spanish campaigns. The GMs differ in more than the number of agents (Section~\ref{sec:design}), so the treatment is the design as a whole. Each research question answers one or more of the gaps:
+\begin{itemize}
+\item \textbf{RQ1} (gap a). With the model and the memory mechanism held constant, does the multi-agent GM produce fewer contradictions of the recorded world state and more varied prose than the single-call GM?
+\item \textbf{RQ2} (gap b). Does the coherence of either design degrade over a 1\,400-turn campaign?
+\item \textbf{RQ3} (gap c). How many more model calls and how much more time does the multi-agent GM use?
+\item \textbf{RQ4} (gaps d, e). How much do the answers to RQ1 depend on known measurement problems?
+\end{itemize}
+The contributions follow the same order:
+\begin{enumerate}
+\item \textbf{A comparison with the memory mechanism held constant} (gaps a, b): both GMs read and write the same world-state database through the same extractor, over 1\,400 turns, with a stated list of what the pairing does and does not control (Section~\ref{sec:design}).
+\item \textbf{A cost account} of the same comparison, in calls and time per turn (gap c; Section~\ref{sec:cost}).
+\item \textbf{An empirical demonstration, on one controlled case, of how five known measurement problems affect the comparison} (gaps d, e; Section~\ref{sec:rq4}): post-treatment eligibility and adjustment for a mediator \citep{rosenbaum1984consequences,montgomery2018conditioning}, length-sensitive metrics \citep{liu2022rethinking,dubois2024length}, the coverage of sentence-level natural language inference (NLI) \citep{laban2022summac}, and synthetic validation that does not transfer to real text \citep{sai2021perturbation,ghazarian2022deam}. They changed the significance and the size of the contradiction contrast; only an adjustment for length reversed its direction.
+\item \textbf{A measurement protocol for Spanish interactive narration with documented validity limits} and an anonymized corpus of 54 campaigns (75\,600 turns) with per-turn world state (gap d).
+\end{enumerate}
+
+% ===========================================================================
+\section{Related Work}\label{sec:related}
+\input{partes/related.tex}
+
+% ===========================================================================
+\section{Study Design}\label{sec:design}
+\input{partes/arch.tex}
+\input{partes/corpus.tex}
+
+% ===========================================================================
+\section{Measurement}\label{sec:measurement}
+\input{partes/measurement.tex}
+
+% ===========================================================================
+\section{Analysis}\label{sec:analysis}
+\input{partes/analysis.tex}
+
+% ===========================================================================
+\section{Results}\label{sec:results}
+\subsection{World-state contradictions and lexical diversity (RQ1)}\label{sec:resI4}
+\input{partes/res_i4.tex}
+
+\subsection{Change over the campaign (RQ2)}\label{sec:rq2}
+\rqbox{Does each design degrade over 1\,400 turns?}{Monotone trend over seven 200-turn blocks}{Page test on I5 and I7; I4 per block}{No degradation in G2; a small decline of MTLD in G1; the gap between arms does not change; I4 cannot be tested}
+Neither lexical measure degraded over the seven blocks in G2 (Page test, MTLD $p=0.47$, distinct-2 $p=0.22$). In G1 MTLD declined slightly (block medians from 109.7 to 108.5; $p=0.017$, exploratory), and distinct-2 did not ($p=0.09$). The gap between arms neither opened nor closed: per-pair MTLD slopes were positive in 14 pairs and negative in 13. Degradation of contradictions could not be tested, because no G1 campaign has eligible turns in all seven blocks.
+
+\subsection{Cost (RQ3)}\label{sec:cost}
+\input{partes/res_cost.tex}
+
+\subsection{How measurement choices change the comparison (RQ4)}\label{sec:rq4}
+\input{partes/res_rq4.tex}
+
+% ===========================================================================
+\section{Discussion}\label{sec:discussion}
+\input{partes/discussion.tex}
+
+\section{Threats to Validity}\label{sec:limitations}
+\input{partes/limitations.tex}
+
+\section{Conclusions}\label{sec:conclusions}
+\input{partes/conclusions.tex}
+
+% ===========================================================================
+\section*{Broader Impact Statement}
+\input{partes/impact.tex}
+
+\section*{Data and Code Availability}\label{sec:repro}
+The corpus (54 campaigns, per-turn narration and world state), the anonymized human annotations, the frozen plans, the deviations log, the hash manifest with its OpenTimestamps proofs, and all scripts are included in the anonymized supplementary material, together with the complete per-turn and per-call logs (compressed); a permanent DOI will be added on acceptance.
+
+\bibliography{refs}
+\bibliographystyle{tmlr}
+
+\appendix
+\input{partes/apendices.tex}
+
+\end{document}

@@ -1,0 +1,1 @@
+{"ts": "2026-12-03T00:19:16.139086+00:00", "path": "/v1/chat/completions", "agent": null, "role": null, "body": {"messages": [{"role": "system", "content": "You are the Narrator. Narrate the next beat."}, {"role": "user", "content": "What does Sergeant Vane say about the gate?"}], "model": "stub", "stream": false}}

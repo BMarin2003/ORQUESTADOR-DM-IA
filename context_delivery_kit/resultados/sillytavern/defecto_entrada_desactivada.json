@@ -1,0 +1,42 @@
+{
+ "caso": "defecto_entrada_desactivada",
+ "error_levantado": null,
+ "turnos": [
+  {
+   "mensaje": "What does Sergeant Vane say about the gate?",
+   "lineas": [
+    1
+   ]
+  }
+ ],
+ "filas": [
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "personaje",
+   "llego": true,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "estado",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "lugar",
+   "llego": false,
+   "turno": 1
+  },
+  {
+   "linea": 1,
+   "agente": "SillyTavern",
+   "campo": "relacion",
+   "llego": false,
+   "turno": 1
+  }
+ ]
+}

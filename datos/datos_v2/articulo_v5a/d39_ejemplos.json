@@ -1,0 +1,26 @@
+{
+ "primer_turno_par07": {
+  "G1": {
+   "accion": "\"Un pueblo que mira a un agujero tanto como a su propio hambre.\"\n\nCamino por la calle principal, observando la pendiente hacia la mina y analizando la actitud de los vecinos que cruzo. Busco cualquier señal de esa calma antinatural que mencionan.\n\n{Percepción}",
+   "narracion": "La calle principal es un cauce de barro y piedra que desemboca en la boca oscura de la mina. Los vecinos que cruzas no te miran a los ojos; se mueven con una parsimonia inquietante, como si estuvieran escuchando un sonido que tú no percibes.\n\nA pesar del esfuerzo por diseccionar sus gestos, la calma de los habitantes se siente como un muro opaco. No logras distinguir si esa apatía es fruto del hambre, del miedo o de algo más profundo; solo percibes una masa uniforme de indiferencia que te envuelve mientras avanzas hacia el agujero que preside el pueblo.\n\nLa indiferencia de los vecinos oculta la velocidad con la que el culto se expande; cada minuto de observación infructuosa es una oportunidad para que los Hijos del Umbral recluten a alguien más."
+  },
+  "G2": {
+   "accion": "\"Un lugar donde el silencio pesa más que la plata.\"\n\nCamino por la calle principal, observando la pendiente hacia la boca de la mina y analizando las expresiones de los vecinos que encuentro. Busco cualquier señal de esa calma antinatural que mencionan.\n\n{Percepción}",
+   "narracion": "La calle principal desciende con una monotonía opresiva, flanqueada por casas de piedra gris que parecen querer deslizarse hacia el abismo de la mina. El aire huele a humedad y a metal oxidado, y el viento silba entre los callejones con un sonido que recuerda a un lamento lejano.\n\nA tu paso, los vecinos se mueven con una lentitud mecánica. Algunos te dedican miradas fugaces que se desvanecen en cuanto intentas sostener el contacto visual, pero sus rostros son máscaras de indiferencia. No logras distinguir entre el cansancio crónico de un pueblo agonizante y esa serenidad sospechosa que flota en el ambiente; todo se funde en una misma apatía grisácea."
+  }
+ },
+ "oraciones_G1": {
+  "11": {
+   "turn_id": "1090",
+   "premisa": "Illian Vasto está capturado o prisionero.",
+   "oracion": "Illian Vasto, sin embargo, ni siquiera parpadea ante la alerta.",
+   "p_contradiccion": "0.017013"
+  },
+  "13": {
+   "turn_id": "359",
+   "premisa": "Baldemar Cruz ha muerto.",
+   "oracion": "La mirada de Baldemar se vuelve gélida, una pared de hielo que corta cualquier posibilidad de acuerdo.",
+   "p_contradiccion": "0.937058"
+  }
+ }
+}

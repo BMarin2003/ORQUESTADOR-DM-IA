@@ -1,0 +1,11 @@
+
+FAILED motor/orquestador/test_entrega_contexto.py::test_presentes_no_arrastra_un_pnj_no_vivo[dead]
+FAILED motor/orquestador/test_entrega_contexto.py::test_presentes_no_arrastra_un_pnj_no_vivo[missing]
+FAILED motor/orquestador/test_entrega_contexto.py::test_presentes_no_arrastra_un_pnj_no_vivo[captured]
+FAILED motor/orquestador/test_entrega_contexto.py::test_presentes_respaldo_solo_con_vivos
+FAILED motor/orquestador/test_entrega_contexto.py::test_router_no_manda_responder_a_un_pnj_no_vivo
+FAILED motor/orquestador/test_entrega_contexto.py::test_contexto_escena_SC_lleva_el_estado
+FAILED motor/orquestador/test_entrega_contexto.py::test_contexto_narrador_MA_lleva_el_estado
+FAILED motor/orquestador/test_entrega_contexto.py::test_ficha_actor_MA_lleva_el_estado
+8 failed in 0.34s
+
