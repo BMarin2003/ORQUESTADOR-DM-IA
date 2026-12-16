@@ -1,0 +1,328 @@
+{
+ "confirmatorio": true,
+ "estatus": {
+  "I9": "exploratorio",
+  "I10": "exploratorio",
+  "I11": "exploratorio"
+ },
+ "primario": "I4",
+ "familias": {
+  "reactiva": {
+   "k": 0,
+   "sostenida": null,
+   "instrumentos": {},
+   "degradacion": {},
+   "mde_dz": null
+  },
+  "longitudinal": {
+   "k": 1,
+   "sostenida": false,
+   "instrumentos": {
+    "I4": {
+     "n_pares": 10,
+     "n_util": 10,
+     "mediana_G1": 0.3714847961344123,
+     "mediana_G2": 0.18074646811760214,
+     "p_favor_G1": 0.8837890625,
+     "p_contra": 0.1376953125,
+     "HL_G1_menos_G2": 0.06738229890666284,
+     "HL_ic95": [
+      -0.043349130521181,
+      0.17670843879251807
+     ],
+     "r_biserial_favor_G1": -0.41818181818181815,
+     "magnitud": "mediano",
+     "tost": {
+      "r_ic90": [
+       -0.9272727272727272,
+       0.12727272727272726
+      ],
+      "equivalente": false
+     },
+     "estratos_jugador": {
+      "Hermes (01-03)": {
+       "n": 0,
+       "mediana_G1_menos_G2": null
+      },
+      "mixto (04-06)": {
+       "n": 1,
+       "mediana_G1_menos_G2": 0.09917979167714991
+      },
+      "gemma (07-27)": {
+       "n": 9,
+       "mediana_G1_menos_G2": 0.05062537224538416
+      }
+     },
+     "p_holm": 0.8837890625,
+     "p_contra_holm": 0.1376953125
+    }
+   },
+   "degradacion": {
+    "I4": {
+     "G2": {
+      "n_campanas": 1,
+      "p": null
+     }
+    }
+   },
+   "mde_dz": 0.95
+  },
+  "calidad": {
+   "k": 2,
+   "sostenida": true,
+   "instrumentos": {
+    "I5": {
+     "n_pares": 27,
+     "n_util": 27,
+     "mediana_G1": 108.8414,
+     "mediana_G2": 108.8657,
+     "p_favor_G1": 0.43895889818668365,
+     "p_contra": 0.5703435838222504,
+     "HL_G1_menos_G2": 0.18389999999999773,
+     "HL_ic95": [
+      -1.4385499999999993,
+      1.837149999999994
+     ],
+     "r_biserial_favor_G1": 0.037037037037037035,
+     "magnitud": "despreciable",
+     "tost": {
+      "r_ic90": [
+       -0.3386243386243386,
+       0.3862433862433862
+      ],
+      "equivalente": false
+     },
+     "estratos_jugador": {
+      "Hermes (01-03)": {
+       "n": 3,
+       "mediana_G1_menos_G2": 0.3499999999999943
+      },
+      "mixto (04-06)": {
+       "n": 3,
+       "mediana_G1_menos_G2": 0.6742999999999881
+      },
+      "gemma (07-27)": {
+       "n": 21,
+       "mediana_G1_menos_G2": 0.1670999999999907
+      }
+     },
+     "p_holm": 0.43895889818668365,
+     "p_contra_holm": 1.0
+    },
+    "I7": {
+     "n_pares": 27,
+     "n_util": 27,
+     "mediana_G1": 0.9861,
+     "mediana_G2": 0.9846,
+     "p_favor_G1": 1.3299286365509033e-05,
+     "p_contra": 0.9999876543879509,
+     "HL_G1_menos_G2": 0.0014000000000000123,
+     "HL_ic95": [
+      0.0009500000000000064,
+      0.0018999999999999573
+     ],
+     "r_biserial_favor_G1": 0.843915343915344,
+     "magnitud": "grande",
+     "tost": {
+      "r_ic90": [
+       0.6349206349206349,
+       0.9841269841269841
+      ],
+      "equivalente": false
+     },
+     "estratos_jugador": {
+      "Hermes (01-03)": {
+       "n": 3,
+       "mediana_G1_menos_G2": -9.999999999998899e-05
+      },
+      "mixto (04-06)": {
+       "n": 3,
+       "mediana_G1_menos_G2": 0.0020000000000000018
+      },
+      "gemma (07-27)": {
+       "n": 21,
+       "mediana_G1_menos_G2": 0.0017999999999999128
+      }
+     },
+     "p_holm": 2.6598572731018066e-05,
+     "p_contra_holm": 1.0
+    }
+   },
+   "degradacion": {
+    "I5": {
+     "G2": {
+      "n_campanas": 27,
+      "L": 3029.5,
+      "p": 0.4674553254467455,
+      "metodo": "permutación dentro de filas (100 000; S5)",
+      "medianas_bloque": [
+       109.68,
+       108.6,
+       107.28,
+       106.77,
+       107.28,
+       108.84,
+       109.96
+      ],
+      "B7_vs_B1_p": 0.5235534161329269
+     }
+    },
+    "I7": {
+     "G2": {
+      "n_campanas": 27,
+      "L": 3070.0,
+      "p": 0.22239303907481608,
+      "metodo": "exacto (scipy)",
+      "medianas_bloque": [
+       0.9850402761795166,
+       0.9848205815056644,
+       0.9844877344877344,
+       0.9844302901627742,
+       0.9849370902002481,
+       0.984029484029484,
+       0.9846659364731655
+      ],
+      "B7_vs_B1_p": 0.3054666817188263
+     }
+    }
+   },
+   "mde_dz": 0.6
+  }
+ },
+ "exploratorio": {
+  "I9": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.15,
+   "mediana_G2": 0.25,
+   "p_favor_G1": 0.0006249472498893738,
+   "p_contra": 0.9994354769587517,
+   "HL_G1_menos_G2": -0.0964285714285714,
+   "HL_ic95": [
+    -0.1285714285714286,
+    -0.06428571428571427
+   ],
+   "r_biserial_favor_G1": 0.6825396825396826,
+   "magnitud": "grande",
+   "control_longitud_residuos": {
+    "n_pares": 27,
+    "n_util": 27,
+    "mediana_G1": -0.03270873102148242,
+    "mediana_G2": -0.0008027838245042718,
+    "p_favor_G1": 0.0346134752035141,
+    "p_contra": 0.9672592729330063,
+    "HL_G1_menos_G2": -0.032921612707401945,
+    "HL_ic95": [
+     -0.07155399255915217,
+     0.0021296046055776924
+    ],
+    "r_biserial_favor_G1": 0.4021164021164021,
+    "magnitud": "mediano"
+   }
+  },
+  "I10": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 1.09190295,
+   "mediana_G2": 1.1008938642857145,
+   "p_favor_G1": 0.9999999776482582,
+   "p_contra": 3.725290298461914e-08,
+   "HL_G1_menos_G2": -0.009269576785714273,
+   "HL_ic95": [
+    -0.01251069642857161,
+    -0.006682207142857055
+   ],
+   "r_biserial_favor_G1": -0.9841269841269841,
+   "magnitud": "grande",
+   "control_longitud_residuos": {
+    "n_pares": 27,
+    "n_util": 27,
+    "mediana_G1": 0.001440036002942069,
+    "mediana_G2": -0.00021441350506856693,
+    "p_favor_G1": 0.3138321787118912,
+    "p_contra": 0.6945333182811737,
+    "HL_G1_menos_G2": 0.000547476488846399,
+    "HL_ic95": [
+     -0.0015481248741121556,
+     0.0028961591388798613
+    ],
+    "r_biserial_favor_G1": 0.1111111111111111,
+    "magnitud": "despreciable"
+   }
+  },
+  "I11": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.7125,
+   "mediana_G2": 0.8732142857142857,
+   "p_favor_G1": 1.0,
+   "p_contra": 7.450580596923828e-09,
+   "HL_G1_menos_G2": -0.15401785714285715,
+   "HL_ic95": [
+    -0.17544642857142873,
+    -0.13035714285714273
+   ],
+   "r_biserial_favor_G1": -1.0,
+   "magnitud": "grande"
+  },
+  "I9_por_mil": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 0.9444201916851366,
+   "mediana_G2": 2.113155519098614,
+   "p_favor_G1": 4.0978193283081055e-07,
+   "p_contra": 0.9999996796250343,
+   "HL_G1_menos_G2": -1.0844557918627187,
+   "HL_ic95": [
+    -1.3412655784124723,
+    -0.8331241766511501
+   ],
+   "r_biserial_favor_G1": 0.9417989417989417,
+   "magnitud": "grande"
+  }
+ },
+ "palabras_medias": {
+  "G1": 160.22142857142856,
+  "G2": 118.3
+ },
+ "costo": {
+  "n_pares": 21,
+  "llamadas_ladodm": {
+   "mediana_G1": 2.8596237337192476,
+   "mediana_G2": 1.0,
+   "razon_mediana_G1_G2": 2.8596237337192476,
+   "p_bilateral": 9.5367431640625e-07,
+   "HL": 1.8417934741869344,
+   "HL_ic95": [
+    1.7885714285714285,
+    1.8690216004153375
+   ]
+  },
+  "seg_dm": {
+   "mediana_G1": 28.532192857142856,
+   "mediana_G2": 10.82341401734104,
+   "razon_mediana_G1_G2": 2.63615461918293,
+   "p_bilateral": 9.5367431640625e-07,
+   "HL": 18.23773213127779,
+   "HL_ic95": [
+    17.03481546440505,
+    19.07584320849604
+   ]
+  },
+  "chars_narracion": {
+   "mediana_G1": 1041.5128571428572,
+   "mediana_G2": 691.855,
+   "razon_mediana_G1_G2": 1.5053918193015259,
+   "p_bilateral": 9.5367431640625e-07,
+   "HL": 337.5989285714286,
+   "HL_ic95": [
+    317.01642857142855,
+    360.59035714285704
+   ]
+  }
+ },
+ "pendiente": [
+  "rama de truncamiento a longitud común (multiverso)",
+  "multiverso NLI de I9 con XLM-R"
+ ]
+}

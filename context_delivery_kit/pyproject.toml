@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-delivery-kit"
+version = "0.1.0"
+description = "Test that the state an agent framework is supposed to inject actually reaches each agent's prompt. No LLM calls: an OpenAI-compatible stub records every request."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []  # the stub and the template use the standard library only
+
+[project.optional-dependencies]
+# Pinned to the versions the reported results were produced with (requirements/kit.txt has the full lock).
+crewai = ["crewai==1.15.48"]
+maf = ["agent-framework-core==1.26.0", "agent-framework-openai==1.18.2", "agent-framework-orchestrations==1.4.2"]
+langgraph = ["langgraph==1.2.25", "langchain-openai==1.8.5"]
+sillytavern = ["playwright==1.60.0"]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

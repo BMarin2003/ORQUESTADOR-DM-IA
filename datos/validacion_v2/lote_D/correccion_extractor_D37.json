@@ -1,0 +1,215 @@
+{
+ "tau": 0.8,
+ "poblacion_prueba": {
+  "G1|capturado|no_marcado": 774,
+  "G1|capturado|marcado": 270,
+  "G1|desaparecido|no_marcado": 1036,
+  "G1|desaparecido|marcado": 353,
+  "G1|muerto|no_marcado": 583,
+  "G1|muerto|marcado": 322,
+  "G2|capturado|no_marcado": 461,
+  "G2|capturado|marcado": 52,
+  "G2|desaparecido|no_marcado": 65,
+  "G2|desaparecido|marcado": 15,
+  "G2|muerto|no_marcado": 640,
+  "G2|muerto|marcado": 258
+ },
+ "lote_D_autores": {
+  "items": 96,
+  "G1": {
+   "exactitud_estado": null,
+   "todos": {
+    "P_estado_correcto": 0.7031905332534452,
+    "P_contradiccion_real": 0.6539844218094668,
+    "ic95_estado": [
+     0.5992566656680646,
+     0.8149340922708208
+    ],
+    "ic95_contradiccion": [
+     0.5617884961054523,
+     0.7585839200119832
+    ]
+   },
+   "marcados": {
+    "P_estado_correcto": 0.771957671957672,
+    "P_contradiccion_real": 0.7005291005291006,
+    "ic95_estado": [
+     0.6153439153439154,
+     0.8928571428571428
+    ],
+    "ic95_contradiccion": [
+     0.579457671957672,
+     0.8214285714285714
+    ]
+   },
+   "no_marcados": {
+    "P_estado_correcto": 0.6760342666109486,
+    "P_contradiccion_real": 0.6356038445465942,
+    "ic95_estado": [
+     0.5342666109486001,
+     0.8180513476807341
+    ],
+    "ic95_contradiccion": [
+     0.5242895946510656,
+     0.7773715002089427
+    ]
+   },
+   "celdas_sin_muestra": [],
+   "n_por_celda": {
+    "capturado|no_marcado": 8,
+    "capturado|marcado": 8,
+    "desaparecido|no_marcado": 8,
+    "desaparecido|marcado": 8,
+    "muerto|no_marcado": 8,
+    "muerto|marcado": 8
+   }
+  },
+  "G2": {
+   "exactitud_estado": null,
+   "todos": {
+    "P_estado_correcto": 0.45177733065057013,
+    "P_contradiccion_real": 0.39812206572769954,
+    "ic95_estado": [
+     0.2908115358819584,
+     0.5893393695506371
+    ],
+    "ic95_contradiccion": [
+     0.2415157612340711,
+     0.5443997317236754
+    ]
+   },
+   "marcados": {
+    "P_estado_correcto": 0.6418461538461538,
+    "P_contradiccion_real": 0.6418461538461538,
+    "ic95_estado": [
+     0.3836923076923077,
+     0.86
+    ],
+    "ic95_contradiccion": [
+     0.3836923076923077,
+     0.86
+    ]
+   },
+   "no_marcados": {
+    "P_estado_correcto": 0.39879931389365353,
+    "P_contradiccion_real": 0.33018867924528306,
+    "ic95_estado": [
+     0.19296740994854203,
+     0.6046312178387651
+    ],
+    "ic95_contradiccion": [
+     0.12435677530017153,
+     0.5360205831903946
+    ]
+   },
+   "celdas_sin_muestra": [],
+   "n_por_celda": {
+    "capturado|no_marcado": 8,
+    "capturado|marcado": 8,
+    "desaparecido|no_marcado": 8,
+    "desaparecido|marcado": 6,
+    "muerto|no_marcado": 8,
+    "muerto|marcado": 10
+   }
+  }
+ },
+ "lote_J_juez": {
+  "items": 295,
+  "G1": {
+   "exactitud_estado": null,
+   "todos": {
+    "P_estado_correcto": 0.7803624316930666,
+    "P_contradiccion_real": 0.6269793942247271,
+    "ic95_estado": [
+     0.7035075913851093,
+     0.8528379081940857
+    ],
+    "ic95_contradiccion": [
+     0.5442100126306675,
+     0.7056032715476247
+    ]
+   },
+   "marcados": {
+    "P_estado_correcto": 0.7920495683653579,
+    "P_contradiccion_real": 0.6595795043163464,
+    "ic95_estado": [
+     0.695784948482317,
+     0.883328692100622
+    ],
+    "ic95_contradiccion": [
+     0.5670684813886568,
+     0.7543032929546085
+    ]
+   },
+   "no_marcados": {
+    "P_estado_correcto": 0.7757471604204735,
+    "P_contradiccion_real": 0.6141055521701597,
+    "ic95_estado": [
+     0.6751682249708258,
+     0.8761672458418057
+    ],
+    "ic95_contradiccion": [
+     0.5073076338402618,
+     0.7230854271416888
+    ]
+   },
+   "celdas_sin_muestra": [],
+   "n_por_celda": {
+    "capturado|no_marcado": 22,
+    "capturado|marcado": 19,
+    "desaparecido|no_marcado": 23,
+    "desaparecido|marcado": 24,
+    "muerto|no_marcado": 29,
+    "muerto|marcado": 28
+   }
+  },
+  "G2": {
+   "exactitud_estado": null,
+   "todos": {
+    "P_estado_correcto": 0.8179171912042666,
+    "P_contradiccion_real": 0.6525411425773895,
+    "ic95_estado": [
+     0.7547578886868448,
+     0.8798238777585299
+    ],
+    "ic95_contradiccion": [
+     0.5942163038390772,
+     0.7107140984274631
+    ]
+   },
+   "marcados": {
+    "P_estado_correcto": 0.9010741258741257,
+    "P_contradiccion_real": 0.7765482517482518,
+    "ic95_estado": [
+     0.8289062937062937,
+     0.9616000000000001
+    ],
+    "ic95_contradiccion": [
+     0.6915804195804196,
+     0.8615160839160839
+    ]
+   },
+   "no_marcados": {
+    "P_estado_correcto": 0.7947388003228736,
+    "P_contradiccion_real": 0.6179765538290788,
+    "ic95_estado": [
+     0.7130055935324388,
+     0.8764472555746141
+    ],
+    "ic95_contradiccion": [
+     0.541046564423368,
+     0.6873297346382807
+    ]
+   },
+   "celdas_sin_muestra": [],
+   "n_por_celda": {
+    "capturado|no_marcado": 32,
+    "capturado|marcado": 25,
+    "desaparecido|no_marcado": 9,
+    "desaparecido|marcado": 6,
+    "muerto|no_marcado": 34,
+    "muerto|marcado": 44
+   }
+  }
+ }
+}

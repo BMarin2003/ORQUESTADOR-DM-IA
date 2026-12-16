@@ -1,0 +1,121 @@
+{
+ "tau": 0.8,
+ "epocas": {
+  "I4_condicionado": {
+   "por_epoca": {
+    "01-06": {
+     "n_pares": 1,
+     "mediana_dif_G1_menos_G2": 0.09917979167714991,
+     "G1_mayor": 1,
+     "G1_menor": 0
+    },
+    "07-17": {
+     "n_pares": 5,
+     "mediana_dif_G1_menos_G2": 0.006321926105390674,
+     "G1_mayor": 3,
+     "G1_menor": 2
+    },
+    "18-27": {
+     "n_pares": 4,
+     "mediana_dif_G1_menos_G2": 0.19316687235241137,
+     "G1_mayor": 3,
+     "G1_menor": 1
+    }
+   },
+   "kruskal_wallis": {
+    "H": 2.1599999999999966,
+    "p": 0.14164469029513294,
+    "grupos": 2
+   }
+  },
+  "I4_incondicional": {
+   "por_epoca": {
+    "01-06": {
+     "n_pares": 6,
+     "mediana_dif_G1_menos_G2": 0.0075,
+     "G1_mayor": 3,
+     "G1_menor": 2
+    },
+    "07-17": {
+     "n_pares": 11,
+     "mediana_dif_G1_menos_G2": 0.02,
+     "G1_mayor": 6,
+     "G1_menor": 5
+    },
+    "18-27": {
+     "n_pares": 10,
+     "mediana_dif_G1_menos_G2": 0.03535714285714286,
+     "G1_mayor": 6,
+     "G1_menor": 4
+    }
+   },
+   "kruskal_wallis": {
+    "H": 0.633093684941008,
+    "p": 0.728660878484644,
+    "grupos": 3
+   }
+  },
+  "I7": {
+   "por_epoca": {
+    "01-06": {
+     "n_pares": 6,
+     "mediana_dif_G1_menos_G2": 0.0005999999999999894,
+     "G1_mayor": 3,
+     "G1_menor": 3
+    },
+    "07-17": {
+     "n_pares": 11,
+     "mediana_dif_G1_menos_G2": 0.0013999999999999568,
+     "G1_mayor": 10,
+     "G1_menor": 1
+    },
+    "18-27": {
+     "n_pares": 10,
+     "mediana_dif_G1_menos_G2": 0.0017999999999999683,
+     "G1_mayor": 10,
+     "G1_menor": 0
+    }
+   },
+   "kruskal_wallis": {
+    "H": 1.6730079764319927,
+    "p": 0.43322242978760006,
+    "grupos": 3
+   }
+  }
+ },
+ "pares_completos_MH": {
+  "OR_MH": 1.862490637792243,
+  "bootstrap_ic95_OR_MH": [
+   1.1747978406149513,
+   2.939322195255252
+  ],
+  "permutacion_p_bilateral_OR_MH": 0.04296875,
+  "nota": "la OR de conteos sumados alcanza el piso de la permutacion (2/1024) porque no estratifica por par"
+ },
+ "pares_completos": {
+  "pares": [
+   "06",
+   "07",
+   "09",
+   "11",
+   "13",
+   "16",
+   "19",
+   "23",
+   "26",
+   "27"
+  ],
+  "dif_proporcion_combinada": 0.17928468339271994,
+  "OR_combinada": 2.4658412100566163,
+  "bootstrap_ic95_dif": [
+   0.09924235063221909,
+   0.2571484740242146
+  ],
+  "bootstrap_ic95_OR": [
+   1.633674263504445,
+   3.8263068690245574
+  ],
+  "permutacion_p_bilateral_OR": 0.001953125,
+  "permutacion_p_contra_G1_OR": 0.0009765625
+ }
+}

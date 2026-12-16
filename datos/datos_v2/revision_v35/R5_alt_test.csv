@@ -1,0 +1,61 @@
+juez,escala,epsilon,evaluador,rho_f,rho_h,d_media,p,rechaza_BY,omega,pasa,rho_promedio
+gemini,3 categorías,0.15,V1,0.7986,0.8403,0.0417,0.0162,False,0.0,False,0.7639
+gemini,3 categorías,0.15,V2,0.7639,0.9792,0.2153,0.9544,False,0.0,False,0.7639
+gemini,3 categorías,0.15,V3,0.75,0.9792,0.2292,0.9777,False,0.0,False,0.7639
+gemini,3 categorías,0.15,V4,0.7569,0.9861,0.2292,0.981,False,0.0,False,0.7639
+gemini,3 categorías,0.15,V5,0.75,0.9514,0.2014,0.8858,False,0.0,False,0.7639
+gemini,3 categorías,0.1,V1,0.7986,0.8403,0.0417,0.1233,False,0.0,False,0.7639
+gemini,3 categorías,0.1,V2,0.7639,0.9792,0.2153,0.9984,False,0.0,False,0.7639
+gemini,3 categorías,0.1,V3,0.75,0.9792,0.2292,0.9994,False,0.0,False,0.7639
+gemini,3 categorías,0.1,V4,0.7569,0.9861,0.2292,0.9996,False,0.0,False,0.7639
+gemini,3 categorías,0.1,V5,0.75,0.9514,0.2014,0.9908,False,0.0,False,0.7639
+gemini,3 categorías,0.2,V1,0.7986,0.8403,0.0417,0.001,True,0.2,False,0.7639
+gemini,3 categorías,0.2,V2,0.7639,0.9792,0.2153,0.6544,False,0.2,False,0.7639
+gemini,3 categorías,0.2,V3,0.75,0.9792,0.2292,0.7717,False,0.2,False,0.7639
+gemini,3 categorías,0.2,V4,0.7569,0.9861,0.2292,0.7791,False,0.2,False,0.7639
+gemini,3 categorías,0.2,V5,0.75,0.9514,0.2014,0.513,False,0.2,False,0.7639
+gemini,binario,0.15,V1,0.8056,0.8403,0.0347,0.0109,False,0.0,False,0.7708
+gemini,binario,0.15,V2,0.7708,0.9792,0.2083,0.9365,False,0.0,False,0.7708
+gemini,binario,0.15,V3,0.7569,0.9792,0.2222,0.9679,False,0.0,False,0.7708
+gemini,binario,0.15,V4,0.7639,0.9861,0.2222,0.9721,False,0.0,False,0.7708
+gemini,binario,0.15,V5,0.7569,0.9514,0.1944,0.8534,False,0.0,False,0.7708
+gemini,binario,0.1,V1,0.8056,0.8403,0.0347,0.0955,False,0.0,False,0.7708
+gemini,binario,0.1,V2,0.7708,0.9792,0.2083,0.9975,False,0.0,False,0.7708
+gemini,binario,0.1,V3,0.7569,0.9792,0.2222,0.999,False,0.0,False,0.7708
+gemini,binario,0.1,V4,0.7639,0.9861,0.2222,0.9993,False,0.0,False,0.7708
+gemini,binario,0.1,V5,0.7569,0.9514,0.1944,0.9867,False,0.0,False,0.7708
+gemini,binario,0.2,V1,0.8056,0.8403,0.0347,0.0006,True,0.2,False,0.7708
+gemini,binario,0.2,V2,0.7708,0.9792,0.2083,0.5866,False,0.2,False,0.7708
+gemini,binario,0.2,V3,0.7569,0.9792,0.2222,0.7165,False,0.2,False,0.7708
+gemini,binario,0.2,V4,0.7639,0.9861,0.2222,0.723,False,0.2,False,0.7708
+gemini,binario,0.2,V5,0.7569,0.9514,0.1944,0.4476,False,0.2,False,0.7708
+gpt-oss-120b,3 categorías,0.15,V1,0.8958,0.8264,-0.0694,0.0,True,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.15,V2,0.8472,0.9583,0.1111,0.1388,False,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.15,V3,0.8403,0.9792,0.1389,0.3706,False,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.15,V4,0.8333,0.9583,0.125,0.2485,False,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.15,V5,0.8542,0.9722,0.1181,0.1703,False,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.1,V1,0.8958,0.8264,-0.0694,0.0001,True,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.1,V2,0.8472,0.9583,0.1111,0.622,False,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.1,V3,0.8403,0.9792,0.1389,0.8756,False,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.1,V4,0.8333,0.9583,0.125,0.7515,False,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.1,V5,0.8542,0.9722,0.1181,0.7051,False,0.2,False,0.8542
+gpt-oss-120b,3 categorías,0.2,V1,0.8958,0.8264,-0.0694,0.0,True,0.6,True,0.8542
+gpt-oss-120b,3 categorías,0.2,V2,0.8472,0.9583,0.1111,0.0069,True,0.6,True,0.8542
+gpt-oss-120b,3 categorías,0.2,V3,0.8403,0.9792,0.1389,0.0354,False,0.6,True,0.8542
+gpt-oss-120b,3 categorías,0.2,V4,0.8333,0.9583,0.125,0.0214,False,0.6,True,0.8542
+gpt-oss-120b,3 categorías,0.2,V5,0.8542,0.9722,0.1181,0.0077,True,0.6,True,0.8542
+gpt-oss-120b,binario,0.15,V1,0.9097,0.8264,-0.0833,0.0,True,0.2,False,0.8681
+gpt-oss-120b,binario,0.15,V2,0.8611,0.9583,0.0972,0.0646,False,0.2,False,0.8681
+gpt-oss-120b,binario,0.15,V3,0.8542,0.9792,0.125,0.2215,False,0.2,False,0.8681
+gpt-oss-120b,binario,0.15,V4,0.8472,0.9583,0.1111,0.1388,False,0.2,False,0.8681
+gpt-oss-120b,binario,0.15,V5,0.8681,0.9722,0.1042,0.0788,False,0.2,False,0.8681
+gpt-oss-120b,binario,0.1,V1,0.9097,0.8264,-0.0833,0.0,True,0.2,False,0.8681
+gpt-oss-120b,binario,0.1,V2,0.8611,0.9583,0.0972,0.4681,False,0.2,False,0.8681
+gpt-oss-120b,binario,0.1,V3,0.8542,0.9792,0.125,0.7785,False,0.2,False,0.8681
+gpt-oss-120b,binario,0.1,V4,0.8472,0.9583,0.1111,0.622,False,0.2,False,0.8681
+gpt-oss-120b,binario,0.1,V5,0.8681,0.9722,0.1042,0.5513,False,0.2,False,0.8681
+gpt-oss-120b,binario,0.2,V1,0.9097,0.8264,-0.0833,0.0,True,1.0,True,0.8681
+gpt-oss-120b,binario,0.2,V2,0.8611,0.9583,0.0972,0.0017,True,1.0,True,0.8681
+gpt-oss-120b,binario,0.2,V3,0.8542,0.9792,0.125,0.0112,True,1.0,True,0.8681
+gpt-oss-120b,binario,0.2,V4,0.8472,0.9583,0.1111,0.0069,True,1.0,True,0.8681
+gpt-oss-120b,binario,0.2,V5,0.8681,0.9722,0.1042,0.0017,True,1.0,True,0.8681

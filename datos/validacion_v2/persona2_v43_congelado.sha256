@@ -1,0 +1,6 @@
+# persona2 v4.3 (D13), congelado 06/11/2026 antes de recibir las plantillas de Author B
+6ef22ba790f437d42444978d702f208c1273ff21d7fd99d1b46ec1e4a7defdbe  experimento/scripts/instrumentos/persona2_v43.py
+512d4b08549ac14b38d6a389fb7de84a1b84ad4c4f9161d863265a7a7fbcfa86  experimento/scripts/instrumentos/construir_lexico_v43.py
+b81632121bb7e251a7ff895b3e8c6dbd230d5f6892470f57d1e7d2d2805d565a  experimento/scripts/instrumentos/lexicon_persona2_v43.json
+5a9e2dbc07206a613b92a529cfaa08f1756a25de14b976fb0732d3d6d57a8e5e  experimento/scripts/reporte_v2/recalcular_persona2_v43.py
+edbc25711fb84896c638fe6135e63d1cf99c9e2222d509dbd3be31fae306aa5f  experimento/scripts/reporte_v2/inyectar_persona2_v43.py

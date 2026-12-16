@@ -1,0 +1,27 @@
+{
+ "_nota": "Rúbricas de G-Eval v5 (I1, I2). Los campos 'unidades' se llenan con las versiones RECONCILIADAS de la doble traducción (reconciliacion_geval.md); 'U1_adaptada' y 'U2_adaptada' son U1 y U2 reconciliadas con el objeto adaptado (resumen de noticia -> respuesta del DM), y la adaptación queda declarada. 'adaptacion' la redactaron los autores en español (plan §4, I1 e I2: adaptaciones 2 y 3; I2: fuente de conocimiento = acción + estado del mundo). Mientras quede algún 'POR_TRADUCIR', geval_v5.py no corre.",
+ "unidades": {
+  "U1_adaptada": "POR_TRADUCIR",
+  "U2_adaptada": "POR_TRADUCIR",
+  "U3": "POR_TRADUCIR",
+  "U4": "POR_TRADUCIR",
+  "U5": "POR_TRADUCIR",
+  "U6": "POR_TRADUCIR",
+  "U7": "POR_TRADUCIR",
+  "U8": "POR_TRADUCIR",
+  "U9": "POR_TRADUCIR"
+ },
+ "adaptacion": {
+  "nota_genero": "En esta partida, la narración en segunda persona dirigida al jugador es la convención del género, no un error.",
+  "I1_nombre": "Coherencia",
+  "I1_contexto": "Aquí, el historial del diálogo es el turno anterior del DM y la acción que declaró el jugador, con su tirada si la hubo (habilidad, resultado del d20 y total).",
+  "I2_nombre": "Arraigo",
+  "I2_contexto": "Aquí, el conocimiento del hecho es la acción que declaró el jugador (con su tirada) y el estado del mundo vigente en ese turno: los personajes no jugadores, lugares y objetos ya establecidos en la partida, con el estado de cada personaje. La respuesta no es consistente si contradice ese estado, si no atiende a la acción del jugador o si presenta como ya conocidos personajes, lugares u objetos que no están establecidos.",
+  "etiqueta_turno_anterior": "Turno anterior del DM",
+  "etiqueta_accion": "Acción del jugador",
+  "etiqueta_tirada": "Tirada",
+  "etiqueta_estado": "Estado del mundo establecido",
+  "etiqueta_respuesta": "Respuesta del DM",
+  "sin_tirada": "Sin tirada"
+ }
+}

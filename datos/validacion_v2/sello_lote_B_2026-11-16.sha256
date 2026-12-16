@@ -1,0 +1,8 @@
+# Lote B listo para enviar (16/11/2026): formularios, ítems, clave y congelamientos de los que dependen.
+b616e87adf363b7e4e33fad2bff9b4840d2ce00137c692db56b6a8775afc2517  lote_B/formulario_B1.html
+df8dadf46ad74f080746d706b60ed2b90c59b83df43f912ee8814f2400d0ec4b  lote_B/formulario_B2.html
+3e7756f97dad190574aa1ca552092fdc674e35f9fecfa4356a36b00310ecf70a  lote_B/items_B1.json
+72235d03fa65871a0072ff99810e12f5f3db6597d258c3f2dfddfe60f922ae89  lote_B/items_B2.json
+26e6431f3bbb9e0c7b4e4e79d53b3abed0d2b5de7c2069c0085e423f112176ca  lote_B/clave_B.csv
+6e5b0c5ac20254f1e81a7c641546cf9f3fc3e1d86595bb66b3702d9a22584947  rubricas_geval_v5_congelado.sha256
+6f6e11ab215204c4bb848d0f8542eeaa49a1f7c55f36a6532197cc375319e695  lote_B_codigo_congelado.sha256

@@ -1,0 +1,484 @@
+{
+ "totales": {
+  "G1": {
+   "npcs": 109,
+   "con_cambio": 25,
+   "muertos": 12,
+   "muerto_revierte": 8,
+   "no_vivo_a_alive": 8,
+   "no_vivo": 22
+  },
+  "G2": {
+   "npcs": 242,
+   "con_cambio": 66,
+   "muertos": 46,
+   "muerto_revierte": 18,
+   "no_vivo_a_alive": 11,
+   "no_vivo": 63
+  }
+ },
+ "muertos_que_revierten_por_campana": {
+  "n_pares": 27,
+  "n_util": 12,
+  "mediana_G1": 0.0,
+  "mediana_G2": 0.0,
+  "p_favor_G1": 0.032470703125,
+  "p_contra": 0.988037109375,
+  "HL_G1_menos_G2": -0.25,
+  "HL_ic95": [
+   -0.5,
+   0.0
+  ],
+  "r_biserial_favor_G1": 0.6153846153846154,
+  "magnitud": "grande"
+ },
+ "no_vivos_que_vuelven_por_campana": {
+  "n_pares": 27,
+  "n_util": 14,
+  "mediana_G1": 0.0,
+  "mediana_G2": 0.0,
+  "p_favor_G1": 0.31671142578125,
+  "p_contra": 0.8316650390625,
+  "HL_G1_menos_G2": 0.0,
+  "HL_ic95": [
+   -0.5,
+   0.0
+  ],
+  "r_biserial_favor_G1": 0.2,
+  "magnitud": "pequeño"
+ },
+ "por_campana": {
+  "01_G1": {
+   "npcs": 4,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "01_G2": {
+   "npcs": 21,
+   "con_cambio": 2,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 2
+  },
+  "02_G1": {
+   "npcs": 4,
+   "con_cambio": 2,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "02_G2": {
+   "npcs": 20,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "03_G1": {
+   "npcs": 3,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "03_G2": {
+   "npcs": 15,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "04_G1": {
+   "npcs": 3,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "04_G2": {
+   "npcs": 6,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "05_G1": {
+   "npcs": 4,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "05_G2": {
+   "npcs": 10,
+   "con_cambio": 2,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 2
+  },
+  "06_G1": {
+   "npcs": 4,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "06_G2": {
+   "npcs": 8,
+   "con_cambio": 3,
+   "muertos": 2,
+   "muerto_revierte": 2,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 3
+  },
+  "07_G1": {
+   "npcs": 4,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 1
+  },
+  "07_G2": {
+   "npcs": 7,
+   "con_cambio": 3,
+   "muertos": 3,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 3
+  },
+  "08_G1": {
+   "npcs": 4,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "08_G2": {
+   "npcs": 8,
+   "con_cambio": 4,
+   "muertos": 3,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 4
+  },
+  "09_G1": {
+   "npcs": 5,
+   "con_cambio": 2,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 1
+  },
+  "09_G2": {
+   "npcs": 6,
+   "con_cambio": 3,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 2,
+   "no_vivo": 2
+  },
+  "10_G1": {
+   "npcs": 4,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "10_G2": {
+   "npcs": 11,
+   "con_cambio": 4,
+   "muertos": 3,
+   "muerto_revierte": 3,
+   "no_vivo_a_alive": 2,
+   "no_vivo": 4
+  },
+  "11_G1": {
+   "npcs": 3,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "11_G2": {
+   "npcs": 5,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "12_G1": {
+   "npcs": 3,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "12_G2": {
+   "npcs": 9,
+   "con_cambio": 2,
+   "muertos": 1,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 2
+  },
+  "13_G1": {
+   "npcs": 3,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 1
+  },
+  "13_G2": {
+   "npcs": 6,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "14_G1": {
+   "npcs": 4,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "14_G2": {
+   "npcs": 4,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "15_G1": {
+   "npcs": 4,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 1
+  },
+  "15_G2": {
+   "npcs": 8,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "16_G1": {
+   "npcs": 3,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 1
+  },
+  "16_G2": {
+   "npcs": 10,
+   "con_cambio": 4,
+   "muertos": 3,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 4
+  },
+  "17_G1": {
+   "npcs": 3,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "17_G2": {
+   "npcs": 6,
+   "con_cambio": 2,
+   "muertos": 2,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 2
+  },
+  "18_G1": {
+   "npcs": 4,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "18_G2": {
+   "npcs": 16,
+   "con_cambio": 8,
+   "muertos": 4,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 8
+  },
+  "19_G1": {
+   "npcs": 5,
+   "con_cambio": 2,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 2
+  },
+  "19_G2": {
+   "npcs": 10,
+   "con_cambio": 5,
+   "muertos": 5,
+   "muerto_revierte": 2,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 5
+  },
+  "20_G1": {
+   "npcs": 3,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "20_G2": {
+   "npcs": 11,
+   "con_cambio": 3,
+   "muertos": 2,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 3
+  },
+  "21_G1": {
+   "npcs": 5,
+   "con_cambio": 2,
+   "muertos": 1,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "21_G2": {
+   "npcs": 3,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "22_G1": {
+   "npcs": 6,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "22_G2": {
+   "npcs": 6,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "23_G1": {
+   "npcs": 7,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 1
+  },
+  "23_G2": {
+   "npcs": 9,
+   "con_cambio": 3,
+   "muertos": 3,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 3
+  },
+  "24_G1": {
+   "npcs": 5,
+   "con_cambio": 1,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 1
+  },
+  "24_G2": {
+   "npcs": 9,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "25_G1": {
+   "npcs": 3,
+   "con_cambio": 0,
+   "muertos": 0,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 0
+  },
+  "25_G2": {
+   "npcs": 3,
+   "con_cambio": 1,
+   "muertos": 1,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 1
+  },
+  "26_G1": {
+   "npcs": 5,
+   "con_cambio": 2,
+   "muertos": 1,
+   "muerto_revierte": 0,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 2
+  },
+  "26_G2": {
+   "npcs": 6,
+   "con_cambio": 4,
+   "muertos": 3,
+   "muerto_revierte": 2,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 4
+  },
+  "27_G1": {
+   "npcs": 4,
+   "con_cambio": 2,
+   "muertos": 2,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 1,
+   "no_vivo": 2
+  },
+  "27_G2": {
+   "npcs": 9,
+   "con_cambio": 6,
+   "muertos": 5,
+   "muerto_revierte": 1,
+   "no_vivo_a_alive": 0,
+   "no_vivo": 6
+  }
+ }
+}

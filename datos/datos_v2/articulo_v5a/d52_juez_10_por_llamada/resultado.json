@@ -1,0 +1,63 @@
+{
+ "estatus": "validación del juez por lotes (D52), regla fijada antes de correr",
+ "modelo": "gemini-3.1-flash-lite",
+ "items_juzgados": 101,
+ "validos": 101,
+ "proporcion_valida": 1.0,
+ "q2_vs_referencia_autores": {
+  "n": 96,
+  "acuerdo_observado": 0.8958333333333334,
+  "kappa": 0.7223828802776172,
+  "kappa_ic95": [
+   0.54066985645933,
+   0.8737672583826431
+  ],
+  "alfa": 0.7236689814814814,
+  "alfa_ic95": [
+   0.5430622009569377,
+   0.8743421052631579
+  ],
+  "solo_si_no": {
+   "n": 96,
+   "kappa": 0.7223828802776172,
+   "kappa_ic95": [
+    0.54066985645933,
+    0.8737672583826431
+   ]
+  },
+  "ac1": 0.8717948717948718
+ },
+ "q2_vs_juez_1_por_llamada": {
+  "n": 96,
+  "acuerdo_observado": 0.8958333333333334,
+  "kappa": 0.7067806963958462,
+  "kappa_ic95": [
+   0.5238095238095238,
+   0.8666666666666666
+  ],
+  "alfa": 0.7066953316953317,
+  "alfa_ic95": [
+   0.5198592257415786,
+   0.8671951049923515
+  ],
+  "solo_si_no": {
+   "n": 96,
+   "kappa": 0.7067806963958462,
+   "kappa_ic95": [
+    0.5238095238095238,
+    0.8666666666666666
+   ]
+  },
+  "ac1": 0.8734844491302057
+ },
+ "kappa_juez_1_por_llamada_vs_referencia": 0.7568081063964534,
+ "ac1_juez_1_por_llamada_vs_referencia": 0.8994895956026697,
+ "diferencia_kappa_lotes_menos_1": -0.03442522611883614,
+ "regla": "kappa(q2, lotes vs autores) >= 0.6 y >= 95 % de ítems con valor válido",
+ "uso_tokens": {
+  "promptTokenCount": 53921,
+  "candidatesTokenCount": 3374,
+  "thoughtsTokenCount": 0
+ },
+ "valido_para_replay": true
+}

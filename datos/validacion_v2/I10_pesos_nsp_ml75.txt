@@ -1,0 +1,18 @@
+# Pesos de I10 (addendum D23): NSP-ML75 de DialEvalML (Mendonça, Lavie y Trancoso, 2023, SIGDIAL).
+# Fuente: enlace oficial del README de github.com/johndmendonca/DialEvalML (sección «Download models»,
+#   «Towards Multilingual Automatic Open-Domain Dialogue Evaluation: NSP-ML75»), descargado el 17/11/2026.
+# Código de referencia: DialEvalML, commit 8edccf058b42154f5a462773b04e7f3c80910635 (licencia MIT del código; los pesos no declaran licencia propia
+#   y los autores los distribuyen públicamente para aplicar la métrica; se citan los dos artículos).
+# Carga: XLMRobertaModel (encoder) + cabeza de 2 capas (tanh), sin adapter-transformers; torch.load(weights_only=True).
+# Rutas relativas a C:/<DIR>/DEV/herramientas/modelos/dialevalml/ (fuera del repositorio por tamaño).
+44f8842e7fe6e223f7b9ae18b3284e66acfb3059a0c695159a2c71177cc6b062  NSP-ML75a.zip
+92332254de9e3a044b1ee8f83a537a5c5b36c6c3e409c0f5bf21ea71e677500f  NSP-ML75a/added_tokens.json
+b4fc49bffc489e7a303c6bc558dbc8ea20aeb086e9a04c19666239bd566cb1a7  NSP-ML75a/config.json
+5146c0730969b57872114fd8f312c4eaac288095c6462f49dbd851637a96bdb6  NSP-ML75a/eval_results_Sensibleness.txt
+f2626124107ed34cef0fcc7aa822f21a94b3c699130f7c748603dbb16ff7d2dc  NSP-ML75a/pytorch_model.bin
+cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865  NSP-ML75a/sentencepiece.bpe.model
+06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f  NSP-ML75a/special_tokens_map.json
+915e4c97436836193e9534b332b3b701ba2b196bbad0e8c8d09a22645644dd02  NSP-ML75a/test_results_Sensibleness.txt
+3440f1e6a5a50fdb1408f146d35a1dd5c37d628da129f49e571f0f4b373da5bb  NSP-ML75a/tokenizer.json
+49ed5915fb43e5f3a8017fa1139d4206ffcb08c42bdf8ab46f5824732d0b1023  NSP-ML75a/tokenizer_config.json
+939af6855a9fc8504f553d9e590e00528c82de3c576140e6bed31903b4bde391  NSP-ML75a/training_args.bin

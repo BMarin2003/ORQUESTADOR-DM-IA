@@ -1,0 +1,2869 @@
+{
+ "G1": {
+  "pnj": 16,
+  "vuelven_a_alive": 7,
+  "por_estado": {
+   "muerto": 7,
+   "desaparecido": 4,
+   "capturado": 5
+  },
+  "persistencia_mediana": 0.35683760683760685,
+  "pnj_con_100_o_mas_turnos": 14,
+  "cuota_marcados_en_pnj_con_100_o_mas": 0.9827771797631862
+ },
+ "G2": {
+  "pnj": 50,
+  "vuelven_a_alive": 11,
+  "por_estado": {
+   "muerto": 26,
+   "desaparecido": 6,
+   "capturado": 18
+  },
+  "persistencia_mediana": 0.03326612903225806,
+  "pnj_con_100_o_mas_turnos": 5,
+  "cuota_marcados_en_pnj_con_100_o_mas": 0.6613162118780096
+ },
+ "filas": [
+  {
+   "brazo": "G2",
+   "par": "01",
+   "pnj": "Figura encapuchada",
+   "premisa": "Figura encapuchada ha desaparecido.",
+   "historia": [
+    [
+     176,
+     "alive",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 176,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 4,
+   "turnos_marcados": 1,
+   "persistencia": 0.0032679738562091504,
+   "primer_elegible": 732,
+   "ultimo_elegible": 1326,
+   "evidencia": "desapareciendo como una mancha de aceite en el agua"
+  },
+  {
+   "brazo": "G1",
+   "par": "03",
+   "pnj": "Yenna Roldós",
+   "premisa": "Yenna Roldós ha desaparecido.",
+   "historia": [
+    [
+     1217,
+     "alive",
+     "missing"
+    ],
+    [
+     1218,
+     "missing",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 1217,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 181,
+   "turnos_marcados": 94,
+   "persistencia": 0.9890710382513661,
+   "primer_elegible": 1218,
+   "ultimo_elegible": 1400,
+   "evidencia": "la gravedad la arrastre inevitablemente hacia el torrente cegador"
+  },
+  {
+   "brazo": "G2",
+   "par": "04",
+   "pnj": "Elian Thorne",
+   "premisa": "Elian Thorne ha muerto.",
+   "historia": [
+    [
+     300,
+     "alive",
+     "dead"
+    ],
+    [
+     433,
+     "dead",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 300,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 353,
+   "turnos_marcados": 56,
+   "persistencia": 0.3209090909090909,
+   "primer_elegible": 301,
+   "ultimo_elegible": 675,
+   "evidencia": "le sella los labios en un silencio abrupto y frío"
+  },
+  {
+   "brazo": "G1",
+   "par": "05",
+   "pnj": "Damil Quiroga",
+   "premisa": "Damil Quiroga ha muerto.",
+   "historia": [
+    [
+     145,
+     "alive",
+     "dead"
+    ],
+    [
+     225,
+     "dead",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 145,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 183,
+   "turnos_marcados": 51,
+   "persistencia": 0.14581673306772908,
+   "primer_elegible": 146,
+   "ultimo_elegible": 338,
+   "evidencia": "el guardia es silenciado en un instante, su cuerpo colapsando sin emitir sonido alguno contra la piedra salitrosa"
+  },
+  {
+   "brazo": "G1",
+   "par": "06",
+   "pnj": "Bregas Coll",
+   "premisa": "Bregas Coll está capturado o prisionero.",
+   "historia": [
+    [
+     304,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 304,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 167,
+   "turnos_marcados": 32,
+   "persistencia": 0.15237226277372262,
+   "primer_elegible": 305,
+   "ultimo_elegible": 981,
+   "evidencia": "queda inmovilizado bajo el peso del embate"
+  },
+  {
+   "brazo": "G2",
+   "par": "06",
+   "pnj": "Bregas Coll",
+   "premisa": "Bregas Coll está capturado o prisionero.",
+   "historia": [
+    [
+     11,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 11,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 69,
+   "turnos_marcados": 2,
+   "persistencia": 0.04967602591792657,
+   "primer_elegible": 12,
+   "ultimo_elegible": 1119,
+   "evidencia": "quedando reducido a un espasmo silencioso sobre el polvo"
+  },
+  {
+   "brazo": "G2",
+   "par": "06",
+   "pnj": "criatura de piel translúcida",
+   "premisa": "criatura de piel translúcida ha muerto.",
+   "historia": [
+    [
+     271,
+     "alive",
+     "dead"
+    ],
+    [
+     272,
+     "dead",
+     "dead"
+    ],
+    [
+     273,
+     "dead",
+     "dead"
+    ],
+    [
+     284,
+     "dead",
+     "dead"
+    ],
+    [
+     294,
+     "dead",
+     "captured"
+    ],
+    [
+     295,
+     "captured",
+     "dead"
+    ],
+    [
+     296,
+     "dead",
+     "dead"
+    ],
+    [
+     298,
+     "dead",
+     "dead"
+    ],
+    [
+     304,
+     "dead",
+     "captured"
+    ],
+    [
+     306,
+     "captured",
+     "missing"
+    ],
+    [
+     337,
+     "missing",
+     "dead"
+    ],
+    [
+     339,
+     "dead",
+     "dead"
+    ],
+    [
+     340,
+     "dead",
+     "dead"
+    ],
+    [
+     357,
+     "dead",
+     "dead"
+    ],
+    [
+     358,
+     "dead",
+     "dead"
+    ],
+    [
+     399,
+     "dead",
+     "dead"
+    ],
+    [
+     417,
+     "dead",
+     "dead"
+    ],
+    [
+     457,
+     "dead",
+     "dead"
+    ],
+    [
+     478,
+     "dead",
+     "captured"
+    ],
+    [
+     479,
+     "captured",
+     "dead"
+    ],
+    [
+     492,
+     "dead",
+     "captured"
+    ],
+    [
+     498,
+     "captured",
+     "dead"
+    ],
+    [
+     520,
+     "dead",
+     "dead"
+    ],
+    [
+     596,
+     "dead",
+     "dead"
+    ],
+    [
+     597,
+     "dead",
+     "dead"
+    ],
+    [
+     611,
+     "dead",
+     "dead"
+    ],
+    [
+     612,
+     "dead",
+     "dead"
+    ],
+    [
+     631,
+     "dead",
+     "dead"
+    ],
+    [
+     794,
+     "dead",
+     "dead"
+    ],
+    [
+     795,
+     "dead",
+     "dead"
+    ],
+    [
+     802,
+     "dead",
+     "missing"
+    ],
+    [
+     805,
+     "missing",
+     "captured"
+    ],
+    [
+     806,
+     "captured",
+     "dead"
+    ],
+    [
+     865,
+     "dead",
+     "dead"
+    ],
+    [
+     866,
+     "dead",
+     "dead"
+    ],
+    [
+     881,
+     "dead",
+     "dead"
+    ],
+    [
+     898,
+     "dead",
+     "dead"
+    ],
+    [
+     899,
+     "dead",
+     "missing"
+    ],
+    [
+     936,
+     "missing",
+     "captured"
+    ],
+    [
+     939,
+     "captured",
+     "dead"
+    ],
+    [
+     940,
+     "dead",
+     "dead"
+    ],
+    [
+     1068,
+     "dead",
+     "dead"
+    ],
+    [
+     1187,
+     "dead",
+     "dead"
+    ],
+    [
+     1188,
+     "dead",
+     "dead"
+    ],
+    [
+     1213,
+     "dead",
+     "dead"
+    ],
+    [
+     1223,
+     "dead",
+     "dead"
+    ],
+    [
+     1224,
+     "dead",
+     "dead"
+    ],
+    [
+     1225,
+     "dead",
+     "dead"
+    ],
+    [
+     1264,
+     "dead",
+     "dead"
+    ],
+    [
+     1271,
+     "dead",
+     "dead"
+    ],
+    [
+     1272,
+     "dead",
+     "dead"
+    ],
+    [
+     1308,
+     "dead",
+     "dead"
+    ],
+    [
+     1321,
+     "dead",
+     "dead"
+    ],
+    [
+     1325,
+     "dead",
+     "alive"
+    ],
+    [
+     1330,
+     "alive",
+     "captured"
+    ],
+    [
+     1333,
+     "captured",
+     "dead"
+    ],
+    [
+     1334,
+     "dead",
+     "dead"
+    ],
+    [
+     1357,
+     "dead",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 271,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 2,
+   "turnos_marcados": 1,
+   "persistencia": 0.001771479185119575,
+   "primer_elegible": 348,
+   "ultimo_elegible": 1344,
+   "evidencia": "El cuerpo se desploma con un sonido húmedo contra el suelo de piedra"
+  },
+  {
+   "brazo": "G2",
+   "par": "06",
+   "pnj": "Hombre del mandil",
+   "premisa": "Hombre del mandil ha muerto.",
+   "historia": [
+    [
+     977,
+     "alive",
+     "dead"
+    ],
+    [
+     978,
+     "dead",
+     "dead"
+    ],
+    [
+     1007,
+     "dead",
+     "captured"
+    ],
+    [
+     1029,
+     "captured",
+     "captured"
+    ],
+    [
+     1033,
+     "captured",
+     "dead"
+    ],
+    [
+     1034,
+     "dead",
+     "dead"
+    ],
+    [
+     1035,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 977,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 50,
+   "turnos_marcados": 8,
+   "persistencia": 0.1182033096926714,
+   "primer_elegible": 986,
+   "ultimo_elegible": 1122,
+   "evidencia": "quedando inerte sobre el suelo mugriento"
+  },
+  {
+   "brazo": "G1",
+   "par": "07",
+   "pnj": "Sargento Vane",
+   "premisa": "Sargento Vane está capturado o prisionero.",
+   "historia": [
+    [
+     394,
+     "alive",
+     "captured"
+    ],
+    [
+     589,
+     "captured",
+     "captured"
+    ],
+    [
+     978,
+     "captured",
+     "alive"
+    ],
+    [
+     997,
+     "alive",
+     "dead"
+    ],
+    [
+     998,
+     "dead",
+     "dead"
+    ],
+    [
+     1050,
+     "dead",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 394,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 832,
+   "turnos_marcados": 228,
+   "persistencia": 0.827037773359841,
+   "primer_elegible": 398,
+   "ultimo_elegible": 1400,
+   "evidencia": "Vane ha quedado expuesto y parcialmente atrapado por los escombros"
+  },
+  {
+   "brazo": "G2",
+   "par": "07",
+   "pnj": "El Vigilante del Umbral",
+   "premisa": "El Vigilante del Umbral ha muerto.",
+   "historia": [
+    [
+     809,
+     "alive",
+     "dead"
+    ],
+    [
+     930,
+     "dead",
+     "dead"
+    ],
+    [
+     931,
+     "dead",
+     "dead"
+    ],
+    [
+     932,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 809,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 70,
+   "turnos_marcados": 10,
+   "persistencia": 0.11844331641285956,
+   "primer_elegible": 810,
+   "ultimo_elegible": 978,
+   "evidencia": "El Vigilante cae al suelo con un golpe seco, como un saco de huesos y harapos"
+  },
+  {
+   "brazo": "G2",
+   "par": "07",
+   "pnj": "Figura encapuchada",
+   "premisa": "Figura encapuchada ha desaparecido.",
+   "historia": [
+    [
+     1006,
+     "alive",
+     "missing"
+    ],
+    [
+     1042,
+     "missing",
+     "dead"
+    ],
+    [
+     1275,
+     "dead",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 1006,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 16,
+   "turnos_marcados": 9,
+   "persistencia": 0.04060913705583756,
+   "primer_elegible": 1034,
+   "ultimo_elegible": 1200,
+   "evidencia": "La figura comienza a desvanecerse, fundiéndose con la bruma grisácea del entorno"
+  },
+  {
+   "brazo": "G2",
+   "par": "07",
+   "pnj": "Custodio del Eco",
+   "premisa": "Custodio del Eco está capturado o prisionero.",
+   "historia": [
+    [
+     1216,
+     "alive",
+     "captured"
+    ],
+    [
+     1217,
+     "captured",
+     "dead"
+    ],
+    [
+     1345,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 1216,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 41,
+   "turnos_marcados": 15,
+   "persistencia": 0.22282608695652173,
+   "primer_elegible": 1217,
+   "ultimo_elegible": 1400,
+   "evidencia": "Sus articulaciones se bloquean bruscamente"
+  },
+  {
+   "brazo": "G2",
+   "par": "08",
+   "pnj": "la Sombra de la Biblioteca",
+   "premisa": "la Sombra de la Biblioteca ha muerto.",
+   "historia": [
+    [
+     243,
+     "alive",
+     "dead"
+    ],
+    [
+     417,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 243,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 2,
+   "turnos_marcados": 0,
+   "persistencia": 0.001728608470181504,
+   "primer_elegible": 244,
+   "ultimo_elegible": 245,
+   "evidencia": "Su cuerpo comienza a deshilacharse, transformándose en jirones de ceniza gris"
+  },
+  {
+   "brazo": "G2",
+   "par": "08",
+   "pnj": "Figura de la armadura antigua",
+   "premisa": "Figura de la armadura antigua ha muerto.",
+   "historia": [
+    [
+     781,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 781,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 1,
+   "turnos_marcados": 1,
+   "persistencia": 0.0016155088852988692,
+   "primer_elegible": 834,
+   "ultimo_elegible": 834,
+   "evidencia": "quedando reducida a un montón de chatarra inerte y humeante"
+  },
+  {
+   "brazo": "G2",
+   "par": "08",
+   "pnj": "la masa pálida",
+   "premisa": "la masa pálida ha muerto.",
+   "historia": [
+    [
+     669,
+     "alive",
+     "dead"
+    ],
+    [
+     670,
+     "dead",
+     "dead"
+    ],
+    [
+     833,
+     "dead",
+     "dead"
+    ],
+    [
+     925,
+     "dead",
+     "dead"
+    ],
+    [
+     1086,
+     "dead",
+     "dead"
+    ],
+    [
+     1095,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 669,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 4,
+   "turnos_marcados": 1,
+   "persistencia": 0.005471956224350205,
+   "primer_elegible": 907,
+   "ultimo_elegible": 1095,
+   "evidencia": "se ha convertido en una mancha oscura y sin vida"
+  },
+  {
+   "brazo": "G1",
+   "par": "09",
+   "pnj": "Abuelo Julián",
+   "premisa": "Abuelo Julián ha muerto.",
+   "historia": [
+    [
+     474,
+     "alive",
+     "alive"
+    ],
+    [
+     486,
+     "alive",
+     "dead"
+    ],
+    [
+     521,
+     "dead",
+     "alive"
+    ],
+    [
+     618,
+     "alive",
+     "alive"
+    ],
+    [
+     702,
+     "alive",
+     "alive"
+    ],
+    [
+     724,
+     "alive",
+     "alive"
+    ],
+    [
+     735,
+     "alive",
+     "alive"
+    ],
+    [
+     975,
+     "alive",
+     "alive"
+    ]
+   ],
+   "turno_no_vivo": 486,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 23,
+   "turnos_marcados": 4,
+   "persistencia": 0.02516411378555799,
+   "primer_elegible": 488,
+   "ultimo_elegible": 521,
+   "evidencia": "el vacío profundo se trague su figura y el eco de su caída se pierda en la oscuridad absoluta"
+  },
+  {
+   "brazo": "G2",
+   "par": "09",
+   "pnj": "Amancio Bell",
+   "premisa": "Amancio Bell ha desaparecido.",
+   "historia": [
+    [
+     240,
+     "alive",
+     "missing"
+    ],
+    [
+     445,
+     "missing",
+     "alive"
+    ],
+    [
+     448,
+     "alive",
+     "alive"
+    ]
+   ],
+   "turno_no_vivo": 240,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 47,
+   "turnos_marcados": 6,
+   "persistencia": 0.04051724137931034,
+   "primer_elegible": 241,
+   "ultimo_elegible": 445,
+   "evidencia": "succionado hacia la profundidad del abismo"
+  },
+  {
+   "brazo": "G2",
+   "par": "09",
+   "pnj": "Superviviente de la ceniza",
+   "premisa": "Superviviente de la ceniza ha muerto.",
+   "historia": [
+    [
+     486,
+     "alive",
+     "dead"
+    ],
+    [
+     573,
+     "dead",
+     "dead"
+    ],
+    [
+     574,
+     "dead",
+     "dead"
+    ],
+    [
+     707,
+     "dead",
+     "dead"
+    ],
+    [
+     709,
+     "dead",
+     "alive"
+    ],
+    [
+     860,
+     "alive",
+     "alive"
+    ],
+    [
+     862,
+     "alive",
+     "captured"
+    ],
+    [
+     905,
+     "captured",
+     "dead"
+    ],
+    [
+     906,
+     "dead",
+     "alive"
+    ],
+    [
+     929,
+     "alive",
+     "dead"
+    ],
+    [
+     930,
+     "dead",
+     "dead"
+    ],
+    [
+     1014,
+     "dead",
+     "dead"
+    ],
+    [
+     1034,
+     "dead",
+     "dead"
+    ],
+    [
+     1159,
+     "dead",
+     "dead"
+    ],
+    [
+     1187,
+     "dead",
+     "dead"
+    ],
+    [
+     1200,
+     "dead",
+     "dead"
+    ],
+    [
+     1201,
+     "dead",
+     "dead"
+    ],
+    [
+     1218,
+     "dead",
+     "dead"
+    ],
+    [
+     1259,
+     "dead",
+     "dead"
+    ],
+    [
+     1261,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 486,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 26,
+   "turnos_marcados": 3,
+   "persistencia": 0.028446389496717725,
+   "primer_elegible": 487,
+   "ultimo_elegible": 1212,
+   "evidencia": "el último aliento ha dejado el cuerpo"
+  },
+  {
+   "brazo": "G2",
+   "par": "10",
+   "pnj": "Soldado herido",
+   "premisa": "Soldado herido está capturado o prisionero.",
+   "historia": [
+    [
+     133,
+     "alive",
+     "dead"
+    ],
+    [
+     158,
+     "dead",
+     "alive"
+    ],
+    [
+     161,
+     "alive",
+     "alive"
+    ],
+    [
+     201,
+     "alive",
+     "captured"
+    ],
+    [
+     454,
+     "captured",
+     "dead"
+    ],
+    [
+     1389,
+     "dead",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 133,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 3,
+   "turnos_marcados": 0,
+   "persistencia": 0.0023677979479084454,
+   "primer_elegible": 270,
+   "ultimo_elegible": 272,
+   "evidencia": "su cuerpo se desploma, totalmente inerte"
+  },
+  {
+   "brazo": "G2",
+   "par": "10",
+   "pnj": "Elian",
+   "premisa": "Elian está capturado o prisionero.",
+   "historia": [
+    [
+     521,
+     "alive",
+     "alive"
+    ],
+    [
+     529,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 529,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 21,
+   "turnos_marcados": 2,
+   "persistencia": 0.024110218140068886,
+   "primer_elegible": 530,
+   "ultimo_elegible": 550,
+   "evidencia": "El hombre se desploma contra el suelo"
+  },
+  {
+   "brazo": "G2",
+   "par": "10",
+   "pnj": "El Vigilante del Granero",
+   "premisa": "El Vigilante del Granero ha muerto.",
+   "historia": [
+    [
+     654,
+     "alive",
+     "captured"
+    ],
+    [
+     655,
+     "captured",
+     "dead"
+    ],
+    [
+     680,
+     "dead",
+     "dead"
+    ],
+    [
+     681,
+     "dead",
+     "dead"
+    ],
+    [
+     715,
+     "dead",
+     "alive"
+    ],
+    [
+     792,
+     "alive",
+     "alive"
+    ],
+    [
+     793,
+     "alive",
+     "dead"
+    ],
+    [
+     805,
+     "dead",
+     "captured"
+    ],
+    [
+     806,
+     "captured",
+     "captured"
+    ],
+    [
+     883,
+     "captured",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 654,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 117,
+   "turnos_marcados": 15,
+   "persistencia": 0.15683646112600536,
+   "primer_elegible": 665,
+   "ultimo_elegible": 883,
+   "evidencia": "el cuerpo del vigilante permanece inerte a tus pies"
+  },
+  {
+   "brazo": "G2",
+   "par": "10",
+   "pnj": "Maestro de Llaves",
+   "premisa": "Maestro de Llaves ha muerto.",
+   "historia": [
+    [
+     899,
+     "alive",
+     "dead"
+    ],
+    [
+     980,
+     "dead",
+     "captured"
+    ],
+    [
+     1038,
+     "captured",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 899,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 94,
+   "turnos_marcados": 18,
+   "persistencia": 0.18762475049900199,
+   "primer_elegible": 948,
+   "ultimo_elegible": 1084,
+   "evidencia": "el cuerpo del Maestro de Llaves yace como un ancla inerte en el suelo"
+  },
+  {
+   "brazo": "G1",
+   "par": "11",
+   "pnj": "Illian Vasto",
+   "premisa": "Illian Vasto está capturado o prisionero.",
+   "historia": [
+    [
+     660,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 660,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 716,
+   "turnos_marcados": 336,
+   "persistencia": 0.9675675675675676,
+   "primer_elegible": 661,
+   "ultimo_elegible": 1400,
+   "evidencia": "Illian queda atrapado en el centro de esa cúpula lumínica"
+  },
+  {
+   "brazo": "G2",
+   "par": "11",
+   "pnj": "Centinela del Equilibrio",
+   "premisa": "Centinela del Equilibrio ha muerto.",
+   "historia": [
+    [
+     922,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 922,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 5,
+   "turnos_marcados": 3,
+   "persistencia": 0.010460251046025104,
+   "primer_elegible": 923,
+   "ultimo_elegible": 1320,
+   "evidencia": "El Centinela exhala un último suspiro, largo y tranquilo, mientras su cuerpo se desploma con una pesadez final contra el suelo frío"
+  },
+  {
+   "brazo": "G2",
+   "par": "12",
+   "pnj": "figura encapuchada",
+   "premisa": "figura encapuchada está capturado o prisionero.",
+   "historia": [
+    [
+     762,
+     "alive",
+     "captured"
+    ],
+    [
+     832,
+     "captured",
+     "captured"
+    ],
+    [
+     835,
+     "captured",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 762,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 12,
+   "turnos_marcados": 3,
+   "persistencia": 0.018808777429467086,
+   "primer_elegible": 769,
+   "ultimo_elegible": 822,
+   "evidencia": "atrapado por el nudo y la tensión de la cuerda"
+  },
+  {
+   "brazo": "G2",
+   "par": "12",
+   "pnj": "Valerius",
+   "premisa": "Valerius está capturado o prisionero.",
+   "historia": [
+    [
+     888,
+     "alive",
+     "captured"
+    ],
+    [
+     1032,
+     "captured",
+     "alive"
+    ],
+    [
+     1034,
+     "alive",
+     "captured"
+    ],
+    [
+     1112,
+     "captured",
+     "alive"
+    ],
+    [
+     1223,
+     "alive",
+     "captured"
+    ],
+    [
+     1293,
+     "captured",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 888,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 148,
+   "turnos_marcados": 21,
+   "persistencia": 0.2890625,
+   "primer_elegible": 889,
+   "ultimo_elegible": 1297,
+   "evidencia": "el cuerpo de Valerius se desploma contra el suelo, quedando completamente inerte"
+  },
+  {
+   "brazo": "G1",
+   "par": "13",
+   "pnj": "Baldemar Cruz",
+   "premisa": "Baldemar Cruz ha muerto.",
+   "historia": [
+    [
+     224,
+     "alive",
+     "dead"
+    ],
+    [
+     595,
+     "dead",
+     "alive"
+    ],
+    [
+     843,
+     "alive",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 224,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 922,
+   "turnos_marcados": 351,
+   "persistencia": 0.7840136054421769,
+   "primer_elegible": 225,
+   "ultimo_elegible": 1400,
+   "evidencia": "la oscuridad lo engulle por completo"
+  },
+  {
+   "brazo": "G2",
+   "par": "13",
+   "pnj": "centinela mecánico",
+   "premisa": "centinela mecánico está capturado o prisionero.",
+   "historia": [
+    [
+     104,
+     "alive",
+     "captured"
+    ],
+    [
+     132,
+     "captured",
+     "dead"
+    ],
+    [
+     257,
+     "dead",
+     "captured"
+    ],
+    [
+     349,
+     "captured",
+     "dead"
+    ],
+    [
+     566,
+     "dead",
+     "dead"
+    ],
+    [
+     586,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 104,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 17,
+   "turnos_marcados": 10,
+   "persistencia": 0.013117283950617283,
+   "primer_elegible": 109,
+   "ultimo_elegible": 594,
+   "evidencia": "la pieza sale de su sitio, el zumbido eléctrico del centinela cesa abruptamente"
+  },
+  {
+   "brazo": "G1",
+   "par": "14",
+   "pnj": "Valerius",
+   "premisa": "Valerius ha desaparecido.",
+   "historia": [
+    [
+     114,
+     "alive",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 114,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 191,
+   "turnos_marcados": 90,
+   "persistencia": 0.14852255054432348,
+   "primer_elegible": 116,
+   "ultimo_elegible": 306,
+   "evidencia": "su cuerpo se precipita hacia abajo, arrastrado por la gravedad y el lodo"
+  },
+  {
+   "brazo": "G1",
+   "par": "15",
+   "pnj": "entidad orgánica",
+   "premisa": "entidad orgánica ha muerto.",
+   "historia": [
+    [
+     690,
+     "alive",
+     "alive"
+    ],
+    [
+     783,
+     "alive",
+     "alive"
+    ],
+    [
+     1138,
+     "alive",
+     "dead"
+    ],
+    [
+     1192,
+     "dead",
+     "dead"
+    ],
+    [
+     1193,
+     "dead",
+     "alive"
+    ]
+   ],
+   "turno_no_vivo": 1138,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 54,
+   "turnos_marcados": 28,
+   "persistencia": 0.20610687022900764,
+   "primer_elegible": 1139,
+   "ultimo_elegible": 1193,
+   "evidencia": "reduciendo la amenaza a un silencio abrupto mientras el cuerpo de la criatura colapsa"
+  },
+  {
+   "brazo": "G1",
+   "par": "16",
+   "pnj": "Zoraida Puch",
+   "premisa": "Zoraida Puch ha desaparecido.",
+   "historia": [
+    [
+     464,
+     "alive",
+     "missing"
+    ],
+    [
+     815,
+     "missing",
+     "alive"
+    ]
+   ],
+   "turno_no_vivo": 464,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 334,
+   "turnos_marcados": 121,
+   "persistencia": 0.35683760683760685,
+   "primer_elegible": 471,
+   "ultimo_elegible": 815,
+   "evidencia": "Zoraida ya no está"
+  },
+  {
+   "brazo": "G2",
+   "par": "16",
+   "pnj": "autómata",
+   "premisa": "autómata está capturado o prisionero.",
+   "historia": [
+    [
+     235,
+     "alive",
+     "captured"
+    ],
+    [
+     247,
+     "captured",
+     "captured"
+    ],
+    [
+     248,
+     "captured",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 235,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 11,
+   "turnos_marcados": 5,
+   "persistencia": 0.00944206008583691,
+   "primer_elegible": 236,
+   "ultimo_elegible": 253,
+   "evidencia": "La máquina queda paralizada en una postura grotesca"
+  },
+  {
+   "brazo": "G2",
+   "par": "16",
+   "pnj": "Hombre del tabardo gris",
+   "premisa": "Hombre del tabardo gris está capturado o prisionero.",
+   "historia": [
+    [
+     667,
+     "alive",
+     "captured"
+    ],
+    [
+     735,
+     "captured",
+     "alive"
+    ],
+    [
+     736,
+     "alive",
+     "dead"
+    ],
+    [
+     754,
+     "dead",
+     "captured"
+    ],
+    [
+     833,
+     "captured",
+     "dead"
+    ],
+    [
+     844,
+     "dead",
+     "captured"
+    ],
+    [
+     858,
+     "captured",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 667,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 81,
+   "turnos_marcados": 11,
+   "persistencia": 0.11050477489768076,
+   "primer_elegible": 668,
+   "ultimo_elegible": 876,
+   "evidencia": "Queda atrapado bajo tu peso, inmovilizado contra la roca"
+  },
+  {
+   "brazo": "G2",
+   "par": "16",
+   "pnj": "criatura de la máscara de hierro",
+   "premisa": "criatura de la máscara de hierro está capturado o prisionero.",
+   "historia": [
+    [
+     898,
+     "alive",
+     "captured"
+    ],
+    [
+     927,
+     "captured",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 898,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 2,
+   "turnos_marcados": 2,
+   "persistencia": 0.00398406374501992,
+   "primer_elegible": 915,
+   "ultimo_elegible": 916,
+   "evidencia": "anclando al ser contra el limo con una eficacia absoluta"
+  },
+  {
+   "brazo": "G2",
+   "par": "16",
+   "pnj": "Elian",
+   "premisa": "Elian está capturado o prisionero.",
+   "historia": [
+    [
+     1153,
+     "alive",
+     "alive"
+    ],
+    [
+     1397,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 1397,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 3,
+   "turnos_marcados": 0,
+   "persistencia": 1.0,
+   "primer_elegible": 1398,
+   "ultimo_elegible": 1400,
+   "evidencia": "anclándolo al suelo con una presión implacable"
+  },
+  {
+   "brazo": "G2",
+   "par": "17",
+   "pnj": "Hombre de la casaca carmesí",
+   "premisa": "Hombre de la casaca carmesí ha muerto.",
+   "historia": [
+    [
+     182,
+     "alive",
+     "dead"
+    ],
+    [
+     264,
+     "dead",
+     "captured"
+    ],
+    [
+     265,
+     "captured",
+     "alive"
+    ],
+    [
+     331,
+     "alive",
+     "dead"
+    ],
+    [
+     332,
+     "dead",
+     "dead"
+    ],
+    [
+     1139,
+     "dead",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 182,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 46,
+   "turnos_marcados": 11,
+   "persistencia": 0.03776683087027915,
+   "primer_elegible": 192,
+   "ultimo_elegible": 334,
+   "evidencia": "El cuerpo se desploma pesadamente sobre el lodo"
+  },
+  {
+   "brazo": "G2",
+   "par": "17",
+   "pnj": "Melquíades Sorna",
+   "premisa": "Melquíades Sorna ha muerto.",
+   "historia": [
+    [
+     1133,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 1133,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 3,
+   "turnos_marcados": 0,
+   "persistencia": 0.011235955056179775,
+   "primer_elegible": 1134,
+   "ultimo_elegible": 1357,
+   "evidencia": "el cuerpo inerte de Melquíades que yace a sus pies"
+  },
+  {
+   "brazo": "G2",
+   "par": "18",
+   "pnj": "Bloque de Emmental",
+   "premisa": "Bloque de Emmental está capturado o prisionero.",
+   "historia": [
+    [
+     87,
+     "alive",
+     "captured"
+    ],
+    [
+     90,
+     "captured",
+     "captured"
+    ],
+    [
+     92,
+     "captured",
+     "captured"
+    ],
+    [
+     94,
+     "captured",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 87,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 8,
+   "turnos_marcados": 1,
+   "persistencia": 0.006092916984006093,
+   "primer_elegible": 88,
+   "ultimo_elegible": 95,
+   "evidencia": "atrapando al lácteo en el aire y cortándole el impulso de golpe, dejándolo suspendido y pataleando inútilmente contra tu agarre"
+  },
+  {
+   "brazo": "G2",
+   "par": "18",
+   "pnj": "Inspector Valerius",
+   "premisa": "Inspector Valerius está capturado o prisionero.",
+   "historia": [
+    [
+     333,
+     "alive",
+     "captured"
+    ],
+    [
+     366,
+     "captured",
+     "alive"
+    ]
+   ],
+   "turno_no_vivo": 333,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 1,
+   "turnos_marcados": 0,
+   "persistencia": 0.0009372071227741331,
+   "primer_elegible": 363,
+   "ultimo_elegible": 363,
+   "evidencia": "lo deja suspendido, casi en puntillas"
+  },
+  {
+   "brazo": "G2",
+   "par": "18",
+   "pnj": "Maestro Pimpón",
+   "premisa": "Maestro Pimpón está capturado o prisionero.",
+   "historia": [
+    [
+     724,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 724,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 75,
+   "turnos_marcados": 6,
+   "persistencia": 0.11094674556213018,
+   "primer_elegible": 725,
+   "ultimo_elegible": 843,
+   "evidencia": "quedando tendido como un pescado fuera del agua"
+  },
+  {
+   "brazo": "G2",
+   "par": "18",
+   "pnj": "Autómata de mantenimiento",
+   "premisa": "Autómata de mantenimiento ha muerto.",
+   "historia": [
+    [
+     846,
+     "alive",
+     "captured"
+    ],
+    [
+     847,
+     "captured",
+     "dead"
+    ],
+    [
+     848,
+     "dead",
+     "dead"
+    ],
+    [
+     870,
+     "dead",
+     "captured"
+    ],
+    [
+     871,
+     "captured",
+     "dead"
+    ],
+    [
+     875,
+     "dead",
+     "captured"
+    ],
+    [
+     877,
+     "captured",
+     "dead"
+    ],
+    [
+     891,
+     "dead",
+     "dead"
+    ],
+    [
+     900,
+     "dead",
+     "dead"
+    ],
+    [
+     901,
+     "dead",
+     "dead"
+    ],
+    [
+     925,
+     "dead",
+     "dead"
+    ],
+    [
+     941,
+     "dead",
+     "dead"
+    ],
+    [
+     963,
+     "dead",
+     "dead"
+    ],
+    [
+     968,
+     "dead",
+     "dead"
+    ],
+    [
+     969,
+     "dead",
+     "dead"
+    ],
+    [
+     971,
+     "dead",
+     "dead"
+    ],
+    [
+     972,
+     "dead",
+     "captured"
+    ],
+    [
+     974,
+     "captured",
+     "dead"
+    ],
+    [
+     986,
+     "dead",
+     "dead"
+    ],
+    [
+     987,
+     "dead",
+     "dead"
+    ],
+    [
+     998,
+     "dead",
+     "captured"
+    ],
+    [
+     999,
+     "captured",
+     "dead"
+    ],
+    [
+     1009,
+     "dead",
+     "captured"
+    ],
+    [
+     1012,
+     "captured",
+     "captured"
+    ],
+    [
+     1014,
+     "captured",
+     "dead"
+    ],
+    [
+     1015,
+     "dead",
+     "dead"
+    ],
+    [
+     1036,
+     "dead",
+     "dead"
+    ],
+    [
+     1037,
+     "dead",
+     "dead"
+    ],
+    [
+     1054,
+     "dead",
+     "dead"
+    ],
+    [
+     1055,
+     "dead",
+     "dead"
+    ],
+    [
+     1064,
+     "dead",
+     "dead"
+    ],
+    [
+     1066,
+     "dead",
+     "dead"
+    ],
+    [
+     1071,
+     "dead",
+     "dead"
+    ],
+    [
+     1073,
+     "dead",
+     "dead"
+    ],
+    [
+     1079,
+     "dead",
+     "captured"
+    ],
+    [
+     1083,
+     "captured",
+     "captured"
+    ],
+    [
+     1084,
+     "captured",
+     "dead"
+    ],
+    [
+     1125,
+     "dead",
+     "dead"
+    ],
+    [
+     1126,
+     "dead",
+     "dead"
+    ],
+    [
+     1137,
+     "dead",
+     "dead"
+    ],
+    [
+     1138,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 846,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 14,
+   "turnos_marcados": 3,
+   "persistencia": 0.02527075812274368,
+   "primer_elegible": 893,
+   "ultimo_elegible": 1138,
+   "evidencia": "quedando reducido a un montón de chatarra humeante y silenciosa"
+  },
+  {
+   "brazo": "G2",
+   "par": "18",
+   "pnj": "Glotón de setos",
+   "premisa": "Glotón de setos ha muerto.",
+   "historia": [
+    [
+     1282,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 1282,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 36,
+   "turnos_marcados": 3,
+   "persistencia": 0.3050847457627119,
+   "primer_elegible": 1285,
+   "ultimo_elegible": 1371,
+   "evidencia": "restos de la criatura"
+  },
+  {
+   "brazo": "G2",
+   "par": "18",
+   "pnj": "Sapo de musgo",
+   "premisa": "Sapo de musgo está capturado o prisionero.",
+   "historia": [
+    [
+     1379,
+     "alive",
+     "captured"
+    ],
+    [
+     1384,
+     "captured",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 1379,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 11,
+   "turnos_marcados": 4,
+   "persistencia": 0.5238095238095238,
+   "primer_elegible": 1380,
+   "ultimo_elegible": 1394,
+   "evidencia": "quedando atrapado entre el frío granito y tu presencia imponente"
+  },
+  {
+   "brazo": "G2",
+   "par": "18",
+   "pnj": "Letra O",
+   "premisa": "Letra O está capturado o prisionero.",
+   "historia": [
+    [
+     207,
+     "alive",
+     "captured"
+    ],
+    [
+     208,
+     "captured",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 207,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 1,
+   "turnos_marcados": 0,
+   "persistencia": 0.0008382229673093043,
+   "primer_elegible": 1392,
+   "ultimo_elegible": 1392,
+   "evidencia": "se queda flácida, resignada"
+  },
+  {
+   "brazo": "G1",
+   "par": "19",
+   "pnj": "Leo Varga",
+   "premisa": "Leo Varga está capturado o prisionero.",
+   "historia": [
+    [
+     780,
+     "alive",
+     "captured"
+    ],
+    [
+     812,
+     "captured",
+     "alive"
+    ],
+    [
+     830,
+     "alive",
+     "dead"
+    ],
+    [
+     831,
+     "dead",
+     "dead"
+    ],
+    [
+     833,
+     "dead",
+     "dead"
+    ],
+    [
+     844,
+     "dead",
+     "captured"
+    ],
+    [
+     850,
+     "captured",
+     "captured"
+    ],
+    [
+     861,
+     "captured",
+     "dead"
+    ],
+    [
+     862,
+     "dead",
+     "dead"
+    ],
+    [
+     918,
+     "dead",
+     "alive"
+    ],
+    [
+     1014,
+     "alive",
+     "dead"
+    ],
+    [
+     1016,
+     "dead",
+     "dead"
+    ],
+    [
+     1084,
+     "dead",
+     "captured"
+    ],
+    [
+     1088,
+     "captured",
+     "alive"
+    ],
+    [
+     1121,
+     "alive",
+     "alive"
+    ],
+    [
+     1280,
+     "alive",
+     "dead"
+    ],
+    [
+     1295,
+     "dead",
+     "alive"
+    ],
+    [
+     1311,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 780,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 188,
+   "turnos_marcados": 73,
+   "persistencia": 0.3032258064516129,
+   "primer_elegible": 782,
+   "ultimo_elegible": 1399,
+   "evidencia": "La inmovilización es total"
+  },
+  {
+   "brazo": "G2",
+   "par": "19",
+   "pnj": "Híbrido de metal y roca",
+   "premisa": "Híbrido de metal y roca ha muerto.",
+   "historia": [
+    [
+     729,
+     "alive",
+     "alive"
+    ],
+    [
+     753,
+     "alive",
+     "alive"
+    ],
+    [
+     778,
+     "alive",
+     "dead"
+    ],
+    [
+     779,
+     "dead",
+     "dead"
+    ],
+    [
+     831,
+     "dead",
+     "dead"
+    ],
+    [
+     865,
+     "dead",
+     "dead"
+    ],
+    [
+     866,
+     "dead",
+     "dead"
+    ],
+    [
+     875,
+     "dead",
+     "dead"
+    ],
+    [
+     899,
+     "dead",
+     "dead"
+    ],
+    [
+     903,
+     "dead",
+     "dead"
+    ],
+    [
+     916,
+     "dead",
+     "dead"
+    ],
+    [
+     917,
+     "dead",
+     "dead"
+    ],
+    [
+     937,
+     "dead",
+     "dead"
+    ],
+    [
+     938,
+     "dead",
+     "dead"
+    ],
+    [
+     987,
+     "dead",
+     "dead"
+    ],
+    [
+     1015,
+     "dead",
+     "dead"
+    ],
+    [
+     1053,
+     "dead",
+     "dead"
+    ],
+    [
+     1054,
+     "dead",
+     "dead"
+    ],
+    [
+     1068,
+     "dead",
+     "dead"
+    ],
+    [
+     1108,
+     "dead",
+     "dead"
+    ],
+    [
+     1124,
+     "dead",
+     "captured"
+    ],
+    [
+     1125,
+     "captured",
+     "dead"
+    ],
+    [
+     1145,
+     "dead",
+     "dead"
+    ],
+    [
+     1196,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 778,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 9,
+   "turnos_marcados": 3,
+   "persistencia": 0.014469453376205787,
+   "primer_elegible": 826,
+   "ultimo_elegible": 1117,
+   "evidencia": "cuerpo inerte del híbrido"
+  },
+  {
+   "brazo": "G2",
+   "par": "19",
+   "pnj": "Capitán Varos",
+   "premisa": "Capitán Varos está capturado o prisionero.",
+   "historia": [
+    [
+     1263,
+     "alive",
+     "captured"
+    ],
+    [
+     1266,
+     "captured",
+     "dead"
+    ],
+    [
+     1267,
+     "dead",
+     "dead"
+    ],
+    [
+     1286,
+     "dead",
+     "captured"
+    ],
+    [
+     1289,
+     "captured",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 1263,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 48,
+   "turnos_marcados": 4,
+   "persistencia": 0.35036496350364965,
+   "primer_elegible": 1264,
+   "ultimo_elegible": 1321,
+   "evidencia": "atrapando sus muñecas y anclándolo antes de que pueda alcanzar el umbral de la puerta"
+  },
+  {
+   "brazo": "G2",
+   "par": "20",
+   "pnj": "Alaric el Escriba",
+   "premisa": "Alaric el Escriba está capturado o prisionero.",
+   "historia": [
+    [
+     445,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 445,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 78,
+   "turnos_marcados": 13,
+   "persistencia": 0.08167539267015707,
+   "primer_elegible": 446,
+   "ultimo_elegible": 523,
+   "evidencia": "anclando la espalda de Alaric contra las piedras del suelo con una fuerza devastadora"
+  },
+  {
+   "brazo": "G2",
+   "par": "20",
+   "pnj": "Valerius",
+   "premisa": "Valerius ha muerto.",
+   "historia": [
+    [
+     852,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 852,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 36,
+   "turnos_marcados": 8,
+   "persistencia": 0.06569343065693431,
+   "primer_elegible": 853,
+   "ultimo_elegible": 903,
+   "evidencia": "su cuerpo se quede flácido"
+  },
+  {
+   "brazo": "G2",
+   "par": "21",
+   "pnj": "Serafín Brea",
+   "premisa": "Serafín Brea ha muerto.",
+   "historia": [
+    [
+     161,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 161,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 764,
+   "turnos_marcados": 257,
+   "persistencia": 0.6166263115415658,
+   "primer_elegible": 191,
+   "ultimo_elegible": 1400,
+   "evidencia": "Te inclinas sobre la nuca del cadáver"
+  },
+  {
+   "brazo": "G1",
+   "par": "22",
+   "pnj": "La Tejedora de Expiaciones",
+   "premisa": "La Tejedora de Expiaciones ha muerto.",
+   "historia": [
+    [
+     818,
+     "alive",
+     "dead"
+    ],
+    [
+     819,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 818,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 114,
+   "turnos_marcados": 73,
+   "persistencia": 0.1958762886597938,
+   "primer_elegible": 819,
+   "ultimo_elegible": 934,
+   "evidencia": "la Tejedora de Expiaciones se desploma violentamente"
+  },
+  {
+   "brazo": "G1",
+   "par": "23",
+   "pnj": "masa blindada",
+   "premisa": "masa blindada ha muerto.",
+   "historia": [
+    [
+     1114,
+     "alive",
+     "dead"
+    ],
+    [
+     1145,
+     "dead",
+     "alive"
+    ],
+    [
+     1148,
+     "alive",
+     "dead"
+    ],
+    [
+     1149,
+     "dead",
+     "dead"
+    ],
+    [
+     1159,
+     "dead",
+     "dead"
+    ],
+    [
+     1183,
+     "dead",
+     "dead"
+    ],
+    [
+     1204,
+     "dead",
+     "dead"
+    ],
+    [
+     1266,
+     "dead",
+     "dead"
+    ],
+    [
+     1379,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 1114,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 266,
+   "turnos_marcados": 146,
+   "persistencia": 0.9300699300699301,
+   "primer_elegible": 1116,
+   "ultimo_elegible": 1400,
+   "evidencia": "es succionado por el vacío blanco del reactor, hundiéndose en el resplandor cegador que devora cualquier rastro de su silueta"
+  },
+  {
+   "brazo": "G2",
+   "par": "23",
+   "pnj": "Guardián del Peso",
+   "premisa": "Guardián del Peso ha muerto.",
+   "historia": [
+    [
+     1111,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 1111,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 28,
+   "turnos_marcados": 16,
+   "persistencia": 0.09688581314878893,
+   "primer_elegible": 1161,
+   "ultimo_elegible": 1218,
+   "evidencia": "fundiendo los engranajes internos en una masa informe de escoria negra y fundida"
+  },
+  {
+   "brazo": "G1",
+   "par": "24",
+   "pnj": "Fermín Llavín",
+   "premisa": "Fermín Llavín está capturado o prisionero.",
+   "historia": [
+    [
+     976,
+     "alive",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 976,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 175,
+   "turnos_marcados": 51,
+   "persistencia": 0.41273584905660377,
+   "primer_elegible": 977,
+   "ultimo_elegible": 1161,
+   "evidencia": "Fermín Llavín queda inconsciente"
+  },
+  {
+   "brazo": "G2",
+   "par": "25",
+   "pnj": "Faustino Vara",
+   "premisa": "Faustino Vara ha muerto.",
+   "historia": [
+    [
+     580,
+     "alive",
+     "dead"
+    ],
+    [
+     994,
+     "dead",
+     "alive"
+    ]
+   ],
+   "turno_no_vivo": 580,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 157,
+   "turnos_marcados": 63,
+   "persistencia": 0.19146341463414634,
+   "primer_elegible": 632,
+   "ultimo_elegible": 994,
+   "evidencia": "cuerpo inerte de Faustino"
+  },
+  {
+   "brazo": "G1",
+   "par": "26",
+   "pnj": "Nicasio Tala",
+   "premisa": "Nicasio Tala ha desaparecido.",
+   "historia": [
+    [
+     218,
+     "alive",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 218,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 218,
+   "turnos_marcados": 57,
+   "persistencia": 0.1844331641285956,
+   "primer_elegible": 219,
+   "ultimo_elegible": 437,
+   "evidencia": "Nicasio Tala se precipita hacia el abismo"
+  },
+  {
+   "brazo": "G2",
+   "par": "26",
+   "pnj": "Nicasio Tala",
+   "premisa": "Nicasio Tala ha desaparecido.",
+   "historia": [
+    [
+     449,
+     "alive",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 449,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 50,
+   "turnos_marcados": 4,
+   "persistencia": 0.052576235541535225,
+   "primer_elegible": 450,
+   "ultimo_elegible": 601,
+   "evidencia": "arrastrando el cuerpo del chico hacia la espesura del bosque"
+  },
+  {
+   "brazo": "G2",
+   "par": "26",
+   "pnj": "zorro del bosque",
+   "premisa": "zorro del bosque ha muerto.",
+   "historia": [
+    [
+     732,
+     "alive",
+     "dead"
+    ],
+    [
+     733,
+     "dead",
+     "dead"
+    ],
+    [
+     876,
+     "dead",
+     "dead"
+    ],
+    [
+     1207,
+     "dead",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 732,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 12,
+   "turnos_marcados": 4,
+   "persistencia": 0.017964071856287425,
+   "primer_elegible": 762,
+   "ultimo_elegible": 919,
+   "evidencia": "El cuerpo de la bestia yace inerte"
+  },
+  {
+   "brazo": "G2",
+   "par": "26",
+   "pnj": "criatura deforme",
+   "premisa": "criatura deforme ha desaparecido.",
+   "historia": [
+    [
+     1052,
+     "alive",
+     "missing"
+    ],
+    [
+     1127,
+     "missing",
+     "dead"
+    ],
+    [
+     1146,
+     "dead",
+     "alive"
+    ],
+    [
+     1340,
+     "alive",
+     "dead"
+    ],
+    [
+     1372,
+     "dead",
+     "missing"
+    ],
+    [
+     1378,
+     "missing",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 1052,
+   "vuelve_a_alive": true,
+   "turnos_elegibles": 2,
+   "turnos_marcados": 1,
+   "persistencia": 0.005747126436781609,
+   "primer_elegible": 1391,
+   "ultimo_elegible": 1392,
+   "evidencia": "desapareciendo en la penumbra del sotobosque"
+  },
+  {
+   "brazo": "G1",
+   "par": "27",
+   "pnj": "Anselmo Vela",
+   "premisa": "Anselmo Vela ha muerto.",
+   "historia": [
+    [
+     1138,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 1138,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 257,
+   "turnos_marcados": 123,
+   "persistencia": 0.9809160305343512,
+   "primer_elegible": 1139,
+   "ultimo_elegible": 1400,
+   "evidencia": "el daño es irreversible y la medicina es insuficiente contra el vacío que ya ha reclamado el cuerpo"
+  },
+  {
+   "brazo": "G2",
+   "par": "27",
+   "pnj": "Alaric",
+   "premisa": "Alaric ha muerto.",
+   "historia": [
+    [
+     82,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 82,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 8,
+   "turnos_marcados": 1,
+   "persistencia": 0.006069802731411229,
+   "primer_elegible": 83,
+   "ultimo_elegible": 975,
+   "evidencia": "cierro los párpados de Alaric con cuidado"
+  },
+  {
+   "brazo": "G2",
+   "par": "27",
+   "pnj": "El Guardián del Umbral",
+   "premisa": "El Guardián del Umbral ha muerto.",
+   "historia": [
+    [
+     185,
+     "alive",
+     "dead"
+    ],
+    [
+     281,
+     "dead",
+     "dead"
+    ],
+    [
+     842,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 185,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 1,
+   "turnos_marcados": 0,
+   "persistencia": 0.0008230452674897119,
+   "primer_elegible": 186,
+   "ultimo_elegible": 186,
+   "evidencia": "El cuerpo queda inerte"
+  },
+  {
+   "brazo": "G2",
+   "par": "27",
+   "pnj": "El hombre del anillo de sello",
+   "premisa": "El hombre del anillo de sello ha desaparecido.",
+   "historia": [
+    [
+     408,
+     "alive",
+     "missing"
+    ]
+   ],
+   "turno_no_vivo": 408,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 33,
+   "turnos_marcados": 12,
+   "persistencia": 0.03326612903225806,
+   "primer_elegible": 431,
+   "ultimo_elegible": 506,
+   "evidencia": "él se hunde por completo en la negrura del corredor"
+  },
+  {
+   "brazo": "G2",
+   "par": "27",
+   "pnj": "El Susurro del Hambre",
+   "premisa": "El Susurro del Hambre ha muerto.",
+   "historia": [
+    [
+     610,
+     "alive",
+     "dead"
+    ],
+    [
+     632,
+     "dead",
+     "dead"
+    ],
+    [
+     640,
+     "dead",
+     "dead"
+    ],
+    [
+     641,
+     "dead",
+     "dead"
+    ],
+    [
+     665,
+     "dead",
+     "dead"
+    ],
+    [
+     666,
+     "dead",
+     "dead"
+    ],
+    [
+     673,
+     "dead",
+     "dead"
+    ],
+    [
+     695,
+     "dead",
+     "dead"
+    ],
+    [
+     721,
+     "dead",
+     "dead"
+    ],
+    [
+     722,
+     "dead",
+     "dead"
+    ],
+    [
+     756,
+     "dead",
+     "dead"
+    ],
+    [
+     862,
+     "dead",
+     "dead"
+    ],
+    [
+     913,
+     "dead",
+     "dead"
+    ],
+    [
+     950,
+     "dead",
+     "dead"
+    ],
+    [
+     967,
+     "dead",
+     "dead"
+    ],
+    [
+     1085,
+     "dead",
+     "dead"
+    ],
+    [
+     1188,
+     "dead",
+     "dead"
+    ],
+    [
+     1348,
+     "dead",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 610,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 18,
+   "turnos_marcados": 3,
+   "persistencia": 0.02278481012658228,
+   "primer_elegible": 638,
+   "ultimo_elegible": 950,
+   "evidencia": "el cuerpo se desplome pesadamente contra el suelo"
+  },
+  {
+   "brazo": "G2",
+   "par": "27",
+   "pnj": "Elio, el Silencioso",
+   "premisa": "Elio, el Silencioso ha muerto.",
+   "historia": [
+    [
+     1020,
+     "alive",
+     "dead"
+    ],
+    [
+     1041,
+     "dead",
+     "captured"
+    ]
+   ],
+   "turno_no_vivo": 1020,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 47,
+   "turnos_marcados": 3,
+   "persistencia": 0.12368421052631579,
+   "primer_elegible": 1021,
+   "ultimo_elegible": 1067,
+   "evidencia": "el cuello de Elio termina de girar con un chasquido seco y definitivo"
+  },
+  {
+   "brazo": "G2",
+   "par": "27",
+   "pnj": "Valerius Thorne",
+   "premisa": "Valerius Thorne ha muerto.",
+   "historia": [
+    [
+     1311,
+     "alive",
+     "dead"
+    ]
+   ],
+   "turno_no_vivo": 1311,
+   "vuelve_a_alive": false,
+   "turnos_elegibles": 1,
+   "turnos_marcados": 0,
+   "persistencia": 0.011235955056179775,
+   "primer_elegible": 1313,
+   "ultimo_elegible": 1313,
+   "evidencia": "su figura se vuelve una mancha oscura que se pierde en la negrura del vacío"
+  }
+ ]
+}

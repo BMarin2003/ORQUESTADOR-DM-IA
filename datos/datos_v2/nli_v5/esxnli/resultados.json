@@ -1,0 +1,156 @@
+{
+ "n": 2490,
+ "commit": "b03a5a4d4db700deaa7dd6cf5d4d2d179696905c",
+ "principal": {
+  "modelo": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7@b5113eb38ab63efdd7f280f8c144ea8b13f978ce",
+  "exactitud_3_clases": 0.7775100401606426,
+  "contradiccion": {
+   "0.5": {
+    "precision": 0.8623376623376623,
+    "precision_wilson": [
+     0.8361963986359507,
+     0.8848814033328242
+    ],
+    "exhaustividad": 0.8,
+    "exhaustividad_wilson": [
+     0.7714324316126333,
+     0.825803302368497
+    ],
+    "falsos_positivos_neutral": 62,
+    "falsos_positivos_total": 106
+   },
+   "0.6": {
+    "precision": 0.8783783783783784,
+    "precision_wilson": [
+     0.8528542144400172,
+     0.8999942414677998
+    ],
+    "exhaustividad": 0.7831325301204819,
+    "exhaustividad_wilson": [
+     0.7538253482240856,
+     0.8098308665773825
+    ],
+    "falsos_positivos_neutral": 51,
+    "falsos_positivos_total": 90
+   },
+   "0.7": {
+    "precision": 0.8906030855539971,
+    "precision_wilson": [
+     0.8655639858584808,
+     0.9114556513947142
+    ],
+    "exhaustividad": 0.7650602409638554,
+    "exhaustividad_wilson": [
+     0.7350365215595445,
+     0.7926416369780003
+    ],
+    "falsos_positivos_neutral": 42,
+    "falsos_positivos_total": 78
+   },
+   "0.8": {
+    "precision": 0.9092261904761905,
+    "precision_wilson": [
+     0.8851159594768913,
+     0.9286841972462226
+    ],
+    "exhaustividad": 0.736144578313253,
+    "exhaustividad_wilson": [
+     0.7051225560208162,
+     0.7649907124944509
+    ],
+    "falsos_positivos_neutral": 34,
+    "falsos_positivos_total": 61
+   },
+   "0.9": {
+    "precision": 0.9267886855241264,
+    "precision_wilson": [
+     0.9031423466112526,
+     0.9450136003341955
+    ],
+    "exhaustividad": 0.6710843373493975,
+    "exhaustividad_wilson": [
+     0.6383970835893383,
+     0.702195182375804
+    ],
+    "falsos_positivos_neutral": 24,
+    "falsos_positivos_total": 44
+   }
+  }
+ },
+ "secundario": {
+  "modelo": "joeddav/xlm-roberta-large-xnli@b227ee8435ceadfa86dc1368a34254e2838bf242",
+  "exactitud_3_clases": 0.7939759036144578,
+  "contradiccion": {
+   "0.5": {
+    "precision": 0.8487084870848709,
+    "precision_wilson": [
+     0.8224399731397121,
+     0.8716970541615421
+    ],
+    "exhaustividad": 0.8313253012048193,
+    "exhaustividad_wilson": [
+     0.804336026071233,
+     0.8552616721006979
+    ],
+    "falsos_positivos_neutral": 84,
+    "falsos_positivos_total": 123
+   },
+   "0.6": {
+    "precision": 0.8555417185554172,
+    "precision_wilson": [
+     0.8295319585073682,
+     0.8781658101748613
+    ],
+    "exhaustividad": 0.827710843373494,
+    "exhaustividad_wilson": [
+     0.8005246106752814,
+     0.8518774762438649
+    ],
+    "falsos_positivos_neutral": 79,
+    "falsos_positivos_total": 116
+   },
+   "0.7": {
+    "precision": 0.8627204030226701,
+    "precision_wilson": [
+     0.8370300475343625,
+     0.8849177676710619
+    ],
+    "exhaustividad": 0.8253012048192772,
+    "exhaustividad_wilson": [
+     0.7979859381408312,
+     0.849619074609792
+    ],
+    "falsos_positivos_neutral": 75,
+    "falsos_positivos_total": 109
+   },
+   "0.8": {
+    "precision": 0.8745148771021992,
+    "precision_wilson": [
+     0.8492939726831825,
+     0.8960317153335251
+    ],
+    "exhaustividad": 0.8144578313253013,
+    "exhaustividad_wilson": [
+     0.7865835687444072,
+     0.839434610247862
+    ],
+    "falsos_positivos_neutral": 67,
+    "falsos_positivos_total": 97
+   },
+   "0.9": {
+    "precision": 0.8808567603748326,
+    "precision_wilson": [
+     0.8556540544711375,
+     0.9021622412695354
+    ],
+    "exhaustividad": 0.7927710843373494,
+    "exhaustividad_wilson": [
+     0.7638777674547794,
+     0.8189667440207815
+    ],
+    "falsos_positivos_neutral": 63,
+    "falsos_positivos_total": 89
+   }
+  }
+ }
+}

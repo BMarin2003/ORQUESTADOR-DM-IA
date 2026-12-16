@@ -1,0 +1,26 @@
+DECISION
+Optas por quedarte en la retaguardia y dejar que los demás abran el camino.
+Terminas por aceptar el encargo, aunque todavía no sabes cuánto te van a pagar.
+Te inclinas a esperar hasta el anochecer antes de intentar entrar en el edificio.
+Eliges guardar el mapa en tu mochila y seguir el camino que bordea el río.
+NOMBRE resuelve dejar la bolsa de monedas sobre la mesa y marcharse sin regatear más.
+NOMBRE se queda con la espada más ligera y devuelve la otra al estante.
+NOMBRE determina que pasará la noche en vela vigilando la entrada del campamento.
+
+PALABRAS
+Le dices al tabernero que buscas habitación para dos noches y que pagarás por adelantado.
+"No pienso moverme de aquí hasta que me devuelvas lo que es mío", le espetas.
+Le aseguras con calma que no tienes nada que ver con el robo de anoche.
+Respondes con un gruñido que ya has oído suficientes mentiras por hoy.
+NOMBRE le pregunta en voz baja si conoce a alguien que venda caballos por la zona.
+NOMBRE replica que la oferta le parece un insulto y que no aceptará menos del doble.
+"Guarda ese cuchillo antes de que te hagas daño", le advierte NOMBRE con una sonrisa torcida.
+
+POSTURA
+Empiezas a sospechar que tu interlocutor oculta el verdadero motivo de su visita.
+Le tomas un cariño sincero al anciano que os ofreció refugio sin pedir nada a cambio.
+Te arrepientes de haber confiado en ella desde el primer momento.
+Acabas convencido de que el guardia miente sobre lo que ocurrió esa noche.
+NOMBRE desprecia en silencio al noble por la forma en que trata a sus sirvientes.
+NOMBRE ya no se fía del capitán y empieza a dudar de cada orden que da.
+NOMBRE siente un rencor creciente hacia su antiguo mentor por haberlo abandonado en el peor momento.

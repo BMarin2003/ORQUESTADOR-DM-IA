@@ -1,0 +1,65 @@
+estudio,diseno,codificacion,celda,n_generaciones,fin_anormal,B,turnos_eliminados_SC,alternativa,HL,IC95_lo,IC95_hi,p,n_campanas
+replay,SC,registrada (juzgada como salió),a,600,0.0783,0.565,0,,,,,,
+replay,SC,registrada (juzgada como salió),b,600,0.08,0.555,0,,,,,,
+replay,SC,registrada (juzgada como salió),c,600,0.125,0.4867,0,,,,,,
+replay,SC,registrada (juzgada como salió),b-a,,,,,less,0.0119,-0.0263,0.05,0.7085,17
+replay,SC,registrada (juzgada como salió),c-b,,,,,less,-0.0926,-0.1667,-0.0263,0.0017,17
+replay,SC,como_contradiccion,a,600,0.0783,0.605,0,,,,,,
+replay,SC,como_contradiccion,b,600,0.08,0.5967,0,,,,,,
+replay,SC,como_contradiccion,c,600,0.125,0.55,0,,,,,,
+replay,SC,como_contradiccion,b-a,,,,,less,-0.0049,-0.05,0.05,0.4516,17
+replay,SC,como_contradiccion,c-b,,,,,less,-0.0714,-0.1389,0.0,0.0151,17
+replay,SC,como_no_contradiccion,a,600,0.0783,0.5267,0,,,,,,
+replay,SC,como_no_contradiccion,b,600,0.08,0.5167,0,,,,,,
+replay,SC,como_no_contradiccion,c,600,0.125,0.425,0,,,,,,
+replay,SC,como_no_contradiccion,b-a,,,,,less,0.0083,-0.0343,0.05,0.6576,17
+replay,SC,como_no_contradiccion,c-b,,,,,less,-0.1167,-0.1905,-0.0472,0.0004,17
+replay,SC,excluidos,a,243,0.0783,0.5844,119,,,,,,
+replay,SC,excluidos,b,243,0.08,0.6091,119,,,,,,
+replay,SC,excluidos,c,243,0.125,0.4938,119,,,,,,
+replay,SC,excluidos,b-a,,,,,less,0.0298,-0.0139,0.0833,0.8302,17
+replay,SC,excluidos,c-b,,,,,less,-0.1333,-0.25,-0.0556,0.0042,17
+estudio2,SC,registrada (juzgada como salió),b1,200,0.11,0.535,0,,,,,,
+estudio2,SC,registrada (juzgada como salió),b2,200,0.075,0.485,0,,,,,,
+estudio2,SC,registrada (juzgada como salió),b3,200,0.16,0.455,0,,,,,,
+estudio2,SC,registrada (juzgada como salió),b4,200,0.065,0.48,0,,,,,,
+estudio2,SC,registrada (juzgada como salió),c1,200,0.095,0.45,0,,,,,,
+estudio2,SC,registrada (juzgada como salió),c2,200,0.085,0.43,0,,,,,,
+estudio2,SC,registrada (juzgada como salió),b2-b1,,,,,less,-0.05,-0.075,0.0,0.0156,15
+estudio2,SC,registrada (juzgada como salió),b3-b1,,,,,less,-0.0786,-0.1696,0.0,0.0386,15
+estudio2,SC,registrada (juzgada como salió),b4-b1,,,,,less,-0.0556,-0.15,0.025,0.0967,15
+estudio2,SC,registrada (juzgada como salió),c1-b1,,,,,less,-0.0862,-0.1464,-0.0028,0.0171,15
+estudio2,SC,registrada (juzgada como salió),c1-c2,,,,,two-sided,0.0221,-0.0312,0.0833,0.4922,15
+estudio2,SC,como_contradiccion,b1,200,0.11,0.6,0,,,,,,
+estudio2,SC,como_contradiccion,b2,200,0.075,0.525,0,,,,,,
+estudio2,SC,como_contradiccion,b3,200,0.16,0.585,0,,,,,,
+estudio2,SC,como_contradiccion,b4,200,0.065,0.505,0,,,,,,
+estudio2,SC,como_contradiccion,c1,200,0.095,0.5,0,,,,,,
+estudio2,SC,como_contradiccion,c2,200,0.085,0.475,0,,,,,,
+estudio2,SC,como_contradiccion,b2-b1,,,,,less,-0.0854,-0.1652,-0.025,0.0029,15
+estudio2,SC,como_contradiccion,b3-b1,,,,,less,-0.0396,-0.15,0.0625,0.1879,15
+estudio2,SC,como_contradiccion,b4-b1,,,,,less,-0.0903,-0.1696,-0.0333,0.0049,15
+estudio2,SC,como_contradiccion,c1-b1,,,,,less,-0.125,-0.2083,-0.0625,0.0005,15
+estudio2,SC,como_contradiccion,c1-c2,,,,,two-sided,0.0,-0.05,0.1,0.4961,15
+estudio2,SC,como_no_contradiccion,b1,200,0.11,0.49,0,,,,,,
+estudio2,SC,como_no_contradiccion,b2,200,0.075,0.45,0,,,,,,
+estudio2,SC,como_no_contradiccion,b3,200,0.16,0.425,0,,,,,,
+estudio2,SC,como_no_contradiccion,b4,200,0.065,0.44,0,,,,,,
+estudio2,SC,como_no_contradiccion,c1,200,0.095,0.405,0,,,,,,
+estudio2,SC,como_no_contradiccion,c2,200,0.085,0.39,0,,,,,,
+estudio2,SC,como_no_contradiccion,b2-b1,,,,,less,-0.0357,-0.0833,0.0,0.0615,15
+estudio2,SC,como_no_contradiccion,b3-b1,,,,,less,-0.0759,-0.2,0.025,0.0839,15
+estudio2,SC,como_no_contradiccion,b4-b1,,,,,less,-0.05,-0.1583,0.025,0.1377,15
+estudio2,SC,como_no_contradiccion,c1-b1,,,,,less,-0.0906,-0.1562,0.0,0.0199,15
+estudio2,SC,como_no_contradiccion,c1-c2,,,,,two-sided,0.0125,-0.05,0.1083,0.8311,15
+estudio2,SC,excluidos,b1,54,0.11,0.5,73,,,,,,
+estudio2,SC,excluidos,b2,54,0.075,0.5,73,,,,,,
+estudio2,SC,excluidos,b3,54,0.16,0.3704,73,,,,,,
+estudio2,SC,excluidos,b4,54,0.065,0.3889,73,,,,,,
+estudio2,SC,excluidos,c1,54,0.095,0.4074,73,,,,,,
+estudio2,SC,excluidos,c2,54,0.085,0.4259,73,,,,,,
+estudio2,SC,excluidos,b2-b1,,,,,less,0.0,0.0,0.0,0.75,12
+estudio2,SC,excluidos,b3-b1,,,,,less,-0.125,-0.1875,0.0,0.0312,12
+estudio2,SC,excluidos,b4-b1,,,,,less,-0.125,-0.25,0.0,0.1562,12
+estudio2,SC,excluidos,c1-b1,,,,,less,0.0,-0.25,0.0,0.125,12
+estudio2,SC,excluidos,c1-c2,,,,,two-sided,0.0,-0.05,0.0,0.75,12

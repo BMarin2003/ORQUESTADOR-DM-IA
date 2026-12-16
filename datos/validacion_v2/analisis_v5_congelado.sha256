@@ -1,0 +1,6 @@
+# Congelado 06/11/2026 03:20 (D15: preparar_valores_v5.py usa v4.3; se agrega multiverso_v5.py). Antes de correr ninguna prueba sobre datos reales.
+06c63ed58546cb4dc29074f3553dca468774b6ec832a3105f69b820357310324  experimento/scripts/reporte_v2/estadistica_v5.py
+4d9e71e7ba0b3e3681db2052452e060b518e24217e0972be2035e0da6e6eb0c3  experimento/scripts/reporte_v2/test_estadistica_v5.py
+a899d66dfa1cf2fb3b0a5b541e262140840d567763e033ab1b1f7130ed3271bb  experimento/scripts/reporte_v2/preparar_valores_v5.py
+7eb4e1f34f54b3cddb9d4d6d26e40bfe6dc2923294f193ac14d2dea044c143c8  experimento/scripts/reporte_v2/analisis_confirmatorio_v5.py
+30efce4475ee796802fba845d4632648246858ee6048c81edd21a06f2ba87eb3  experimento/scripts/reporte_v2/multiverso_v5.py

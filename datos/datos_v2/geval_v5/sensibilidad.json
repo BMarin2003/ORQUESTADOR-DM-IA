@@ -1,0 +1,35 @@
+{
+ "I1": {
+  "X1": {
+   "n": 100,
+   "media_original": 4.783456334020831,
+   "media_perturbada": 3.091353414517751,
+   "delta_cliff": -0.7492,
+   "p": 7.1893706344312645e-25,
+   "p_holm": 7.1893706344312645e-25,
+   "pasa": true
+  },
+  "_pasa_instrumento": true
+ },
+ "I2": {
+  "P8": {
+   "n": 100,
+   "media_original": 4.5880021825649555,
+   "media_perturbada": 1.5420882076394462,
+   "delta_cliff": -0.9316,
+   "p": 5.5220263365470826e-30,
+   "p_holm": 1.1044052673094165e-29,
+   "pasa": true
+  },
+  "X2": {
+   "n": 100,
+   "media_original": 4.542164543252024,
+   "media_perturbada": 3.767941581948639,
+   "delta_cliff": -0.4582,
+   "p": 1.6719414015499438e-11,
+   "p_holm": 1.6719414015499438e-11,
+   "pasa": true
+  },
+  "_pasa_instrumento": true
+ }
+}

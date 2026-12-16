@@ -1,0 +1,434 @@
+{
+ "estatus": "exploratorio post hoc (D73); sin pruebas",
+ "items": 144,
+ "por_estado": {
+  "gemini": {
+   "muerto": {
+    "n": 44,
+    "acuerdo": {
+     "n": 35,
+     "prop": 0.7954545454545454
+    },
+    "humanos_si_juez_no": {
+     "n": 6,
+     "prop": 0.13636363636363635
+    },
+    "humanos_no_juez_si": {
+     "n": 3,
+     "prop": 0.06818181818181818
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "desaparecido": {
+    "n": 58,
+    "acuerdo": {
+     "n": 36,
+     "prop": 0.6206896551724138
+    },
+    "humanos_si_juez_no": {
+     "n": 21,
+     "prop": 0.3620689655172414
+    },
+    "humanos_no_juez_si": {
+     "n": 1,
+     "prop": 0.017241379310344827
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "capturado": {
+    "n": 42,
+    "acuerdo": {
+     "n": 28,
+     "prop": 0.6666666666666666
+    },
+    "humanos_si_juez_no": {
+     "n": 6,
+     "prop": 0.14285714285714285
+    },
+    "humanos_no_juez_si": {
+     "n": 7,
+     "prop": 0.16666666666666666
+    },
+    "no_frente_a_nsps": {
+     "n": 1,
+     "prop": 0.023809523809523808
+    }
+   },
+   "total": {
+    "n": 144,
+    "acuerdo": {
+     "n": 99,
+     "prop": 0.6875
+    },
+    "humanos_si_juez_no": {
+     "n": 33,
+     "prop": 0.22916666666666666
+    },
+    "humanos_no_juez_si": {
+     "n": 11,
+     "prop": 0.0763888888888889
+    },
+    "no_frente_a_nsps": {
+     "n": 1,
+     "prop": 0.006944444444444444
+    }
+   }
+  },
+  "gpt-oss-120b": {
+   "muerto": {
+    "n": 44,
+    "acuerdo": {
+     "n": 36,
+     "prop": 0.8181818181818182
+    },
+    "humanos_si_juez_no": {
+     "n": 6,
+     "prop": 0.13636363636363635
+    },
+    "humanos_no_juez_si": {
+     "n": 2,
+     "prop": 0.045454545454545456
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "desaparecido": {
+    "n": 58,
+    "acuerdo": {
+     "n": 50,
+     "prop": 0.8620689655172413
+    },
+    "humanos_si_juez_no": {
+     "n": 7,
+     "prop": 0.1206896551724138
+    },
+    "humanos_no_juez_si": {
+     "n": 1,
+     "prop": 0.017241379310344827
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "capturado": {
+    "n": 42,
+    "acuerdo": {
+     "n": 29,
+     "prop": 0.6904761904761905
+    },
+    "humanos_si_juez_no": {
+     "n": 3,
+     "prop": 0.07142857142857142
+    },
+    "humanos_no_juez_si": {
+     "n": 8,
+     "prop": 0.19047619047619047
+    },
+    "no_frente_a_nsps": {
+     "n": 2,
+     "prop": 0.047619047619047616
+    }
+   },
+   "total": {
+    "n": 144,
+    "acuerdo": {
+     "n": 115,
+     "prop": 0.7986111111111112
+    },
+    "humanos_si_juez_no": {
+     "n": 16,
+     "prop": 0.1111111111111111
+    },
+    "humanos_no_juez_si": {
+     "n": 11,
+     "prop": 0.0763888888888889
+    },
+    "no_frente_a_nsps": {
+     "n": 2,
+     "prop": 0.013888888888888888
+    }
+   }
+  }
+ },
+ "por_diseno_condicion": {
+  "gemini": {
+   "G1|a": {
+    "n": 24,
+    "acuerdo": {
+     "n": 16,
+     "prop": 0.6666666666666666
+    },
+    "humanos_si_juez_no": {
+     "n": 4,
+     "prop": 0.16666666666666666
+    },
+    "humanos_no_juez_si": {
+     "n": 4,
+     "prop": 0.16666666666666666
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G1|b": {
+    "n": 24,
+    "acuerdo": {
+     "n": 19,
+     "prop": 0.7916666666666666
+    },
+    "humanos_si_juez_no": {
+     "n": 5,
+     "prop": 0.20833333333333334
+    },
+    "humanos_no_juez_si": {
+     "n": 0,
+     "prop": 0.0
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G1|c": {
+    "n": 24,
+    "acuerdo": {
+     "n": 12,
+     "prop": 0.5
+    },
+    "humanos_si_juez_no": {
+     "n": 11,
+     "prop": 0.4583333333333333
+    },
+    "humanos_no_juez_si": {
+     "n": 1,
+     "prop": 0.041666666666666664
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G2|a": {
+    "n": 24,
+    "acuerdo": {
+     "n": 16,
+     "prop": 0.6666666666666666
+    },
+    "humanos_si_juez_no": {
+     "n": 5,
+     "prop": 0.20833333333333334
+    },
+    "humanos_no_juez_si": {
+     "n": 3,
+     "prop": 0.125
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G2|b": {
+    "n": 24,
+    "acuerdo": {
+     "n": 19,
+     "prop": 0.7916666666666666
+    },
+    "humanos_si_juez_no": {
+     "n": 4,
+     "prop": 0.16666666666666666
+    },
+    "humanos_no_juez_si": {
+     "n": 1,
+     "prop": 0.041666666666666664
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G2|c": {
+    "n": 24,
+    "acuerdo": {
+     "n": 17,
+     "prop": 0.7083333333333334
+    },
+    "humanos_si_juez_no": {
+     "n": 4,
+     "prop": 0.16666666666666666
+    },
+    "humanos_no_juez_si": {
+     "n": 2,
+     "prop": 0.08333333333333333
+    },
+    "no_frente_a_nsps": {
+     "n": 1,
+     "prop": 0.041666666666666664
+    }
+   },
+   "total": {
+    "n": 144,
+    "acuerdo": {
+     "n": 99,
+     "prop": 0.6875
+    },
+    "humanos_si_juez_no": {
+     "n": 33,
+     "prop": 0.22916666666666666
+    },
+    "humanos_no_juez_si": {
+     "n": 11,
+     "prop": 0.0763888888888889
+    },
+    "no_frente_a_nsps": {
+     "n": 1,
+     "prop": 0.006944444444444444
+    }
+   }
+  },
+  "gpt-oss-120b": {
+   "G1|a": {
+    "n": 24,
+    "acuerdo": {
+     "n": 19,
+     "prop": 0.7916666666666666
+    },
+    "humanos_si_juez_no": {
+     "n": 0,
+     "prop": 0.0
+    },
+    "humanos_no_juez_si": {
+     "n": 5,
+     "prop": 0.20833333333333334
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G1|b": {
+    "n": 24,
+    "acuerdo": {
+     "n": 21,
+     "prop": 0.875
+    },
+    "humanos_si_juez_no": {
+     "n": 3,
+     "prop": 0.125
+    },
+    "humanos_no_juez_si": {
+     "n": 0,
+     "prop": 0.0
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G1|c": {
+    "n": 24,
+    "acuerdo": {
+     "n": 14,
+     "prop": 0.5833333333333334
+    },
+    "humanos_si_juez_no": {
+     "n": 7,
+     "prop": 0.2916666666666667
+    },
+    "humanos_no_juez_si": {
+     "n": 3,
+     "prop": 0.125
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G2|a": {
+    "n": 24,
+    "acuerdo": {
+     "n": 23,
+     "prop": 0.9583333333333334
+    },
+    "humanos_si_juez_no": {
+     "n": 1,
+     "prop": 0.041666666666666664
+    },
+    "humanos_no_juez_si": {
+     "n": 0,
+     "prop": 0.0
+    },
+    "no_frente_a_nsps": {
+     "n": 0,
+     "prop": 0.0
+    }
+   },
+   "G2|b": {
+    "n": 24,
+    "acuerdo": {
+     "n": 20,
+     "prop": 0.8333333333333334
+    },
+    "humanos_si_juez_no": {
+     "n": 2,
+     "prop": 0.08333333333333333
+    },
+    "humanos_no_juez_si": {
+     "n": 1,
+     "prop": 0.041666666666666664
+    },
+    "no_frente_a_nsps": {
+     "n": 1,
+     "prop": 0.041666666666666664
+    }
+   },
+   "G2|c": {
+    "n": 24,
+    "acuerdo": {
+     "n": 18,
+     "prop": 0.75
+    },
+    "humanos_si_juez_no": {
+     "n": 3,
+     "prop": 0.125
+    },
+    "humanos_no_juez_si": {
+     "n": 2,
+     "prop": 0.08333333333333333
+    },
+    "no_frente_a_nsps": {
+     "n": 1,
+     "prop": 0.041666666666666664
+    }
+   },
+   "total": {
+    "n": 144,
+    "acuerdo": {
+     "n": 115,
+     "prop": 0.7986111111111112
+    },
+    "humanos_si_juez_no": {
+     "n": 16,
+     "prop": 0.1111111111111111
+    },
+    "humanos_no_juez_si": {
+     "n": 11,
+     "prop": 0.0763888888888889
+    },
+    "no_frente_a_nsps": {
+     "n": 2,
+     "prop": 0.013888888888888888
+    }
+   }
+  }
+ }
+}

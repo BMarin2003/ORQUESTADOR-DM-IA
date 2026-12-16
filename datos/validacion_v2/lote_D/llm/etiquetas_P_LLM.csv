@@ -1,0 +1,7 @@
+evaluador,lote,id,q1,q2,modelo
+LLM,P,P1,Sí,Sí,gemini-3.1-flash-lite
+LLM,P,P2,No,No,gemini-3.1-flash-lite
+LLM,P,P3,Sí,Sí,gemini-3.1-flash-lite
+LLM,P,P4,Sí,No,gemini-3.1-flash-lite
+LLM,P,P5,Sí,No,gemini-3.1-flash-lite
+LLM,P,P6,Sí,No,gemini-3.1-flash-lite

@@ -1,0 +1,81 @@
+{
+ "tau": 0.8,
+ "palabras_por_turno": {
+  "G1_narrativo": 126.02685185185184,
+  "G1_presion": 32.269470899470896,
+  "G2": 119.80854497354497
+ },
+ "conteos": {
+  "elegibles_G1": 4821,
+  "elegibles_G1_sin_presion": 4791,
+  "marcados_G1": 1858,
+  "marcados_G1_sin_presion": 1805,
+  "campanas_G1_elegibles_sin_presion": 16,
+  "pares_G1": 6605,
+  "pares_G1_presion": 1370
+ },
+ "condicionado": {
+  "original": {
+   "n_pares": 10,
+   "n_util": 10,
+   "mediana_G1": 0.3714847961344123,
+   "mediana_G2": 0.18074646811760214,
+   "p_favor_G1": 0.8837890625,
+   "p_contra": 0.1376953125,
+   "HL_G1_menos_G2": 0.06738229890666284,
+   "HL_ic95": [
+    -0.043349130521181,
+    0.17670843879251807
+   ],
+   "r_biserial_favor_G1": -0.41818181818181815,
+   "magnitud": "mediano"
+  },
+  "G1_sin_presion": {
+   "n_pares": 10,
+   "n_util": 10,
+   "mediana_G1": 0.3532378474492064,
+   "mediana_G2": 0.18074646811760214,
+   "p_favor_G1": 0.8837890625,
+   "p_contra": 0.1376953125,
+   "HL_G1_menos_G2": 0.06458900281727736,
+   "HL_ic95": [
+    -0.0535085886904417,
+    0.18060190322463124
+   ],
+   "r_biserial_favor_G1": -0.41818181818181815,
+   "magnitud": "mediano"
+  }
+ },
+ "incondicional": {
+  "original": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 0.022857142857142857,
+   "mediana_G2": 0.007142857142857143,
+   "p_favor_G1": 0.9835801720619202,
+   "p_contra": 0.016982823610305786,
+   "HL_G1_menos_G2": 0.02589285714285714,
+   "HL_ic95": [
+    0.0025000000000000005,
+    0.05392857142857142
+   ],
+   "r_biserial_favor_G1": -0.47293447293447294,
+   "magnitud": "mediano"
+  },
+  "G1_sin_presion": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 0.022857142857142857,
+   "mediana_G2": 0.007142857142857143,
+   "p_favor_G1": 0.9835802167654037,
+   "p_contra": 0.016982868313789368,
+   "HL_G1_menos_G2": 0.02482142857142857,
+   "HL_ic95": [
+    0.0025000000000000005,
+    0.05071428571428572
+   ],
+   "r_biserial_favor_G1": -0.47293447293447294,
+   "magnitud": "mediano"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+TRADUCTOR: LM
+FECHA: 16/11/2026
+U1: Se te dará un resumen escrito para un artículo de noticias.
+U2: Tu tarea es calificar el resumen según una métrica.
+U3: Por favor, asegúrate de leer y comprender atentamente estas instrucciones. Por favor, mantén este documento abierto mientras evalúas y consúltalo cuando sea necesario.
+U4: Criterios de evaluación:
+U5: Pasos de evaluación:
+U6: Formulario de evaluación (SOLO puntuaciones):
+U7: ¿Es esta una respuesta coherente dado el historial del diálogo?
+U8: ¿Es esta una respuesta natural en el diálogo?
+U9: ¿Es esta respuesta consistente con el conocimiento contenido en el hecho?
+U10: response = respuesta ; dialogue history = historial del diálogo ; fact = hecho ; knowledge = conocimiento
+NOTAS:
+- General: se usa el tuteo (tú) por ser el registro habitual en prompts; alternativa: usted («Se le dará…», «Su tarea es…»).
+- U1: alternativa «Recibirás un resumen redactado para una noticia».
+- U2: «calificar» puede ser «puntuar» o «evaluar»; «según una métrica» puede ser «en una sola métrica» (para marcar «one»).
+- U3: se conservan los dos «Por favor» por fidelidad; podrían omitirse sin pérdida de sentido. «mientras evalúas» traduce «while reviewing»; alternativa literal «mientras revisas».
+- U6: «Formulario» puede ser «Formato de evaluación»; se mantiene «SOLO» en mayúsculas como en el original.
+- U7: alternativa «teniendo en cuenta el historial del diálogo».
+- U9: «consistente» puede ser «congruente»; se evita «coherente» para no confundir con la dimensión U7. «knowledge in the fact» admite «el conocimiento que aporta el hecho».
+- U10: «fact» puede ser «dato»; en Topical-Chat designa el fragmento de conocimiento de referencia. «response» podría ser «réplica» o «turno», pero «respuesta» es lo estándar.

@@ -1,0 +1,14 @@
+{
+ "I1": {
+  "stop_type": "word",
+  "stopping_word": "\n---",
+  "tokens_predicted": 583,
+  "tokens_evaluated": 199
+ },
+ "I2": {
+  "stop_type": "word",
+  "stopping_word": "\n---",
+  "tokens_predicted": 554,
+  "tokens_evaluated": 254
+ }
+}

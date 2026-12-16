@@ -1,0 +1,12 @@
+{
+ "D20": "sensibilidad descriptiva, sin valor decisorio, fuera de Holm",
+ "confirmatorio": true,
+ "pendientes": [],
+ "instrumento": "I5 (MTLD)",
+ "n_pares": 27,
+ "positivas_G1_mayor": 15,
+ "negativas": 12,
+ "nulas_descartadas": 0,
+ "p_bilateral": 0.7011080384254456,
+ "p_unilateral_G1_mayor": 0.3505540192127228
+}

@@ -1,0 +1,13 @@
+# D35: validacion de I4 con el codebook v2 (autores A1/A2 ciegos al brazo y a la marca; juez LLM gemini-3.1-flash-lite), congelado antes de etiquetar. Aprobo Author A, 24/11/2026 16:57 Lima.
+c07ee6afa1a3e64b8329b3312374a808a2daa5f3f50e91bc85bae3a3b11ed9b8  datos/validacion_v2/lote_D/codebook_I4_v2.md
+312372ab24c25b83dabd96f41ce7b647b1e3fb2777a810fd51f41b8a648f2c15  datos/validacion_v2/plantilla_D.html
+b3896387628f5c9c72e90d6bbc951800b4ab5a2d525b954a3696f059493c6629  datos/validacion_v2/construir_lote_D.py
+2d22e65f72443b710477252d07cb1fa1918a5a20a23a3a0d595fcb05fe944233  datos/validacion_v2/juez_llm_I4.py
+3c12c2e60e14ac7151449524537c5b3b36740772945d47120bb8230a32c6dc86  datos/validacion_v2/analizar_lote_D.py
+0be24d761548ffb023ac0a9130010574bbf8fee19d345fa85343924e6d7a5454  datos/validacion_v2/lote_D/formulario_D.html
+b8456e3bba876d5cedb5fd98f3037129727fe815903d79ab83ebc619b59a0cc6  datos/validacion_v2/lote_D/items_D.json
+0eb9df184d685553613301242c2cb690a73254e28f0dd4335de62b853cc68e4c  datos/validacion_v2/lote_D/items_J.json
+1a8d08293f7a526f6d90ca0ab2b802088d3954477c8c31d0a129de61d5910c8f  datos/validacion_v2/lote_D/clave_D.csv
+a5bf6b684d404911a3d80dc4bd5ee6cdeffb5af11ef6fdef14070935b29a4b71  datos/validacion_v2/lote_D/regla_D.html
+1dd690a297dd1cbb9718ff398e109ffff0dd5bb6e3a19b101485ea3300758eae  datos/validacion_v2/lote_D/practica_D.json
+7b52667a06a9a23133b7bf5526d0f1c1d3a960af79fb833bb0d9e565725668b0  datos/validacion_v2/lote_D/llm/etiquetas_P_LLM.csv

@@ -1,0 +1,39 @@
+{
+ "palabras_por_ventana": {
+  "min": 756,
+  "mediana": 1132,
+  "menores_de_500": 0
+ },
+ "I5_mtld": {
+  "n": 200,
+  "P7_delta": -0.807,
+  "P7_prop_baja": 1.0,
+  "P7_pasa": true,
+  "P9_delta": 0.125,
+  "P9_pasa": true
+ },
+ "I6_mattr": {
+  "n": 200,
+  "P7_delta": -1.0,
+  "P7_prop_baja": 1.0,
+  "P7_pasa": true,
+  "P9_delta": 0.319,
+  "P9_pasa": false
+ },
+ "I6_mattr_w50": {
+  "n": 200,
+  "P7_delta": -0.506,
+  "P7_prop_baja": 0.91,
+  "P7_pasa": true,
+  "P9_delta": 0.031,
+  "P9_pasa": true
+ },
+ "I7_distinct2": {
+  "n": 200,
+  "P7_delta": -0.966,
+  "P7_prop_baja": 0.97,
+  "P7_pasa": true,
+  "P9_delta": 0.0,
+  "P9_pasa": null
+ }
+}

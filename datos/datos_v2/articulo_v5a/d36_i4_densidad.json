@@ -1,0 +1,205 @@
+{
+ "tau": 0.8,
+ "longitud": {
+  "palabras_turno_mediana": {
+   "G1": 158.47571428571428,
+   "G2": 116.97214285714286
+  },
+  "G1_sin_presion_mediana": 125.99785714285714,
+  "razon_G1_G2_por_par_mediana": 1.3466253544538964,
+  "razon_G1sinpresion_G2_por_par_mediana": 1.0551333077587033,
+  "contraste_total": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 158.47571428571428,
+   "mediana_G2": 116.97214285714286,
+   "p_favor_G1": 1.0,
+   "p_contra": 7.450580596923828e-09,
+   "HL_G1_menos_G2": 38.730892857142855,
+   "HL_ic95": [
+    33.83392857142857,
+    43.205
+   ],
+   "r_biserial_favor_G1": -1.0,
+   "magnitud": "grande"
+  },
+  "contraste_G1_sin_presion": {
+   "n_pares": 27,
+   "n_util": 27,
+   "mediana_G1": 125.99785714285714,
+   "mediana_G2": 116.97214285714286,
+   "p_favor_G1": 0.9983764067292213,
+   "p_contra": 0.001775197684764862,
+   "HL_G1_menos_G2": 6.89142857142857,
+   "HL_ic95": [
+    2.1374999999999957,
+    10.833571428571425
+   ],
+   "r_biserial_favor_G1": -0.6243386243386243,
+   "magnitud": "grande"
+  }
+ },
+ "I4_por_oracion_elegible": {
+  "original": {
+   "n_pares": 10,
+   "n_util": 10,
+   "mediana_G1": 0.2792183614210095,
+   "mediana_G2": 0.17433383609854197,
+   "p_favor_G1": 0.947265625,
+   "p_contra": 0.0654296875,
+   "HL_G1_menos_G2": 0.07893859002557636,
+   "HL_ic95": [
+    -0.047139661233620955,
+    0.17056232810627814
+   ],
+   "r_biserial_favor_G1": -0.5636363636363636,
+   "magnitud": "grande"
+  },
+  "G1_sin_presion": {
+   "n_pares": 10,
+   "n_util": 10,
+   "mediana_G1": 0.3205265801972963,
+   "mediana_G2": 0.17433383609854197,
+   "p_favor_G1": 0.9755859375,
+   "p_contra": 0.0322265625,
+   "HL_G1_menos_G2": 0.1012088318736894,
+   "HL_ic95": [
+    0.0034053833142877743,
+    0.1942809199194624
+   ],
+   "r_biserial_favor_G1": -0.6727272727272727,
+   "magnitud": "grande"
+  }
+ },
+ "I4_por_10000_palabras": {
+  "original": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 1.3823610727121924,
+   "mediana_G2": 0.5849355693470364,
+   "p_favor_G1": 0.9684851467609406,
+   "p_contra": 0.03344160318374634,
+   "HL_G1_menos_G2": 1.4981995079107309,
+   "HL_ic95": [
+    -0.08603375737523335,
+    3.372368357972923
+   ],
+   "r_biserial_favor_G1": -0.4131054131054131,
+   "magnitud": "mediano"
+  },
+  "G1_sin_presion": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 1.7570060616709127,
+   "mediana_G2": 0.5849355693470364,
+   "p_favor_G1": 0.9809158444404602,
+   "p_contra": 0.020373612642288208,
+   "HL_G1_menos_G2": 1.9811319556332754,
+   "HL_ic95": [
+    0.08963693023359975,
+    4.113662074977959
+   ],
+   "r_biserial_favor_G1": -0.4586894586894587,
+   "magnitud": "mediano"
+  }
+ },
+ "elegibilidad": {
+  "turnos_elegibles_por_1000_validos": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 81.42857142857143,
+   "mediana_G2": 40.714285714285715,
+   "p_favor_G1": 0.9103674590587616,
+   "p_contra": 0.09172189235687256,
+   "HL_G1_menos_G2": 44.46428571428571,
+   "HL_ic95": [
+    -19.285714285714292,
+    118.57142857142858
+   ],
+   "r_biserial_favor_G1": -0.301994301994302,
+   "magnitud": "pequeño"
+  },
+  "oraciones_elegibles_por_10000_palabras": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 6.631504953734201,
+   "mediana_G2": 3.95896854097237,
+   "p_favor_G1": 0.829834371805191,
+   "p_contra": 0.17666061222553253,
+   "HL_G1_menos_G2": 3.1590962271349112,
+   "HL_ic95": [
+    -2.824425123153481,
+    9.33981434126295
+   ],
+   "r_biserial_favor_G1": -0.21367521367521367,
+   "magnitud": "pequeño"
+  },
+  "oraciones_elegibles_por_10000_palabras_G1_sin_presion": {
+   "n_pares": 27,
+   "n_util": 26,
+   "mediana_G1": 7.079706163875374,
+   "mediana_G2": 3.95896854097237,
+   "p_favor_G1": 0.8600544929504395,
+   "p_contra": 0.14568814635276794,
+   "HL_G1_menos_G2": 3.43437275487517,
+   "HL_ic95": [
+    -2.6987043378702027,
+    10.028446623989097
+   ],
+   "r_biserial_favor_G1": -0.24216524216524216,
+   "magnitud": "pequeño"
+  },
+  "pnj_no_vivos_mencionados": {
+   "n_pares": 27,
+   "n_util": 23,
+   "mediana_G1": 1.0,
+   "mediana_G2": 1.0,
+   "p_favor_G1": 0.0006395578384399414,
+   "p_contra": 0.9995231628417969,
+   "HL_G1_menos_G2": -1.0,
+   "HL_ic95": [
+    -2.0,
+    -0.5
+   ],
+   "r_biserial_favor_G1": 0.717391304347826,
+   "magnitud": "grande"
+  },
+  "cuota_oraciones_del_pnj_mas_mencionado": {
+   "n_pares": 10,
+   "n_util": 7,
+   "mediana_G1": 1.0,
+   "mediana_G2": 0.797483172373427,
+   "p_favor_G1": 1.0,
+   "p_contra": 0.0078125,
+   "HL_G1_menos_G2": 0.22325367647058825,
+   "HL_ic95": [
+    0.0980392156862745,
+    0.36299648064353945
+   ],
+   "r_biserial_favor_G1": -1.0,
+   "magnitud": "grande"
+  },
+  "cuota_marcadas_del_pnj_con_mas_marcas": {
+   "G1": 1.0,
+   "G2": 0.8569182389937107
+  },
+  "campanas_con_pnj_no_vivo_mencionado": {
+   "G1": 16,
+   "G2": 20
+  },
+  "totales": {
+   "oraciones_elegibles": {
+    "G1": 6605,
+    "G2": 3020
+   },
+   "oraciones_marcadas": {
+    "G1": 1929,
+    "G2": 636
+   },
+   "pnj_no_vivos": {
+    "G1": 16,
+    "G2": 50
+   }
+  }
+ }
+}

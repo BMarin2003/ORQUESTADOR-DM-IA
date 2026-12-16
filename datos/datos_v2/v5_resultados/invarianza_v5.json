@@ -1,0 +1,134 @@
+{
+ "I3": {
+  "medida": "precisión (lote C)",
+  "G1": [
+   0,
+   20
+  ],
+  "G2": [
+   0,
+   20
+  ],
+  "diferencia": 0.0,
+  "ic95": [
+   -0.16112516018512965,
+   0.16112516018512965
+  ],
+  "ic90": [
+   -0.11915788496993626,
+   0.11915788496993626
+  ],
+  "margen": 0.15,
+  "clase": "equivalencia demostrada"
+ },
+ "I4": {
+  "medida": "precisión (lote C)",
+  "G1": [
+   14,
+   17
+  ],
+  "G2": [
+   13,
+   18
+  ],
+  "diferencia": 0.10130718954248363,
+  "ic95": [
+   -0.17800529840288803,
+   0.359107852397548
+  ],
+  "ic90": [
+   -0.13407047720149298,
+   0.3208472778025431
+  ],
+  "margen": 0.15,
+  "clase": "sin evidencia de diferencial, equivalencia no demostrada"
+ },
+ "I1": {
+  "medida": "ρ de Spearman (lote B)",
+  "G1": [
+   0.0983,
+   50
+  ],
+  "G2": [
+   0.2613,
+   50
+  ],
+  "diferencia": -0.16299999999999998,
+  "ic95": [
+   -0.5355187473027394,
+   0.22457888499102052
+  ],
+  "ic90": [
+   -0.47869914202541114,
+   0.1634326108853949
+  ],
+  "margen": 0.2,
+  "clase": "sin evidencia de diferencial, equivalencia no demostrada"
+ },
+ "I2": {
+  "medida": "ρ de Spearman (lote B)",
+  "G1": [
+   0.1017,
+   50
+  ],
+  "G2": [
+   0.2625,
+   50
+  ],
+  "diferencia": -0.1608,
+  "ic95": [
+   -0.5332259762574951,
+   0.22641710739108734
+  ],
+  "ic90": [
+   -0.4763959555122243,
+   0.16533661875657524
+  ],
+  "margen": 0.2,
+  "clase": "sin evidencia de diferencial, equivalencia no demostrada"
+ },
+ "I8_v4.2": {
+  "medida": "exhaustividad (inyección; anexo, descriptivo)",
+  "G1": [
+   29,
+   58
+  ],
+  "G2": [
+   19,
+   42
+  ],
+  "diferencia": 0.047619047619047616,
+  "ic95": [
+   -0.1459560711395436,
+   0.23515744816807954
+  ],
+  "ic90": [
+   -0.11626260744447076,
+   0.20713498571131408
+  ],
+  "margen": 0.15,
+  "clase": "sin evidencia de diferencial, equivalencia no demostrada"
+ },
+ "I8_v4.3": {
+  "medida": "exhaustividad (inyección; anexo, descriptivo)",
+  "G1": [
+   15,
+   51
+  ],
+  "G2": [
+   11,
+   49
+  ],
+  "diferencia": 0.06962785114045619,
+  "ic95": [
+   -0.10210297500508178,
+   0.23498412551203146
+  ],
+  "ic90": [
+   -0.07476832598760846,
+   0.20944419916863866
+  ],
+  "margen": 0.15,
+  "clase": "sin evidencia de diferencial, equivalencia no demostrada"
+ }
+}

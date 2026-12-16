@@ -1,0 +1,7 @@
+celda,oraciones,generaciones_distintas,max_oraciones_por_generacion,turnos_distintos,max_oraciones_por_turno,campanas_distintas
+MA(a),24,24,1,17,2,10
+MA(b),24,23,2,17,2,10
+MA(c),24,19,3,12,4,6
+SC(a),24,23,2,19,2,11
+SC(b),24,24,1,18,2,12
+SC(c),24,22,2,17,2,11

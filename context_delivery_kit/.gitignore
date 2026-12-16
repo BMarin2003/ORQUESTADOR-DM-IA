@@ -1,0 +1,8 @@
+# venv y codigo de terceros clonado: no se versionan
+.venv/
+terceros/
+__pycache__/
+
+resultados/sillytavern/servidor.log
+resultados/**/_preparacion.jsonl
+*.egg-info/
