@@ -3315,3 +3315,18 @@ Solo se consultan archivos y fuentes; no hay análisis.
        - El push lo autoriza Bryan después de ver eso.
   - **Origen:** autores (auditoría de la v37).
   - **¿Cambia una cifra del cuerpo?** No.
+
+- **D91 (16/12/2026, registrada antes de cambiar nada): verificación de los registros comprimidos y rotación v7.**
+  - **Brecha que cierra:** `datos/logs/` (281 registros por turno y por llamada) no estaba cubierto por el v5 ni por el v6, y el verificador no abría `datos/logs.tar.xz` del espejo. De esos 281, 97 están anonimizados en la capa; los otros 184 no tenían hash en ningún archivo sellado.
+  - **Qué se hace:**
+    1. `LOGS_v7.sha256`, archivo cubierto por el manifiesto v7: el SHA-256 del contenido normalizado a LF de cada uno de los 281 registros originales.
+    2. El verificador compara cada registro con esa lista:
+       - en el repositorio, desde `datos/logs/`;
+       - en el espejo, descomprimiendo `datos/logs.tar.xz` en memoria.
+       Un registro sin cambios debe coincidir con la lista. Uno anonimizado debe estar declarado en la capa: el hash de la lista entre los del original, y el contenido igual al hash anonimizado. Un registro alterado, faltante o sobrante es un fallo.
+    3. `MANIFIESTO_v7.sha256` cita el v6 (`3c849c04…a990`), que a su vez cita el v5. Se sella con OpenTimestamps.
+    4. La capa pasa a `ANONIMIZACION_espejo_v7.json`, regenerada sobre los archivos de la v7 y sellada. La capa v6 se retira; queda en la historia de Git.
+    5. El espejo se arma cuando el sello v7 esté anclado en Bitcoin, con el `.ots` ya anclado. La rama `espejo-anonimo` se reemplaza (force-push) por un solo commit. Aún no hay entrada en anonymous.4open.science.
+  - **Origen:** autores (revisión del espejo).
+  - **¿Cambia una cifra del cuerpo?** No.
+  - **Nota D91 (mismo día):** el filtro del v6 excluía, sin distinguir mayúsculas, todo archivo cuya ruta contenía «manifiesto_v», y con eso dejaba fuera del manifiesto los propios `construir_manifiesto_v5.py` y `construir_manifiesto_v6.py` y la copia del v5 en `_versiones/`. El v7 excluye solo los archivos que se llaman `MANIFIESTO_v*` y cubre esos programas, más `construir_manifiesto_v7.py`.

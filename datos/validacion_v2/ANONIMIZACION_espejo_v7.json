@@ -1,5 +1,5 @@
 {
- "descripcion": "D90. Capa de anonimización del espejo: por archivo, SHA-256 del original (sus tres formas de fin de línea), SHA-256 del anonimizado (normalizado a LF; null si se omitió) y categorías de reemplazo. No contiene los términos reemplazados.",
+ "descripcion": "D90–D91. Capa de anonimización del espejo: por archivo, SHA-256 del original (sus tres formas de fin de línea), SHA-256 del anonimizado (normalizado a LF; null si se omitió) y categorías de reemplazo. No contiene los términos reemplazados.",
  "archivos": {
   "LICENSE": {
    "antes": [
@@ -2541,11 +2541,11 @@
   },
   "datos/validacion_v2/registro_desviaciones_v5.md": {
    "antes": [
-    "0953be38f9deab20734b986ab776a20404f3cfc271217e11eebbb84488cd6a9d",
-    "1f2b395b251d8d42e30c0c899812802b1eb61f014b2f30491b461d10e174ce41",
-    "90dbfdcac55a7d6011b567dc989f3187b8d79e658779d14c07109b280cbd4d75"
+    "984d4f3dd15bf401ad1f9c72152ea6ddf2b4b614e6e9a3b504286476c719740d",
+    "c3f790f247f41da1d463ea6fa154f99d6db01b0b01e8d87d1a290242b3b8e135",
+    "c4670d0311172a041a3fab50294538c7b094020bd0c8a05c0c82a324d014e631"
    ],
-   "despues": "d709e669f47212fb52db539cd2522d01c4fbbca9f34643ebfc6eb1aa9f36963f",
+   "despues": "4c9a95ba4f241ccc445b9328ba2de3a00b75849cd405300778e048c13bae21fa",
    "tipo": [
     "doi",
     "nombre_autor",

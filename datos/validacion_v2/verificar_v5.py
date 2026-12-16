@@ -1,8 +1,8 @@
-"""Verificación integral de la evidencia del plan v5, con un solo comando (versión final, D90).
-1. Manifiesto: cada archivo de MANIFIESTO_v6.sha256 existe y conserva su SHA-256 del contenido normalizado a LF (el registro
+"""Verificación integral de la evidencia del plan v5, con un solo comando (versión final, D90–D91).
+1. Manifiesto: cada archivo de MANIFIESTO_v7.sha256 existe y conserva su SHA-256 del contenido normalizado a LF (el registro
    de desviaciones, de solo agregar, basta con que conserve lo sellado como prefijo exacto); informa los archivos nuevos que
-   no están en el manifiesto. El .ots del v6 debe sellar el v6; el v6 debe citar el v5 (ce1bc4cb…), y el .ots del v5 debe
-   seguir sellando el v5. Si existe la capa de anonimización del espejo (ANONIMIZACION_espejo_v6.json), también su .ots.
+   no están en el manifiesto. La cadena de manifiestos debe estar completa: el v7 cita el v6, el v6 cita el v5 (ce1bc4cb…),
+   y cada .ots sella su manifiesto. Si existe la capa de anonimización del espejo (ANONIMIZACION_espejo_v7.json), también su .ots.
 2. Congelamientos: cada archivo *.sha256 de datos/validacion_v2 (formato «<hash>  <ruta>  [comentario]») coincide, o la
    versión congelada se conserva byte a byte: sustituida por una desviación registrada (sustituciones_v5.json), copiada en
    _versiones/congelados_git/ o, si hay historia, en Git.
@@ -10,6 +10,9 @@
    programas no se tocan y ningún archivo versionado se reescribe) y compara con las salidas guardadas: consolidar_lote_C.py
    (lote_C/resultados_lote_C.json y .md), normalidad_v5.py (normalidad_v5.csv, .md y bloques) e invarianza_v5.py (salida
    estándar, comparada con invarianza_v5_salida.md).
+4. Registros (D91): cada uno de los registros de LOGS_v7.sha256 (archivo cubierto por el v7) se lee de datos/logs/ o, en el
+   espejo, de datos/logs.tar.xz descomprimido en memoria, y su SHA-256 normalizado a LF debe coincidir con la lista, o con el
+   hash anonimizado que declara la capa. Un registro alterado, faltante o sobrante es un fallo.
 Espejo anónimo: un archivo distinto de lo sellado se acepta solo si la capa lo declara y su contenido actual coincide
 exactamente con el hash anonimizado declarado; entonces valen los hashes del original que la capa guarda (sin los términos
 reemplazados). Un archivo omitido del espejo se acepta solo si la capa lo declara omitido. Cualquier otro cambio es un fallo.
@@ -18,15 +21,16 @@ línea con su total), las versiones congeladas conservadas fuera de su ruta y el
 Sale con código 0 solo si no hay fallos. No modifica ningún archivo versionado.
 Uso: PYTHONUTF8=1 <venv>/python datos/validacion_v2/verificar_v5.py
 """
-import hashlib, json, os, subprocess, sys, tempfile
+import hashlib, json, os, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 VAL = RAIZ / "datos/validacion_v2"
 PY = sys.executable
 ENV = dict(os.environ, PYTHONUTF8="1")
-MAN6, MAN5 = VAL / "MANIFIESTO_v6.sha256", VAL / "MANIFIESTO_v5.sha256"
-CAPA = VAL / "ANONIMIZACION_espejo_v6.json"
+MAN7, MAN6, MAN5 = VAL / "MANIFIESTO_v7.sha256", VAL / "MANIFIESTO_v6.sha256", VAL / "MANIFIESTO_v5.sha256"
+LOGS = VAL / "LOGS_v7.sha256"
+CAPA = VAL / "ANONIMIZACION_espejo_v7.json"
 FIN_DE_LINEA = "difiere solo en el fin de línea"
 
 # Documentos vivos de solo agregar: basta con que lo sellado sea un prefijo exacto del archivo actual.
@@ -186,7 +190,7 @@ def correr_desviado(prog, tmp):
 def main():
     fallos, avisos = [], []
     # 1. Manifiesto
-    pares = leer_hashes(MAN6)
+    pares = leer_hashes(MAN7)
     for h, ruta in pares:
         p = RAIZ / ruta
         if not p.is_file():
@@ -207,15 +211,17 @@ def main():
             fallos.append(f"cambió: {ruta}")
     en_man = {r for _, r in pares}
     sys.path.insert(0, str(VAL))
-    from construir_manifiesto_v6 import archivos   # noqa: E402
+    from construir_manifiesto_v7 import archivos   # noqa: E402
     nuevos = [r for r in archivos() if r not in en_man]
-    print(f"[1] Manifiesto v6: {len(pares)} archivos, {len(pares) - sum(f.startswith(('falta', 'cambió')) for f in fallos)} "
+    print(f"[1] Manifiesto v7: {len(pares)} archivos, {len(pares) - sum(f.startswith(('falta', 'cambió')) for f in fallos)} "
           f"intactos o declarados; {len(nuevos)} archivos posteriores al manifiesto.")
-    citado = next((l.split()[3] for l in MAN6.read_text(encoding="utf-8").splitlines()
-                   if l.startswith("# cita MANIFIESTO_v5.sha256 ")), None)
-    if not citado or citado not in variantes(MAN5.read_bytes()):
-        fallos.append("manifiesto: el v6 no cita el SHA-256 del v5 que está en disco")
-    sellos = [(MAN6, "manifiesto v6"), (MAN5, "manifiesto v5 (citado por el v6)")] + ([(CAPA, "capa del espejo")] if CAPA.is_file() else [])
+    for nuevo, viejo in ((MAN7, MAN6), (MAN6, MAN5)):
+        citado = next((l.split()[3] for l in nuevo.read_text(encoding="utf-8").splitlines()
+                       if l.startswith(f"# cita {viejo.name} ")), None)
+        if not citado or citado not in variantes(viejo.read_bytes()):
+            fallos.append(f"manifiesto: {nuevo.name} no cita el SHA-256 de {viejo.name} que está en disco")
+    sellos = [(MAN7, "manifiesto v7"), (MAN6, "manifiesto v6 (citado por el v7)"), (MAN5, "manifiesto v5 (citado por el v6)")]
+    sellos += [(CAPA, "capa del espejo")] if CAPA.is_file() else []
     for arch, nombre in sellos:
         motivo = sello_corresponde(arch, arch.with_name(arch.name + ".ots"))
         if motivo:
@@ -226,7 +232,7 @@ def main():
     # 2. Congelamientos
     n2, a2 = 0, len(avisos)
     for f in sorted(VAL.glob("*.sha256")):
-        if f.name.startswith("MANIFIESTO"):
+        if f.name.startswith(("MANIFIESTO", "LOGS_v")):    # LOGS_v7: se comprueba en [4]
             continue
         for h, ruta in leer_hashes(f):
             n2 += 1
@@ -272,6 +278,30 @@ def main():
     if not (variantes(txt.encode("utf-8")) & originales(base, (RAIZ / base).read_bytes())):
         fallos.append("reproducción: invarianza_v5.py no reproduce invarianza_v5_salida.md")
     print("[3] Reproducción en carpeta temporal: consolidación del lote C, normalidad e invarianza.")
+    # 4. Registros (D91)
+    lista = dict((r, h) for h, r in leer_hashes(LOGS))
+    tar = RAIZ / "datos/logs.tar.xz"
+    if tar.is_file():
+        origen, regs = "datos/logs.tar.xz (en memoria)", {}
+        with tarfile.open(tar, "r:xz") as tf:
+            for m in tf.getmembers():
+                if m.isfile():
+                    regs[m.name] = tf.extractfile(m).read()
+    else:
+        origen = "datos/logs/"
+        regs = {rel(p): p.read_bytes() for p in (RAIZ / "datos/logs").rglob("*") if p.is_file()}
+    n_anon = 0
+    for r, h in lista.items():
+        if r not in regs:
+            fallos.append(f"registro: falta {r}")
+        elif h in variantes(regs[r]):
+            continue
+        elif anonimizado(r, regs[r]) and h in CAPA_ARCH[r]["antes"]:
+            n_anon += 1
+        else:
+            fallos.append(f"registro: cambió {r}")
+    fallos += [f"registro: {r} no está en {LOGS.name}" for r in regs if r not in lista]
+    print(f"[4] Registros: {len(lista)} en {LOGS.name}, leídos de {origen}; {n_anon} anonimizados y declarados en la capa.")
     eol = [a for a in avisos if FIN_DE_LINEA in a]
     espejo = [a for a in avisos if "del espejo" in a or "en el espejo" in a]
     resto = [a for a in avisos if a not in eol and a not in espejo]
@@ -290,7 +320,7 @@ def main():
         print("\nFALLOS:")
         print("\n".join("  - " + f for f in fallos))
         sys.exit(1)
-    print("\nTODO VERIFICADO: la evidencia coincide con el manifiesto v6 sellado, los congelamientos están íntegros y los "
+    print("\nTODO VERIFICADO: la evidencia coincide con el manifiesto v7 sellado, los registros con su lista, los congelamientos están íntegros y los "
           "programas reproducen sus salidas.")
 
 

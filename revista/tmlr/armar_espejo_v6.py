@@ -1,4 +1,4 @@
-"""D90: arma el árbol del espejo anónimo (solo el depósito) y escribe la capa datos/validacion_v2/ANONIMIZACION_espejo_v6.json.
+"""D90–D91: arma el árbol del espejo anónimo (solo el depósito) y escribe la capa datos/validacion_v2/ANONIMIZACION_espejo_v7.json.
 La capa guarda, por archivo cambiado u omitido, los SHA-256 del original (sus tres formas de fin de línea), el SHA-256 del
 anonimizado (normalizado a LF) y las categorías de reemplazo; nunca los términos originales. Este programa sí los contiene y por
 eso no entra en el espejo.
@@ -13,7 +13,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "datos/validacion_v2"))
 from construir_manifiesto_v6 import normalizado   # noqa: E402
 
-CAPA = RAIZ / "datos/validacion_v2/ANONIMIZACION_espejo_v6.json"
+CAPA = RAIZ / "datos/validacion_v2/ANONIMIZACION_espejo_v7.json"
 CARPETAS = ("experimento/scripts/", "motor/", "datos/datos_v2/", "datos/validacion_v2/", "datos/transcripciones/",
             "datos/externos/", "context_delivery_kit/", "supplement/")
 SUELTOS = {"LICENSE", "LICENSE-DATA.md", "iniciar_juez.cmd", "correr_geval.cmd", ".gitignore", ".gitattributes"}
@@ -156,7 +156,7 @@ def main():
                 (destino / p).write_bytes(b2)
                 n_copiados += 1
     (destino / "datos/logs.tar.xz").write_bytes(buf.getvalue())
-    doc = {"descripcion": "D90. Capa de anonimización del espejo: por archivo, SHA-256 del original (sus tres formas de fin de "
+    doc = {"descripcion": "D90–D91. Capa de anonimización del espejo: por archivo, SHA-256 del original (sus tres formas de fin de "
                           "línea), SHA-256 del anonimizado (normalizado a LF; null si se omitió) y categorías de reemplazo. "
                           "No contiene los términos reemplazados.",
            "archivos": dict(sorted(capa.items()))}
