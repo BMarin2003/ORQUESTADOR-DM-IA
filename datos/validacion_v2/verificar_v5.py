@@ -1,27 +1,36 @@
-"""Verificación integral de la evidencia del plan v5, con un solo comando.
-1. Manifiesto: cada archivo de MANIFIESTO_v5.sha256 existe y conserva su SHA-256, salvo el fin de línea (el registro de
-   desviaciones, de solo agregar, basta con que conserve lo sellado como prefijo exacto); informa los archivos nuevos que no
-   están en el manifiesto (no es un error: es trabajo posterior al sello). D85: MANIFIESTO_v5.sha256.ots debe existir y
-   sellar el SHA-256 exacto del manifiesto vigente; si falta, no se lee o sella otro hash, es un fallo.
-2. Congelamientos: cada archivo *.sha256 de datos/validacion_v2 (formato «<hash>  <ruta>  [comentario]») coincide.
-3. Reproducción: vuelve a correr los programas deterministas y comprueba que reproducen exactamente las salidas guardadas:
-   consolidar_lote_C.py (lote_C/resultados_lote_C.json y .md), normalidad_v5.py (normalidad_v5.csv, .md y bloques) e
-   invarianza_v5.py (salida estándar, comparada con invarianza_v5_salida.md; si no existe, se crea como línea base).
-Se informan como avisos (no fallos) los archivos que difieren solo en el fin de línea, aquellos cuya versión congelada está
-íntegra en la historia de Git y los sustituidos por una desviación registrada cuya versión anterior se conserva byte a
-byte (sustituciones_v5.json y, después del sello, sustituciones_posteriores_v5.json). D89: cada archivo se compara en tres
-formas (bytes crudos, CRLF→LF y LF→CRLF), también en el prefijo del registro de solo agregar; los sellados con fin de línea
-mezclado se rearman con fin_de_linea_v5.json y valen solo si el SHA-256 coincide; una ruta de .pytest_cache/ que falta se
-informa como «no versionado (caché)». Sale con código 0 solo si no hay fallos. No modifica ningún archivo congelado.
+"""Verificación integral de la evidencia del plan v5, con un solo comando (versión final, D90).
+1. Manifiesto: cada archivo de MANIFIESTO_v6.sha256 existe y conserva su SHA-256 del contenido normalizado a LF (el registro
+   de desviaciones, de solo agregar, basta con que conserve lo sellado como prefijo exacto); informa los archivos nuevos que
+   no están en el manifiesto. El .ots del v6 debe sellar el v6; el v6 debe citar el v5 (ce1bc4cb…), y el .ots del v5 debe
+   seguir sellando el v5. Si existe la capa de anonimización del espejo (ANONIMIZACION_espejo_v6.json), también su .ots.
+2. Congelamientos: cada archivo *.sha256 de datos/validacion_v2 (formato «<hash>  <ruta>  [comentario]») coincide, o la
+   versión congelada se conserva byte a byte: sustituida por una desviación registrada (sustituciones_v5.json), copiada en
+   _versiones/congelados_git/ o, si hay historia, en Git.
+3. Reproducción: vuelve a correr los programas deterministas con sus escrituras desviadas a una carpeta temporal (los
+   programas no se tocan y ningún archivo versionado se reescribe) y compara con las salidas guardadas: consolidar_lote_C.py
+   (lote_C/resultados_lote_C.json y .md), normalidad_v5.py (normalidad_v5.csv, .md y bloques) e invarianza_v5.py (salida
+   estándar, comparada con invarianza_v5_salida.md).
+Espejo anónimo: un archivo distinto de lo sellado se acepta solo si la capa lo declara y su contenido actual coincide
+exactamente con el hash anonimizado declarado; entonces valen los hashes del original que la capa guarda (sin los términos
+reemplazados). Un archivo omitido del espejo se acepta solo si la capa lo declara omitido. Cualquier otro cambio es un fallo.
+Se informan como avisos (no fallos) los archivos anonimizados u omitidos, los que difieren solo en el fin de línea (en una
+línea con su total), las versiones congeladas conservadas fuera de su ruta y el prefijo del registro.
+Sale con código 0 solo si no hay fallos. No modifica ningún archivo versionado.
 Uso: PYTHONUTF8=1 <venv>/python datos/validacion_v2/verificar_v5.py
 """
-import hashlib, os, subprocess, sys
+import hashlib, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 VAL = RAIZ / "datos/validacion_v2"
 PY = sys.executable
 ENV = dict(os.environ, PYTHONUTF8="1")
+MAN6, MAN5 = VAL / "MANIFIESTO_v6.sha256", VAL / "MANIFIESTO_v5.sha256"
+CAPA = VAL / "ANONIMIZACION_espejo_v6.json"
+FIN_DE_LINEA = "difiere solo en el fin de línea"
+
+# Documentos vivos de solo agregar: basta con que lo sellado sea un prefijo exacto del archivo actual.
+SOLO_AGREGAR = {"datos/validacion_v2/registro_desviaciones_v5.md"}
 
 
 def sha(p):
@@ -32,8 +41,36 @@ def sha(p):
     return h.hexdigest()
 
 
-# Documentos vivos de solo agregar: basta con que lo sellado sea un prefijo exacto del archivo actual.
-SOLO_AGREGAR = {"datos/validacion_v2/registro_desviaciones_v5.md"}
+def variantes(b):
+    n = b.replace(b"\r\n", b"\n")
+    return {hashlib.sha256(v).hexdigest() for v in (b, n, n.replace(b"\n", b"\r\n"))}
+
+
+def leer_capa():
+    return json.loads(CAPA.read_text(encoding="utf-8"))["archivos"] if CAPA.is_file() else {}
+
+
+CAPA_ARCH = leer_capa()
+
+
+def originales(ruta, b):
+    """Hashes que cuentan como el contenido original del archivo: sus tres formas de fin de línea y, solo si su contenido
+    coincide exactamente con el hash anonimizado que declara la capa del espejo, los hashes del original que guarda la capa."""
+    hs = variantes(b)
+    e = CAPA_ARCH.get(ruta)
+    if e and e.get("despues") and e["despues"] in hs:
+        hs |= set(e["antes"])
+    return hs
+
+
+def anonimizado(ruta, b):
+    e = CAPA_ARCH.get(ruta)
+    return bool(e and e.get("despues") and e["despues"] in variantes(b))
+
+
+def omitido(ruta, h=None):
+    e = CAPA_ARCH.get(ruta)
+    return bool(e and e.get("despues") is None and (h is None or h in e["antes"]))
 
 
 def sello_corresponde(man, ots):
@@ -54,32 +91,15 @@ def sello_corresponde(man, ots):
         return f"no se pudo leer {ots.name}: {type(e).__name__}: {e}"
     if not isinstance(dtf.file_hash_op, OpSHA256):
         return f"{ots.name} no usa SHA-256"
-    if dtf.file_digest.hex() not in variantes(man.read_bytes()):    # D89: el sello se tomó sobre la copia CRLF de Windows
+    if dtf.file_digest.hex() not in variantes(man.read_bytes()):    # D89: el sello puede tomarse sobre la copia CRLF
         return f"{ots.name} sella {dtf.file_digest.hex()[:12]}…, pero {man.name} tiene SHA-256 {sha(man)[:12]}…"
     return None
 
 
-def mezclado(ruta, b):
-    """D89: los bytes sellados de un archivo con fin de línea mezclado, rearmados desde su contenido normalizado con el mapa
-    de fin_de_linea_v5.json (líneas que terminaban en LF; las demás, en CRLF). None si el archivo no está declarado."""
-    f = VAL / "fin_de_linea_v5.json"
-    if not f.is_file():
-        return None
-    import json
-    m = json.loads(f.read_text(encoding="utf-8")).get(ruta)
-    if not m:
-        return None
-    lf = set(m["lf_en_lineas"])
-    lineas = b.replace(b"\r\n", b"\n").split(b"\n")
-    return b"".join(x + (b"\n" if i + 1 in lf else b"\r\n") for i, x in enumerate(lineas[:-1])) + lineas[-1]
-
-
-def prefijo_sellado(p, h, ruta=None):
-    """D89: lo sellado es un prefijo exacto de alguna de las tres formas del archivo, o de sus bytes rearmados."""
-    b = p.read_bytes()
+def prefijo_sellado(b, h):
+    """Lo sellado (h) es un prefijo exacto, terminado en salto de línea, de alguna de las tres formas de b."""
     n = b.replace(b"\r\n", b"\n")
-    formas = [b, n, n.replace(b"\n", b"\r\n"), mezclado(ruta, b) if ruta else None]
-    for f in [x for x in formas if x]:
+    for f in (b, n, n.replace(b"\n", b"\r\n")):
         if any(hashlib.sha256(f[:i + 1]).hexdigest() == h for i, c in enumerate(f) if c == 0x0A):
             return True
     return False
@@ -94,16 +114,14 @@ def leer_hashes(archivo):
     return pares
 
 
-def variantes(b):
-    n = b.replace(b"\r\n", b"\n")
-    return {hashlib.sha256(v).hexdigest() for v in (b, n, n.replace(b"\n", b"\r\n"))}
-
-
 def en_git(ruta, h):
     """Versión del archivo en la historia de Git (ruta original o tras la reorganización) con SHA-256 h."""
     for pref in ("", "experimento/", "motor/", "datos/"):
-        log = subprocess.run(["git", "log", "--all", "--format=%h %ad", "--date=short", "--", pref + ruta], cwd=RAIZ,
-                             capture_output=True, text=True).stdout.splitlines()
+        try:
+            log = subprocess.run(["git", "log", "--all", "--format=%h %ad", "--date=short", "--", pref + ruta], cwd=RAIZ,
+                                 capture_output=True, text=True).stdout.splitlines()
+        except OSError:                                      # sin git instalado
+            return None
         for linea in [x for x in log if x.strip()]:
             b = subprocess.run(["git", "show", f"{linea.split()[0]}:{pref + ruta}"], cwd=RAIZ, capture_output=True).stdout
             if b and h in variantes(b):
@@ -111,72 +129,102 @@ def en_git(ruta, h):
     return None
 
 
-# Sustituciones registradas: archivo congelado que se cambió por una desviación registrada, con su versión anterior
-# conservada byte a byte en otra ruta (sustituciones_v5.json: {ruta: {"sha256_anterior", "copia_anterior", "desviacion"}}).
-# D89: la capa posterior al sello no está sellada, así que solo puede declarar estas rutas (fijadas en el código).
-POSTERIORES_PERMITIDAS = {"datos/validacion_v2/verificar_v5.py"}
+def rel(p):
+    return p.resolve().relative_to(RAIZ.resolve()).as_posix()
 
 
 def sustitucion(ruta, h):
-    import json
-    for f in (VAL / "sustituciones_v5.json", VAL / "sustituciones_posteriores_v5.json"):   # D89: capa posterior al sello
-        if not f.is_file() or (f.name.startswith("sustituciones_posteriores") and ruta not in POSTERIORES_PERMITIDAS):
-            continue
-        s = json.loads(f.read_text(encoding="utf-8")).get(ruta)
-        if not s or s["sha256_anterior"] != h:
-            continue
-        c = RAIZ / s["copia_anterior"]
-        if c.is_file() and h in variantes(c.read_bytes()):
-            return f"sustituido por {s['desviacion']}; la versión congelada anterior está íntegra en {s['copia_anterior']}"
+    """Archivo congelado que se cambió por una desviación registrada, con su versión anterior conservada byte a byte en otra
+    ruta (sustituciones_v5.json: {ruta: {"sha256_anterior", "copia_anterior", "desviacion"}})."""
+    f = VAL / "sustituciones_v5.json"
+    if not f.is_file():
+        return None
+    s = json.loads(f.read_text(encoding="utf-8")).get(ruta)
+    if not s or s["sha256_anterior"] != h:
+        return None
+    c = RAIZ / s["copia_anterior"]
+    if c.is_file() and h in originales(s["copia_anterior"], c.read_bytes()):
+        return f"sustituido por {s['desviacion']}; la versión congelada anterior está íntegra en {s['copia_anterior']}"
     return None
 
 
-def correr(args):
-    r = subprocess.run([PY, *args], cwd=RAIZ, env=ENV, capture_output=True, text=True, encoding="utf-8")
+def copia_congelada(ruta, h):
+    """D90: versión congelada copiada de la historia de Git a _versiones/congelados_git/<ruta>."""
+    c = VAL / "_versiones" / "congelados_git" / ruta
+    if c.is_file() and h in originales(rel(c), c.read_bytes()):
+        return f"la versión congelada está íntegra en {rel(c)} (copiada de la historia de Git, D90)"
+    return None
+
+
+# D90: corre un programa con sus escrituras dentro del repositorio desviadas a una carpeta temporal.
+DESVIO = r"""
+import builtins, io, os, runpy, sys
+from pathlib import Path
+tmp, raiz, prog = Path(sys.argv[1]), Path(sys.argv[2]).resolve(), sys.argv[3]
+_open = io.open
+def abrir(file, mode="r", *a, **k):
+    if isinstance(file, (str, os.PathLike)) and any(c in mode for c in "wax"):
+        p = Path(file).resolve()
+        if p.is_relative_to(raiz):
+            file = tmp / p.relative_to(raiz)
+            file.parent.mkdir(parents=True, exist_ok=True)
+    return _open(file, mode, *a, **k)
+builtins.open = io.open = abrir
+sys.argv = [prog]
+runpy.run_path(prog, run_name="__main__")
+"""
+
+
+def correr_desviado(prog, tmp):
+    r = subprocess.run([PY, "-c", DESVIO, str(tmp), str(RAIZ), str(RAIZ / prog)], cwd=RAIZ, env=ENV, capture_output=True,
+                       text=True, encoding="utf-8")
     if r.returncode != 0:
-        raise RuntimeError(f"{args[0]} terminó con código {r.returncode}: {r.stderr[-400:]}")
+        raise RuntimeError(f"{prog} terminó con código {r.returncode}: {r.stderr[-400:]}")
     return r.stdout
 
 
 def main():
     fallos, avisos = [], []
     # 1. Manifiesto
-    man = VAL / "MANIFIESTO_v5.sha256"
-    pares = leer_hashes(man)
+    pares = leer_hashes(MAN6)
     for h, ruta in pares:
         p = RAIZ / ruta
         if not p.is_file():
-            if "/.pytest_cache/" in ruta:                     # D89: caché de pytest, ignorada por Git
-                avisos.append(f"manifiesto: {ruta} no versionado (caché de pytest, ignorada por Git); no se comprueba")
+            if omitido(ruta, h):
+                avisos.append(f"manifiesto: {ruta} omitido del espejo ({', '.join(CAPA_ARCH[ruta]['tipo'])}); declarado en la capa")
             else:
                 fallos.append(f"falta: {ruta}")
-        elif sha(p) != h:
-            if ruta in SOLO_AGREGAR and prefijo_sellado(p, h, ruta):
-                avisos.append(f"manifiesto: {ruta} solo creció al final; lo sellado es un prefijo exacto (nada anterior cambió)")
-            elif sustitucion(ruta, h):
-                avisos.append(f"manifiesto: {ruta} {sustitucion(ruta, h)}")
-            elif h in variantes(p.read_bytes()):
-                avisos.append(f"manifiesto: {ruta} difiere solo en el fin de línea (CRLF/LF de Git); contenido idéntico")
-            elif (m := mezclado(ruta, p.read_bytes())) and hashlib.sha256(m).hexdigest() == h:
-                avisos.append(f"manifiesto: {ruta} se selló con fin de línea mezclado; los bytes rearmados con "
-                              f"fin_de_linea_v5.json coinciden con el hash sellado (D89)")
-            else:
-                fallos.append(f"cambió: {ruta}")
+            continue
+        b = p.read_bytes()
+        if h in variantes(b):
+            continue
+        if h in originales(ruta, b):
+            avisos.append(f"manifiesto: {ruta} anonimizado en el espejo ({', '.join(CAPA_ARCH[ruta]['tipo'])}); declarado en la capa")
+        elif ruta in SOLO_AGREGAR and (prefijo_sellado(b, h) or (ruta in CAPA_ARCH and h in CAPA_ARCH[ruta]["antes"]
+                                                                 and prefijo_sellado(b, CAPA_ARCH[ruta]["despues"]))):
+            avisos.append(f"manifiesto: {ruta} solo creció al final; lo sellado es un prefijo exacto (nada anterior cambió)")
+        else:
+            fallos.append(f"cambió: {ruta}")
     en_man = {r for _, r in pares}
     sys.path.insert(0, str(VAL))
-    from construir_manifiesto_v5 import archivos   # noqa: E402
+    from construir_manifiesto_v6 import archivos   # noqa: E402
     nuevos = [r for r in archivos() if r not in en_man]
-    print(f"[1] Manifiesto: {len(pares)} archivos, {len(pares) - sum(f.startswith(('falta', 'cambió')) for f in fallos)} intactos; "
-          f"{len(nuevos)} archivos posteriores al manifiesto; {sum('caché de pytest' in a for a in avisos)} no versionados (caché).")
-    motivo = sello_corresponde(man, man.with_suffix(".sha256.ots"))
-    if motivo:
-        fallos.append(f"sello: {motivo}")
-    else:
-        crlf = hashlib.sha256(man.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()
-        print(f"    Sello OpenTimestamps corresponde al manifiesto vigente (SHA-256 sellado, con CRLF: {crlf[:12]}…; "
-              f"en este disco: {sha(man)[:12]}…)")
+    print(f"[1] Manifiesto v6: {len(pares)} archivos, {len(pares) - sum(f.startswith(('falta', 'cambió')) for f in fallos)} "
+          f"intactos o declarados; {len(nuevos)} archivos posteriores al manifiesto.")
+    citado = next((l.split()[3] for l in MAN6.read_text(encoding="utf-8").splitlines()
+                   if l.startswith("# cita MANIFIESTO_v5.sha256 ")), None)
+    if not citado or citado not in variantes(MAN5.read_bytes()):
+        fallos.append("manifiesto: el v6 no cita el SHA-256 del v5 que está en disco")
+    sellos = [(MAN6, "manifiesto v6"), (MAN5, "manifiesto v5 (citado por el v6)")] + ([(CAPA, "capa del espejo")] if CAPA.is_file() else [])
+    for arch, nombre in sellos:
+        motivo = sello_corresponde(arch, arch.with_name(arch.name + ".ots"))
+        if motivo:
+            fallos.append(f"sello del {nombre}: {motivo}")
+        else:
+            lf = hashlib.sha256(arch.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            print(f"    Sello OpenTimestamps del {nombre}: corresponde (SHA-256 {lf[:12]}… con LF)")
     # 2. Congelamientos
-    n2 = 0
+    n2, a2 = 0, len(avisos)
     for f in sorted(VAL.glob("*.sha256")):
         if f.name.startswith("MANIFIESTO"):
             continue
@@ -184,12 +232,20 @@ def main():
             n2 += 1
             cand = [RAIZ / ruta, f.parent / ruta, RAIZ / "datos" / ruta, RAIZ / "experimento" / ruta, RAIZ / "motor" / ruta]
             p = next((c for c in cand if c.is_file()), None)
-            if p is not None and sha(p) == h:
+            if p is not None:
+                b = p.read_bytes()
+                if sha(p) == h:
+                    continue
+                if h in variantes(b):
+                    avisos.append(f"{f.name}: {ruta} {FIN_DE_LINEA} (CRLF/LF de Git); contenido idéntico")
+                    continue
+                if h in originales(rel(p), b):
+                    avisos.append(f"{f.name}: {ruta} anonimizado en el espejo ({', '.join(CAPA_ARCH[rel(p)]['tipo'])}); declarado en la capa")
+                    continue
+            elif any(omitido(rel(c), h) for c in cand):
+                avisos.append(f"{f.name}: {ruta} omitido del espejo; declarado en la capa")
                 continue
-            if p is not None and h in variantes(p.read_bytes()):
-                avisos.append(f"{f.name}: {ruta} difiere solo en el fin de línea (CRLF/LF de Git); contenido idéntico")
-                continue
-            st = sustitucion(ruta, h)
+            st = sustitucion(ruta, h) or copia_congelada(ruta, h)
             if st:
                 avisos.append(f"{f.name}: {ruta} {st}")
                 continue
@@ -197,34 +253,45 @@ def main():
             if c:
                 avisos.append(f"{f.name}: {ruta} cambió después del congelamiento; la versión congelada está íntegra en Git ({c})")
             else:
-                fallos.append(f"congelamiento {f.name}: {'cambió' if p else 'falta'} {ruta} y no está en Git")
-    print(f"[2] Congelamientos: {n2} entradas revisadas; {len(avisos)} con aviso (detalle al final).")
-    # 3. Reproducción
-    salidas = {"consolidar_lote_C.py": ["lote_C/resultados_lote_C.json", "lote_C/resultados_lote_C.md"],
-               "normalidad_v5.py": ["normalidad_v5.csv", "normalidad_v5.md", "normalidad_v5_bloques_G2.csv"]}
-    for prog, outs in salidas.items():
-        antes = {o: (VAL / o).read_bytes() for o in outs}
-        correr([f"datos/validacion_v2/{prog}"])
-        for o in outs:
-            if sha(VAL / o) not in variantes(antes[o]):            # D89: el csv escribe CRLF; Git guarda LF
-                fallos.append(f"reproducción: {prog} no reproduce {o}")
-    txt = correr(["experimento/scripts/reporte_v2/invarianza_v5.py"])
-    base = VAL / "invarianza_v5_salida.md"
-    if base.is_file():
-        if base.read_text(encoding="utf-8") != txt:
-            fallos.append("reproducción: invarianza_v5.py no reproduce invarianza_v5_salida.md")
-    else:
-        base.write_text(txt, encoding="utf-8")
-        print("    Línea base creada: invarianza_v5_salida.md")
-    print("[3] Reproducción: consolidación del lote C, normalidad e invarianza.")
+                fallos.append(f"congelamiento {f.name}: {'cambió' if p else 'falta'} {ruta} y no está conservado")
+    print(f"[2] Congelamientos: {n2} entradas revisadas; {len(avisos) - a2} con aviso.")
+    # 3. Reproducción, con las escrituras desviadas a una carpeta temporal
+    salidas = {"datos/validacion_v2/consolidar_lote_C.py": ["lote_C/resultados_lote_C.json", "lote_C/resultados_lote_C.md"],
+               "datos/validacion_v2/normalidad_v5.py": ["normalidad_v5.csv", "normalidad_v5.md", "normalidad_v5_bloques_G2.csv"]}
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for prog, outs in salidas.items():
+            correr_desviado(prog, tmp)
+            for o in outs:
+                ruta = f"datos/validacion_v2/{o}"
+                nuevo = tmp / ruta
+                if not nuevo.is_file() or not (variantes(nuevo.read_bytes()) & originales(ruta, (RAIZ / ruta).read_bytes())):
+                    fallos.append(f"reproducción: {prog.rsplit('/', 1)[-1]} no reproduce {o}")
+        txt = correr_desviado("experimento/scripts/reporte_v2/invarianza_v5.py", tmp)
+    base = "datos/validacion_v2/invarianza_v5_salida.md"
+    if not (variantes(txt.encode("utf-8")) & originales(base, (RAIZ / base).read_bytes())):
+        fallos.append("reproducción: invarianza_v5.py no reproduce invarianza_v5_salida.md")
+    print("[3] Reproducción en carpeta temporal: consolidación del lote C, normalidad e invarianza.")
+    eol = [a for a in avisos if FIN_DE_LINEA in a]
+    espejo = [a for a in avisos if "del espejo" in a or "en el espejo" in a]
+    resto = [a for a in avisos if a not in eol and a not in espejo]
     if avisos:
-        print("\nAVISOS (no son fallos; están declarados en el registro de desviaciones):")
-        print("\n".join("  - " + a for a in avisos))
+        print("\nAVISOS (no son fallos; están declarados en el registro de desviaciones o en la capa del espejo):")
+        if eol:
+            print(f"  - {len(eol)} archivos {FIN_DE_LINEA} (CRLF/LF de Git); contenido idéntico")
+        if espejo:
+            por_tipo = {}
+            for a in espejo:
+                clave = a.split(" ", 1)[1].split(";")[0].split(" ", 1)[1]   # «anonimizado en el espejo (…)» / «omitido…»
+                por_tipo[clave] = por_tipo.get(clave, 0) + 1
+            print("\n".join(f"  - {n} entradas: {k}; declaradas en la capa del espejo" for k, n in sorted(por_tipo.items())))
+        print("\n".join("  - " + a for a in resto))
     if fallos:
         print("\nFALLOS:")
         print("\n".join("  - " + f for f in fallos))
         sys.exit(1)
-    print("\nTODO VERIFICADO: la evidencia coincide con el manifiesto, los congelamientos están íntegros (en disco o en Git) y los programas reproducen sus salidas.")
+    print("\nTODO VERIFICADO: la evidencia coincide con el manifiesto v6 sellado, los congelamientos están íntegros y los "
+          "programas reproducen sus salidas.")
 
 
 if __name__ == "__main__":

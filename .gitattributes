@@ -1,0 +1,14 @@
+# D90: normalización de fin de línea independiente de core.autocrlf (el repositorio guarda LF).
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip binary
+*.xz binary
+*.ots binary
+*.npz binary
+*.onnx binary
+*.parquet binary

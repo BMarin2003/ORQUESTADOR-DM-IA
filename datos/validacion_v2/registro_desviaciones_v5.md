@@ -3283,3 +3283,35 @@ Solo se consultan archivos y fuentes; no hay análisis.
     - no cambia ninguna cifra reportada;
     - el verificador compara la salida impresa de `invarianza_v5.py` con `invarianza_v5_salida.md`, y coincide.
   - **Para la rotación final:** el clon queda con ese archivo modificado. Se corrige con que la reproducción escriba en una carpeta temporal.
+
+- **D90 (16/12/2026, registrada antes de cambiar nada): rotación final del manifiesto para el envío de la v37 a TMLR, y espejo anónimo.**
+  - **Dónde:** rama `rotacion-final-v37`, creada desde `main` (`2bab6eb`), aparte de la rama de la tesis.
+  - **Qué se hace:**
+    1. **Manifiesto nuevo.** `MANIFIESTO_v6.sha256` lleva los hashes del contenido normalizado a LF: en los archivos de texto (sin byte NUL), CRLF→LF.
+       - Cubre las mismas carpetas que el v5, más `.gitattributes`. Deja fuera las cachés no versionadas (`.pytest_cache`, `__pycache__`).
+       - Su cabecera cita `MANIFIESTO_v5.sha256` (`ce1bc4cb…4e25`) y su sello.
+       - Se sella aparte con OpenTimestamps. El v5 y su `.ots` no se tocan.
+    2. **Verificador.**
+       - Comprueba el v6, y que el `.ots` del v5 sigue sellando el v5.
+       - La reproducción desvía las escrituras de los tres programas a una carpeta temporal, sin cambiar los programas, y compara desde ahí. Ningún archivo versionado se reescribe.
+       - Los avisos de solo fin de línea se resumen en una línea con su total.
+       - Los congelamientos cuya versión hoy solo está en la historia de Git se comprueban también contra copias en `_versiones/congelados_git/`, para que un clon sin historia los verifique.
+    3. **Capa de anonimización del espejo.** `ANONIMIZACION_espejo_v6.json` guarda, por archivo:
+       - los hashes del original (sus tres formas de fin de línea);
+       - el hash del archivo anonimizado;
+       - el tipo de reemplazo (rutas locales, nombres, institución, correos, usuario del repositorio, metadatos) u «omitido del espejo» con su motivo.
+       Nunca guarda los términos originales. Se sella con OpenTimestamps junto con el v6. El verificador acepta un archivo distinto de lo sellado solo si su contenido actual coincide exactamente con el hash anonimizado declarado. Cualquier otro cambio sigue siendo un fallo.
+    4. **`sustituciones_posteriores_v5.json` se retira.** El v6 sella el verificador vigente. Las versiones anteriores quedan en `_versiones/` y en la historia de Git.
+    5. **Pendientes de forma:**
+       - `.gitattributes` (`* text=auto` y los binarios declarados);
+       - la línea `datos_v2/*.ok` en `.gitignore`;
+       - `.env.example` con placeholder;
+       - `docker-compose.yml` sin contraseñas por defecto (`${VAR:?…}`);
+       - el autor ajeno quitado de los metadatos de `tesis/sustentacion/Sustentacion_UPAO.pptx`.
+    6. **Espejo.**
+       - Rama huérfana `espejo-anonimo`, con un solo commit, autor y committer «Anonymous» con un correo genérico.
+       - Contiene solo el depósito, con el mismo alcance que el suplemento de TMLR.
+       - Antes del push se buscan identificadores en el contenido y en los metadatos de todo binario, y se corre el verificador en un clon limpio.
+       - El push lo autoriza Bryan después de ver eso.
+  - **Origen:** autores (auditoría de la v37).
+  - **¿Cambia una cifra del cuerpo?** No.

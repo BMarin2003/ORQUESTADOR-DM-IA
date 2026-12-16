@@ -5,6 +5,7 @@ node_modules/
 experimento/scripts/instrumentos/_cache/
 # marcadores de los scripts de espera de datos_v2 (se regeneran)
 datos/datos_v2/*.ok
+datos_v2/*.ok
 
 datos/validacion_v2/privado_no_publicar/
 # Docusaurus
